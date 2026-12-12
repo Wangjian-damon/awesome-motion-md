@@ -1,0 +1,39 @@
+{
+  "name": "awesome-motion-md",
+  "version": "0.1.0",
+  "description": "Curated MOTION.md specifications reverse-engineered from iconic products — the missing dynamic half of DESIGN.md for AI coding agents.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "awesome-motion-md": "./bin/cli.mjs",
+    "getmotion": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/schema.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node bin/cli.mjs validate",
+    "test": "node test/run.mjs",
+    "check": "npm run build && npm run validate && npm test"
+  },
+  "keywords": [
+    "motion-md",
+    "design-md",
+    "ai-agents",
+    "ui-motion",
+    "micro-interactions",
+    "design-engineering",
+    "cursor",
+    "claude-code",
+    "motion-kit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Wangjian-damon/awesome-motion-md.git"
+  },
+  "homepage": "https://wangjian-damon.github.io/awesome-motion-md/",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
