@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>MOTION.md — Motion Physics from 15 Iconic Websites, Brands &amp; Apps</title>
+<meta name="description" content="DESIGN.md for how it looks. MOTION.md for how it feels. Feel and one-click copy motion physics, interaction states, and Do-NOT-Animate rules from 15 iconic websites and apps." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="MOTION.md — The Missing Dynamic Half of DESIGN.md" />
+<meta property="og:description" content="15 iconic websites, brands &amp; apps. Feel the motion live and copy zero-setup prompts or MOTION.md files in one click." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cpath d='M7 23 C12 23 13 9 25 9' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="#top">
+        <svg class="wordmark-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="M3 16C7.5 16 8.5 4 17 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="wordmark-name">MOTION.md</span>
+        <span class="wordmark-sep" aria-hidden="true">/</span>
+        <span class="wordmark-sub">awesome-motion-md</span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#workbench" data-i18n="nav_directory">Directory</a>
+        <a href="https://github.com/Wangjian-damon/awesome-motion-md/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer" data-i18n="nav_spec">Spec v1.0</a>
+        <a href="https://github.com/Wangjian-damon/motion-kit" target="_blank" rel="noopener noreferrer" data-i18n="nav_engine">MotionKit</a>
+        <a href="https://github.com/Wangjian-damon/awesome-motion-md" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <button id="langToggle" class="text-btn" type="button" aria-label="Switch language">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Quiet Editorial Intro (Compact, High-Authority, Zero Pill Clutter) -->
+    <section class="intro">
+      <div class="container intro-grid">
+        <div class="intro-main">
+          <h1 data-i18n-html="hero_title">
+            <span class="h1-muted">DESIGN.md defines how it looks.</span><br />
+            MOTION.md defines how it feels.
+          </h1>
+          <p class="intro-sub" data-i18n="hero_sub">
+            Curated timing ladders, easing physics, interaction states, and Do-NOT-Animate rules from 15 iconic websites &amp; apps. Feel each one live and copy in one click for Cursor, Claude, ChatGPT, v0, or Lovable.
+          </p>
+        </div>
+
+        <dl class="triad-list" aria-label="Three-file AI frontend contract">
+          <div class="triad-entry">
+            <dt>AGENTS.md</dt>
+            <dd data-i18n="triad_agents">How it works — code rules &amp; tests</dd>
+          </div>
+          <div class="triad-entry">
+            <dt>DESIGN.md</dt>
+            <dd data-i18n="triad_design">How it looks — palette, type &amp; surfaces</dd>
+          </div>
+          <div class="triad-entry is-current">
+            <dt>MOTION.md</dt>
+            <dd data-i18n="triad_motion">How it feels — timing, states &amp; restraint</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Unified Master-Detail Workbench (Directory + Live Feel Stage + 1-Click Copy) -->
+    <section class="workbench-section" id="workbench">
+      <div class="container">
+        <!-- Single Quiet Filter Bar -->
+        <div class="filter-bar">
+          <label class="search-field" for="brandSearch">
+            <span class="sr-only" data-i18n="search_label">Search brands, apps, or primitives</span>
+            <svg class="search-svg" viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 12l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input id="brandSearch" class="search-input" type="search" placeholder="Filter 15 brands (Linear, Duolingo, Apple, WeChat, 小红书…)" />
+          </label>
+
+          <div id="groupFilters" class="group-tabs" role="group" aria-label="Filter by product type">
+            <button type="button" class="group-tab is-active" data-group="all" data-i18n="filter_all">All <span>15</span></button>
+            <button type="button" class="group-tab" data-group="apps" data-i18n="filter_apps">Apps <span>7</span></button>
+            <button type="button" class="group-tab" data-group="websites" data-i18n="filter_websites">Web <span>5</span></button>
+            <button type="button" class="group-tab" data-group="commerce" data-i18n="filter_commerce">Commerce <span>2</span></button>
+            <button type="button" class="group-tab" data-group="ai" data-i18n="filter_ai">AI <span>1</span></button>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <!-- Left Rail: Clean Hairline Brand Directory -->
+          <aside class="directory-rail" aria-label="Brand motion directory">
+            <div class="rail-head">
+              <span data-i18n="rail_brand">Product</span>
+              <span data-i18n="rail_tempo">Max Tempo</span>
+            </div>
+            <div id="brandList" class="brand-list" role="listbox" aria-label="15 iconic websites, brands and apps"></div>
+          </aside>
+
+          <!-- Right Main Column: Live Specimen & 1-Click Copy -->
+          <div class="specimen-pane">
+            <!-- Brand Header + Single Primary CTA -->
+            <div class="specimen-header">
+              <div class="specimen-title-block min-w-0">
+                <div class="specimen-meta-line">
+                  <span id="specDot" class="brand-swatch" aria-hidden="true"></span>
+                  <h2 id="specName">Linear</h2>
+                  <span id="specCategory" class="meta-muted">Developer Tools &amp; SaaS</span>
+                </div>
+                <p id="specTagline" class="specimen-tagline">Surgical keyboard-first precision — 120–180ms zero-overshoot transitions, instant list focus, and zero wasted frames.</p>
+              </div>
+
+              <div class="specimen-actions">
+                <button id="primaryCopyBtn" class="btn-primary" type="button" data-i18n="btn_copy_ai">Copy for AI</button>
+                <button id="secondaryMdBtn" class="btn-subtle" type="button" data-i18n="btn_copy_md">MOTION.md</button>
+                <button id="exportPngBtn" class="btn-subtle" type="button" data-i18n="btn_png">PNG</button>
+                <a id="pairDesignLink" class="btn-subtle" href="https://getdesign.md/linear/design-md" target="_blank" rel="noopener noreferrer">DESIGN.md ↗</a>
+              </div>
+            </div>
+
+            <!-- Inline Physics Telemetry + Live Bezier + 3 Minimal Toggles -->
+            <div class="physics-strip">
+              <div class="physics-readout">
+                <svg id="specCurveSvg" class="mini-curve-svg" viewBox="0 0 92 34" role="img" aria-label="Brand easing curve"></svg>
+                <div class="physics-numbers">
+                  <div class="physics-row-top">
+                    <code id="specCurveCode" class="mono-code">cubic-bezier(0.16, 1, 0.3, 1)</code>
+                    <span id="telemetryMetrics" class="physics-inline-metrics"></span>
+                  </div>
+                  <div id="mechanicsReadout" class="physics-row-sub"></div>
+                </div>
+              </div>
+
+              <div class="stage-toggles" role="group" aria-label="Preview controls">
+                <button id="slowMoBtn" class="toggle-chip" type="button" aria-pressed="false" data-i18n="toggle_slowmo">0.25×</button>
+                <button id="rawModeBtn" class="toggle-chip" type="button" aria-pressed="false" data-i18n="toggle_raw">No Motion</button>
+                <button id="surfaceModeBtn" class="toggle-chip" type="button" aria-pressed="false">
+                  <span id="surfaceModeLabel" data-i18n="toggle_dark">Dark</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Interactive Stage -->
+            <div id="previewStage" class="preview-stage" data-surface="dark" data-raw="false" data-brand="linear">
+              <div class="stage-top-row">
+                <div class="stage-heading min-w-0">
+                  <div class="stage-label-row">
+                    <span id="stageStatusLabel" class="stage-status" data-i18n="stage_active">Live feel preview</span>
+                    <span id="stageCompareHint" class="stage-hint-inline"></span>
+                  </div>
+                </div>
+
+                <!-- Trigger-Anchored Popover -->
+                <div class="popover-wrap">
+                  <button id="demoPopoverBtn" class="stage-btn" type="button" aria-expanded="false" aria-controls="demoPopoverMenu" data-i18n="demo_actions">
+                    Actions ▾
+                  </button>
+                  <div id="demoPopoverMenu" class="stage-popover" role="menu" aria-hidden="true">
+                    <button type="button" class="popover-item" role="menuitem" data-i18n="pop_copy_link" data-toast-key="pop_toast_copy">Copy link</button>
+                    <button type="button" class="popover-item" role="menuitem" data-i18n="pop_dup_rule" data-toast-key="pop_toast_dup">Duplicate rule</button>
+                    <button type="button" class="popover-item" role="menuitem" data-i18n="pop_export_snap" data-toast-key="pop_toast_export">Export snapshot</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shared Controls: Zero-Width-Jump State Button + Error Shake + Toast -->
+              <div class="stage-action-bar">
+                <button id="demoStateBtn" class="state-btn" type="button" data-state="idle">
+                  <span class="sb-slot" data-for="idle" data-i18n="sb_idle">Deploy Changes</span>
+                  <span class="sb-slot" data-for="loading" aria-hidden="true">
+                    <span class="sb-spinner" aria-hidden="true"></span>
+                    <span data-i18n="sb_loading">Syncing…</span>
+                  </span>
+                  <span class="sb-slot" data-for="success" aria-hidden="true" data-i18n="sb_success">✓ Saved</span>
+                  <span class="sb-slot" data-for="error" aria-hidden="true" data-i18n="sb_error">Retry Failed</span>
+                </button>
+
+                <button id="demoFailBtn" class="stage-btn" type="button" data-i18n="demo_test_error">Trigger Error</button>
+                <button id="demoToastBtn" class="stage-btn" type="button" data-i18n="demo_push_toast">Push Toast</button>
+              </div>
+
+              <!-- Smooth Grid Accordion -->
+              <div class="stage-accordion">
+                <button id="demoAccBtn" class="acc-trigger" type="button" aria-expanded="false" aria-controls="demoAccPanel">
+                  <span class="min-w-0 truncate" data-i18n="demo_acc_title">Guardrail policy &amp; reduced-motion fallback</span>
+                  <span class="acc-chev" aria-hidden="true">⌄</span>
+                </button>
+                <div id="demoAccPanel" class="acc-grid" inert>
+                  <div class="acc-inner">
+                    <div class="acc-body" data-i18n="demo_acc_body">
+                      Expands via CSS grid-template-rows (0fr → 1fr) with zero height animation reflow, and toggles native inert so keyboard focus never enters hidden controls.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Brand Signature Module -->
+              <div id="brandSignatureBox" class="signature-box"></div>
+
+              <!-- Stacked Toast Area -->
+              <div id="demoToastStack" class="toast-stack" aria-live="polite" aria-label="Notification stack"></div>
+            </div>
+
+            <!-- Quiet Underline Spec & Prompt Tabs -->
+            <div class="doc-tabs-bar" role="tablist" aria-label="Prompt and specification views">
+              <div class="doc-tabs">
+                <button type="button" class="doc-tab is-active" role="tab" aria-selected="true" data-insp="instant" data-i18n="tab_instant">AI Prompt (0-Setup)</button>
+                <button type="button" class="doc-tab" role="tab" aria-selected="false" data-insp="raw" data-i18n="tab_raw">MOTION.md</button>
+                <button type="button" class="doc-tab" role="tab" aria-selected="false" data-insp="digest" data-i18n="tab_digest">Rules &amp; Do NOT</button>
+                <button type="button" class="doc-tab" role="tab" aria-selected="false" data-insp="cli" data-i18n="tab_cli">CLI &amp; Lint</button>
+              </div>
+              <div class="doc-tab-actions">
+                <button id="shareLinkBtn" class="text-btn" type="button" data-i18n="btn_share_link">Copy Link</button>
+                <button id="downloadRawBtn" class="text-btn" type="button" data-i18n="btn_download">Download .md</button>
+              </div>
+            </div>
+
+            <div class="doc-panels">
+              <!-- Tab 1: Zero-Setup Instant AI Prompt -->
+              <div class="doc-panel is-active" data-insp-panel="instant">
+                <div class="panel-caption-row">
+                  <p class="panel-caption" data-i18n="insp_prompt_sub">Self-contained — paste straight into Cursor, Claude, ChatGPT, v0, Lovable, or Bolt. Preserves your existing DESIGN.md.</p>
+                  <button id="copyPromptBtn" class="btn-subtle" type="button" data-i18n="btn_copy">Copy</button>
+                </div>
+                <pre id="inspPromptCode" class="code-view"></pre>
+              </div>
+
+              <!-- Tab 2: Full MOTION.md -->
+              <div class="doc-panel" data-insp-panel="raw">
+                <div class="panel-caption-row">
+                  <code id="rawMetaInfo" class="panel-caption mono-code">motion-md/linear/MOTION.md</code>
+                  <button id="copyRawBtn" class="btn-subtle" type="button" data-i18n="btn_copy">Copy</button>
+                </div>
+                <pre id="rawMdCode" class="code-view code-view-tall"></pre>
+              </div>
+
+              <!-- Tab 3: Primitives & Do NOT -->
+              <div class="doc-panel" data-insp-panel="digest">
+                <div class="digest-columns">
+                  <div>
+                    <h3 class="digest-heading" data-i18n="digest_primitives">Signature Primitives</h3>
+                    <div id="digestPrimitives" class="digest-list"></div>
+                  </div>
+                  <div>
+                    <h3 class="digest-heading is-danger" data-i18n="digest_dont">Do NOT Animate</h3>
+                    <ul id="digestDontList" class="plain-list"></ul>
+                    <h3 class="digest-heading digest-heading-sub" data-i18n="digest_gaps">Analysis Basis &amp; Known Gaps</h3>
+                    <p id="digestBasis" class="panel-caption"></p>
+                    <ul id="digestGapsList" class="plain-list"></ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 4: Repo CLI & MotionKit Lint -->
+              <div class="doc-panel" data-insp-panel="cli">
+                <div class="cli-rows">
+                  <div class="cli-row">
+                    <div class="cli-label" data-i18n="cli_step1">1. Add to repo root</div>
+                    <div class="cli-cmd-wrap">
+                      <code id="inspCliAdd">npx github:Wangjian-damon/awesome-motion-md add linear</code>
+                      <button id="copyCliAddBtn" class="btn-subtle" type="button" data-i18n="btn_copy">Copy</button>
+                    </div>
+                  </div>
+                  <div class="cli-row">
+                    <div class="cli-label" data-i18n="cli_step2">2. Reference in AGENTS.md / CLAUDE.md</div>
+                    <pre class="code-view code-view-sm">Before building or editing UI, read `./DESIGN.md` for visual tokens and `./MOTION.md` for motion tempo, interaction states, and Do-NOT-Animate rules.</pre>
+                  </div>
+                  <div class="cli-row">
+                    <div class="cli-label" data-i18n="cli_step3">3. Static drift check (MotionKit 18-rule linter)</div>
+                    <div class="cli-cmd-wrap">
+                      <code>npx github:Wangjian-damon/motion-kit lint ./src</code>
+                      <button id="copyLintBtn" class="btn-subtle" type="button" data-i18n="btn_copy">Copy</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiet Contrast Reference Strip (3 Polar Archetypes, No Button Wall) -->
+        <div class="contrast-strip" aria-label="Quick contrast comparison">
+          <div class="contrast-intro">
+            <span class="contrast-label" data-i18n="contrast_label">Feel the spectrum</span>
+            <span class="contrast-sub" data-i18n="contrast_sub">Click any contrast pair with 0.25× slow-mo enabled to see how timing defines brand character.</span>
+          </div>
+          <div id="contrastLinks" class="contrast-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p class="footer-engine" data-i18n-html="footer_engine">
+          Open <code>MOTION.md</code> catalog powered by <a href="https://github.com/Wangjian-damon/motion-kit" target="_blank" rel="noopener noreferrer">MotionKit</a> (73 cross-platform physics specs, MCP server &amp; 18-rule static UI auditor).
+        </p>
+        <p class="footer-note" data-i18n="footer_disclaimer">
+          MIT License. Independent motion analyses inspired by publicly observable interfaces — not affiliated with or endorsed by any referenced brand.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Wangjian-damon/awesome-motion-md/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer">SPEC.md</a>
+        <a href="../llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+        <a href="https://github.com/Wangjian-damon/awesome-motion-md/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+        <a href="https://wangjian-damon.github.io/motion-kit/demo/audit.html?lang=en" target="_blank" rel="noopener noreferrer" data-i18n="footer_audit">UI Auditor</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./catalog.data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
