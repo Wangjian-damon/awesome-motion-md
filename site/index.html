@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>MOTION.md — Motion Physics from 15 Iconic Websites, Brands &amp; Apps</title>
-<meta name="description" content="DESIGN.md for how it looks. MOTION.md for how it feels. Feel and one-click copy motion physics, interaction states, and Do-NOT-Animate rules from 15 iconic websites and apps." />
+<title>MOTION.md — Motion Physics from 25 Iconic Websites, Brands &amp; Apps</title>
+<meta name="description" content="DESIGN.md defines how it looks. MOTION.md defines how it feels. Interactive motion physics, macro scroll/route/gesture contracts, and one-click AI prompts from 25 iconic websites and apps." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="MOTION.md — The Missing Dynamic Half of DESIGN.md" />
-<meta property="og:description" content="15 iconic websites, brands &amp; apps. Feel the motion live and copy zero-setup prompts or MOTION.md files in one click." />
+<meta property="og:description" content="25 iconic websites, brands &amp; apps across AI, Landing Scroll, SaaS, Mobile &amp; E-Commerce. Feel the motion live and copy in one click." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cpath d='M7 23 C12 23 13 9 25 9' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -44,7 +44,7 @@
             MOTION.md defines how it feels.
           </h1>
           <p class="intro-sub" data-i18n="hero_sub">
-            Curated timing ladders, easing physics, interaction states, and Do-NOT-Animate rules from 15 iconic websites &amp; apps. Feel each one live and copy in one click for Cursor, Claude, ChatGPT, v0, or Lovable.
+            Curated timing ladders, 6-axis micro physics, 4-axis page/scroll/gesture contracts, and Do-NOT-Animate rules from 25 iconic websites &amp; apps. Feel each one live and copy in one click for Cursor, Claude, ChatGPT, v0, or Lovable.
           </p>
         </div>
 
@@ -76,15 +76,28 @@
               <circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/>
               <path d="M12 12l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <input id="brandSearch" class="search-input" type="search" placeholder="Filter 15 brands (Linear, Duolingo, Apple, WeChat, 小红书…)" />
+            <input id="brandSearch" class="search-input" type="search" placeholder="Filter 25 brands (Linear, ChatGPT, Framer, Duolingo, Apple, 抖音…)" />
           </label>
 
           <div id="groupFilters" class="group-tabs" role="group" aria-label="Filter by product type">
-            <button type="button" class="group-tab is-active" data-group="all" data-i18n="filter_all">All <span>15</span></button>
-            <button type="button" class="group-tab" data-group="apps" data-i18n="filter_apps">Apps <span>7</span></button>
-            <button type="button" class="group-tab" data-group="websites" data-i18n="filter_websites">Web <span>5</span></button>
+            <button type="button" class="group-tab is-active" data-group="all" data-i18n="filter_all">All <span>25</span></button>
+            <button type="button" class="group-tab" data-group="apps" data-i18n="filter_apps">Apps <span>10</span></button>
+            <button type="button" class="group-tab" data-group="websites" data-i18n="filter_websites">Web <span>8</span></button>
+            <button type="button" class="group-tab" data-group="ai" data-i18n="filter_ai">AI <span>5</span></button>
             <button type="button" class="group-tab" data-group="commerce" data-i18n="filter_commerce">Commerce <span>2</span></button>
-            <button type="button" class="group-tab" data-group="ai" data-i18n="filter_ai">AI <span>1</span></button>
+          </div>
+        </div>
+
+        <!-- Scenario Discovery Strip (Spec v1.1) -->
+        <div class="scenario-strip">
+          <span class="scenario-label" data-i18n="scenario_label">Scenario:</span>
+          <div id="scenarioFilters" class="scenario-bar" role="group" aria-label="Filter by motion scenario">
+            <button type="button" class="scenario-link is-active" data-scenario="all" data-i18n="sc_all">All</button>
+            <button type="button" class="scenario-link" data-scenario="ai-product" data-i18n="sc_ai">AI &amp; Voice</button>
+            <button type="button" class="scenario-link" data-scenario="landing-scroll" data-i18n="sc_landing">Scroll Landing</button>
+            <button type="button" class="scenario-link" data-scenario="saas-dashboard" data-i18n="sc_saas">SaaS &amp; Tooling</button>
+            <button type="button" class="scenario-link" data-scenario="mobile-app" data-i18n="sc_mobile">Mobile &amp; Gestures</button>
+            <button type="button" class="scenario-link" data-scenario="ecommerce" data-i18n="sc_ecom">E-Commerce</button>
           </div>
         </div>
 
@@ -95,7 +108,7 @@
               <span data-i18n="rail_brand">Product</span>
               <span data-i18n="rail_tempo">Max Tempo</span>
             </div>
-            <div id="brandList" class="brand-list" role="listbox" aria-label="15 iconic websites, brands and apps"></div>
+            <div id="brandList" class="brand-list" role="listbox" aria-label="25 iconic websites, brands and apps"></div>
           </aside>
 
           <!-- Right Main Column: Live Specimen & 1-Click Copy -->

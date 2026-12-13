@@ -10,20 +10,27 @@
   const I18N = {
     en: {
       nav_directory: 'Directory',
-      nav_spec: 'Spec v1.0',
+      nav_spec: 'Spec v1.1',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md defines how it looks.</span><br />MOTION.md defines how it feels.',
-      hero_sub: 'Timing ladders, easing physics, interaction states, and Do-NOT-Animate rules from 15 iconic websites & apps. Feel each one live and copy in one click for Cursor, Claude, ChatGPT, v0, or Lovable.',
+      hero_sub: 'Timing ladders, 6-axis micro physics, 4-axis page/scroll/gesture contracts, and Do-NOT-Animate rules from 25 iconic websites & apps. Feel each one live and copy in one click for Cursor, Claude, ChatGPT, v0, or Lovable.',
       triad_agents: 'How it works — code rules & tests',
       triad_design: 'How it looks — palette, type & surfaces',
       triad_motion: 'How it feels — timing, states & restraint',
-      search_label: 'Search brands, apps, or primitives',
-      search_placeholder: 'Filter 15 brands (Linear, Duolingo, Apple, WeChat, 小红书…)',
-      filter_all: 'All <span>15</span>',
-      filter_apps: 'Apps <span>7</span>',
-      filter_websites: 'Web <span>5</span>',
+      search_label: 'Search brands, apps, or scenarios',
+      search_placeholder: 'Filter 25 brands (Linear, ChatGPT, Framer, Duolingo, Apple, 抖音…)',
+      filter_all: 'All <span>25</span>',
+      filter_apps: 'Apps <span>10</span>',
+      filter_websites: 'Web <span>8</span>',
       filter_commerce: 'Commerce <span>2</span>',
-      filter_ai: 'AI <span>1</span>',
+      filter_ai: 'AI <span>5</span>',
+      scenario_label: 'Scenario:',
+      sc_all: 'All',
+      sc_ai: 'AI & Voice',
+      sc_landing: 'Scroll Landing',
+      sc_saas: 'SaaS & Tooling',
+      sc_mobile: 'Mobile & Gestures',
+      sc_ecom: 'E-Commerce',
       rail_brand: 'Product',
       rail_tempo: 'Max Tempo',
       row_copy: 'Copy',
@@ -75,20 +82,27 @@
     },
     zh: {
       nav_directory: '目录',
-      nav_spec: '规范 v1.0',
+      nav_spec: '规范 v1.1',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md 决定长什么样，</span><br />MOTION.md 决定交互手感。',
-      hero_sub: '整理自 15 个知名网站与国民级 App 的真实交互节奏、缓动物理与禁用清单。在线直接试手感，一键复制零安装指令给 Cursor、Claude、ChatGPT、v0 或 Lovable。',
+      hero_sub: '整理自 25 个知名网站与国民级 App 的 6 轴微交互物理、4 轴整页/滚动/手势契约与禁用清单。按产品场景筛选试手感，一键复制给 Cursor、Claude、ChatGPT、v0 或 Lovable。',
       triad_agents: '怎么写 — 工程规范与测试',
       triad_design: '长什么样 — 色板、字体与表面',
       triad_motion: '什么手感 — 时长、状态与克制边界',
-      search_label: '搜索品牌、App 或动效原语',
-      search_placeholder: '筛选 15 个产品（Linear、Duolingo、Apple、微信、小红书…）',
-      filter_all: '全部 <span>15</span>',
-      filter_apps: 'App <span>7</span>',
-      filter_websites: '网站 <span>5</span>',
+      search_label: '搜索品牌、App、场景或动效原语',
+      search_placeholder: '筛选 25 个产品（Linear、ChatGPT、Framer、Cursor、飞书、抖音…）',
+      filter_all: '全部 <span>25</span>',
+      filter_apps: 'App <span>10</span>',
+      filter_websites: '网站 <span>8</span>',
       filter_commerce: '商业 <span>2</span>',
-      filter_ai: 'AI <span>1</span>',
+      filter_ai: 'AI <span>5</span>',
+      scenario_label: '场景直达:',
+      sc_all: '全部场景',
+      sc_ai: 'AI 产品',
+      sc_landing: '滚动官网',
+      sc_saas: 'SaaS 与工具',
+      sc_mobile: '移动手势 App',
+      sc_ecom: '电商与转化',
       rail_brand: '产品',
       rail_tempo: '时长上限',
       row_copy: '复制',
@@ -180,6 +194,20 @@
       'flat-replace': '极简平面替换',
       'slide-clean': '干净垂直滑换',
     },
+    macro_scroll: {
+      none: '0ms 原生滚屏',
+      'sticky-fade': '吸顶描边淡出',
+      'narrative-reveal': '仅一次滚动叙事',
+      'snap-paging': '速度吸附翻页',
+      'smart-lock-36px': '36px 不抢滚轮',
+    },
+    macro_gesture: {
+      none: '键盘指针优先',
+      'rubber-band': '橡胶阻尼 c=0.55',
+      'swipe-edge': '1:1 边缘横滑',
+      'drag-reorder': '2px 拖拽插槽线',
+      'snap-sheet': '多停靠半屏抽屉',
+    },
   };
 
   const params = new URLSearchParams(location.search);
@@ -196,6 +224,7 @@
     activeBrandId: initialBrand,
     searchQuery: '',
     groupFilter: 'all',
+    scenarioFilter: 'all',
     slowMo: false,
     rawMode: false,
     surface: null,
@@ -227,6 +256,22 @@
     shopSize: 1,
     shopQty: 1,
     shopDrawerOpen: false,
+    gptMode: 'listening',
+    pplxStep: 2,
+    pplxCiteOpen: false,
+    curDiffState: 'pending',
+    v0Mode: 'preview',
+    framerScrub: 100,
+    arcPeekOpen: false,
+    thingsOpen: true,
+    thingsDone: false,
+    ttIdx: 0,
+    ttLikes: 4208,
+    ttLiked: false,
+    tgMsgs: [],
+    tgReact: 3,
+    tgReacted: false,
+    larkStage: 0,
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -524,14 +569,22 @@
   function applyI18n() {
     document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
     document.title = state.lang === 'zh'
-      ? 'MOTION.md — 15 个知名网站与 App 交互物理手感库'
-      : 'MOTION.md — Motion Physics from 15 Iconic Websites, Brands & Apps';
+      ? 'MOTION.md — 25 个知名网站与 App 交互物理手感库'
+      : 'MOTION.md — Motion Physics from 25 Iconic Websites, Brands & Apps';
     $('#langToggle').textContent = state.lang === 'zh' ? 'EN' : '中文';
+
+    const counts = { all: CATALOG.brands.length, apps: 0, websites: 0, commerce: 0, ai: 0 };
+    for (const b of CATALOG.brands) counts[b.group] = (counts[b.group] || 0) + 1;
 
     for (const el of $$('[data-i18n]')) {
       const key = el.getAttribute('data-i18n');
       if (!key) continue;
-      const val = t(key);
+      let val = t(key);
+      if (key === 'filter_all') val = val.replace(/\d+/, String(counts.all));
+      else if (key === 'filter_apps') val = val.replace(/\d+/, String(counts.apps));
+      else if (key === 'filter_websites') val = val.replace(/\d+/, String(counts.websites));
+      else if (key === 'filter_commerce') val = val.replace(/\d+/, String(counts.commerce));
+      else if (key === 'filter_ai') val = val.replace(/\d+/, String(counts.ai));
       if (val.includes('<span>')) el.innerHTML = val;
       else el.textContent = val;
     }
@@ -577,6 +630,7 @@
 
     const filtered = CATALOG.brands.filter((b) => {
       if (state.groupFilter !== 'all' && b.group !== state.groupFilter) return false;
+      if (state.scenarioFilter !== 'all' && !(b.scenarios || []).includes(state.scenarioFilter)) return false;
       if (!q) return true;
       const hay = [
         b.id,
@@ -586,6 +640,8 @@
         b.tagline,
         b.tagline_zh,
         b.personality,
+        ...(b.scenarios || []),
+        ...(b.macro ? Object.values(b.macro) : []),
         ...(b.budget?.specs || []),
         ...(b.platforms || []),
       ].join(' ').toLowerCase();
@@ -671,18 +727,21 @@
       if (state.lang === 'zh') return MECH_LABELS_ZH[axis]?.[val] || val;
       return val;
     };
+    const macro = brand.macro || {};
     const dnaItems = state.lang === 'zh'
       ? [
           `弹窗: ${fmtMech('popover')}`,
           `错态: ${fmtMech('error')}`,
           `通知: ${fmtMech('toast')}`,
-          `按钮: ${fmtMech('state_button')}`,
+          `滚动: ${MECH_LABELS_ZH.macro_scroll?.[macro.scroll] || macro.scroll || '原生'}`,
+          `手势: ${MECH_LABELS_ZH.macro_gesture?.[macro.gesture] || macro.gesture || '无'}`,
         ]
       : [
           `popover: ${fmtMech('popover')}`,
           `error: ${fmtMech('error')}`,
           `toast: ${fmtMech('toast')}`,
-          `btn: ${fmtMech('state_button')}`,
+          `scroll: ${macro.scroll || 'none'}`,
+          `gesture: ${macro.gesture || 'none'}`,
         ];
     $('#mechanicsReadout').innerHTML = dnaItems.map((x) => `<span>${escHtml(x)}</span>`).join('');
 
@@ -1372,6 +1431,418 @@
       return;
     }
 
+    if (brand.id === 'chatgpt') {
+      const modes = [
+        { id: 'listening', en: 'Listening', zh: '聆听中' },
+        { id: 'thinking', en: 'Thinking', zh: '思考中' },
+        { id: 'speaking', en: 'Speaking', zh: '朗读中' },
+      ];
+      const curLabel = modes.find((m) => m.id === state.gptMode) || modes[0];
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? 'ChatGPT · 合成层呼吸语音球体 (transform / opacity)' : 'ChatGPT · Compositor Voice Orb (transform / opacity)'}</span>
+          <span class="sig-hint">${isZh ? '三态无缝平滑切换，减弱动效自动冻结脉冲' : 'Zero-reflow state breath; freezes under No Motion'}</span>
+        </div>
+        <div class="gpt-orb-stage">
+          <div style="display:flex;align-items:center;gap:14px;min-width:0">
+            <div id="gptOrbWrap" class="gpt-orb-wrap" data-mode="${escHtml(state.gptMode)}">
+              <span class="gpt-orb-ring" aria-hidden="true"></span>
+              <span class="gpt-orb" aria-hidden="true"></span>
+            </div>
+            <div class="min-w-0">
+              <strong id="gptModeLabel" style="font-size:13.5px;display:block">${isZh ? curLabel.zh : curLabel.en}</strong>
+              <span class="sig-hint">${isZh ? '纯合成层驱动，不触发盒阴影或宽高重绘' : 'Compositor-only scale waves · zero box-shadow churn'}</span>
+            </div>
+          </div>
+          <div class="seg-group" role="group" aria-label="Voice mode state">
+            ${modes.map((m) => `<button type="button" class="seg-btn${m.id === state.gptMode ? ' is-active' : ''}" data-gpt-mode="${m.id}">${escHtml(isZh ? m.zh : m.en)}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      box.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-gpt-mode]');
+        if (!btn) return;
+        state.gptMode = btn.getAttribute('data-gpt-mode');
+        $('#gptOrbWrap').setAttribute('data-mode', state.gptMode);
+        const rec = modes.find((m) => m.id === state.gptMode);
+        $('#gptModeLabel').textContent = isZh ? rec.zh : rec.en;
+        for (const b of box.querySelectorAll('[data-gpt-mode]')) b.classList.toggle('is-active', b === btn);
+      });
+      return;
+    }
+
+    if (brand.id === 'perplexity') {
+      const steps = isZh
+        ? ['1. 检索查询', '2. 精读 12 个来源', '3. 综合生成答案']
+        : ['1. Searching', '2. Reading 12 sources', '3. Synthesizing'];
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? 'Perplexity · 多阶段溯源管线 + 引用角标弹卡' : 'Perplexity · Stage Pipeline + Grounded Citations'}</span>
+          <span class="sig-hint">${isZh ? '点击 [1][2] 在原文零位移的前提下展开来源摘要' : 'Click [1][2] to inspect sources with 0px prose shift'}</span>
+        </div>
+        <div class="pplx-wrap">
+          <div class="pplx-steps">
+            ${steps.map((lbl, idx) => `<button type="button" class="pplx-step${idx <= state.pplxStep ? ' is-done' : ''}" data-pplx-step="${idx}">${escHtml(lbl)}</button>`).join('')}
+          </div>
+          <div class="pplx-answer">
+            ${isZh
+              ? 'MOTION.md 与 DESIGN.md 严格正交：视觉 Token 保留原貌，仅补齐动效时长与克制规范'
+              : 'MOTION.md stays orthogonal to DESIGN.md: preserving palette tokens while enforcing physics'}
+            <button type="button" class="pplx-cite-btn" data-pplx-cite="1" aria-expanded="false">[1]</button>
+            ${isZh ? '，并且用静态审计守住 0 个 transition: all' : ' with zero transition: all drift'}
+            <button type="button" class="pplx-cite-btn" data-pplx-cite="2" aria-expanded="false">[2]</button>.
+          </div>
+          <div id="pplxCiteCard" class="pplx-cite-card" hidden></div>
+        </div>
+      `;
+      const cites = {
+        1: isZh ? '来源 [1] SPEC.md v1.1 · 定义 6 轴微交互与 4 轴宏观契约，严格正交继承 ./DESIGN.md' : 'Source [1] SPEC.md v1.1 · Orthogonal timing & physics contract complementing ./DESIGN.md.',
+        2: isZh ? '来源 [2] MotionKit Linter · 18 条零依赖静态规则守住 100/100 工艺基线' : 'Source [2] MotionKit Linter · 18 deterministic static checks keeping Craft Score 100/100.',
+      };
+      box.addEventListener('click', (e) => {
+        const sBtn = e.target.closest('[data-pplx-step]');
+        if (sBtn) {
+          state.pplxStep = Number(sBtn.getAttribute('data-pplx-step'));
+          for (const b of box.querySelectorAll('[data-pplx-step]')) {
+            b.classList.toggle('is-done', Number(b.getAttribute('data-pplx-step')) <= state.pplxStep);
+          }
+          return;
+        }
+        const cBtn = e.target.closest('[data-pplx-cite]');
+        if (cBtn) {
+          const cid = cBtn.getAttribute('data-pplx-cite');
+          const card = $('#pplxCiteCard');
+          const sameOpen = !card.hidden && card.getAttribute('data-open-cite') === cid;
+          card.hidden = sameOpen;
+          card.setAttribute('data-open-cite', sameOpen ? '' : cid);
+          card.textContent = cites[cid];
+        }
+      });
+      return;
+    }
+
+    if (brand.id === 'cursor') {
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? 'Cursor · 0ms 行内 Diff 采纳/拒绝微闪（行号纹丝不动）' : 'Cursor · Crisp Inline Diff Accept / Reject Flash'}</span>
+          <span class="sig-hint">${isZh ? '采纳闪一瞬克制绿晕，绝不晃动代码行' : 'Semantic flash on accept/reject with 0px line jump'}</span>
+        </div>
+        <div id="curDiffBox" class="cur-diff-box">
+          <span class="cur-line is-del">- transition: all 300ms ease;</span>
+          <span class="cur-line is-add">+ transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease-out;</span>
+        </div>
+        <div class="apple-pill-row">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="curAcceptBtn" type="button" class="stage-btn">${isZh ? '⌘Y 采纳 Diff' : '⌘Y Accept'}</button>
+            <button id="curRejectBtn" type="button" class="stage-btn">${isZh ? '⌘N 拒绝' : '⌘N Reject'}</button>
+          </div>
+          <span id="curStatus" class="sig-hint" style="font-variant-numeric:tabular-nums">${isZh ? '等待审阅 1 处改动' : 'Pending 1 hunk'}</span>
+        </div>
+      `;
+      const flashDiff = (ok) => {
+        const diffBox = $('#curDiffBox');
+        diffBox.classList.remove('is-flash-ok', 'is-flash-no');
+        void diffBox.offsetWidth;
+        if (!state.rawMode) diffBox.classList.add(ok ? 'is-flash-ok' : 'is-flash-no');
+        $('#curStatus').textContent = ok
+          ? (isZh ? '✓ 已采纳（190ms 零行跳）' : '✓ Accepted (0px jump)')
+          : (isZh ? '已拒绝还原' : 'Rejected cleanly');
+        pushToast(ok ? (isZh ? 'Cursor · ⌘Y 已采纳改动' : 'Cursor · Diff accepted') : (isZh ? 'Cursor · ⌘N 已拒绝改动' : 'Cursor · Diff rejected'));
+      };
+      $('#curAcceptBtn').addEventListener('click', () => flashDiff(true));
+      $('#curRejectBtn').addEventListener('click', () => flashDiff(false));
+      return;
+    }
+
+    if (brand.id === 'v0') {
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? 'v0 · 去模糊生成显影 + 0ms Preview/Code 切换' : 'v0 · Blur-to-Sharp Emergence + 0ms View Swap'}</span>
+          <span class="sig-hint">${isZh ? '仅重新生成时显影，切换源码坚持 0ms' : 'Materializes on generate; Preview/Code swaps at 0ms'}</span>
+        </div>
+        <div class="apple-pill-row">
+          <div class="seg-group" role="tablist" aria-label="v0 views">
+            <button type="button" class="seg-btn${state.v0Mode === 'preview' ? ' is-active' : ''}" data-v0-tab="preview">${isZh ? '预览 Preview' : 'Preview'}</button>
+            <button type="button" class="seg-btn${state.v0Mode === 'code' ? ' is-active' : ''}" data-v0-tab="code">${isZh ? '源码 Code' : 'Code'}</button>
+          </div>
+          <button id="v0RegenBtn" type="button" class="stage-btn">${isZh ? '重新显影生成 ↻' : 'Regenerate ↻'}</button>
+        </div>
+        <div id="v0Card" class="v0-card">
+          ${state.v0Mode === 'preview'
+            ? (isZh ? '已生成按钮组件 · 单击上方「预览 / 源码」感受 0ms 瞬切，点「重新显影」体验 blur(8px)→清晰。' : 'Synthesized component ready · toggle Preview/Code at 0ms or click Regenerate for blur-to-sharp emergence.')
+            : '<code>transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;</code>'}
+        </div>
+      `;
+      box.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-v0-tab]');
+        if (tab) {
+          state.v0Mode = tab.getAttribute('data-v0-tab');
+          for (const b of box.querySelectorAll('[data-v0-tab]')) b.classList.toggle('is-active', b === tab);
+          $('#v0Card').innerHTML = state.v0Mode === 'preview'
+            ? (isZh ? '已生成按钮组件 · 单击上方「预览 / 源码」感受 0ms 瞬切，点「重新显影」体验 blur(8px)→清晰。' : 'Synthesized component ready · toggle Preview/Code at 0ms or click Regenerate for blur-to-sharp emergence.')
+            : '<code>transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;</code>';
+          return;
+        }
+        if (e.target.closest('#v0RegenBtn')) {
+          const card = $('#v0Card');
+          card.classList.remove('is-materializing');
+          void card.offsetWidth;
+          if (!state.rawMode) card.classList.add('is-materializing');
+        }
+      });
+      return;
+    }
+
+    if (brand.id === 'framer') {
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? 'Framer · 1:1 滚动进度驱动 + <=45ms 交错叙事卡' : 'Framer · 1:1 Scroll Scrub + Capped <=45ms Stagger'}</span>
+          <span class="sig-hint">${isZh ? '拖动滑块模拟滚屏进度，观察合成层位移与错峰' : 'Scrub slider to feel compositor-only scroll choreography'}</span>
+        </div>
+        <div class="framer-scrub-bar">
+          <label class="sig-hint" for="framerRange">${isZh ? '滚动进度' : 'Scroll'}</label>
+          <input id="framerRange" class="framer-range" type="range" min="0" max="100" value="${state.framerScrub}" />
+          <span id="framerPct" class="sig-hint" style="font-variant-numeric:tabular-nums">${state.framerScrub}%</span>
+        </div>
+        <div id="framerCards" class="framer-cards">
+          <div class="framer-card" data-fc-idx="0"><strong>01 · Hero</strong><div class="sig-hint">${isZh ? '首屏 t=0 立现' : 'Visible at t=0'}</div></div>
+          <div class="framer-card" data-fc-idx="1"><strong>02 · Scroll</strong><div class="sig-hint">${isZh ? '交错 +45ms' : '+45ms stagger'}</div></div>
+          <div class="framer-card" data-fc-idx="2"><strong>03 · Proof</strong><div class="sig-hint">${isZh ? '仅揭示一次' : 'Once-only'}</div></div>
+        </div>
+      `;
+      const applyScrub = (val) => {
+        state.framerScrub = val;
+        $('#framerPct').textContent = `${val}%`;
+        const p = val / 100;
+        for (const card of box.querySelectorAll('.framer-card')) {
+          const idx = Number(card.getAttribute('data-fc-idx'));
+          const local = state.rawMode ? 1 : Math.max(0, Math.min(1, (p - idx * 0.14) / 0.65));
+          card.style.setProperty('--fc-p', local.toFixed(2));
+        }
+      };
+      applyScrub(state.framerScrub);
+      $('#framerRange').addEventListener('input', (e) => applyScrub(Number(e.target.value)));
+      return;
+    }
+
+    if (brand.id === 'arc') {
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? 'Arc · Peek 景深预览（父画布缩退至 scale(0.95)）' : 'Arc · Framed Peek Depth (Parent Canvas -> scale 0.95)'}</span>
+          <span class="sig-hint">${isZh ? '打开 Peek 时主画布丝滑后退让出前后景深' : 'Foreground Peek smoothly recedes parent canvas to 0.95'}</span>
+        </div>
+        <div id="arcCanvas" class="arc-canvas">
+          <div class="min-w-0">
+            <strong class="truncate" style="display:block;font-size:13px">${isZh ? '工作空间 · Space: 设计工程' : 'Space · Design Engineering'}</strong>
+            <span class="sig-hint">${isZh ? '点击右侧在当前空间中浮起 Peek 卡片' : 'Click Peek to inspect link with spatial depth'}</span>
+          </div>
+          <button id="arcPeekBtn" type="button" class="stage-btn">${isZh ? '打开 Peek 预览 ↗' : 'Open Peek ↗'}</button>
+        </div>
+        <div id="arcPeekOverlay" class="arc-peek-overlay" inert>
+          <div class="arc-peek-card" role="dialog" aria-modal="true" aria-label="Arc Peek preview">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <strong style="font-size:13.5px">${isZh ? 'Peek 空间预览卡' : 'Arc Peek Preview'}</strong>
+              <button id="arcPeekCloseBtn" type="button" class="toast-close" aria-label="${isZh ? '关闭预览' : 'Close Peek'}">×</button>
+            </div>
+            <p class="sig-hint" style="margin:0">${isZh ? '注意底层父工作区已平滑后退为 scale(0.95)，按 Esc 一键无条件返回原焦点。' : 'Notice the parent workspace cleanly receded to scale(0.95). Press Esc to restore focus.'}</p>
+          </div>
+        </div>
+      `;
+      const canvas = $('#arcCanvas');
+      const overlay = $('#arcPeekOverlay');
+      const openBtn = $('#arcPeekBtn');
+      const setPeek = (open, restore = false) => {
+        state.arcPeekOpen = open;
+        canvas.classList.toggle('is-peeking', open);
+        overlay.classList.toggle('is-open', open);
+        if (open) {
+          overlay.removeAttribute('inert');
+          $('#arcPeekCloseBtn').focus();
+        } else {
+          overlay.setAttribute('inert', '');
+          if (restore) openBtn.focus();
+        }
+      };
+      openBtn.addEventListener('click', () => setPeek(true));
+      $('#arcPeekCloseBtn').addEventListener('click', () => setPeek(false, true));
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) setPeek(false, true); });
+      return;
+    }
+
+    if (brand.id === 'things') {
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? 'Things 3 · 待办卡片行内展开 + 清脆复选框微爆' : 'Things 3 · Inline Card Unfold + Tactile Checkbox'}</span>
+          <span class="sig-hint">${isZh ? '勾选不立即藏行防误触，点标题行内展开详情' : 'Tap checkbox for spring tick; tap title to unfold inline card'}</span>
+        </div>
+        <div id="thingsItem" class="things-item${state.thingsOpen ? ' is-open' : ''}">
+          <div class="things-head">
+            <button id="thingsCheckBtn" type="button" class="things-check${state.thingsDone ? ' is-checked' : ''}" aria-pressed="${state.thingsDone ? 'true' : 'false'}" aria-label="${isZh ? '完成待办' : 'Toggle task done'}">${state.thingsDone ? '✓' : ''}</button>
+            <button id="thingsRowBtn" type="button" class="things-row-btn" aria-expanded="${state.thingsOpen ? 'true' : 'false'}" aria-controls="thingsPanel">${isZh ? '整理 MOTION.md v1.1 场景索引并发布' : 'Ship MOTION.md v1.1 scenario contract'}</button>
+          </div>
+          <div id="thingsPanel" class="acc-grid${state.thingsOpen ? ' is-open' : ''}"${state.thingsOpen ? '' : ' inert'}>
+            <div class="acc-inner">
+              <div class="acc-body">${isZh ? '通过 grid-template-rows: 0fr→1fr 原地展开备注与截止日，上下列表位置平滑顺延零突变。' : 'Unfolds notes inline via grid-template-rows + subtle card shadow without losing list context.'}</div>
+            </div>
+          </div>
+        </div>
+      `;
+      $('#thingsCheckBtn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        state.thingsDone = !state.thingsDone;
+        btn.classList.toggle('is-checked', state.thingsDone);
+        btn.setAttribute('aria-pressed', state.thingsDone ? 'true' : 'false');
+        btn.textContent = state.thingsDone ? '✓' : '';
+        btn.classList.remove('is-pop');
+        void btn.offsetWidth;
+        if (!state.rawMode) btn.classList.add('is-pop');
+      });
+      $('#thingsRowBtn').addEventListener('click', () => {
+        state.thingsOpen = !state.thingsOpen;
+        $('#thingsItem').classList.toggle('is-open', state.thingsOpen);
+        $('#thingsRowBtn').setAttribute('aria-expanded', state.thingsOpen ? 'true' : 'false');
+        const panel = $('#thingsPanel');
+        panel.classList.toggle('is-open', state.thingsOpen);
+        if (state.thingsOpen) panel.removeAttribute('inert');
+        else panel.setAttribute('inert', '');
+      });
+      return;
+    }
+
+    if (brand.id === 'tiktok') {
+      const reels = isZh
+        ? [
+            { tag: '#设计工程', title: '1:1 跟手全屏纵滑吸附翻页', cls: 'r1' },
+            { tag: '#微交互', title: '0ms 乐观点赞连发爆裂红心', cls: 'r2' },
+            { tag: '#60fps', title: 'c=0.55 首尾橡胶阻尼越界回弹', cls: 'r3' },
+          ]
+        : [
+            { tag: '#design-engineering', title: '1:1 Velocity-Snap Vertical Feed', cls: 'r1' },
+            { tag: '#micro-interactions', title: '0ms Optimistic Heart Burst Tap', cls: 'r2' },
+            { tag: '#60fps', title: 'Hyperbolic c=0.55 Feed Boundary', cls: 'r3' },
+          ];
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? '抖音 / TikTok · 全屏吸附翻页 + 0ms 连击爆裂红心' : 'TikTok · Vertical Snap Paging + 0ms Heart Burst'}</span>
+          <span class="sig-hint">${isZh ? '上下切条看 320ms 阻尼落页，狂点右侧红心即时计分' : 'Cycle vertical reels & tap heart for 0ms optimistic pop'}</span>
+        </div>
+        <div class="tt-shell">
+          <div class="tt-viewport">
+            <div id="ttTrack" class="tt-track" style="--tt-idx:${state.ttIdx % reels.length}">
+              ${reels.map((r) => `<div class="tt-reel ${r.cls}"><span class="sig-hint" style="color:rgba(255,255,255,0.78)">${escHtml(r.tag)}</span><strong>${escHtml(r.title)}</strong></div>`).join('')}
+            </div>
+          </div>
+          <div class="tt-side-col">
+            <button id="ttHeartBtn" type="button" class="heart-btn${state.ttLiked ? ' is-liked' : ''}" aria-pressed="${state.ttLiked ? 'true' : 'false'}">
+              <span class="heart-icon" aria-hidden="true">♥</span>
+              <span id="ttLikesNum">${state.ttLikes}</span>
+            </button>
+            <div style="display:flex;gap:6px">
+              <button id="ttPrevBtn" type="button" class="stage-btn" aria-label="${isZh ? '上一条' : 'Previous reel'}">↑</button>
+              <button id="ttNextBtn" type="button" class="stage-btn" aria-label="${isZh ? '下一条' : 'Next reel'}">↓</button>
+            </div>
+          </div>
+        </div>
+      `;
+      $('#ttPrevBtn').addEventListener('click', () => {
+        state.ttIdx = (state.ttIdx - 1 + reels.length) % reels.length;
+        $('#ttTrack').style.setProperty('--tt-idx', String(state.ttIdx));
+      });
+      $('#ttNextBtn').addEventListener('click', () => {
+        state.ttIdx = (state.ttIdx + 1) % reels.length;
+        $('#ttTrack').style.setProperty('--tt-idx', String(state.ttIdx));
+      });
+      $('#ttHeartBtn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        state.ttLiked = true;
+        state.ttLikes += 1;
+        btn.classList.add('is-liked');
+        btn.setAttribute('aria-pressed', 'true');
+        $('#ttLikesNum').textContent = String(state.ttLikes);
+        btn.classList.remove('is-pop');
+        void btn.offsetWidth;
+        if (!state.rawMode) btn.classList.add('is-pop');
+      });
+      return;
+    }
+
+    if (brand.id === 'telegram') {
+      const seed = isZh ? '120fps 消息上飞弹性落位已就绪 ✓' : '120fps spring bubble trajectory active ✓';
+      if (!state.tgMsgs.length) state.tgMsgs = [seed];
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? 'Telegram · 消息气泡弹性发送 + Reaction 微爆' : 'Telegram · Elastic Bubble Launch + Reaction Pop'}</span>
+          <span class="sig-hint">${isZh ? '点击发送 0ms 乐观上屏带弹性落位（顶部操作看毛玻璃菜单）' : 'Send launches bubble immediately; open Actions for spring-glass'}</span>
+        </div>
+        <div id="tgThread" class="tg-thread">
+          ${state.tgMsgs.map((m) => `<div class="tg-bubble">${escHtml(m)}</div>`).join('')}
+        </div>
+        <div class="apple-pill-row">
+          <button id="tgSendBtn" type="button" class="stage-btn">${isZh ? '发送新气泡 ↑' : 'Send Bubble ↑'}</button>
+          <button id="tgReactBtn" type="button" class="heart-btn${state.tgReacted ? ' is-liked' : ''}" aria-pressed="${state.tgReacted ? 'true' : 'false'}">
+            <span class="heart-icon" aria-hidden="true">🔥</span>
+            <span id="tgReactNum">${state.tgReact}</span>
+          </button>
+        </div>
+      `;
+      const thread = $('#tgThread');
+      thread.scrollTop = thread.scrollHeight;
+      $('#tgSendBtn').addEventListener('click', () => {
+        const msg = isZh ? `第 ${state.tgMsgs.length + 1} 条实时消息 · 220ms 弹簧入列` : `Message #${state.tgMsgs.length + 1} · 220ms spring launch`;
+        state.tgMsgs.push(msg);
+        if (state.tgMsgs.length > 5) state.tgMsgs.shift();
+        const b = document.createElement('div');
+        b.className = 'tg-bubble';
+        b.textContent = msg;
+        thread.appendChild(b);
+        while (thread.children.length > 4) thread.firstElementChild.remove();
+        thread.scrollTop = thread.scrollHeight;
+      });
+      $('#tgReactBtn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        state.tgReacted = !state.tgReacted;
+        state.tgReact += state.tgReacted ? 1 : -1;
+        btn.classList.toggle('is-liked', state.tgReacted);
+        btn.setAttribute('aria-pressed', state.tgReacted ? 'true' : 'false');
+        $('#tgReactNum').textContent = String(state.tgReact);
+        btn.classList.remove('is-pop');
+        void btn.offsetWidth;
+        if (!state.rawMode) btn.classList.add('is-pop');
+      });
+      return;
+    }
+
+    if (brand.id === 'lark') {
+      const stages = isZh ? ['待处理 · Todo', '协同完成 · Done'] : ['In Progress', 'Completed'];
+      const curCol = state.larkStage % 2;
+      box.innerHTML = `
+        <div class="sig-head">
+          <span class="sig-title">${isZh ? '飞书 Lark · 看板跨列流转 + 360ms 协同更新微闪' : 'Lark · Kanban Move + 360ms Live-Sync Cell Flash'}</span>
+          <span class="sig-hint">${isZh ? '状态流转后触发淡蓝浅晕提示他人改动，零弹跳' : 'Brief blue tint flash marks remote/status update with zero bounce'}</span>
+        </div>
+        <div class="lark-cols">
+          ${stages.map((colTitle, cIdx) => `
+            <div class="lark-col">
+              <div class="lark-col-head">${escHtml(colTitle)}</div>
+              ${cIdx === curCol
+                ? `<div id="larkLiveCard" class="lark-card min-w-0"><div class="truncate">${isZh ? '多维表格 · 动效验收单 #18' : 'Base · Motion Audit #18'}</div></div>`
+                : `<div class="sig-hint">${isZh ? '点击下方流转到此列' : 'Click Move to transfer here'}</div>`}
+            </div>
+          `).join('')}
+        </div>
+        <div class="apple-pill-row">
+          <button id="larkMoveBtn" type="button" class="stage-btn">${isZh ? '跨列流转并触发协同微闪 →' : 'Move Column + Live Flash →'}</button>
+        </div>
+      `;
+      $('#larkMoveBtn').addEventListener('click', () => {
+        state.larkStage = (state.larkStage + 1) % 2;
+        renderSignatureModule(brand);
+        const card = $('#larkLiveCard');
+        if (card && !state.rawMode) card.classList.add('is-live-flash');
+      });
+      return;
+    }
+
     if (brand.id === 'family') {
       const steps = isZh
         ? [
@@ -1849,6 +2320,15 @@
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (popMenu.classList.contains('is-open')) { e.preventDefault(); setPopOpen(false, true); }
+      const arcOv = $('#arcPeekOverlay');
+      if (arcOv && arcOv.classList.contains('is-open')) {
+        e.preventDefault();
+        state.arcPeekOpen = false;
+        $('#arcCanvas')?.classList.remove('is-peeking');
+        arcOv.classList.remove('is-open');
+        arcOv.setAttribute('inert', '');
+        $('#arcPeekBtn')?.focus();
+      }
       const wxOv = $('#wxSheetOverlay');
       if (wxOv && wxOv.classList.contains('is-open')) {
         e.preventDefault();
@@ -1931,6 +2411,14 @@
       if (!tab) return;
       state.groupFilter = tab.getAttribute('data-group');
       for (const tBtn of $$('#groupFilters .group-tab')) tBtn.classList.toggle('is-active', tBtn === tab);
+      renderDirectory();
+    });
+
+    $('#scenarioFilters')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-scenario]');
+      if (!btn) return;
+      state.scenarioFilter = btn.getAttribute('data-scenario');
+      for (const sBtn of $$('#scenarioFilters .scenario-link')) sBtn.classList.toggle('is-active', sBtn === btn);
       renderDirectory();
     });
 
