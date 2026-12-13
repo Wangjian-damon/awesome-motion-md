@@ -1,63 +1,93 @@
 # awesome-motion-md
 
-> Curated MOTION.md specifications reverse-engineered from 15 iconic websites, brands, and apps — the missing dynamic half of DESIGN.md for AI coding agents.
+> Curated MOTION.md specifications reverse-engineered from 25 iconic websites, brands, and apps — the missing dynamic half of DESIGN.md for AI coding agents.
 
 ## The AI Frontend Triad
 - `AGENTS.md`: How the codebase works (architecture, tests, boundaries)
 - `DESIGN.md`: How the UI looks (colors, typography, spacing, static surfaces)
-- `MOTION.md`: How the UI feels & moves (tempo, easing, interaction states, capped physics budget, Do-NOT-Animate restraint, reduced-motion contract)
+- `MOTION.md`: How the UI feels & moves (tempo, easing, 6-axis micro mechanics, 4-axis macro contracts, physics budget, Do-NOT-Animate restraint)
 
 ## Specification & Zero-Setup Tooling
-- Spec v1.0: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/SPEC.md
+- Spec v1.1: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/SPEC.md
 - Print zero-setup instant AI prompt: `npx github:Wangjian-damon/awesome-motion-md prompt <brand>`
 - Drop MOTION.md into repo root: `npx github:Wangjian-damon/awesome-motion-md add <brand>`
 - Static Motion & UI Craft Auditor (MotionKit engine): `npx github:Wangjian-damon/motion-kit lint ./src`
 - MotionKit MCP & 73 Atomic Physics Specs: https://github.com/Wangjian-damon/motion-kit
 
-## Curated Brand MOTION.md Collection (15)
+## Curated Brand MOTION.md Collection (25)
 
-- **Linear** (`linear` | Developer Tools & SaaS | max 260ms | restrained): Surgical keyboard-first precision — 120–180ms zero-overshoot transitions, instant list focus, and zero wasted frames.
+- **Linear** (`linear` | Developer Tools & SaaS | scenarios: saas-dashboard | max 260ms | restrained): Surgical keyboard-first precision — 120–180ms zero-overshoot transitions, instant list focus, and zero wasted frames.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/linear/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/linear/design-md
-- **Duolingo** (`duolingo` | Consumer Apps & Gamified UX | max 420ms | showcase): Playful 3D tactile key-press sink, energetic spring overshoot rewards, and crisp mistake recovery that never blocks your next tap.
+- **Duolingo** (`duolingo` | Consumer Apps & Gamified UX | scenarios: mobile-app | max 420ms | showcase): Playful 3D tactile key-press sink, energetic spring overshoot rewards, and crisp mistake recovery that never blocks your next tap.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/duolingo/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/duolingo/design-md
-- **Apple** (`apple` | Consumer Tech & Native OS | max 420ms | balanced): Tactile spring physics & velocity continuity — interruptible gestures, iOS rubber-band damping (c=0.55), and physical weight.
+- **Apple** (`apple` | Consumer Tech & Native OS | scenarios: mobile-app, landing-scroll | max 420ms | balanced): Tactile spring physics & velocity continuity — interruptible gestures, iOS rubber-band damping (c=0.55), and physical weight.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/apple/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/apple/design-md
-- **Stripe** (`stripe` | Fintech & Payments | max 360ms | balanced): Calm financial choreography — measured 150–260ms deceleration, tabular numeric continuity, and unshakeable layout stability.
-  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/stripe/MOTION.md
-  - Pairs with DESIGN.md: https://getdesign.md/stripe/design-md
-- **Claude** (`claude` | AI & LLM Platforms | max 360ms | restrained): Calm editorial AI streaming — 220ms ink-soft token reveal, 36px scroll-respecting auto-follow, and quiet thinking disclosures.
+- **ChatGPT (OpenAI)** (`chatgpt` | AI & LLM Platforms | scenarios: ai-product, mobile-app | max 380ms | balanced): Conversational AI fluidity — living voice orb transitions, calm Canvas split choreography, and non-blocking stream pacing.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/chatgpt/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/apple/design-md
+- **Claude** (`claude` | AI & LLM Platforms | scenarios: ai-product | max 360ms | restrained): Calm editorial AI streaming — 220ms ink-soft token reveal, 36px scroll-respecting auto-follow, and quiet thinking disclosures.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/claude/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/claude/design-md
-- **Family App** (`family` | Consumer Apps & Micro-Interactions | max 380ms | balanced): Design-engineering micro-interaction benchmark — fluid-height trays, zero-jump state buttons, and soft continuous pill morphs.
+- **Framer** (`framer` | Landing Pages & Scroll Craft | scenarios: landing-scroll, creative-canvas | max 420ms | showcase): Editorial scroll choreography — 1:1 scrubbed transforms, capped once-only section reveals (<=45ms stagger), and spring poise.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/framer/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/framer/design-md
+- **Stripe** (`stripe` | Fintech & Payments | scenarios: ecommerce, landing-scroll, saas-dashboard | max 360ms | balanced): Calm financial choreography — measured 150–260ms deceleration, tabular numeric continuity, and unshakeable layout stability.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/stripe/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/stripe/design-md
+- **Cursor** (`cursor` | AI Code Editors | scenarios: ai-product, saas-dashboard | max 240ms | restrained): Sub-120ms IDE velocity — zero-latency Tab ghost completions, razor-crisp inline diff accept flashes, and unshakeable code stability.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/cursor/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/linear/design-md
+- **Perplexity** (`perplexity` | AI & Answer Engines | scenarios: ai-product, saas-dashboard | max 300ms | restrained): Citation-speed clarity — crisp stage-by-stage research progress, instant source pill grounding, and restrained tabular scanability.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/perplexity/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/perplexity/design-md
+- **v0 (Vercel AI)** (`v0` | AI UI Generators | scenarios: ai-product, creative-canvas | max 320ms | restrained): Generative UI materialization — soft blur-to-sharp preview emergence, 0ms Preview/Code swaps, and Sonner craft discipline.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/v0/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/vercel/design-md
+- **Arc Browser** (`arc` | Spatial Browsers & Workspace UI | scenarios: saas-dashboard, landing-scroll, creative-canvas | max 340ms | balanced): Spatial window depth — framed Peek previews that push parent space to scale(0.95), spring-glass overlays, and tactile Space shifts.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/arc/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/raycast/design-md
+- **Family App** (`family` | Consumer Apps & Micro-Interactions | scenarios: mobile-app | max 380ms | balanced): Design-engineering micro-interaction benchmark — fluid-height trays, zero-jump state buttons, and soft continuous pill morphs.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/family/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/apple/design-md
-- **WeChat (微信)** (`wechat` | Super Apps & Mini Programs | max 360ms | restrained): Native Chinese mobile restraint — 1:1 edge-back swipe, damped pull-to-refresh, crisp action sheets, and 60fps MiniProgram WXSS discipline.
+- **WeChat (微信)** (`wechat` | Super Apps & Mini Programs | scenarios: mobile-app | max 360ms | restrained): Native Chinese mobile restraint — 1:1 edge-back swipe, damped pull-to-refresh, crisp action sheets, and 60fps MiniProgram WXSS discipline.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/wechat/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/apple/design-md
-- **Xiaohongshu (小红书)** (`xiaohongshu` | Social Discovery & Mobile Apps | max 380ms | balanced): Media-first shared continuity — card-to-detail zoom, crisp double-tap heart burst, elastic image pager, and fast comment sheets.
+- **Xiaohongshu (小红书)** (`xiaohongshu` | Social Discovery & Mobile Apps | scenarios: media-social, mobile-app | max 380ms | balanced): Media-first shared continuity — card-to-detail zoom, crisp double-tap heart burst, elastic image pager, and fast comment sheets.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/xiaohongshu/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/pinterest/design-md
-- **Vercel** (`vercel` | Developer Tools & Cloud | max 300ms | restrained): Razor-sharp monochrome minimalism — 140–200ms hairline feedback, zero-bounce deployment transitions, and quiet log streaming.
+- **TikTok (抖音)** (`tiktok` | Short Video & Gesture Feeds | scenarios: media-social, mobile-app | max 380ms | showcase): Full-bleed vertical snap momentum — 1:1 swipe paging, rapid multi-tap heart burst, and hyperbolic boundary damping.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/tiktok/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/spotify/design-md
+- **Telegram** (`telegram` | Messaging & 120fps Mobile Apps | scenarios: mobile-app, media-social | max 300ms | balanced): 120fps messaging elasticity — upward spring bubble send launch, instant emoji reaction pop, and 1:1 swipe-to-reply.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/telegram/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/apple/design-md
+- **Lark (飞书)** (`lark` | Enterprise Collaboration & Docs | scenarios: saas-dashboard, mobile-app | max 300ms | restrained): Enterprise collaboration crispness — 0ms Bitable/view switches, 2px Kanban drop lines, and restrained live-sync cell flashes.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/lark/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/notion/design-md
+- **Things 3** (`things` | Native Productivity Apps | scenarios: mobile-app, saas-dashboard | max 360ms | balanced): Tactile list craftsmanship — inline card unfold expansion, crisp checkbox spring ticks, and physical Magic Plus momentum.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/things/MOTION.md
+  - Pairs with DESIGN.md: https://getdesign.md/apple/design-md
+- **Vercel** (`vercel` | Developer Tools & Cloud | scenarios: saas-dashboard | max 300ms | restrained): Razor-sharp monochrome minimalism — 140–200ms hairline feedback, zero-bounce deployment transitions, and quiet log streaming.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/vercel/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/vercel/design-md
-- **Raycast** (`raycast` | Developer Tools & Launchers | max 240ms | restrained): Sub-160ms command HUD velocity — instant keyboard focus, crisp directional panel push, and zero frame latency for power users.
+- **Raycast** (`raycast` | Developer Tools & Launchers | scenarios: saas-dashboard | max 240ms | restrained): Sub-160ms command HUD velocity — instant keyboard focus, crisp directional panel push, and zero frame latency for power users.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/raycast/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/raycast/design-md
-- **Airbnb** (`airbnb` | Travel & Consumer Marketplaces | max 400ms | balanced): Warm hospitality choreography — fluid card-to-listing continuity, tactile filter sheets, and calm photography-first poise.
+- **Airbnb** (`airbnb` | Travel & Consumer Marketplaces | scenarios: ecommerce, landing-scroll, mobile-app | max 400ms | balanced): Warm hospitality choreography — fluid card-to-listing continuity, tactile filter sheets, and calm photography-first poise.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/airbnb/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/airbnb/design-md
-- **Spotify** (`spotify` | Media & Audio Apps | max 380ms | balanced): Dark tactile media flow — 80ms play/like press detents, continuous Now Playing expand, and rhythmic zero-reflow equalizer bars.
+- **Spotify** (`spotify` | Media & Audio Apps | scenarios: media-social, mobile-app | max 380ms | balanced): Dark tactile media flow — 80ms play/like press detents, continuous Now Playing expand, and rhythmic zero-reflow equalizer bars.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/spotify/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/spotify/design-md
-- **Notion** (`notion` | Workspace & Collaborative Docs | max 300ms | restrained): Quiet editorial workspace calm — 150–200ms stealth block controls, crisp toggle disclosures, and zero distraction while writing.
+- **Notion** (`notion` | Workspace & Collaborative Docs | scenarios: saas-dashboard, creative-canvas | max 300ms | restrained): Quiet editorial workspace calm — 150–200ms stealth block controls, crisp toggle disclosures, and zero distraction while writing.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/notion/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/notion/design-md
-- **Figma** (`figma` | Creative Tools & Canvas UI | max 280ms | restrained): Instrument-grade spatial responsiveness — 100–180ms floating HUD popovers, warm-up tooltip groups, and zero-lag tool switching.
+- **Figma** (`figma` | Creative Tools & Canvas UI | scenarios: creative-canvas, saas-dashboard | max 280ms | restrained): Instrument-grade spatial responsiveness — 100–180ms floating HUD popovers, warm-up tooltip groups, and zero-lag tool switching.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/figma/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/figma/design-md
-- **Shopify** (`shopify` | E-Commerce & Retail Platforms | max 360ms | balanced): High-conversion retail tactility — 180–280ms slide-out cart drawers, crisp SKU variant snaps, and tabular price updates.
+- **Shopify** (`shopify` | E-Commerce & Retail Platforms | scenarios: ecommerce | max 360ms | balanced): High-conversion retail tactility — 180–280ms slide-out cart drawers, crisp SKU variant snaps, and tabular price updates.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/shopify/MOTION.md
   - Pairs with DESIGN.md: https://getdesign.md/shopify/design-md

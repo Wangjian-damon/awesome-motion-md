@@ -3,16 +3,16 @@
 # Awesome MOTION.md
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141311.svg)](./LICENSE)
-[![Spec v1.0](https://img.shields.io/badge/MOTION.md%20Spec-v1.0-c94718.svg)](./SPEC.md)
-[![15 Iconic Brands](https://img.shields.io/badge/标杆合集-15%20个知名网站与%20App-15803d.svg)](#一键拷贝合集15-个知名网站消费品牌与国民级-app)
+[![Spec v1.1](https://img.shields.io/badge/MOTION.md%20Spec-v1.1-c94718.svg)](./SPEC.md)
+[![25 Iconic Brands](https://img.shields.io/badge/标杆合集-25%20个知名网站与%20App-15803d.svg)](#一键拷贝合集25-个知名网站消费品牌与国民级-app)
 [![Zero Install Paste](https://img.shields.io/badge/零安装直出-一键复制给任意%20AI-c94718.svg)](#站内一键复制零安装-ai-极速指令)
 [![Powered by MotionKit](https://img.shields.io/badge/底层引擎-MotionKit-5e6ad2.svg)](https://github.com/Wangjian-damon/motion-kit)
 
 > **`DESIGN.md` 决定长什么样，`MOTION.md` 决定高级手感。**
 >
-> **一键复制**来自 **15 个知名网站、消费品牌与国民级 App**（Linear、多邻国 Duolingo、Apple、Stripe、Claude、Family、微信、小红书、Vercel、Raycast、Airbnb、Spotify、Notion、Figma、Shopify）的动态交互物理规范。不用装 CLI、不用配环境，直接粘给 **Cursor、Claude、ChatGPT、v0、Lovable 或 Bolt**，10 秒升级页面手感。
+> **一键复制**来自 **25 个知名网站、AI 产品与国民级 App**（覆盖 **AI 赛道** ChatGPT、Claude、Cursor、Perplexity、v0；**滚动官网与空间桌面** Framer、Arc、Apple；**效率与协同** Linear、Vercel、Raycast、Notion、Figma、飞书、Things 3；**商业转化** Stripe、Shopify、Airbnb；**消费与国民 App** 多邻国、Family、微信、小红书、抖音/TikTok、Telegram、Spotify）的 **6 轴微交互 + 4 轴整页/滚动/数据/手势** 物理规范。不用装 CLI、不用配环境，直接粘给 **Cursor、Claude、ChatGPT、v0、Lovable 或 Bolt**。
 
-**[在线手感实验室 & 导出卡片 PNG](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[`MOTION.md` v1.0 规范](./SPEC.md)** · **[`llms.txt`](./llms.txt)** · **[MotionKit 引擎（Lint & MCP）](https://github.com/Wangjian-damon/motion-kit)**
+**[在线手感实验室 & 导出卡片 PNG](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[`MOTION.md` v1.1 规范](./SPEC.md)** · **[`llms.txt`](./llms.txt)** · **[MotionKit 引擎（Lint & MCP）](https://github.com/Wangjian-damon/motion-kit)**
 
 ---
 
@@ -32,7 +32,7 @@
 
 ---
 
-## 一键拷贝合集（15 个知名网站、消费品牌与国民级 App）
+## 一键拷贝合集（25 个知名网站、消费品牌与国民级 App）
 
 <!-- AUTOGEN:COLLECTION_ZH:START -->
 | 网站 / 品牌 / App | 分类 | 时长上限 | 档位 | 核心动态手感 | 文件与体验 |
@@ -40,11 +40,21 @@
 | **[Linear](./motion-md/linear/MOTION.md)** | Developer Tools & SaaS | `260ms` | `restrained` | 手术刀级键盘优先精密手感 — 120–180ms 零过冲过渡、列表瞬时切换与零冗余帧。 | [`MOTION.md`](./motion-md/linear/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=linear&lang=zh) · [DESIGN.md](https://getdesign.md/linear/design-md) |
 | **[Duolingo](./motion-md/duolingo/MOTION.md)** | Consumer Apps & Gamified UX | `420ms` | `showcase` | 实体按键下沉感、多巴胺 Q 弹过冲奖励与永不阻塞连点的错题抖动反馈。 | [`MOTION.md`](./motion-md/duolingo/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=duolingo&lang=zh) · [DESIGN.md](https://getdesign.md/duolingo/design-md) |
 | **[Apple](./motion-md/apple/MOTION.md)** | Consumer Tech & Native OS | `420ms` | `balanced` | 触感弹簧物理与速度连续性 — 随时可打断的手势、iOS 橡胶阻尼（c=0.55）与真实材质重量感。 | [`MOTION.md`](./motion-md/apple/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=apple&lang=zh) · [DESIGN.md](https://getdesign.md/apple/design-md) |
-| **[Stripe](./motion-md/stripe/MOTION.md)** | Fintech & Payments | `360ms` | `balanced` | 冷静克制的金融级动效 — 150–260ms 稳健减速、等宽数字连续滚动与绝对稳定的布局秩序。 | [`MOTION.md`](./motion-md/stripe/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=stripe&lang=zh) · [DESIGN.md](https://getdesign.md/stripe/design-md) |
+| **[ChatGPT (OpenAI)](./motion-md/chatgpt/MOTION.md)** | AI & LLM Platforms | `380ms` | `balanced` | 对话式 AI 流畅交互 — 呼吸语音球体态变、沉稳 Canvas 分屏转场与不抢滚轮的流式生成。 | [`MOTION.md`](./motion-md/chatgpt/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=chatgpt&lang=zh) · [DESIGN.md](https://getdesign.md/apple/design-md) |
 | **[Claude](./motion-md/claude/MOTION.md)** | AI & LLM Platforms | `360ms` | `restrained` | 沉静编辑感 AI 流式交互 — 220ms 墨水柔显输出、36px 不抢滚轮智能锁底与安静折叠的思考过程。 | [`MOTION.md`](./motion-md/claude/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=claude&lang=zh) · [DESIGN.md](https://getdesign.md/claude/design-md) |
+| **[Framer](./motion-md/framer/MOTION.md)** | Landing Pages & Scroll Craft | `420ms` | `showcase` | 旗舰官网滚动叙事 — 1:1 跟手滚动进度驱动、仅触发一次的克制章节揭示（交错 <=45ms）与弹簧落定。 | [`MOTION.md`](./motion-md/framer/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=framer&lang=zh) · [DESIGN.md](https://getdesign.md/framer/design-md) |
+| **[Stripe](./motion-md/stripe/MOTION.md)** | Fintech & Payments | `360ms` | `balanced` | 冷静克制的金融级动效 — 150–260ms 稳健减速、等宽数字连续滚动与绝对稳定的布局秩序。 | [`MOTION.md`](./motion-md/stripe/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=stripe&lang=zh) · [DESIGN.md](https://getdesign.md/stripe/design-md) |
+| **[Cursor](./motion-md/cursor/MOTION.md)** | AI Code Editors | `240ms` | `restrained` | 亚 120ms IDE 编程极速 — 零延迟 Tab 幽灵补全、干脆的行内 Diff 采纳/拒绝微闪与绝对稳定的代码区。 | [`MOTION.md`](./motion-md/cursor/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=cursor&lang=zh) · [DESIGN.md](https://getdesign.md/linear/design-md) |
+| **[Perplexity](./motion-md/perplexity/MOTION.md)** | AI & Answer Engines | `300ms` | `restrained` | 溯源检索级明晰手感 — 清晰的阶段检索进度条、克制的引用角标弹卡与零闪烁流式综合作答。 | [`MOTION.md`](./motion-md/perplexity/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=perplexity&lang=zh) · [DESIGN.md](https://getdesign.md/perplexity/design-md) |
+| **[v0 (Vercel AI)](./motion-md/v0/MOTION.md)** | AI UI Generators | `320ms` | `restrained` | 生成式 UI 揭幕手感 — 柔和去模糊显影画布、0ms 预览/代码秒切与 Sonner 堆叠通知。 | [`MOTION.md`](./motion-md/v0/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=v0&lang=zh) · [DESIGN.md](https://getdesign.md/vercel/design-md) |
+| **[Arc Browser](./motion-md/arc/MOTION.md)** | Spatial Browsers & Workspace UI | `340ms` | `balanced` | 空间级浏览器纵深感 — Peek 预览弹出时父画布轻微后退 scale(0.95)、毛玻璃弹簧浮层与可折叠空间切换。 | [`MOTION.md`](./motion-md/arc/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=arc&lang=zh) · [DESIGN.md](https://getdesign.md/raycast/design-md) |
 | **[Family App](./motion-md/family/MOTION.md)** | Consumer Apps & Micro-Interactions | `380ms` | `balanced` | 设计工程界微交互天花板 — 流体高度托盘、零宽跳态变按钮与丝滑连续形变胶囊。 | [`MOTION.md`](./motion-md/family/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=family&lang=zh) · [DESIGN.md](https://getdesign.md/apple/design-md) |
 | **[WeChat (微信)](./motion-md/wechat/MOTION.md)** | Super Apps & Mini Programs | `360ms` | `restrained` | 国民级移动端克制手感 — 1:1 跟手右滑返回、阻尼下拉刷新、利落底部菜单与小程序 60fps 零卡顿红线。 | [`MOTION.md`](./motion-md/wechat/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=wechat&lang=zh) · [DESIGN.md](https://getdesign.md/apple/design-md) |
 | **[Xiaohongshu (小红书)](./motion-md/xiaohongshu/MOTION.md)** | Social Discovery & Mobile Apps | `380ms` | `balanced` | 图文内容优先的连续转场 — 瀑布流卡片无缝放大、干脆双击点赞爆裂、弹性图集翻页与跟手评论抽屉。 | [`MOTION.md`](./motion-md/xiaohongshu/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=xiaohongshu&lang=zh) · [DESIGN.md](https://getdesign.md/pinterest/design-md) |
+| **[TikTok (抖音)](./motion-md/tiktok/MOTION.md)** | Short Video & Gesture Feeds | `380ms` | `showcase` | 全屏短视频物理吸附流 — 1:1 跟手纵滑吸附翻页、多连击双击飘心与边缘橡胶回弹。 | [`MOTION.md`](./motion-md/tiktok/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=tiktok&lang=zh) · [DESIGN.md](https://getdesign.md/spotify/design-md) |
+| **[Telegram](./motion-md/telegram/MOTION.md)** | Messaging & 120fps Mobile Apps | `300ms` | `balanced` | 120fps 即时通讯弹性 — 消息气泡上飞弹性落位、表情回应即时微爆与 1:1 右滑引用回复。 | [`MOTION.md`](./motion-md/telegram/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=telegram&lang=zh) · [DESIGN.md](https://getdesign.md/apple/design-md) |
+| **[Lark (飞书)](./motion-md/lark/MOTION.md)** | Enterprise Collaboration & Docs | `300ms` | `restrained` | 企业级多维协作效率 — 0ms 多维表/看板秒切、精准 2px 拖拽插槽线与克制的协同更新微闪。 | [`MOTION.md`](./motion-md/lark/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=lark&lang=zh) · [DESIGN.md](https://getdesign.md/notion/design-md) |
+| **[Things 3](./motion-md/things/MOTION.md)** | Native Productivity Apps | `360ms` | `balanced` | 原生效率应用微交互典范 — 待办卡片行内优雅展开、清脆复选框回弹与顺滑拖拽排序手感。 | [`MOTION.md`](./motion-md/things/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=things&lang=zh) · [DESIGN.md](https://getdesign.md/apple/design-md) |
 | **[Vercel](./motion-md/vercel/MOTION.md)** | Developer Tools & Cloud | `300ms` | `restrained` | 极简黑白开发者精密感 — 140–200ms 极细描边反馈、零弹跳部署状态与克制日志流。 | [`MOTION.md`](./motion-md/vercel/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=vercel&lang=zh) · [DESIGN.md](https://getdesign.md/vercel/design-md) |
 | **[Raycast](./motion-md/raycast/MOTION.md)** | Developer Tools & Launchers | `240ms` | `restrained` | 亚 160ms 启动器级极速手感 — 0ms 键盘聚焦、利落层级推入与专为效率狂人打磨的零滞后反馈。 | [`MOTION.md`](./motion-md/raycast/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=raycast&lang=zh) · [DESIGN.md](https://getdesign.md/raycast/design-md) |
 | **[Airbnb](./motion-md/airbnb/MOTION.md)** | Travel & Consumer Marketplaces | `400ms` | `balanced` | 温润款待感交互 — 房源卡片连续展开、顺滑筛选抽屉与克制的图片优先节奏。 | [`MOTION.md`](./motion-md/airbnb/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?brand=airbnb&lang=zh) · [DESIGN.md](https://getdesign.md/airbnb/design-md) |
@@ -77,6 +87,11 @@
   · 错误/拒绝反馈：不抖动——瞬时红边脉冲 + 行内错误态（效率工具绝不摇晃）
   · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
   · 折叠展开：利落零过冲 `grid-template-rows` 展开（`140–180ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：路由与视图 `0ms` 瞬切（工具型产品不做整页切换延迟）
+  · 滚动与视窗编排：不做装饰性滚动入场 — 高密界面坚持 100% 原生无阻尼滚屏
+  · 实时数据与列表反馈：表格排序、搜索过滤与行焦点 `0ms` 瞬时落定（禁止洗牌闪烁）
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
 - 重点招牌原语：
   1. 指令面板（command-palette）：顶部 16vh 锚定防止过滤时输入框上下跳动，前缀筛选与 ↑↓ 焦点 0ms 瞬切
   2. 零宽跳态变按钮（state-button）：同格 Grid 叠放四态文案，120ms 原地透明直换，报错仅闪红边不摇晃
@@ -107,6 +122,11 @@
   · 错误/拒绝反馈：俏皮带倾角弹性晃动（`±7px` + `rotate(±2deg)`，`360ms`），不阻塞立刻重试
   · 通知/Toast：底部通栏强反馈横幅带弹性上弹（`translateY(14px)` 过冲升起）
   · 折叠展开：弹簧阻尼展开（`320ms` 轻微过冲 + 灵动箭头翻转）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：方向感水平/层叠推入转场（带方向语义与速度连续性）
+  · 滚动与视窗编排：不做装饰性滚动入场 — 高密界面坚持 100% 原生无阻尼滚屏
+  · 实时数据与列表反馈：`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）
+  · 手势与物理拖拽：拖拽卡片轻微抬起阴影 + `0ms` 瞬贴 `2px` 目标插槽线
 - 重点招牌原语：
   1. 3D 实体按键（tactile-key-button）：搭配底部 4px 立体阴影与 :active 75ms translateY(3px) 下沉，真正像实体键帽按进界面
   2. 弹性连击与进度条（progress-spring-bar）：仅通过 transform: scaleX() + tabular-nums 驱动弹性过冲（340ms），零重排不阻塞连点
@@ -137,6 +157,11 @@
   · 错误/拒绝反馈：经典 iOS 密码式三段高频阻尼横抖（`±9px → ±6px → ±3px`，`400ms`）
   · 通知/Toast：顶部居中灵动岛式落入（`translateY(-14px) scale(0.90)` 弹簧药丸下坠）
   · 折叠展开：弹簧阻尼展开（`320ms` 轻微过冲 + 灵动箭头翻转）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：浮层弹出时底层背景轻微景深缩退（`scale(0.94–0.95)`）突出层级纵深
+  · 滚动与视窗编排：营销叙事滚动逐段揭示（`once-only` 仅触发一次，交错延迟 `<=45ms` 封顶）
+  · 实时数据与列表反馈：`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）
+  · 手势与物理拖拽：iOS 双曲橡胶阻尼越界（`c=0.55`）+ 必绑 `pointercancel` 归位
 - 重点招牌原语：
   1. 双曲橡胶阻尼越界（rubber-band）：边界内 1:1 零过渡跟手拖拽，越界套用 iOS 公式 (x*0.55*dim)/(dim+0.55*|x|) 并阻尼回弹
   2. 多停靠速度投影抽屉（snap-sheet）与 Liquid Glass：松手按速度投影落点，悬浮玻璃胶囊实时折射背后彩色图层
@@ -152,32 +177,37 @@
 </details>
 
 <details>
-<summary><strong>Stripe</strong> — 冷静克制的金融级动效 — 150–260ms 稳健减速、等宽数字连续滚动与绝对稳定的布局秩序。（<code>上限 360ms</code> · 展开一键复制 AI 指令）</summary>
+<summary><strong>ChatGPT (OpenAI)</strong> — 对话式 AI 流畅交互 — 呼吸语音球体态变、沉稳 Canvas 分屏转场与不抢滚轮的流式生成。（<code>上限 380ms</code> · 展开一键复制 AI 指令）</summary>
 
 ```text
-请按「Stripe」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+请按「ChatGPT (OpenAI)」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
 
-- 品牌动态气质：冷静克制的金融级动效 — 150–260ms 稳健减速、等宽数字连续滚动与绝对稳定的布局秩序。
-- 时长阶梯：按压 80ms ｜ 微交互 150ms ｜ 浮层入场 220ms ｜ 面板 300ms ｜ 硬上限 360ms
-- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.65, 0, 0.35, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 品牌动态气质：对话式 AI 流畅交互 — 呼吸语音球体态变、沉稳 Canvas 分屏转场与不抢滚轮的流式生成。
+- 时长阶梯：按压 80ms ｜ 微交互 150ms ｜ 浮层入场 240ms ｜ 面板 320ms ｜ 硬上限 380ms
+- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.32, 0.72, 0, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
 - 专属物理行为机制（区别于其他品牌的核心特征）：
-  · 按压反馈：克制方向微推（`scale(0.97)` 按压 + 悬停时右箭头轻移 `2–3px`）
-  · 浮层/菜单弹出：3D 透视折页展开（`perspective(700px) rotateX(-9deg) translateY(-6px)` 展平，`220ms`）
-  · 按钮态变：干净垂直错位切换（`±0.45em`，不加模糊，`220ms` 稳健过渡）
-  · 错误/拒绝反馈：极克制单次微震（`±3px`，`220ms`）配冷静红框提示
-  · 通知/Toast：右侧边缘水平滑入（`translateX(18px) → 0`，`220ms` 稳健减速）
-  · 折叠展开：从容稳健 `grid-template-rows` 展开（`240ms`）+ `inert`
+  · 按压反馈：有重量的触感按压（`scale(0.95)` 压缩配弹簧回弹）
+  · 浮层/菜单弹出：丝滑模糊形变浮出（`scale(0.92)` + `blur(5px→0)` 配高阻尼曲线）
+  · 按钮态变：垂直微糊滚字切换（同格 Grid 内 `±0.7em` + `blur(2.5px)`，退快进稳）
+  · 错误/拒绝反馈：不抖动——安静渐变切入行内重试态，零晃动干扰
+  · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
+  · 折叠展开：内文从微糊渐清（`blur(3px→0)`）配 `grid-template-rows` + `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：沉静编辑感纯透明淡融切页（`200–260ms`，不做夸张整屏飞入）
+  · 滚动与视窗编排：流式 `36px` 智能锁底 — 用户上翻超出 `36px` 立即让出滚动控制权
+  · 实时数据与列表反馈：AI 生成态渐进清晰揭幕（`blur(4–8px)→0` + 透明淡入平滑网络抖动）
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
 - 重点招牌原语：
-  1. 等宽数字连续滚动（number-flow）：切换按月/按年或账单金额时，仅变化数位 300ms 垂直滚动，小数点与列宽纹丝不动
-  2. 3D 透视折页弹窗（anchor-popover）：下拉卡片以 perspective(700px) rotateX(-9deg) 220ms 稳重展开
-  3. 右滑金融确认通知与克制微震（toast-stack）：通知从右侧轻盈滑入，报错仅单次 ±3px 微震（220ms）
+  1. 语音球体三态呼吸（voice-orb）：仅通过 transform scale 与 opacity 在聆听/思考/说话间平滑过渡，绝不触碰宽高重排
+  2. Canvas 分屏与编辑器滑入（shared-element）：280ms 水平分屏压缩对话栏，保持光标位置与上下文连续
+  3. 36px 智能锁底流式输出（ai-stream）：上翻超过 36px 立即停止拉底并显示回底胶囊，弱动效下冻结语音球光晕
 - 明确不要加动效（Do NOT Animate）：
-  - 卡号/CVC/金额实时输入防抖延迟 — 键入响应必须 0ms 零延迟
-  - 财务表格排序、筛选与翻页过渡 — 数据必须 0ms 瞬切以便扫读
-  - 金额或错态做滑稽Q弹过冲 — 严禁 y2 > 1 的玩具弹性破坏金融信任感
+  - 生成回复期间强制 scrollTop 到底部抢夺用户视线
+  - 侧边栏历史对话切换或开启新对话加整页转场动画（必须 0ms 瞬切）
+  - 普通消息列表或输入框套用紫蓝渐变霓虹流光边框
 - 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
 
-来源：awesome-motion-md · Stripe MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+来源：awesome-motion-md · ChatGPT (OpenAI) MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
 ```
 </details>
 
@@ -197,6 +227,11 @@
   · 错误/拒绝反馈：不抖动——安静渐变切入行内重试态，零晃动干扰
   · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
   · 折叠展开：内文从微糊渐清（`blur(3px→0)`）配 `grid-template-rows` + `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：沉静编辑感纯透明淡融切页（`200–260ms`，不做夸张整屏飞入）
+  · 滚动与视窗编排：流式 `36px` 智能锁底 — 用户上翻超出 `36px` 立即让出滚动控制权
+  · 实时数据与列表反馈：AI 生成态渐进清晰揭幕（`blur(4–8px)→0` + 透明淡入平滑网络抖动）
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
 - 重点招牌原语：
   1. 墨水柔显流式与 36px 智能锁底（ai-stream）：仅新到达文本块做 220ms 柔显，用户一旦上翻 >36px 立即脱锁绝不抢滚动条
   2. 安静思考块与自动收纳（accordion）：基于 grid-template-rows: 0fr→1fr（220ms）展开思考过程，开始作答时自动轻柔收起
@@ -208,6 +243,216 @@
 - 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
 
 来源：awesome-motion-md · Claude MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>Framer</strong> — 旗舰官网滚动叙事 — 1:1 跟手滚动进度驱动、仅触发一次的克制章节揭示（交错 <=45ms）与弹簧落定。（<code>上限 420ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「Framer」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：旗舰官网滚动叙事 — 1:1 跟手滚动进度驱动、仅触发一次的克制章节揭示（交错 <=45ms）与弹簧落定。
+- 时长阶梯：按压 85ms ｜ 微交互 160ms ｜ 浮层入场 280ms ｜ 面板 380ms ｜ 硬上限 420ms
+- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.32, 0.72, 0, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：有重量的触感按压（`scale(0.95)` 压缩配弹簧回弹）
+  · 浮层/菜单弹出：3D 透视折页展开（`perspective(700px) rotateX(-9deg) translateY(-6px)` 展平，`220ms`）
+  · 按钮态变：干净垂直错位切换（`±0.45em`，不加模糊，`220ms` 稳健过渡）
+  · 错误/拒绝反馈：极克制单次微震（`±3px`，`220ms`）配冷静红框提示
+  · 通知/Toast：右侧边缘水平滑入（`translateX(18px) → 0`，`220ms` 稳健减速）
+  · 折叠展开：弹簧阻尼展开（`320ms` 轻微过冲 + 灵动箭头翻转）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：沉静编辑感纯透明淡融切页（`200–260ms`，不做夸张整屏飞入）
+  · 滚动与视窗编排：营销叙事滚动逐段揭示（`once-only` 仅触发一次，交错延迟 `<=45ms` 封顶）
+  · 实时数据与列表反馈：AI 生成态渐进清晰揭幕（`blur(4–8px)→0` + 透明淡入平滑网络抖动）
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
+- 重点招牌原语：
+  1. 滚动叙事仅揭示一次（scroll-narrative）：区块入场 translateY(18px)→0 + opacity（<=45ms 交错封顶），回滚绝不反复重放闪烁
+  2. 1:1 跟手视差与进度轨道（scroll-scrub）：仅驱动 compositor transform / scaleX()，零 scroll-top/height 重排
+  3. 3D 透视导航与弹簧 CTA（perspective-fold）：顶部下拉卡 perspective(700px) rotateX(-12deg) 优雅展开，主按钮带克制阻尼回弹
+- 明确不要加动效（Do NOT Animate）：
+  - 给正文段落或全站卡片加夸张 >45ms 级联延迟（导致快速下滑满屏空白卡顿）
+  - 页面往回滚动时反复消失重播入场动画（once-only 铁律）
+  - 滚动监听回调里直接修改 top / height / blur-radius 导致滚屏掉帧
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · Framer MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>Stripe</strong> — 冷静克制的金融级动效 — 150–260ms 稳健减速、等宽数字连续滚动与绝对稳定的布局秩序。（<code>上限 360ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「Stripe」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：冷静克制的金融级动效 — 150–260ms 稳健减速、等宽数字连续滚动与绝对稳定的布局秩序。
+- 时长阶梯：按压 80ms ｜ 微交互 150ms ｜ 浮层入场 220ms ｜ 面板 300ms ｜ 硬上限 360ms
+- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.65, 0, 0.35, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：克制方向微推（`scale(0.97)` 按压 + 悬停时右箭头轻移 `2–3px`）
+  · 浮层/菜单弹出：3D 透视折页展开（`perspective(700px) rotateX(-9deg) translateY(-6px)` 展平，`220ms`）
+  · 按钮态变：干净垂直错位切换（`±0.45em`，不加模糊，`220ms` 稳健过渡）
+  · 错误/拒绝反馈：极克制单次微震（`±3px`，`220ms`）配冷静红框提示
+  · 通知/Toast：右侧边缘水平滑入（`translateX(18px) → 0`，`220ms` 稳健减速）
+  · 折叠展开：从容稳健 `grid-template-rows` 展开（`240ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：沉静编辑感纯透明淡融切页（`200–260ms`，不做夸张整屏飞入）
+  · 滚动与视窗编排：吸顶栏微显描边 + 滚屏边缘渐变遮罩（仅随滚动偏移驱动，零重排）
+  · 实时数据与列表反馈：等宽单数位垂直滚动（`240–300ms`），小数点与列宽全程纹丝不动
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
+- 重点招牌原语：
+  1. 等宽数字连续滚动（number-flow）：切换按月/按年或账单金额时，仅变化数位 300ms 垂直滚动，小数点与列宽纹丝不动
+  2. 3D 透视折页弹窗（anchor-popover）：下拉卡片以 perspective(700px) rotateX(-9deg) 220ms 稳重展开
+  3. 右滑金融确认通知与克制微震（toast-stack）：通知从右侧轻盈滑入，报错仅单次 ±3px 微震（220ms）
+- 明确不要加动效（Do NOT Animate）：
+  - 卡号/CVC/金额实时输入防抖延迟 — 键入响应必须 0ms 零延迟
+  - 财务表格排序、筛选与翻页过渡 — 数据必须 0ms 瞬切以便扫读
+  - 金额或错态做滑稽Q弹过冲 — 严禁 y2 > 1 的玩具弹性破坏金融信任感
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · Stripe MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>Cursor</strong> — 亚 120ms IDE 编程极速 — 零延迟 Tab 幽灵补全、干脆的行内 Diff 采纳/拒绝微闪与绝对稳定的代码区。（<code>上限 240ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「Cursor」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：亚 120ms IDE 编程极速 — 零延迟 Tab 幽灵补全、干脆的行内 Diff 采纳/拒绝微闪与绝对稳定的代码区。
+- 时长阶梯：按压 60ms ｜ 微交互 100ms ｜ 浮层入场 140ms ｜ 面板 190ms ｜ 硬上限 240ms
+- 缓动曲线：入场 cubic-bezier(0.16, 1, 0.3, 1) ｜ 形变位移 cubic-bezier(0.22, 1, 0.36, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：极微平面按压棘轮（`scale(0.985)`、`65–75ms`，零回弹）
+  · 浮层/菜单弹出：极速利落贴点弹出（`scale(0.98) translateY(-2px)` -> `1`，`140–170ms`，无模糊、零过冲）
+  · 按钮态变：极简平面图标/文案直换（`100ms` 利落替换，无位移无模糊）
+  · 错误/拒绝反馈：不抖动——瞬时红边脉冲 + 行内错误态（效率工具绝不摇晃）
+  · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
+  · 折叠展开：利落零过冲 `grid-template-rows` 展开（`140–180ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：路由与视图 `0ms` 瞬切（工具型产品不做整页切换延迟）
+  · 滚动与视窗编排：不做装饰性滚动入场 — 高密界面坚持 100% 原生无阻尼滚屏
+  · 实时数据与列表反馈：实时单元格 / 行内 Diff 轻柔背景闪烁（`180–360ms` 语义提示，零重排）
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
+- 重点招牌原语：
+  1. Tab 幽灵补全与 0ms 代码安定（diff-highlight）：内联补全零位移直接就位，按 Tab 即刻实体化，绝不挤动行号与滚动位置
+  2. 行内 Diff 采纳/拒绝微闪（state-button）：⌘Y 采纳闪一瞬克制绿晕、⌘N 拒绝利落退场（180ms 淡出），报错仅红边提示绝不晃代码框
+  3. 极速 Composer 浮层（command-palette）：顶部锚定不上下跳动，@ 文件引用补全前缀过滤 0ms 响应
+- 明确不要加动效（Do NOT Animate）：
+  - 代码编辑器打字、光标移动或自动缩进加任何延迟动画（必须 0ms）
+  - 行内 Diff 采纳时做 Q 弹过冲或让代码行号上下弹跳（必须纹丝不动）
+  - Composer 对话框或斜杠命令菜单加慢速模糊展开拖慢敲代码节奏
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · Cursor MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>Perplexity</strong> — 溯源检索级明晰手感 — 清晰的阶段检索进度条、克制的引用角标弹卡与零闪烁流式综合作答。（<code>上限 300ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「Perplexity」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：溯源检索级明晰手感 — 清晰的阶段检索进度条、克制的引用角标弹卡与零闪烁流式综合作答。
+- 时长阶梯：按压 70ms ｜ 微交互 130ms ｜ 浮层入场 170ms ｜ 面板 240ms ｜ 硬上限 300ms
+- 缓动曲线：入场 cubic-bezier(0.16, 1, 0.3, 1) ｜ 形变位移 cubic-bezier(0.65, 0, 0.35, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：极微平面按压棘轮（`scale(0.985)`、`65–75ms`，零回弹）
+  · 浮层/菜单弹出：极速利落贴点弹出（`scale(0.98) translateY(-2px)` -> `1`，`140–170ms`，无模糊、零过冲）
+  · 按钮态变：原地干脆透明切换（`120ms`，不做上下滚字，零宽跳）
+  · 错误/拒绝反馈：不抖动——瞬时红边脉冲 + 行内错误态（效率工具绝不摇晃）
+  · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
+  · 折叠展开：从容稳健 `grid-template-rows` 展开（`240ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：沉静编辑感纯透明淡融切页（`200–260ms`，不做夸张整屏飞入）
+  · 滚动与视窗编排：流式 `36px` 智能锁底 — 用户上翻超出 `36px` 立即让出滚动控制权
+  · 实时数据与列表反馈：等宽单数位垂直滚动（`240–300ms`），小数点与列宽全程纹丝不动
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
+- 重点招牌原语：
+  1. 多阶段检索管线胶囊（dynamic-pill）：从检索→精读来源→综合中顺滑推进阶段文案，最少停留 >=400ms 避免闪烁
+  2. 行内引用角标与悬停源卡（anchor-popover）：点击/聚焦 [1][2] 即刻在触发旁 170ms 贴点展开来源摘要，绝不抖动正文
+  3. 等宽来源计数与瞬时来源过滤（number-flow）：引用总数用 tabular-nums 滚动递增，点按过滤来源 0ms 响应
+- 明确不要加动效（Do NOT Animate）：
+  - 每收到一个字就重排来源卡片网格，导致引用数字跳动打断阅读
+  - 引用悬浮卡从 scale(0) 弹出或未包在 @media (hover: hover) 导致手机粘滞
+  - 综合回答开始后仍强制锁底拉扯已上翻核对来源的读者
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · Perplexity MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>v0 (Vercel AI)</strong> — 生成式 UI 揭幕手感 — 柔和去模糊显影画布、0ms 预览/代码秒切与 Sonner 堆叠通知。（<code>上限 320ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「v0 (Vercel AI)」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：生成式 UI 揭幕手感 — 柔和去模糊显影画布、0ms 预览/代码秒切与 Sonner 堆叠通知。
+- 时长阶梯：按压 75ms ｜ 微交互 140ms ｜ 浮层入场 220ms ｜ 面板 260ms ｜ 硬上限 320ms
+- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.65, 0, 0.35, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：极微平面按压棘轮（`scale(0.985)`、`65–75ms`，零回弹）
+  · 浮层/菜单弹出：丝滑模糊形变浮出（`scale(0.92)` + `blur(5px→0)` 配高阻尼曲线）
+  · 按钮态变：原地干脆透明切换（`120ms`，不做上下滚字，零宽跳）
+  · 错误/拒绝反馈：不抖动——瞬时红边脉冲 + 行内错误态（效率工具绝不摇晃）
+  · 通知/Toast：三层景深堆叠 Sonner 卡片（`scale 1 / 0.95 / 0.90`，悬停顺滑展开）
+  · 折叠展开：内文从微糊渐清（`blur(3px→0)`）配 `grid-template-rows` + `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：沉静编辑感纯透明淡融切页（`200–260ms`，不做夸张整屏飞入）
+  · 滚动与视窗编排：流式 `36px` 智能锁底 — 用户上翻超出 `36px` 立即让出滚动控制权
+  · 实时数据与列表反馈：AI 生成态渐进清晰揭幕（`blur(4–8px)→0` + 透明淡入平滑网络抖动）
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
+- 重点招牌原语：
+  1. 生成画布去模糊揭幕（blur-to-sharp）：AI 组件就绪瞬间由 blur(8px) scale(0.985) 在 240ms 凝实清晰，绝不从 scale(0) 炸出
+  2. Preview / Code 双视图 0ms 秒切（tabs-direction）：顶部胶囊 180ms 滑移，右侧画布与源码面板 0ms 瞬切零白屏
+  3. 三层景深 Sonner 与视口宽度切换（toast-stack）：Desktop/Mobile 视图克制过渡，最多堆叠 3 张 Sonner 提示
+- 明确不要加动效（Do NOT Animate）：
+  - 每次点击 Preview / Code 都重播卡片整块出场动画
+  - 长代码或预览容器使用 transition: all 导致拖拉窗口卡顿
+  - 生成期间禁止用户在右侧查看或复制已生成源码（锁死滚轮）
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · v0 (Vercel AI) MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>Arc Browser</strong> — 空间级浏览器纵深感 — Peek 预览弹出时父画布轻微后退 scale(0.95)、毛玻璃弹簧浮层与可折叠空间切换。（<code>上限 340ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「Arc Browser」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：空间级浏览器纵深感 — Peek 预览弹出时父画布轻微后退 scale(0.95)、毛玻璃弹簧浮层与可折叠空间切换。
+- 时长阶梯：按压 80ms ｜ 微交互 150ms ｜ 浮层入场 240ms ｜ 面板 320ms ｜ 硬上限 340ms
+- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.32, 0.72, 0, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：有重量的触感按压（`scale(0.95)` 压缩配弹簧回弹）
+  · 浮层/菜单弹出：毛玻璃弹簧弹出（从触发角 `scale(0.88)` + 毛玻璃背景带弹性过冲展开）
+  · 按钮态变：垂直微糊滚字切换（同格 Grid 内 `±0.7em` + `blur(2.5px)`，退快进稳）
+  · 错误/拒绝反馈：极克制单次微震（`±3px`，`220ms`）配冷静红框提示
+  · 通知/Toast：顶部居中灵动岛式落入（`translateY(-14px) scale(0.90)` 弹簧药丸下坠）
+  · 折叠展开：从容稳健 `grid-template-rows` 展开（`240ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：浮层弹出时底层背景轻微景深缩退（`scale(0.94–0.95)`）突出层级纵深
+  · 滚动与视窗编排：吸顶栏微显描边 + 滚屏边缘渐变遮罩（仅随滚动偏移驱动，零重排）
+  · 实时数据与列表反馈：实时单元格 / 行内 Diff 轻柔背景闪烁（`180–360ms` 语义提示，零重排）
+  · 手势与物理拖拽：`1:1` 跟手横滑/边缘返回（`touch-action: pan-y` 锁纵滑，超过 28% 或快速轻弹提交）
+- 重点招牌原语：
+  1. 空间 Peek 景深预览（shared-element）：弹出框升起同时，底层主画布丝滑后退至 scale(0.95) 营造清晰前后景深（320ms）
+  2. 毛玻璃春意指令与右键菜单（anchor-popover）：static backdrop-filter(20px) + scale(0.90) 弹簧弹出，不每帧改模糊半径
+  3. 多空间横向切换与边缘滑移（tabs-direction）：工作空间指示带轻快滑过（260ms），侧边栏收纳零重排
+- 明确不要加动效（Do NOT Animate）：
+  - 每帧动态过渡 backdrop-filter blur(0→20px) 数值（GPU 极大开销，必须固定模糊半径只动透明与缩放）
+  - 关闭 Peek 预览后不把键盘焦点还给触发的链接/卡片
+  - 在高频网页标签栏里加多余弹性晃动拖慢切标签速度
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · Arc Browser MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
 ```
 </details>
 
@@ -227,6 +472,11 @@
   · 错误/拒绝反馈：极克制单次微震（`±3px`，`220ms`）配冷静红框提示
   · 通知/Toast：三层景深堆叠 Sonner 卡片（`scale 1 / 0.95 / 0.90`，悬停顺滑展开）
   · 折叠展开：内文从微糊渐清（`blur(3px→0)`）配 `grid-template-rows` + `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：方向感水平/层叠推入转场（带方向语义与速度连续性）
+  · 滚动与视窗编排：流式 `36px` 智能锁底 — 用户上翻超出 `36px` 立即让出滚动控制权
+  · 实时数据与列表反馈：等宽单数位垂直滚动（`240–300ms`），小数点与列宽全程纹丝不动
+  · 手势与物理拖拽：带速度投影的多停靠半屏抽屉（`pos + v * 140ms`）配 `inert` 焦点隔离
 - 重点招牌原语：
   1. 流体高度多步托盘（fluid-height）：首帧静默零展开，多步切换时外层容器沿 cubic-bezier(0.32, 0.72, 0, 1)（320ms）平滑自适应高度
   2. 垂直微糊滚字态变按钮（state-button）：退场 ±0.7em 160ms + 模糊 2px，入场 240ms，四态叠放同一 Grid 零宽跳
@@ -257,6 +507,11 @@
   · 错误/拒绝反馈：不抖动——弹出居中暗色 HUD 轻提示胶囊（`scale(0.94)` 干脆淡入）
   · 通知/Toast：居中暗色半透 HUD 胶囊（`scale(0.94) → 1`，`160ms`，国民 App 经典模式）
   · 折叠展开：临界阻尼机械滑展（`260ms cubic-bezier(0.32, 0.72, 0, 1)`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：方向感水平/层叠推入转场（带方向语义与速度连续性）
+  · 滚动与视窗编排：全屏/画廊阻尼吸附翻页（拖拽 `1:1` 跟手，松手按速度干净落页）
+  · 实时数据与列表反馈：`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）
+  · 手势与物理拖拽：`1:1` 跟手横滑/边缘返回（`touch-action: pan-y` 锁纵滑，超过 28% 或快速轻弹提交）
 - 重点招牌原语：
   1. 安全区底部 ActionSheet（bottom-sheet）：沿 translate3d(0,100%,0) 300ms 临界阻尼滑出，强制预留 env(safe-area-inset-bottom)
   2. 列表左滑快捷操作与 1:1 边缘右滑返回（swipe-action）：touch-action: pan-y 锁纵滑，松手按速度与 28% 阈值干脆落定
@@ -287,6 +542,11 @@
   · 错误/拒绝反馈：不抖动——弹出居中暗色 HUD 轻提示胶囊（`scale(0.94)` 干脆淡入）
   · 通知/Toast：居中暗色半透 HUD 胶囊（`scale(0.94) → 1`，`160ms`，国民 App 经典模式）
   · 折叠展开：从容稳健 `grid-template-rows` 展开（`240ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：连续共享元素 / 框架式视窗展开（`300–340ms` 缩放位移动态连续）
+  · 滚动与视窗编排：全屏/画廊阻尼吸附翻页（拖拽 `1:1` 跟手，松手按速度干净落页）
+  · 实时数据与列表反馈：`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）
+  · 手势与物理拖拽：带速度投影的多停靠半屏抽屉（`pos + v * 140ms`）配 `inert` 焦点隔离
 - 重点招牌原语：
   1. 瀑布流卡片到详情无缝转场（shared-element）：封面通过 View Transition 或 FLIP（320ms）连续放大，支持下拉手势缩回原卡片
   2. 0ms 乐观点赞微爆（heart-burst-tap）：点赞即刻 0.85→1.24→1（220ms）干脆微爆并同步更新等宽数字计数，绝不等接口返回
@@ -298,6 +558,146 @@
 - 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
 
 来源：awesome-motion-md · Xiaohongshu (小红书) MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>TikTok (抖音)</strong> — 全屏短视频物理吸附流 — 1:1 跟手纵滑吸附翻页、多连击双击飘心与边缘橡胶回弹。（<code>上限 380ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「TikTok (抖音)」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：全屏短视频物理吸附流 — 1:1 跟手纵滑吸附翻页、多连击双击飘心与边缘橡胶回弹。
+- 时长阶梯：按压 75ms ｜ 微交互 150ms ｜ 浮层入场 240ms ｜ 面板 320ms ｜ 硬上限 380ms
+- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.32, 0.72, 0, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：有重量的触感按压（`scale(0.95)` 压缩配弹簧回弹）
+  · 浮层/菜单弹出：俏皮立体弹跳落入（`scale(0.86) translateY(-10px) rotate(-1.5deg)` 带明显 Q 弹过冲）
+  · 按钮态变：3D 键帽下沉 + 成功瞬间弹性上跳庆祝（`scale(1→1.06→1)`）
+  · 错误/拒绝反馈：不抖动——弹出居中暗色 HUD 轻提示胶囊（`scale(0.94)` 干脆淡入）
+  · 通知/Toast：居中暗色半透 HUD 胶囊（`scale(0.94) → 1`，`160ms`，国民 App 经典模式）
+  · 折叠展开：临界阻尼机械滑展（`260ms cubic-bezier(0.32, 0.72, 0, 1)`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：方向感水平/层叠推入转场（带方向语义与速度连续性）
+  · 滚动与视窗编排：全屏/画廊阻尼吸附翻页（拖拽 `1:1` 跟手，松手按速度干净落页）
+  · 实时数据与列表反馈：`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）
+  · 手势与物理拖拽：iOS 双曲橡胶阻尼越界（`c=0.55`）+ 必绑 `pointercancel` 归位
+- 重点招牌原语：
+  1. 全屏纵滑吸附翻页（snap-paging）：拖拽阶段 transition: none 1:1 跟手，松手按速度与阈值干净落页（320ms cubic-bezier(0.22,1,0.36,1)）
+  2. 0ms 连击爆裂红心（heart-burst-tap）：每次点按/双击即刻原地弹出轻偏角度微爆红心并实时刷新 tabular-nums 计数
+  3. 首尾越界双曲阻尼与底层胶囊（rubber-band）：越过首尾边界套用 c=0.55 双曲阻尼，错误提示弹出居中暗色 HUD 不晃按钮
+- 明确不要加动效（Do NOT Animate）：
+  - 切换全屏视频页时加超过 380ms 的慢速弹跳拖慢连续刷视频节奏
+  - 双击点赞必须等后端接口成功才亮红心（必须 0ms 乐观反馈）
+  - 底部安全区与右侧交互区（赞/评/藏）热区小于 44x44px
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · TikTok (抖音) MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>Telegram</strong> — 120fps 即时通讯弹性 — 消息气泡上飞弹性落位、表情回应即时微爆与 1:1 右滑引用回复。（<code>上限 300ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「Telegram」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：120fps 即时通讯弹性 — 消息气泡上飞弹性落位、表情回应即时微爆与 1:1 右滑引用回复。
+- 时长阶梯：按压 70ms ｜ 微交互 140ms ｜ 浮层入场 220ms ｜ 面板 280ms ｜ 硬上限 300ms
+- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.34, 1.22, 0.64, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：有重量的触感按压（`scale(0.95)` 压缩配弹簧回弹）
+  · 浮层/菜单弹出：毛玻璃弹簧弹出（从触发角 `scale(0.88)` + 毛玻璃背景带弹性过冲展开）
+  · 按钮态变：干净垂直错位切换（`±0.45em`，不加模糊，`220ms` 稳健过渡）
+  · 错误/拒绝反馈：经典 iOS 密码式三段高频阻尼横抖（`±9px → ±6px → ±3px`，`400ms`）
+  · 通知/Toast：顶部居中灵动岛式落入（`translateY(-14px) scale(0.90)` 弹簧药丸下坠）
+  · 折叠展开：临界阻尼机械滑展（`260ms cubic-bezier(0.32, 0.72, 0, 1)`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：方向感水平/层叠推入转场（带方向语义与速度连续性）
+  · 滚动与视窗编排：全屏/画廊阻尼吸附翻页（拖拽 `1:1` 跟手，松手按速度干净落页）
+  · 实时数据与列表反馈：`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）
+  · 手势与物理拖拽：`1:1` 跟手横滑/边缘返回（`touch-action: pan-y` 锁纵滑，超过 28% 或快速轻弹提交）
+- 重点招牌原语：
+  1. 消息气泡弹性发送轨迹（message-launch）：发出瞬间沿 translateY(14px) scale(0.92)→1 在 220ms 轻弹入列，0ms 上屏绝不卡输入框
+  2. 表情 Reaction 微爆与计数滚动（heart-burst-tap）：点击表情回应 0.85→1.2→1 干脆弹出，等宽数字即时更新
+  3. 1:1 跟手滑扫引用（swipe-edge）：左滑单条气泡 1:1 露引用图标，超过阈值触发轻推回弹并自动聚焦输入框
+- 明确不要加动效（Do NOT Animate）：
+  - 等服务器 ACK 返回才把发出消息渲染进聊天列表（必须 0ms 乐观上屏）
+  - 切换不同会话窗口加整页飞入过渡（必须 0ms 瞬切）
+  - 在高频消息滚屏上加每条消息渐入延迟动画
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · Telegram MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>Lark (飞书)</strong> — 企业级多维协作效率 — 0ms 多维表/看板秒切、精准 2px 拖拽插槽线与克制的协同更新微闪。（<code>上限 300ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「Lark (飞书)」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：企业级多维协作效率 — 0ms 多维表/看板秒切、精准 2px 拖拽插槽线与克制的协同更新微闪。
+- 时长阶梯：按压 70ms ｜ 微交互 130ms ｜ 浮层入场 170ms ｜ 面板 240ms ｜ 硬上限 300ms
+- 缓动曲线：入场 cubic-bezier(0.16, 1, 0.3, 1) ｜ 形变位移 cubic-bezier(0.65, 0, 0.35, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：极微平面按压棘轮（`scale(0.985)`、`65–75ms`，零回弹）
+  · 浮层/菜单弹出：极速利落贴点弹出（`scale(0.98) translateY(-2px)` -> `1`，`140–170ms`，无模糊、零过冲）
+  · 按钮态变：原地干脆透明切换（`120ms`，不做上下滚字，零宽跳）
+  · 错误/拒绝反馈：不抖动——瞬时红边脉冲 + 行内错误态（效率工具绝不摇晃）
+  · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
+  · 折叠展开：利落零过冲 `grid-template-rows` 展开（`140–180ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：浮层弹出时底层背景轻微景深缩退（`scale(0.94–0.95)`）突出层级纵深
+  · 滚动与视窗编排：吸顶栏微显描边 + 滚屏边缘渐变遮罩（仅随滚动偏移驱动，零重排）
+  · 实时数据与列表反馈：实时单元格 / 行内 Diff 轻柔背景闪烁（`180–360ms` 语义提示，零重排）
+  · 手势与物理拖拽：拖拽卡片轻微抬起阴影 + `0ms` 瞬贴 `2px` 目标插槽线
+- 重点招牌原语：
+  1. 多维视图与看板秒切（tabs-direction）：列表/看板/甘特图切换内容 0ms 瞬达，只移动轻微顶部指示条（140ms）
+  2. 实时协同单元格微闪（live-flash）：他人更新记录或跨列流转任务后，触发 320ms 淡蓝浅晕提醒且零布局跳变
+  3. 零模糊极简浮层与 2px 拖拽线（drag-reorder）：菜单 160ms scale(0.98) 干脆贴点弹出，拖拽换列零抖动就位
+- 明确不要加动效（Do NOT Animate）：
+  - 千人大型多维表格排序或筛选时套用 FLIP 列表重排延迟（必须 0ms 立即更新）
+  - 企业表单按钮加滑稽弹跳、报错晃动或慢速 >320ms 抽屉
+  - IM 消息框或审批按钮缺失 min-w-0 + truncate 导致中英文混排撑爆卡片
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · Lark (飞书) MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
+```
+</details>
+
+<details>
+<summary><strong>Things 3</strong> — 原生效率应用微交互典范 — 待办卡片行内优雅展开、清脆复选框回弹与顺滑拖拽排序手感。（<code>上限 360ms</code> · 展开一键复制 AI 指令）</summary>
+
+```text
+请按「Things 3」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：
+
+- 品牌动态气质：原生效率应用微交互典范 — 待办卡片行内优雅展开、清脆复选框回弹与顺滑拖拽排序手感。
+- 时长阶梯：按压 80ms ｜ 微交互 150ms ｜ 浮层入场 240ms ｜ 面板 300ms ｜ 硬上限 360ms
+- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.32, 0.72, 0, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)
+- 专属物理行为机制（区别于其他品牌的核心特征）：
+  · 按压反馈：有重量的触感按压（`scale(0.95)` 压缩配弹簧回弹）
+  · 浮层/菜单弹出：丝滑模糊形变浮出（`scale(0.92)` + `blur(5px→0)` 配高阻尼曲线）
+  · 按钮态变：干净垂直错位切换（`±0.45em`，不加模糊，`220ms` 稳健过渡）
+  · 错误/拒绝反馈：经典 iOS 密码式三段高频阻尼横抖（`±9px → ±6px → ±3px`，`400ms`）
+  · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
+  · 折叠展开：弹簧阻尼展开（`320ms` 轻微过冲 + 灵动箭头翻转）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：方向感水平/层叠推入转场（带方向语义与速度连续性）
+  · 滚动与视窗编排：不做装饰性滚动入场 — 高密界面坚持 100% 原生无阻尼滚屏
+  · 实时数据与列表反馈：`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）
+  · 手势与物理拖拽：拖拽卡片轻微抬起阴影 + `0ms` 瞬贴 `2px` 目标插槽线
+- 重点招牌原语：
+  1. 待办卡片行内无缝展开（accordion）：点击条目后通过 grid-template-rows + 轻微纸张阴影抬起（280ms），绝不跳页割裂上下文
+  2. 清脆复选框完成微爆（tactile-checkbox）：勾选瞬间 scale(0.86→1.14→1) 弹性打勾，延迟温和归档不打断连续勾选
+  3. 高阻尼拖拽插槽（drag-reorder）：长按卡片轻抬阴影（scale 1.02），2px 目标线 0ms 瞬贴让位
+- 明确不要加动效（Do NOT Animate）：
+  - 勾选复选框瞬间立刻隐藏整行导致连点多条时点偏误删
+  - 展开编辑面板时过渡 height 属性造成长列表文字抖动重排
+  - 普通列表行悬停加夸张 3D 倾斜阴影（必须静默克制）
+- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。
+
+来源：awesome-motion-md · Things 3 MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）
 ```
 </details>
 
@@ -317,6 +717,11 @@
   · 错误/拒绝反馈：不抖动——瞬时红边脉冲 + 行内错误态（效率工具绝不摇晃）
   · 通知/Toast：三层景深堆叠 Sonner 卡片（`scale 1 / 0.95 / 0.90`，悬停顺滑展开）
   · 折叠展开：利落零过冲 `grid-template-rows` 展开（`140–180ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：路由与视图 `0ms` 瞬切（工具型产品不做整页切换延迟）
+  · 滚动与视窗编排：吸顶栏微显描边 + 滚屏边缘渐变遮罩（仅随滚动偏移驱动，零重排）
+  · 实时数据与列表反馈：表格排序、搜索过滤与行焦点 `0ms` 瞬时落定（禁止洗牌闪烁）
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
 - 重点招牌原语：
   1. 零弹跳极简 Tab 指示器（tabs-direction）：指示胶囊 180ms 水平滑移，而面板内容坚持 0ms 瞬切零拖沓
   2. 三层景深 Sonner 堆叠提示（toast-stack）：前端主通知清晰在前、后两张缩微 0.95/0.90 潜伏，悬停平滑散开
@@ -347,6 +752,11 @@
   · 错误/拒绝反馈：不抖动——瞬时红边脉冲 + 行内错误态（效率工具绝不摇晃）
   · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
   · 折叠展开：利落零过冲 `grid-template-rows` 展开（`140–180ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：路由与视图 `0ms` 瞬切（工具型产品不做整页切换延迟）
+  · 滚动与视窗编排：不做装饰性滚动入场 — 高密界面坚持 100% 原生无阻尼滚屏
+  · 实时数据与列表反馈：表格排序、搜索过滤与行焦点 `0ms` 瞬时落定（禁止洗牌闪烁）
+  · 手势与物理拖拽：桌面键盘与指针效率优先 — 不拦截额外拖拽手势
 - 重点招牌原语：
   1. 亚 160ms 命令 HUD 与顶部 16vh 锚定（command-palette）：前缀优先 0ms 过滤结果，↑↓ 键选中状态零动画直接跳焦
   2. 右下角 ⌘K 触发角贴点菜单（anchor-popover）：从 scale(0.97) translateY(6px) 150ms 利落弹出，Esc 无条件还原焦点
@@ -377,6 +787,11 @@
   · 错误/拒绝反馈：极克制单次微震（`±3px`，`220ms`）配冷静红框提示
   · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
   · 折叠展开：从容稳健 `grid-template-rows` 展开（`240ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：连续共享元素 / 框架式视窗展开（`300–340ms` 缩放位移动态连续）
+  · 滚动与视窗编排：营销叙事滚动逐段揭示（`once-only` 仅触发一次，交错延迟 `<=45ms` 封顶）
+  · 实时数据与列表反馈：`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）
+  · 手势与物理拖拽：带速度投影的多停靠半屏抽屉（`pos + v * 140ms`）配 `inert` 焦点隔离
 - 重点招牌原语：
   1. 房源搜索栏与详情无缝延展（shared-element）：顶部紧凑搜索胶囊 280–320ms 平滑展开为日期/人数面板并精准交接焦点
   2. 地图/房源多停靠抽屉（snap-sheet）：支持 18%/55%/92% 三档停靠，拖拽阶段 1:1 零过渡跟手，松手按速度投影落定（340ms）
@@ -407,6 +822,11 @@
   · 错误/拒绝反馈：不抖动——安静渐变切入行内重试态，零晃动干扰
   · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
   · 折叠展开：临界阻尼机械滑展（`260ms cubic-bezier(0.32, 0.72, 0, 1)`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：连续共享元素 / 框架式视窗展开（`300–340ms` 缩放位移动态连续）
+  · 滚动与视窗编排：吸顶栏微显描边 + 滚屏边缘渐变遮罩（仅随滚动偏移驱动，零重排）
+  · 实时数据与列表反馈：`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）
+  · 手势与物理拖拽：iOS 双曲橡胶阻尼越界（`c=0.55`）+ 必绑 `pointercancel` 归位
 - 重点招牌原语：
   1. 触感播放棘轮按键（play-button-detent）：悬停 album 卡 150ms 抬起绿色播放圆钮，点击 80ms 按压到 scale(0.95) 回弹
   2. 零重排 scaleY 频谱（voice-wave）：仅通过 transform: scaleY()（transform-origin: bottom）驱动四根音柱，离屏或暂停自动静止
@@ -437,6 +857,11 @@
   · 错误/拒绝反馈：不抖动——安静渐变切入行内重试态，零晃动干扰
   · 通知/Toast：底部紧凑轻提示（`translateY(6px)` 利落浮现，`150–180ms`）
   · 折叠展开：利落零过冲 `grid-template-rows` 展开（`140–180ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：路由与视图 `0ms` 瞬切（工具型产品不做整页切换延迟）
+  · 滚动与视窗编排：不做装饰性滚动入场 — 高密界面坚持 100% 原生无阻尼滚屏
+  · 实时数据与列表反馈：表格排序、搜索过滤与行焦点 `0ms` 瞬时落定（禁止洗牌闪烁）
+  · 手势与物理拖拽：拖拽卡片轻微抬起阴影 + `0ms` 瞬贴 `2px` 目标插槽线
 - 重点招牌原语：
   1. 折叠大纲与标注展开（accordion）：三角标 160ms 旋转 0deg→90deg，通过 grid-template-rows 0fr→1fr 无重排展开并附加 inert
   2. 零缩放墨水溶解弹层（anchor-popover）：从 translateY(-3px) + filter: blur(4px)→0 在 200ms 安静溶现，绝不弹跳缩放
@@ -467,6 +892,11 @@
   · 错误/拒绝反馈：不抖动——瞬时红边脉冲 + 行内错误态（效率工具绝不摇晃）
   · 通知/Toast：居中暗色半透 HUD 胶囊（`scale(0.94) → 1`，`160ms`，国民 App 经典模式）
   · 折叠展开：利落零过冲 `grid-template-rows` 展开（`140–180ms`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：路由与视图 `0ms` 瞬切（工具型产品不做整页切换延迟）
+  · 滚动与视窗编排：吸顶栏微显描边 + 滚屏边缘渐变遮罩（仅随滚动偏移驱动，零重排）
+  · 实时数据与列表反馈：表格排序、搜索过滤与行焦点 `0ms` 瞬时落定（禁止洗牌闪烁）
+  · 手势与物理拖拽：拖拽卡片轻微抬起阴影 + `0ms` 瞬贴 `2px` 目标插槽线
 - 重点招牌原语：
   1. 工具栏热身 Tooltip 组（tooltip-group）：首个悬停静等 400ms 再出现（防扫过闪烁），热身期 300ms 内划过相邻工具 0ms 秒切
   2. 0ms 工具秒切与贴边检查器弹层（anchor-popover）：工具激活态 0ms 锁定，色彩/样式面板在触发旁 170ms 贴点弹出
@@ -497,6 +927,11 @@
   · 错误/拒绝反馈：极克制单次微震（`±3px`，`220ms`）配冷静红框提示
   · 通知/Toast：右侧边缘水平滑入（`translateX(18px) → 0`，`220ms` 稳健减速）
   · 折叠展开：临界阻尼机械滑展（`260ms cubic-bezier(0.32, 0.72, 0, 1)`）+ `inert`
+- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：
+  · 页面与浮层转场：浮层弹出时底层背景轻微景深缩退（`scale(0.94–0.95)`）突出层级纵深
+  · 滚动与视窗编排：吸顶栏微显描边 + 滚屏边缘渐变遮罩（仅随滚动偏移驱动，零重排）
+  · 实时数据与列表反馈：等宽单数位垂直滚动（`240–300ms`），小数点与列宽全程纹丝不动
+  · 手势与物理拖拽：带速度投影的多停靠半屏抽屉（`pos + v * 140ms`）配 `inert` 焦点隔离
 - 重点招牌原语：
   1. 零宽跳加购态变按钮（state-button）：同格 Grid 叠放加购/处理中/已加购/售罄四态，220ms 干净滑换，最少锁定 400ms
   2. 3D 透视折展浮层与侧滑购物车抽屉（bottom-sheet）：规格菜单从 perspective(640px) rotateX(-16deg) 折展，购物车抽屉沿 translate3d(100%,0,0) 300ms 滑出
