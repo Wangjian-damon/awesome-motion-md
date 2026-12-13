@@ -1,8 +1,10 @@
 ---
-version: "1.0"
+version: "1.1"
 id: claude
 name: Claude
 category: AI & LLM Platforms
+scenarios:
+  - ai-product
 tagline: Calm editorial AI streaming — 220ms ink-soft token reveal, 36px scroll-respecting auto-follow, and quiet thinking disclosures.
 tagline_zh: 沉静编辑感 AI 流式交互 — 220ms 墨水柔显输出、36px 不抢滚轮智能锁底与安静折叠的思考过程。
 primitives_zh:
@@ -45,6 +47,11 @@ mechanics:
   error: calm-fade
   toast: compact-bottom
   accordion: blur-reveal
+macro:
+  page_transition: editorial-fade
+  scroll: smart-lock-36px
+  data_feedback: blur-to-sharp
+  gesture: none
 budget:
   max_specs: 5
   specs:

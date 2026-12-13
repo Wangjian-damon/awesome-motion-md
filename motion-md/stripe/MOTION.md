@@ -1,8 +1,12 @@
 ---
-version: "1.0"
+version: "1.1"
 id: stripe
 name: Stripe
 category: Fintech & Payments
+scenarios:
+  - ecommerce
+  - landing-scroll
+  - saas-dashboard
 tagline: Calm financial choreography — measured 150–260ms deceleration, tabular numeric continuity, and unshakeable layout stability.
 tagline_zh: 冷静克制的金融级动效 — 150–260ms 稳健减速、等宽数字连续滚动与绝对稳定的布局秩序。
 primitives_zh:
@@ -43,6 +47,11 @@ mechanics:
   error: micro-nudge
   toast: right-slide
   accordion: smooth-poise
+macro:
+  page_transition: editorial-fade
+  scroll: sticky-fade
+  data_feedback: tabular-roll
+  gesture: none
 budget:
   max_specs: 5
   specs:

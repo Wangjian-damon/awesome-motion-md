@@ -1,8 +1,11 @@
 ---
-version: "1.0"
+version: "1.1"
 id: spotify
 name: Spotify
 category: Media & Audio Apps
+scenarios:
+  - media-social
+  - mobile-app
 tagline: Dark tactile media flow — 80ms play/like press detents, continuous Now Playing expand, and rhythmic zero-reflow equalizer bars.
 tagline_zh: 暗黑触感影音流 — 80ms 播放/收藏按压棘轮、迷你播放器无缝展开与零重排律动频谱。
 primitives_zh:
@@ -46,6 +49,11 @@ mechanics:
   error: calm-fade
   toast: compact-bottom
   accordion: mechanical-slide
+macro:
+  page_transition: shared-element
+  scroll: sticky-fade
+  data_feedback: optimistic-pop
+  gesture: rubber-band
 budget:
   max_specs: 5
   specs:

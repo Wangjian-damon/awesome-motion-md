@@ -1,8 +1,11 @@
 ---
-version: "1.0"
+version: "1.1"
 id: notion
 name: Notion
 category: Workspace & Collaborative Docs
+scenarios:
+  - saas-dashboard
+  - creative-canvas
 tagline: Quiet editorial workspace calm — 150–200ms stealth block controls, crisp toggle disclosures, and zero distraction while writing.
 tagline_zh: 安静克制的文档协作空间 — 150–200ms 轻柔浮现块控件、利落折叠大纲与零打扰写作体验。
 primitives_zh:
@@ -45,6 +48,11 @@ mechanics:
   error: calm-fade
   toast: compact-bottom
   accordion: crisp-snap
+macro:
+  page_transition: instant-swap
+  scroll: none
+  data_feedback: instant-rows
+  gesture: drag-reorder
 budget:
   max_specs: 5
   specs:

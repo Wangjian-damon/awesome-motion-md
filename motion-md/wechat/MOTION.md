@@ -1,8 +1,10 @@
 ---
-version: "1.0"
+version: "1.1"
 id: wechat
 name: WeChat (微信)
 category: Super Apps & Mini Programs
+scenarios:
+  - mobile-app
 tagline: Native Chinese mobile restraint — 1:1 edge-back swipe, damped pull-to-refresh, crisp action sheets, and 60fps MiniProgram WXSS discipline.
 tagline_zh: 国民级移动端克制手感 — 1:1 跟手右滑返回、阻尼下拉刷新、利落底部菜单与小程序 60fps 零卡顿红线。
 primitives_zh:
@@ -46,6 +48,11 @@ mechanics:
   error: hud-alert
   toast: center-hud
   accordion: mechanical-slide
+macro:
+  page_transition: directional-push
+  scroll: snap-paging
+  data_feedback: optimistic-pop
+  gesture: swipe-edge
 spring:
   response: 0.30
   damping_ratio: 0.92

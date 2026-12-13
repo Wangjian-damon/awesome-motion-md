@@ -1,8 +1,10 @@
 ---
-version: "1.0"
+version: "1.1"
 id: linear
 name: Linear
 category: Developer Tools & SaaS
+scenarios:
+  - saas-dashboard
 tagline: Surgical keyboard-first precision — 120–180ms zero-overshoot transitions, instant list focus, and zero wasted frames.
 tagline_zh: 手术刀级键盘优先精密手感 — 120–180ms 零过冲过渡、列表瞬时切换与零冗余帧。
 primitives_zh:
@@ -44,6 +46,11 @@ mechanics:
   error: border-flash
   toast: compact-bottom
   accordion: crisp-snap
+macro:
+  page_transition: instant-swap
+  scroll: none
+  data_feedback: instant-rows
+  gesture: none
 budget:
   max_specs: 5
   specs:

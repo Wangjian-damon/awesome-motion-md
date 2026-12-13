@@ -1,8 +1,10 @@
 ---
-version: "1.0"
+version: "1.1"
 id: duolingo
 name: Duolingo
 category: Consumer Apps & Gamified UX
+scenarios:
+  - mobile-app
 tagline: Playful 3D tactile key-press sink, energetic spring overshoot rewards, and crisp mistake recovery that never blocks your next tap.
 tagline_zh: 实体按键下沉感、多巴胺 Q 弹过冲奖励与永不阻塞连点的错题抖动反馈。
 primitives_zh:
@@ -45,6 +47,11 @@ mechanics:
   error: playful-tilt-shake
   toast: bottom-banner
   accordion: spring-unfold
+macro:
+  page_transition: directional-push
+  scroll: none
+  data_feedback: optimistic-pop
+  gesture: drag-reorder
 spring:
   response: 0.30
   damping_ratio: 0.64

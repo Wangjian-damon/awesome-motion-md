@@ -1,8 +1,12 @@
 ---
-version: "1.0"
+version: "1.1"
 id: airbnb
 name: Airbnb
 category: Travel & Consumer Marketplaces
+scenarios:
+  - ecommerce
+  - landing-scroll
+  - mobile-app
 tagline: Warm hospitality choreography — fluid card-to-listing continuity, tactile filter sheets, and calm photography-first poise.
 tagline_zh: 温润款待感交互 — 房源卡片连续展开、顺滑筛选抽屉与克制的图片优先节奏。
 primitives_zh:
@@ -45,6 +49,11 @@ mechanics:
   error: micro-nudge
   toast: compact-bottom
   accordion: smooth-poise
+macro:
+  page_transition: shared-element
+  scroll: narrative-reveal
+  data_feedback: optimistic-pop
+  gesture: snap-sheet
 spring:
   response: 0.34
   damping_ratio: 0.84

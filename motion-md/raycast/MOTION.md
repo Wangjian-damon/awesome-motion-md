@@ -1,8 +1,10 @@
 ---
-version: "1.0"
+version: "1.1"
 id: raycast
 name: Raycast
 category: Developer Tools & Launchers
+scenarios:
+  - saas-dashboard
 tagline: Sub-160ms command HUD velocity — instant keyboard focus, crisp directional panel push, and zero frame latency for power users.
 tagline_zh: 亚 160ms 启动器级极速手感 — 0ms 键盘聚焦、利落层级推入与专为效率狂人打磨的零滞后反馈。
 primitives_zh:
@@ -44,6 +46,11 @@ mechanics:
   error: border-flash
   toast: compact-bottom
   accordion: crisp-snap
+macro:
+  page_transition: instant-swap
+  scroll: none
+  data_feedback: instant-rows
+  gesture: none
 budget:
   max_specs: 5
   specs:

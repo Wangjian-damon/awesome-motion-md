@@ -1,8 +1,11 @@
 ---
-version: "1.0"
+version: "1.1"
 id: apple
 name: Apple
 category: Consumer Tech & Native OS
+scenarios:
+  - mobile-app
+  - landing-scroll
 tagline: Tactile spring physics & velocity continuity — interruptible gestures, iOS rubber-band damping (c=0.55), and physical weight.
 tagline_zh: 触感弹簧物理与速度连续性 — 随时可打断的手势、iOS 橡胶阻尼（c=0.55）与真实材质重量感。
 primitives_zh:
@@ -45,6 +48,11 @@ mechanics:
   error: ios-passcode-shake
   toast: top-island-drop
   accordion: spring-unfold
+macro:
+  page_transition: modal-scale-down
+  scroll: narrative-reveal
+  data_feedback: optimistic-pop
+  gesture: rubber-band
 spring:
   response: 0.35
   damping_ratio: 0.78

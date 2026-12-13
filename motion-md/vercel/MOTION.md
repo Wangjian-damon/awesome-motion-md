@@ -1,8 +1,10 @@
 ---
-version: "1.0"
+version: "1.1"
 id: vercel
 name: Vercel
 category: Developer Tools & Cloud
+scenarios:
+  - saas-dashboard
 tagline: Razor-sharp monochrome minimalism — 140–200ms hairline feedback, zero-bounce deployment transitions, and quiet log streaming.
 tagline_zh: 极简黑白开发者精密感 — 140–200ms 极细描边反馈、零弹跳部署状态与克制日志流。
 primitives_zh:
@@ -43,6 +45,11 @@ mechanics:
   error: border-flash
   toast: stacked-sonner
   accordion: crisp-snap
+macro:
+  page_transition: instant-swap
+  scroll: sticky-fade
+  data_feedback: instant-rows
+  gesture: none
 budget:
   max_specs: 5
   specs:

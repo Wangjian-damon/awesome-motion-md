@@ -1,8 +1,11 @@
 ---
-version: "1.0"
+version: "1.1"
 id: xiaohongshu
 name: Xiaohongshu (小红书)
 category: Social Discovery & Mobile Apps
+scenarios:
+  - media-social
+  - mobile-app
 tagline: Media-first shared continuity — card-to-detail zoom, crisp double-tap heart burst, elastic image pager, and fast comment sheets.
 tagline_zh: 图文内容优先的连续转场 — 瀑布流卡片无缝放大、干脆双击点赞爆裂、弹性图集翻页与跟手评论抽屉。
 primitives_zh:
@@ -46,6 +49,11 @@ mechanics:
   error: hud-alert
   toast: center-hud
   accordion: smooth-poise
+macro:
+  page_transition: shared-element
+  scroll: snap-paging
+  data_feedback: optimistic-pop
+  gesture: snap-sheet
 spring:
   response: 0.30
   damping_ratio: 0.76

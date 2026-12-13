@@ -1,8 +1,10 @@
 ---
-version: "1.0"
+version: "1.1"
 id: shopify
 name: Shopify
 category: E-Commerce & Retail Platforms
+scenarios:
+  - ecommerce
 tagline: High-conversion retail tactility — 180–280ms slide-out cart drawers, crisp SKU variant snaps, and tabular price updates.
 tagline_zh: 高转化电商触感 — 180–280ms 丝滑购物车抽屉、利落规格切换与零抖动等宽价格滚动。
 primitives_zh:
@@ -45,6 +47,11 @@ mechanics:
   error: micro-nudge
   toast: right-slide
   accordion: mechanical-slide
+macro:
+  page_transition: modal-scale-down
+  scroll: sticky-fade
+  data_feedback: tabular-roll
+  gesture: snap-sheet
 budget:
   max_specs: 5
   specs:

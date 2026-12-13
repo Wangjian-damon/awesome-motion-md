@@ -1,8 +1,11 @@
 ---
-version: "1.0"
+version: "1.1"
 id: figma
 name: Figma
 category: Creative Tools & Canvas UI
+scenarios:
+  - creative-canvas
+  - saas-dashboard
 tagline: Instrument-grade spatial responsiveness — 100–180ms floating HUD popovers, warm-up tooltip groups, and zero-lag tool switching.
 tagline_zh: 精密设计工具级空间响应 — 100–180ms 悬浮属性面板、热身提示组与 0ms 工具秒切手感。
 primitives_zh:
@@ -44,6 +47,11 @@ mechanics:
   error: border-flash
   toast: center-hud
   accordion: crisp-snap
+macro:
+  page_transition: instant-swap
+  scroll: sticky-fade
+  data_feedback: instant-rows
+  gesture: drag-reorder
 budget:
   max_specs: 5
   specs:

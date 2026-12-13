@@ -1,8 +1,10 @@
 ---
-version: "1.0"
+version: "1.1"
 id: family
 name: Family App
 category: Consumer Apps & Micro-Interactions
+scenarios:
+  - mobile-app
 tagline: Design-engineering micro-interaction benchmark — fluid-height trays, zero-jump state buttons, and soft continuous pill morphs.
 tagline_zh: 设计工程界微交互天花板 — 流体高度托盘、零宽跳态变按钮与丝滑连续形变胶囊。
 primitives_zh:
@@ -44,6 +46,11 @@ mechanics:
   error: micro-nudge
   toast: stacked-sonner
   accordion: blur-reveal
+macro:
+  page_transition: directional-push
+  scroll: smart-lock-36px
+  data_feedback: tabular-roll
+  gesture: snap-sheet
 spring:
   response: 0.32
   damping_ratio: 0.86
