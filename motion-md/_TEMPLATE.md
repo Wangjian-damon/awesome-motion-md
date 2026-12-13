@@ -1,8 +1,10 @@
 ---
-version: "1.0"
+version: "1.1"
 id: example-brand
 name: Example Brand
 category: Developer Tools & SaaS
+scenarios:
+  - saas-dashboard
 tagline: Concise one-sentence summary of how this product moves and feels.
 tagline_zh: 一句话中文总结该产品的核心动态气质与交互手感。
 primitives_zh:
@@ -41,6 +43,11 @@ mechanics:
   error: border-flash
   toast: compact-bottom
   accordion: crisp-snap
+macro:
+  page_transition: instant-swap
+  scroll: none
+  data_feedback: instant-rows
+  gesture: none
 budget:
   max_specs: 4
   specs:

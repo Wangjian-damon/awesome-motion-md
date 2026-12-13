@@ -56,6 +56,7 @@ const brands = loaded.map(({ relPath, raw, parsed }) => {
     name: m.name,
     category: m.category,
     group: getBrandGroup(m),
+    scenarios: Array.isArray(m.scenarios) ? m.scenarios : [],
     tagline: m.tagline,
     tagline_zh: m.tagline_zh,
     personality: m.personality,
@@ -70,6 +71,7 @@ const brands = loaded.map(({ relPath, raw, parsed }) => {
     easing: m.easing,
     scale: m.scale,
     mechanics: m.mechanics,
+    macro: m.macro || null,
     spring: m.spring || null,
     budget: m.budget,
     reduced_motion: m.reduced_motion,
@@ -121,15 +123,15 @@ fs.writeFileSync(path.join(ROOT, 'site', 'catalog.data.js'), siteJs, 'utf8');
 const llmsLines = [
   '# awesome-motion-md',
   '',
-  '> Curated MOTION.md specifications reverse-engineered from 15 iconic websites, brands, and apps — the missing dynamic half of DESIGN.md for AI coding agents.',
+  `> Curated MOTION.md specifications reverse-engineered from ${brands.length} iconic websites, brands, and apps — the missing dynamic half of DESIGN.md for AI coding agents.`,
   '',
   '## The AI Frontend Triad',
   '- `AGENTS.md`: How the codebase works (architecture, tests, boundaries)',
   '- `DESIGN.md`: How the UI looks (colors, typography, spacing, static surfaces)',
-  '- `MOTION.md`: How the UI feels & moves (tempo, easing, interaction states, capped physics budget, Do-NOT-Animate restraint, reduced-motion contract)',
+  '- `MOTION.md`: How the UI feels & moves (tempo, easing, 6-axis micro mechanics, 4-axis macro contracts, physics budget, Do-NOT-Animate restraint)',
   '',
   '## Specification & Zero-Setup Tooling',
-  '- Spec v1.0: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/SPEC.md',
+  '- Spec v1.1: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/SPEC.md',
   '- Print zero-setup instant AI prompt: `npx github:Wangjian-damon/awesome-motion-md prompt <brand>`',
   '- Drop MOTION.md into repo root: `npx github:Wangjian-damon/awesome-motion-md add <brand>`',
   '- Static Motion & UI Craft Auditor (MotionKit engine): `npx github:Wangjian-damon/motion-kit lint ./src`',
@@ -139,7 +141,7 @@ const llmsLines = [
   '',
   ...brands.map(
     (b) =>
-      `- **${b.name}** (\`${b.id}\` | ${b.category} | max ${b.tempo.max} | ${b.tone}): ${b.tagline}\n  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/${b.relPath}\n  - Pairs with DESIGN.md: ${b.pairs_with_design_md || 'Any ./DESIGN.md'}`,
+      `- **${b.name}** (\`${b.id}\` | ${b.category} | scenarios: ${(b.scenarios || []).join(', ')} | max ${b.tempo.max} | ${b.tone}): ${b.tagline}\n  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/${b.relPath}\n  - Pairs with DESIGN.md: ${b.pairs_with_design_md || 'Any ./DESIGN.md'}`,
   ),
   '',
 ];

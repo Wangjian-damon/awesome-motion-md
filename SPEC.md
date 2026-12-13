@@ -1,4 +1,4 @@
-# MOTION.md Specification — v1.0
+# MOTION.md Specification — v1.1
 
 > **The missing dynamic half of `DESIGN.md`.**
 > Plain-text motion, physics, interaction-state, and restraint specifications designed for AI coding agents and human design engineers.
@@ -40,10 +40,12 @@ Every `MOTION.md` MUST start with a YAML Frontmatter block delimited by `---` li
 
 ```yaml
 ---
-version: "1.0"                    # Spec version ("1.0")
+version: "1.1"                    # Spec version ("1.1", backward compatible with "1.0")
 id: linear                        # Kebab-case unique identifier (matches folder name)
 name: Linear                      # Display name
 category: Developer Tools & SaaS  # Catalog category
+scenarios:                        # Product scenarios covered (ai-product, landing-scroll, saas-dashboard, mobile-app, ecommerce, media-social, creative-canvas)
+  - saas-dashboard
 tagline: One-line English summary of the motion feel.
 tagline_zh: 一句话中文动态手感总结。
 personality: surgical-precision   # Motion archetype tag
@@ -75,6 +77,11 @@ mechanics:                        # Distinct per-brand physical choreography (pr
   error: border-flash             # border-flash | ios-passcode-shake | playful-tilt-shake | micro-nudge | calm-fade | hud-alert
   toast: compact-bottom           # compact-bottom | top-island-drop | right-slide | center-hud | bottom-banner | stacked-sonner
   accordion: crisp-snap           # crisp-snap | smooth-poise | spring-unfold | blur-reveal | mechanical-slide
+macro:                            # Full-page & scenario-level motion contract (v1.1)
+  page_transition: instant-swap   # instant-swap | shared-element | directional-push | modal-scale-down | editorial-fade
+  scroll: none                    # none | sticky-fade | narrative-reveal | snap-paging | smart-lock-36px
+  data_feedback: instant-rows     # instant-rows | tabular-roll | live-flash | optimistic-pop | blur-to-sharp
+  gesture: none                   # none | rubber-band | swipe-edge | drag-reorder | snap-sheet
 budget:
   max_specs: 5                    # Strict cap (3–6)
   specs:                          # Role-mapped primitive IDs (<= max_specs)
@@ -120,7 +127,7 @@ Every `MOTION.md` MUST contain these **7 level-2 (`##`) sections** in order:
 
 The validator in `src/schema.mjs` enforces:
 
-1. Valid YAML Frontmatter with `version: "1.0"` and all required keys.
+1. Valid YAML Frontmatter with `version: "1.0"` or `"1.1"` and all required keys (including `mechanics` and, for `1.1`, `scenarios` + 4-axis `macro`).
 2. `id` matches the parent directory name (`motion-md/<id>/MOTION.md`) and is kebab-case.
 3. `tone` is one of `restrained`, `balanced`, `showcase`.
 4. `tempo.max <= 450` (ms), and `tempo.press <= tempo.micro <= tempo.enter <= tempo.panel <= tempo.max`.

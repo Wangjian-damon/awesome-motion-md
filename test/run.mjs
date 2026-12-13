@@ -38,16 +38,26 @@ const {
 const EXPECTED_BRANDS = [
   'airbnb',
   'apple',
+  'arc',
+  'chatgpt',
   'claude',
+  'cursor',
   'duolingo',
   'family',
   'figma',
+  'framer',
+  'lark',
   'linear',
   'notion',
+  'perplexity',
   'raycast',
   'shopify',
   'spotify',
   'stripe',
+  'telegram',
+  'things',
+  'tiktok',
+  'v0',
   'vercel',
   'wechat',
   'xiaohongshu',
@@ -63,7 +73,7 @@ await test('parseDurationMs parses ms and s strings cleanly', () => {
 await test('parseMotionMd parses nested YAML frontmatter, lists, numbers, sections, and Do-NOT bullets', () => {
   const raw = fs.readFileSync(path.join(ROOT, 'motion-md/linear/MOTION.md'), 'utf8');
   const parsed = parseMotionMd(raw);
-  assert.equal(parsed.meta.version, '1.0');
+  assert.equal(parsed.meta.version, '1.1');
   assert.equal(parsed.meta.id, 'linear');
   assert.equal(parsed.meta.name, 'Linear');
   assert.equal(parsed.meta.tone, 'restrained');
@@ -147,9 +157,13 @@ await test('buildRepoSetupPrompt and getBrandGroup map cleanly', () => {
   assert.equal(getBrandGroup({ id: 'linear', category: 'Developer Tools & SaaS' }), 'websites');
   assert.equal(getBrandGroup({ id: 'stripe', category: 'Fintech & Payments' }), 'commerce');
   assert.equal(getBrandGroup({ id: 'claude', category: 'AI & LLM Platforms' }), 'ai');
+  assert.equal(getBrandGroup({ id: 'chatgpt', category: 'AI & LLM Platforms' }), 'ai');
+  assert.equal(getBrandGroup({ id: 'framer', category: 'Landing Pages & Scroll Craft' }), 'websites');
+  assert.equal(getBrandGroup({ id: 'tiktok', category: 'Short Video & Gesture Feeds' }), 'apps');
+  assert.equal(getBrandGroup({ id: 'things', category: 'Native Productivity Apps' }), 'apps');
 });
 
-await test('compiled artifacts exist, contain all 15 brands, and parse with zero JS syntax errors', () => {
+await test('compiled artifacts exist, contain all 25 brands, and parse with zero JS syntax errors', () => {
   const catalogPath = path.join(ROOT, 'dist/catalog.json');
   const siteDataPath = path.join(ROOT, 'site/catalog.data.js');
   const llmsPath = path.join(ROOT, 'llms.txt');
@@ -158,7 +172,7 @@ await test('compiled artifacts exist, contain all 15 brands, and parse with zero
   assert.ok(fs.existsSync(llmsPath), 'llms.txt missing');
 
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-  assert.equal(catalog.specVersion, '1.0');
+  assert.equal(catalog.specVersion, '1.1');
   assert.equal(catalog.count, EXPECTED_BRANDS.length);
   const ids = catalog.brands.map((b) => b.id).sort();
   assert.deepEqual(ids, EXPECTED_BRANDS);
@@ -166,8 +180,16 @@ await test('compiled artifacts exist, contain all 15 brands, and parse with zero
   const errors = new Set();
   const toasts = new Set();
   const stateBtns = new Set();
+  const pageTrans = new Set();
+  const scrolls = new Set();
+  const dataFbs = new Set();
+  const gestures = new Set();
   for (const b of catalog.brands) {
     assert.ok(b.instantPromptEn && b.instantPromptZh, `Missing instant prompts on ${b.id}`);
+    assert.ok(Array.isArray(b.scenarios) && b.scenarios.length >= 1, `Missing scenarios on ${b.id}`);
+    assert.ok(b.macro?.page_transition && b.macro?.scroll && b.macro?.data_feedback && b.macro?.gesture, `Missing 4-axis macro on ${b.id}`);
+    assert.match(b.instantPromptEn, /Macro & full-page motion contract/i, `Missing macro in EN prompt on ${b.id}`);
+    assert.match(b.instantPromptZh, /整页与场景级动态契约/, `Missing macro in ZH prompt on ${b.id}`);
     assert.ok(Array.isArray(b.primitives_zh) && b.primitives_zh.length >= 3, `Missing >=3 primitives_zh on ${b.id}`);
     assert.ok(Array.isArray(b.do_not_zh) && b.do_not_zh.length >= 3, `Missing >=3 do_not_zh on ${b.id}`);
     assert.ok(b.group, `Missing group on ${b.id}`);
@@ -188,11 +210,19 @@ await test('compiled artifacts exist, contain all 15 brands, and parse with zero
     errors.add(b.mechanics.error);
     toasts.add(b.mechanics.toast);
     stateBtns.add(b.mechanics.state_button);
+    pageTrans.add(b.macro.page_transition);
+    scrolls.add(b.macro.scroll);
+    dataFbs.add(b.macro.data_feedback);
+    gestures.add(b.macro.gesture);
   }
   assert.ok(popovers.size >= 6, `Expected >=6 distinct popover mechanics across brands, got ${popovers.size}`);
   assert.ok(errors.size >= 5, `Expected >=5 distinct error mechanics across brands, got ${errors.size}`);
   assert.ok(toasts.size >= 5, `Expected >=5 distinct toast mechanics across brands, got ${toasts.size}`);
   assert.ok(stateBtns.size >= 5, `Expected >=5 distinct state_button mechanics across brands, got ${stateBtns.size}`);
+  assert.ok(pageTrans.size >= 4, `Expected >=4 distinct macro.page_transition across brands, got ${pageTrans.size}`);
+  assert.ok(scrolls.size >= 4, `Expected >=4 distinct macro.scroll across brands, got ${scrolls.size}`);
+  assert.ok(dataFbs.size >= 4, `Expected >=4 distinct macro.data_feedback across brands, got ${dataFbs.size}`);
+  assert.ok(gestures.size >= 4, `Expected >=4 distinct macro.gesture across brands, got ${gestures.size}`);
 
   const readmeEn = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const readmeZh = fs.readFileSync(path.join(ROOT, 'README.zh-CN.md'), 'utf8');
@@ -232,7 +262,7 @@ await test('CLI list, show, prompt (instant & setup), validate, and add work end
   assert.match(setupOut, /npx github:Wangjian-damon\/awesome-motion-md add claude/);
 
   const valOut = execFileSync(process.execPath, [cli, 'validate'], { encoding: 'utf8' });
-  assert.match(valOut, /15\/15/);
+  assert.match(valOut, /25\/25/);
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'amm-test-'));
   try {

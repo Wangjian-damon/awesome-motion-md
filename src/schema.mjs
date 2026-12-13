@@ -1,14 +1,122 @@
 /**
- * schema.mjs — Zero-dependency MOTION.md v1.0 parser, validator, and brand-specific prompt builder.
+ * schema.mjs — Zero-dependency MOTION.md parser, validator, and brand-specific prompt builder.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const SPEC_VERSION = '1.0';
+export const SPEC_VERSION = '1.1';
+export const SUPPORTED_VERSIONS = new Set(['1.0', '1.1']);
 
 export const ALLOWED_TONES = new Set(['restrained', 'balanced', 'showcase']);
 export const ALLOWED_PLATFORMS = new Set(['web', 'desktop', 'ios', 'android', 'miniprogram']);
+export const ALLOWED_SCENARIOS = new Set([
+  'ai-product',
+  'landing-scroll',
+  'saas-dashboard',
+  'mobile-app',
+  'ecommerce',
+  'media-social',
+  'creative-canvas',
+]);
+
+export const MACRO_ENUMS = {
+  page_transition: new Set(['instant-swap', 'shared-element', 'directional-push', 'modal-scale-down', 'editorial-fade']),
+  scroll: new Set(['none', 'sticky-fade', 'narrative-reveal', 'snap-paging', 'smart-lock-36px']),
+  data_feedback: new Set(['instant-rows', 'tabular-roll', 'live-flash', 'optimistic-pop', 'blur-to-sharp']),
+  gesture: new Set(['none', 'rubber-band', 'swipe-edge', 'drag-reorder', 'snap-sheet']),
+};
+
+export const MACRO_COPY = {
+  page_transition: {
+    'instant-swap': {
+      en: 'Instant `0ms` route & sidebar view swap (zero page-level transition latency)',
+      zh: '路由与视图 `0ms` 瞬切（工具型产品不做整页切换延迟）',
+    },
+    'shared-element': {
+      en: 'Continuous shared-element / framed Peek continuity (`300–340ms` scale + translate morph)',
+      zh: '连续共享元素 / 框架式视窗展开（`300–340ms` 缩放位移动态连续）',
+    },
+    'directional-push': {
+      en: 'Directional horizontal or stacked view push (`translate3d` with velocity-aligned exit)',
+      zh: '方向感水平/层叠推入转场（带方向语义与速度连续性）',
+    },
+    'modal-scale-down': {
+      en: 'Background canvas depth-scale regression (`scale(0.94–0.95)`) behind entering overlay/sheet',
+      zh: '浮层弹出时底层背景轻微景深缩退（`scale(0.94–0.95)`）突出层级纵深',
+    },
+    'editorial-fade': {
+      en: 'Calm editorial cross-dissolve (`200–260ms opacity`, zero jarring spatial slide)',
+      zh: '沉静编辑感纯透明淡融切页（`200–260ms`，不做夸张整屏飞入）',
+    },
+  },
+  scroll: {
+    none: {
+      en: 'Zero decorative scroll reveals — 100% native instant scrolling across dense UI',
+      zh: '不做装饰性滚动入场 — 高密界面坚持 100% 原生无阻尼滚屏',
+    },
+    'sticky-fade': {
+      en: 'Sticky bar hairline border / edge fade (`scroll-fade` mask strictly on scroll offset)',
+      zh: '吸顶栏微显描边 + 滚屏边缘渐变遮罩（仅随滚动偏移驱动，零重排）',
+    },
+    'narrative-reveal': {
+      en: 'Once-only scroll narrative reveal (`translateY(16px)` + `opacity`, `<=45ms` stagger cap)',
+      zh: '营销叙事滚动逐段揭示（`once-only` 仅触发一次，交错延迟 `<=45ms` 封顶）',
+    },
+    'snap-paging': {
+      en: 'Velocity-locked vertical/horizontal snap paging (`1:1` drag, crisp decelerated lock)',
+      zh: '全屏/画廊阻尼吸附翻页（拖拽 `1:1` 跟手，松手按速度干净落页）',
+    },
+    'smart-lock-36px': {
+      en: 'AI/Feed `36px` smart scroll lock — instant auto-unlock when user scrolls upward',
+      zh: '流式 `36px` 智能锁底 — 用户上翻超出 `36px` 立即让出滚动控制权',
+    },
+  },
+  data_feedback: {
+    'instant-rows': {
+      en: '`0ms` instant sorting, search filtering, and dense row focus updates',
+      zh: '表格排序、搜索过滤与行焦点 `0ms` 瞬时落定（禁止洗牌闪烁）',
+    },
+    'tabular-roll': {
+      en: '`tabular-nums` single-digit vertical roll (`240–300ms`) with locked decimal/column alignment',
+      zh: '等宽单数位垂直滚动（`240–300ms`），小数点与列宽全程纹丝不动',
+    },
+    'live-flash': {
+      en: 'Brief restrained cell/diff highlight flash (`180–360ms` background tint, zero reflow)',
+      zh: '实时单元格 / 行内 Diff 轻柔背景闪烁（`180–360ms` 语义提示，零重排）',
+    },
+    'optimistic-pop': {
+      en: '`0ms` optimistic count & toggle micro-pop (`scale 0.85->1.2->1`) without waiting on network',
+      zh: '`0ms` 乐观计数与状态微爆（不等接口返回先行反馈）',
+    },
+    'blur-to-sharp': {
+      en: 'Soft blur-to-sharp generative emergence (`blur(4–8px)->0` + `opacity` for AI output/UI)',
+      zh: 'AI 生成态渐进清晰揭幕（`blur(4–8px)→0` + 透明淡入平滑网络抖动）',
+    },
+  },
+  gesture: {
+    none: {
+      en: 'Keyboard/pointer precision first — zero drag-gesture intercept overhead',
+      zh: '桌面键盘与指针效率优先 — 不拦截额外拖拽手势',
+    },
+    'rubber-band': {
+      en: 'Hyperbolic boundary resistance (`c=0.55`: `(x*0.55*dim)/(dim+0.55*|x|)`) + `pointercancel` rollback',
+      zh: 'iOS 双曲橡胶阻尼越界（`c=0.55`）+ 必绑 `pointercancel` 归位',
+    },
+    'swipe-edge': {
+      en: '`1:1` horizontal row/edge swipe (`touch-action: pan-y`), `>28%` commit or clean spring revert',
+      zh: '`1:1` 跟手横滑/边缘返回（`touch-action: pan-y` 锁纵滑，超过 28% 或快速轻弹提交）',
+    },
+    'drag-reorder': {
+      en: 'Lifted card elevation + `0ms` crisp `2px` drop-line slot snapping',
+      zh: '拖拽卡片轻微抬起阴影 + `0ms` 瞬贴 `2px` 目标插槽线',
+    },
+    'snap-sheet': {
+      en: 'Velocity-projected multi-detent bottom/peek sheet (`pos + v * 140ms`) with `inert` scrim',
+      zh: '带速度投影的多停靠半屏抽屉（`pos + v * 140ms`）配 `inert` 焦点隔离',
+    },
+  },
+};
 
 export const MECHANIC_ENUMS = {
   press: new Set(['flat-detent', '3d-key-sink', 'squishy-spring', 'arrow-nudge', 'tonal-highlight']),
@@ -191,11 +299,21 @@ const FEATURED_ORDER = [
   'linear',
   'duolingo',
   'apple',
-  'stripe',
+  'chatgpt',
   'claude',
+  'framer',
+  'stripe',
+  'cursor',
+  'perplexity',
+  'v0',
+  'arc',
   'family',
   'wechat',
   'xiaohongshu',
+  'tiktok',
+  'telegram',
+  'lark',
+  'things',
   'vercel',
   'raycast',
   'airbnb',
@@ -208,11 +326,11 @@ const FEATURED_ORDER = [
 export function getBrandGroup(meta = {}) {
   const id = String(meta.id || '').toLowerCase();
   const cat = String(meta.category || '').toLowerCase();
-  if (id === 'claude' || /\bai\b|llm/.test(cat)) return 'ai';
+  if (['claude', 'chatgpt', 'perplexity', 'cursor', 'v0'].includes(id) || /\bai\b|llm|answer engine/.test(cat)) return 'ai';
   if (['stripe', 'shopify'].includes(id) || /fintech|commerce|payment|retail/.test(cat)) return 'commerce';
   if (
-    ['apple', 'duolingo', 'family', 'wechat', 'xiaohongshu', 'airbnb', 'spotify'].includes(id) ||
-    /app|mobile|audio|social|travel|consumer/.test(cat)
+    ['apple', 'duolingo', 'family', 'wechat', 'xiaohongshu', 'tiktok', 'telegram', 'things', 'airbnb', 'spotify'].includes(id) ||
+    /app|mobile|audio|social|travel|consumer|video|messaging/.test(cat)
   ) {
     return 'apps';
   }
@@ -381,8 +499,9 @@ export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
   const meta = parsed?.meta || {};
 
   if (!parsed?.hasFrontmatter) errors.push('Missing YAML frontmatter delimited by ---');
-  if (String(meta.version || '') !== SPEC_VERSION) {
-    errors.push(`version must be "${SPEC_VERSION}", got "${meta.version ?? ''}"`);
+  const verStr = String(meta.version || '');
+  if (!SUPPORTED_VERSIONS.has(verStr)) {
+    errors.push(`version must be "1.0" or "1.1", got "${meta.version ?? ''}"`);
   }
 
   for (const key of ['id', 'name', 'category', 'tagline', 'tagline_zh', 'personality', 'tone', 'inherits', 'analysis_basis']) {
@@ -455,6 +574,25 @@ export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
     }
   }
 
+  // v1.1 Macro motion matrix & scenario tags
+  if (verStr === '1.1' || meta.macro || meta.scenarios) {
+    const macro = meta.macro || {};
+    for (const [axis, allowed] of Object.entries(MACRO_ENUMS)) {
+      if (!macro[axis] || !allowed.has(macro[axis])) {
+        errors.push(`Invalid or missing macro.${axis}: "${macro[axis] ?? ''}" (allowed: ${[...allowed].join(', ')})`);
+      }
+    }
+    if (!Array.isArray(meta.scenarios) || meta.scenarios.length === 0) {
+      errors.push('scenarios must be a non-empty array for SPEC v1.1');
+    } else {
+      for (const sc of meta.scenarios) {
+        if (!ALLOWED_SCENARIOS.has(sc)) {
+          errors.push(`Unsupported scenario "${sc}" (allowed: ${[...ALLOWED_SCENARIOS].join(', ')})`);
+        }
+      }
+    }
+  }
+
   const budget = meta.budget || {};
   if (typeof budget.max_specs !== 'number' || budget.max_specs < 3 || budget.max_specs > 6) {
     errors.push(`budget.max_specs must be between 3 and 6, got ${budget.max_specs}`);
@@ -499,6 +637,12 @@ function describeMechanic(axis, value, lang) {
   return lang === 'zh' ? rec.zh : rec.en;
 }
 
+function describeMacro(axis, value, lang) {
+  const rec = MACRO_COPY[axis]?.[value];
+  if (!rec) return value || '';
+  return lang === 'zh' ? rec.zh : rec.en;
+}
+
 export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
   const meta = parsedOrBrand?.meta || parsedOrBrand || {};
   const primitives = (parsedOrBrand?.primitives || []).slice(0, 3);
@@ -507,6 +651,7 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
   const tempo = meta.tempo || {};
   const easing = meta.easing || {};
   const mech = meta.mechanics || {};
+  const macro = meta.macro || null;
   const useZh = String(lang).toLowerCase() === 'zh';
 
   const springLine = meta.spring
@@ -524,6 +669,15 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
     const dontLines = zhDonts.length
       ? zhDonts.map((item) => `  - ${cleanMdInline(item)}`)
       : donts.map((d) => `  - ${d}`);
+    const macroLines = macro
+      ? [
+          '- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：',
+          `  · 页面与浮层转场：${describeMacro('page_transition', macro.page_transition, 'zh')}`,
+          `  · 滚动与视窗编排：${describeMacro('scroll', macro.scroll, 'zh')}`,
+          `  · 实时数据与列表反馈：${describeMacro('data_feedback', macro.data_feedback, 'zh')}`,
+          `  · 手势与物理拖拽：${describeMacro('gesture', macro.gesture, 'zh')}`,
+        ]
+      : [];
     return [
       `请按「${name}」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：`,
       '',
@@ -537,6 +691,7 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
       `  · 错误/拒绝反馈：${describeMechanic('error', mech.error, 'zh')}`,
       `  · 通知/Toast：${describeMechanic('toast', mech.toast, 'zh')}`,
       `  · 折叠展开：${describeMechanic('accordion', mech.accordion, 'zh')}`,
+      ...macroLines,
       ...(sigLines.length ? ['- 重点招牌原语：', ...sigLines] : []),
       ...(dontLines.length ? ['- 明确不要加动效（Do NOT Animate）：', ...dontLines] : []),
       '- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。',
@@ -547,6 +702,15 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
 
   const sigLines = primitives.map((p, idx) => `  ${idx + 1}. ${p.title} (${p.id}): ${cleanMdInline(p.details?.[0] || '')}`);
   const dontLines = donts.map((d) => `  - ${d}`);
+  const macroLines = macro
+    ? [
+        '- Macro & full-page motion contract (routes / scroll / data / gestures):',
+        `  * Page & route transition: ${describeMacro('page_transition', macro.page_transition, 'en')}`,
+        `  * Scroll choreography: ${describeMacro('scroll', macro.scroll, 'en')}`,
+        `  * Data & feed updates: ${describeMacro('data_feedback', macro.data_feedback, 'en')}`,
+        `  * Gesture physics: ${describeMacro('gesture', macro.gesture, 'en')}`,
+      ]
+    : [];
   return [
     `Upgrade this UI's motion physics and interaction mechanics to match ${name} specifically (preserve my existing colors, fonts, and DESIGN.md — do NOT apply generic one-size-fits-all animations):`,
     '',
@@ -560,6 +724,7 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
     `  * Error / rejection: ${describeMechanic('error', mech.error, 'en')}`,
     `  * Toast / alert: ${describeMechanic('toast', mech.toast, 'en')}`,
     `  * Accordion: ${describeMechanic('accordion', mech.accordion, 'en')}`,
+    ...macroLines,
     ...(sigLines.length ? ['- Signature primitives:', ...sigLines] : []),
     ...(dontLines.length ? ['- Do NOT animate:', ...dontLines] : []),
     '- Engineering floor: compositor-only (transform & opacity, NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; min-w-0 + truncate on flex/grid text; tabular-nums on numbers.',
