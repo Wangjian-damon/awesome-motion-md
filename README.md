@@ -12,7 +12,15 @@
 >
 > **One-click copy** battle-tested motion physics (6-axis micro mechanics + 4-axis route/scroll/data/gesture contracts) from **25 iconic websites, brands, and apps** — across **AI** (ChatGPT, Claude, Cursor, Perplexity, v0), **Landing Scroll** (Framer, Apple, Arc), **Tools & Workspaces** (Linear, Vercel, Raycast, Notion, Figma, Lark, Things 3), **Commerce** (Stripe, Shopify, Airbnb), and **Consumer Apps** (Duolingo, Family, WeChat, Xiaohongshu, TikTok, Telegram, Spotify). Paste straight into **Cursor, Claude, ChatGPT, v0, Lovable, or Bolt**.
 
-**[Live Feel Lab & 1-Click Gallery](https://wangjian-damon.github.io/awesome-motion-md/)** · **[`MOTION.md` Spec v1.1](./SPEC.md)** · **[`llms.txt`](./llms.txt)** · **[MotionKit Engine (Lint & MCP)](https://github.com/Wangjian-damon/motion-kit)**
+**[Live Feel Lab & 1-Click Gallery](https://wangjian-damon.github.io/awesome-motion-md/)** · **[4× Compare Arena](https://wangjian-damon.github.io/awesome-motion-md/#compare)** · **[`MOTION.md` Spec v1.1](./SPEC.md)** · **[`llms.txt`](./llms.txt)** · **[MotionKit Engine (Lint & MCP)](https://github.com/Wangjian-damon/motion-kit)**
+
+<p align="center">
+  <a href="https://wangjian-damon.github.io/awesome-motion-md/?lang=en#compare">
+    <img src="./assets/compare-demo.gif" alt="4-Column Synchronized Motion Comparison: No MOTION.md vs Linear vs Apple vs Duolingo" width="100%" />
+  </a>
+  <br />
+  <em>Same popover, save button, and error triggered simultaneously: <strong>No MOTION.md</strong> (abrupt scale(0.05) + width-jumping button) vs <strong>Linear</strong> vs <strong>Apple</strong> (Liquid Glass) vs <strong>Duolingo</strong> — <a href="https://wangjian-damon.github.io/awesome-motion-md/?lang=en#compare">try 4× Compare live →</a></em>
+</p>
 
 ---
 

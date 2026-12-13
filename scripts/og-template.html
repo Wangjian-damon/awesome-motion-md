@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MOTION.md OG Cover</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #ffffff;
+    color: #0a0a0a;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .frame {
+    width: 1200px;
+    height: 630px;
+    padding: 46px 56px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    background: #ffffff;
+  }
+  .outer-hairline {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(10, 10, 10, 0.11);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    color: #71717a;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #0a0a0a;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    font-size: 15px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1.07;
+    letter-spacing: -0.04em;
+    font-weight: 760;
+  }
+  .muted { color: #a1a1aa; font-weight: 600; }
+  .sub {
+    margin: 14px 0 0;
+    font-size: 19px;
+    line-height: 1.45;
+    color: #52525b;
+    max-width: 780px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    border: 1px solid rgba(10, 10, 10, 0.11);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card.is-raw {
+    background: #ffffff;
+    border-style: dashed;
+    border-color: rgba(185, 28, 28, 0.35);
+  }
+  .c-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 680;
+  }
+  .c-brand { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .tempo {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    color: #71717a;
+  }
+  .c-desc {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #52525b;
+  }
+  .card.is-raw .c-head { color: #b91c1c; }
+  .card.is-raw .c-desc { color: #b91c1c; }
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(10, 10, 10, 0.10);
+    padding-top: 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    color: #52525b;
+  }
+  .triad strong { color: #0a0a0a; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="outer-hairline"></div>
+
+    <div class="top-row">
+      <div class="wordmark">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+          <path d="M3 16C7.5 16 8.5 4 17 4" stroke="#0a0a0a" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>MOTION.md / awesome-motion-md</span>
+      </div>
+      <span>SPEC v1.1 &nbsp;·&nbsp; 25 ICONIC WEBSITES &amp; APPS &nbsp;·&nbsp; ZERO INSTALL</span>
+    </div>
+
+    <div class="hero">
+      <h1>
+        <span class="muted">DESIGN.md defines how it looks.</span><br />
+        MOTION.md defines how it feels.
+      </h1>
+      <p class="sub">
+        6-axis micro physics + 4-axis route, scroll &amp; gesture contracts from Linear, Apple, ChatGPT, Framer, Duolingo, Stripe, WeChat &amp; 18 more. Paste straight into Cursor, Claude, or v0.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card is-raw">
+        <div class="c-head"><span>No MOTION.md</span><span class="tempo">unguided</span></div>
+        <svg viewBox="0 0 180 42" width="180" height="42" fill="none">
+          <line x1="8" y1="36" x2="172" y2="6" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 4"/>
+        </svg>
+        <div class="c-desc">scale(0) jump · width-jumping submit · scroll-fighting</div>
+      </div>
+
+      <div class="card">
+        <div class="c-head"><span class="c-brand"><span class="dot" style="background:#5e6ad2"></span>Linear</span><span class="tempo">max 260ms</span></div>
+        <svg viewBox="0 0 180 42" width="180" height="42" fill="none">
+          <path d="M8 36 C 34 6, 58 6, 172 6" stroke="#5e6ad2" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="c-desc">snap-sharp popover · 0ms list focus · no shake error</div>
+      </div>
+
+      <div class="card">
+        <div class="c-head"><span class="c-brand"><span class="dot" style="background:#0071e3"></span>Apple</span><span class="tempo">max 420ms</span></div>
+        <svg viewBox="0 0 180 42" width="180" height="42" fill="none">
+          <path d="M8 36 C 64 2, 114 2, 172 10" stroke="#0071e3" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="c-desc">Liquid Glass blur · c=0.55 rubber band · passcode shake</div>
+      </div>
+
+      <div class="card">
+        <div class="c-head"><span class="c-brand"><span class="dot" style="background:#58cc02"></span>Duolingo</span><span class="tempo">max 420ms</span></div>
+        <svg viewBox="0 0 180 42" width="180" height="42" fill="none">
+          <path d="M8 36 C 62 -10, 114 0, 172 10" stroke="#58cc02" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="c-desc">3D tactile key sink · bouncy hop · never blocks retry</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="triad">AGENTS.md (Works) &nbsp;+&nbsp; DESIGN.md (Looks) &nbsp;+&nbsp; <strong>MOTION.md (Feels)</strong></div>
+      <div>github.com/Wangjian-damon/awesome-motion-md</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -12,7 +12,15 @@
 >
 > **一键复制**来自 **25 个知名网站、AI 产品与国民级 App**（覆盖 **AI 赛道** ChatGPT、Claude、Cursor、Perplexity、v0；**滚动官网与空间桌面** Framer、Arc、Apple；**效率与协同** Linear、Vercel、Raycast、Notion、Figma、飞书、Things 3；**商业转化** Stripe、Shopify、Airbnb；**消费与国民 App** 多邻国、Family、微信、小红书、抖音/TikTok、Telegram、Spotify）的 **6 轴微交互 + 4 轴整页/滚动/数据/手势** 物理规范。不用装 CLI、不用配环境，直接粘给 **Cursor、Claude、ChatGPT、v0、Lovable 或 Bolt**。
 
-**[在线手感实验室 & 导出卡片 PNG](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[`MOTION.md` v1.1 规范](./SPEC.md)** · **[`llms.txt`](./llms.txt)** · **[MotionKit 引擎（Lint & MCP）](https://github.com/Wangjian-damon/motion-kit)**
+**[在线手感实验室 & 导出卡片 PNG](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[4 格同屏对比](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare)** · **[`MOTION.md` v1.1 规范](./SPEC.md)** · **[`llms.txt`](./llms.txt)** · **[MotionKit 引擎（Lint & MCP）](https://github.com/Wangjian-damon/motion-kit)**
+
+<p align="center">
+  <a href="https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare">
+    <img src="./assets/compare-demo.gif" alt="4 格同屏动效物理对照：无 MOTION.md vs Linear vs Apple vs Duolingo" width="100%" />
+  </a>
+  <br />
+  <em>同一个弹层、保存按钮与错态同时触发：<strong>无 MOTION.md 裸态</strong>（生硬缩放 + 按钮宽度乱跳）vs <strong>Linear</strong>（锐利零抖）vs <strong>Apple</strong>（毛玻璃 + 密码式横抖）vs <strong>Duolingo</strong>（3D 键帽 + 倾角摇晃）— <a href="https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare">立即在线同屏试手感 →</a></em>
+</p>
 
 ---
 
