@@ -6,8 +6,16 @@
 <title>MOTION.md — Motion Physics from 25 Iconic Websites, Brands &amp; Apps</title>
 <meta name="description" content="DESIGN.md defines how it looks. MOTION.md defines how it feels. Interactive motion physics, macro scroll/route/gesture contracts, and one-click AI prompts from 25 iconic websites and apps." />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://wangjian-damon.github.io/awesome-motion-md/" />
 <meta property="og:title" content="MOTION.md — The Missing Dynamic Half of DESIGN.md" />
-<meta property="og:description" content="25 iconic websites, brands &amp; apps across AI, Landing Scroll, SaaS, Mobile &amp; E-Commerce. Feel the motion live and copy in one click." />
+<meta property="og:description" content="DESIGN.md defines how it looks. MOTION.md defines how it feels. Compare 25 iconic websites &amp; apps side-by-side and one-click copy for AI." />
+<meta property="og:image" content="https://wangjian-damon.github.io/awesome-motion-md/assets/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MOTION.md — The Missing Dynamic Half of DESIGN.md" />
+<meta name="twitter:description" content="DESIGN.md defines how it looks. MOTION.md defines how it feels. Compare 25 iconic websites &amp; apps side-by-side and one-click copy for AI." />
+<meta name="twitter:image" content="https://wangjian-damon.github.io/awesome-motion-md/assets/og-cover.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cpath d='M7 23 C12 23 13 9 25 9' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -25,6 +33,7 @@
 
       <nav class="topnav" aria-label="Primary navigation">
         <a href="#workbench" data-i18n="nav_directory">Directory</a>
+        <a href="#compare" data-i18n="nav_compare">4× Compare</a>
         <a href="https://github.com/Wangjian-damon/awesome-motion-md/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer" data-i18n="nav_spec">Spec v1.0</a>
         <a href="https://github.com/Wangjian-damon/motion-kit" target="_blank" rel="noopener noreferrer" data-i18n="nav_engine">MotionKit</a>
         <a href="https://github.com/Wangjian-damon/awesome-motion-md" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -292,14 +301,25 @@
           </div>
         </div>
 
-        <!-- Quiet Contrast Reference Strip (3 Polar Archetypes, No Button Wall) -->
-        <div class="contrast-strip" aria-label="Quick contrast comparison">
-          <div class="contrast-intro">
-            <span class="contrast-label" data-i18n="contrast_label">Feel the spectrum</span>
-            <span class="contrast-sub" data-i18n="contrast_sub">Click any contrast pair with 0.25× slow-mo enabled to see how timing defines brand character.</span>
+        <!-- 4-Column Synchronized Side-by-Side Compare Arena -->
+        <section id="compare" class="compare-section" aria-label="4-column synchronized motion comparison">
+          <div class="compare-head">
+            <div class="compare-intro">
+              <h2 data-i18n="cmp_title">4× Side-by-Side Feel Arena</h2>
+              <p class="contrast-sub" data-i18n="cmp_sub">Trigger all 4 columns at once to see why MOTION.md matters vs. unguided raw AI output.</p>
+            </div>
+
+            <div class="compare-toolbar" role="group" aria-label="Synchronized comparison controls">
+              <button id="cmpPopBtn" type="button" class="btn-subtle" data-i18n="cmp_pop">Trigger Popovers</button>
+              <button id="cmpSaveBtn" type="button" class="btn-subtle" data-i18n="cmp_save">Trigger Save</button>
+              <button id="cmpErrBtn" type="button" class="btn-subtle" data-i18n="cmp_err">Trigger Errors</button>
+              <button id="cmpAutoBtn" type="button" class="btn-primary" data-i18n="cmp_auto">Auto Showcase</button>
+              <button id="cmpSlowBtn" type="button" class="toggle-chip" aria-pressed="false" data-i18n="toggle_slowmo">0.25×</button>
+            </div>
           </div>
-          <div id="contrastLinks" class="contrast-links"></div>
-        </div>
+
+          <div id="compareGrid" class="compare-grid"></div>
+        </section>
       </div>
     </section>
   </main>

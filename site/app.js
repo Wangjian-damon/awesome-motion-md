@@ -10,6 +10,7 @@
   const I18N = {
     en: {
       nav_directory: 'Directory',
+      nav_compare: '4× Compare',
       nav_spec: 'Spec v1.1',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md defines how it looks.</span><br />MOTION.md defines how it feels.',
@@ -76,12 +77,21 @@
       cli_step3: '3. Static drift check (MotionKit 18-rule linter)',
       contrast_label: 'Feel the spectrum',
       contrast_sub: 'Try these three poles with 0.25× slow-mo enabled to feel how timing defines product character.',
+      cmp_title: '4× Side-by-Side Feel Arena',
+      cmp_sub: 'Trigger all 4 columns at once to see why MOTION.md matters vs. unguided raw AI output.',
+      cmp_pop: 'Trigger Popovers',
+      cmp_save: 'Trigger Save',
+      cmp_err: 'Trigger Errors',
+      cmp_auto: 'Auto Showcase',
+      cmp_raw_name: 'No MOTION.md',
+      cmp_raw_meta: 'scale(0.05) center · width jumps · mechanical',
       footer_engine: 'Open <code>MOTION.md</code> catalog powered by <a href="https://github.com/Wangjian-damon/motion-kit" target="_blank" rel="noopener noreferrer">MotionKit</a> (73 cross-platform physics specs, MCP server &amp; 18-rule static UI auditor).',
       footer_disclaimer: 'MIT License. Independent motion analyses inspired by publicly observable interfaces — not affiliated with or endorsed by any referenced brand.',
       footer_audit: 'UI Auditor',
     },
     zh: {
       nav_directory: '目录',
+      nav_compare: '4 格对比',
       nav_spec: '规范 v1.1',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md 决定长什么样，</span><br />MOTION.md 决定交互手感。',
@@ -148,6 +158,14 @@
       cli_step3: '3. 用 MotionKit 18 条静态规则做漂移检查',
       contrast_label: '三档典型手感对照',
       contrast_sub: '建议打开 0.25× 慢放，轮流点下面三个差异最大的产品，一眼看出节奏如何塑造气质。',
+      cmp_title: '4 格同屏手感对照台',
+      cmp_sub: '一键同时触发 4 栏的菜单、保存与错态反馈，一眼对比「无 MOTION.md」与各家大厂物理手感的差距。',
+      cmp_pop: '同时弹菜单',
+      cmp_save: '同时点保存',
+      cmp_err: '同时触发错态',
+      cmp_auto: '自动演示一轮',
+      cmp_raw_name: '无 MOTION.md 裸态',
+      cmp_raw_meta: '居中硬缩 · 按钮宽度乱跳 · 机械生硬',
       footer_engine: '开放 <code>MOTION.md</code> 目录，底层由 <a href="https://github.com/Wangjian-damon/motion-kit" target="_blank" rel="noopener noreferrer">MotionKit</a> 驱动（73 张跨平台物理规格、MCP 与 18 条零依赖静态 UI 审计）。',
       footer_disclaimer: 'MIT 协议开源。所有规范均为基于公开可观测界面的独立动效分析，与提及品牌无隶属或背书关系。',
       footer_audit: '在线体检台',
@@ -272,6 +290,10 @@
     tgReact: 3,
     tgReacted: false,
     larkStage: 0,
+    compareSlots: ['linear', 'apple', 'duolingo'],
+    compareSlowMo: false,
+    comparePopOpen: false,
+    compareTimers: [],
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -686,13 +708,196 @@
       .join('');
   }
 
-  function renderContrastLinks() {
-    $('#contrastLinks').innerHTML = CONTRAST_POLES.map((p) => `
-      <button type="button" class="contrast-btn" data-contrast-brand="${escHtml(p.id)}">
-        <strong>${escHtml(state.lang === 'zh' ? p.zhName : p.enName)}</strong>
-        <span>${escHtml(state.lang === 'zh' ? p.zhDesc : p.enDesc)}</span>
-      </button>
-    `).join('');
+  /* ========================================================================
+     4-Column Synchronized Side-by-Side Compare Arena
+     ======================================================================== */
+
+  function clearCompareTimers() {
+    while (state.compareTimers.length) clearTimeout(state.compareTimers.pop());
+  }
+
+  function styleVarsForBrand(brand, slowMo) {
+    const mult = slowMo ? 4 : 1;
+    const ms = brand.tempo_ms;
+    const exitMs = Math.max(80, Math.round(ms.enter * 0.75));
+    return [
+      `--feel-press:${Math.round(ms.press * mult)}ms`,
+      `--feel-micro:${Math.round(ms.micro * mult)}ms`,
+      `--feel-enter:${Math.round(ms.enter * mult)}ms`,
+      `--feel-panel:${Math.round(ms.panel * mult)}ms`,
+      `--feel-exit:${Math.round(exitMs * mult)}ms`,
+      `--feel-ease-enter:${brand.easing.enter}`,
+      `--feel-ease-move:${brand.easing.move}`,
+      `--feel-ease-exit:${brand.easing.exit}`,
+      `--feel-ease-press:${brand.easing.press}`,
+      `--feel-scale-press:${brand.scale.press}`,
+      `--feel-scale-popover:${brand.scale.popover_enter}`,
+      `--feel-accent:${brand.accent_hint || '#0a0a0a'}`,
+    ].join(';');
+  }
+
+  function setCompareSlotState(colIdx, nextState, shouldFail = false) {
+    const stage = document.querySelector(`.cmp-stage[data-cmp-col="${colIdx}"]`);
+    if (!stage) return;
+    const btn = stage.querySelector('.cmp-state-btn');
+    if (!btn) return;
+    const prevState = btn.getAttribute('data-state') || 'idle';
+    btn.setAttribute('data-state', nextState);
+    btn.setAttribute('aria-busy', nextState === 'loading' ? 'true' : 'false');
+    btn.setAttribute('aria-disabled', nextState === 'loading' || nextState === 'success' ? 'true' : 'false');
+
+    for (const slot of btn.querySelectorAll('.sb-slot')) {
+      const slotName = slot.getAttribute('data-for');
+      slot.classList.remove('is-leaving');
+      if (slotName === nextState) {
+        slot.classList.add('is-current');
+        slot.removeAttribute('aria-hidden');
+      } else {
+        if (slotName === prevState) slot.classList.add('is-leaving');
+        slot.classList.remove('is-current');
+        slot.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    btn.classList.remove(...ERROR_CLASSES);
+    btn.style.animationDuration = '';
+    void btn.offsetWidth;
+    if (nextState === 'error' && shouldFail) {
+      const isSlop = stage.getAttribute('data-slop') === 'true';
+      const errMode = stage.getAttribute('data-error') || 'border-flash';
+      if (isSlop) {
+        btn.classList.add('err-playful-tilt-shake');
+      } else if (errMode !== 'hud-alert') {
+        btn.classList.add(`err-${errMode}`);
+        if (state.compareSlowMo) btn.style.animationDuration = '1200ms';
+      }
+    } else if (nextState === 'success' && stage.getAttribute('data-state-btn') === '3d-key-pop') {
+      btn.classList.add('is-pop-success');
+      if (state.compareSlowMo) btn.style.animationDuration = '900ms';
+    }
+  }
+
+  function triggerComparePopovers(forceOpen) {
+    state.comparePopOpen = typeof forceOpen === 'boolean' ? forceOpen : !state.comparePopOpen;
+    for (const stage of $$('.cmp-stage')) {
+      const btn = stage.querySelector('.cmp-pop-btn');
+      const menu = stage.querySelector('.cmp-popover');
+      if (!btn || !menu) continue;
+      btn.setAttribute('aria-expanded', state.comparePopOpen ? 'true' : 'false');
+      menu.classList.toggle('is-open', state.comparePopOpen);
+      menu.setAttribute('aria-hidden', state.comparePopOpen ? 'false' : 'true');
+    }
+  }
+
+  function triggerCompareState({ shouldFail = false } = {}) {
+    clearCompareTimers();
+    const mult = state.compareSlowMo ? 2 : 1;
+    const cols = [0, 1, 2, 3];
+    for (const i of cols) setCompareSlotState(i, 'loading', false);
+
+    const t1 = setTimeout(() => {
+      for (const i of cols) {
+        setCompareSlotState(i, shouldFail ? 'error' : 'success', shouldFail);
+      }
+      const t2 = setTimeout(() => {
+        for (const i of cols) setCompareSlotState(i, 'idle', false);
+      }, 1500 * mult);
+      state.compareTimers.push(t2);
+    }, 460 * mult);
+    state.compareTimers.push(t1);
+  }
+
+  function runCompareAutoShowcase() {
+    clearCompareTimers();
+    for (const i of [0, 1, 2, 3]) setCompareSlotState(i, 'idle', false);
+    const mult = state.compareSlowMo ? 2 : 1;
+    triggerComparePopovers(true);
+    state.compareTimers.push(setTimeout(() => {
+      triggerComparePopovers(false);
+      for (const i of [0, 1, 2, 3]) setCompareSlotState(i, 'loading', false);
+    }, 1350 * mult));
+    state.compareTimers.push(setTimeout(() => {
+      for (const i of [0, 1, 2, 3]) setCompareSlotState(i, 'success', false);
+    }, 1850 * mult));
+    state.compareTimers.push(setTimeout(() => {
+      for (const i of [0, 1, 2, 3]) setCompareSlotState(i, 'loading', false);
+    }, 3200 * mult));
+    state.compareTimers.push(setTimeout(() => {
+      for (const i of [0, 1, 2, 3]) setCompareSlotState(i, 'error', true);
+    }, 3700 * mult));
+    state.compareTimers.push(setTimeout(() => {
+      for (const i of [0, 1, 2, 3]) setCompareSlotState(i, 'idle', false);
+    }, 5200 * mult));
+  }
+
+  function renderCompareArena() {
+    const grid = $('#compareGrid');
+    if (!grid) return;
+    const isZh = state.lang === 'zh';
+    const slots = [null, ...state.compareSlots];
+
+    grid.innerHTML = slots
+      .map((brandId, colIdx) => {
+        const isRaw = brandId === null;
+        const brand = isRaw ? null : getBrand(brandId);
+        const mech = brand?.mechanics || {};
+        const surface = isRaw ? 'light' : (brand.surface_polarity || 'dark');
+        const tempoLabel = isRaw ? '0ms / unguided' : `${brand.tempo.enter} · max ${brand.tempo.max}`;
+        const footText = isRaw
+          ? t('cmp_raw_meta')
+          : (isZh
+              ? `${MECH_LABELS_ZH.popover[mech.popover] || mech.popover} · ${MECH_LABELS_ZH.error[mech.error] || mech.error}`
+              : `${mech.popover} · ${mech.error}`);
+
+        const headHtml = isRaw
+          ? `
+            <div class="cmp-brand-left">
+              <span class="cmp-raw-title truncate">${escHtml(t('cmp_raw_name'))}</span>
+            </div>
+          `
+          : `
+            <div class="cmp-brand-left">
+              <span class="br-dot" style="background:${escHtml(brand.accent_hint)}" aria-hidden="true"></span>
+              <select id="cmpSlot${colIdx}" name="cmp-slot-${colIdx}" class="cmp-select" data-cmp-slot="${colIdx - 1}" aria-label="${escHtml(isZh ? `对照列 ${colIdx} 品牌` : `Compare slot ${colIdx} brand`)}">
+                ${CATALOG.brands.map((b) => `<option value="${escHtml(b.id)}"${b.id === brand.id ? ' selected' : ''}>${escHtml(b.name)}</option>`).join('')}
+              </select>
+            </div>
+            <button type="button" class="cmp-copy-btn" data-cmp-copy="${escHtml(brand.id)}">${escHtml(t('row_copy'))}</button>
+          `;
+
+        const stageAttrs = isRaw
+          ? 'data-slop="true" data-surface="light" data-error="playful-tilt-shake"'
+          : `data-brand="${escHtml(brand.id)}" data-surface="${escHtml(surface)}" data-press="${escHtml(mech.press)}" data-popover="${escHtml(mech.popover)}" data-state-btn="${escHtml(mech.state_button)}" data-error="${escHtml(mech.error)}" data-toast="${escHtml(mech.toast)}" style="${escHtml(styleVarsForBrand(brand, state.compareSlowMo))}"`;
+
+        return `
+          <div class="cmp-card${isRaw ? ' is-raw-col' : ''}">
+            <div class="cmp-card-head">${headHtml}</div>
+            <div class="preview-stage cmp-stage" data-cmp-col="${colIdx}" ${stageAttrs}>
+              <div class="cmp-top-row">
+                <span class="cmp-tempo-pill">${escHtml(tempoLabel)}</span>
+                <div class="popover-wrap">
+                  <button type="button" class="stage-btn cmp-pop-btn" aria-expanded="false">${escHtml(t('demo_actions'))}</button>
+                  <div class="stage-popover cmp-popover" role="menu" aria-hidden="true">
+                    <button type="button" class="popover-item" role="menuitem">${escHtml(t('pop_copy_link'))}</button>
+                    <button type="button" class="popover-item" role="menuitem">${escHtml(t('pop_dup_rule'))}</button>
+                  </div>
+                </div>
+              </div>
+              <div class="cmp-actions">
+                <button type="button" class="state-btn cmp-state-btn" data-state="idle">
+                  <span class="sb-slot is-current" data-for="idle">${escHtml(t('sb_idle'))}</span>
+                  <span class="sb-slot" data-for="loading" aria-hidden="true"><span class="sb-spinner" aria-hidden="true"></span><span>${escHtml(t('sb_loading'))}</span></span>
+                  <span class="sb-slot" data-for="success" aria-hidden="true">${escHtml(t('sb_success'))}</span>
+                  <span class="sb-slot" data-for="error" aria-hidden="true">${escHtml(t('sb_error'))}</span>
+                </button>
+              </div>
+            </div>
+            <div class="cmp-foot">${escHtml(footText)}</div>
+          </div>
+        `;
+      })
+      .join('');
+    state.comparePopOpen = false;
   }
 
   function renderSpecimenHeaderAndTelemetry(brand) {
@@ -2394,7 +2599,7 @@
       applyI18n();
       const b = getBrand();
       renderDirectory();
-      renderContrastLinks();
+      renderCompareArena();
       renderSpecimenHeaderAndTelemetry(b);
       renderDocs(b);
       renderSignatureModule(b);
@@ -2433,10 +2638,36 @@
       if (selBtn) selectBrand(selBtn.getAttribute('data-select-brand'));
     });
 
-    $('#contrastLinks').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-contrast-brand]');
-      if (!btn) return;
-      selectBrand(btn.getAttribute('data-contrast-brand'), { scrollTop: true });
+    $('#cmpPopBtn')?.addEventListener('click', () => triggerComparePopovers());
+    $('#cmpSaveBtn')?.addEventListener('click', () => triggerCompareState({ shouldFail: false }));
+    $('#cmpErrBtn')?.addEventListener('click', () => triggerCompareState({ shouldFail: true }));
+    $('#cmpAutoBtn')?.addEventListener('click', () => runCompareAutoShowcase());
+    $('#cmpSlowBtn')?.addEventListener('click', (e) => {
+      state.compareSlowMo = !state.compareSlowMo;
+      e.currentTarget.setAttribute('aria-pressed', state.compareSlowMo ? 'true' : 'false');
+      renderCompareArena();
+    });
+    $('#compareGrid')?.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-cmp-slot]');
+      if (!sel) return;
+      const idx = Number(sel.getAttribute('data-cmp-slot'));
+      state.compareSlots[idx] = sel.value;
+      renderCompareArena();
+    });
+    $('#compareGrid')?.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-cmp-copy]');
+      if (copyBtn) {
+        const b = getBrand(copyBtn.getAttribute('data-cmp-copy'));
+        copyWithFeedback(state.lang === 'zh' ? b.instantPromptZh : b.instantPromptEn, copyBtn);
+        return;
+      }
+      if (e.target.closest('.cmp-pop-btn')) {
+        triggerComparePopovers();
+        return;
+      }
+      if (e.target.closest('.cmp-state-btn')) {
+        triggerCompareState({ shouldFail: false });
+      }
     });
 
     $('#primaryCopyBtn').addEventListener('click', (e) => {
@@ -2510,7 +2741,7 @@
   }
 
   applyI18n();
-  renderContrastLinks();
+  renderCompareArena();
   initSharedWidgets();
   bindEvents();
   selectBrand(state.activeBrandId);

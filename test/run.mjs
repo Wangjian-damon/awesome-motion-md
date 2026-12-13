@@ -234,6 +234,22 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   const siteCss = fs.readFileSync(path.join(ROOT, 'site/styles.css'), 'utf8');
   assert.match(siteCss, /\.tray-step-grid[\s\S]*grid-template-rows/, 'Family fluid-height tray must animate via grid-template-rows');
 
+  const rootHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const siteHtml = fs.readFileSync(path.join(ROOT, 'site/index.html'), 'utf8');
+  assert.match(rootHtml, /assets\/og-cover\.png/, 'index.html missing og:image');
+  assert.match(siteHtml, /assets\/og-cover\.png/, 'site/index.html missing og:image');
+  assert.match(siteHtml, /twitter:card" content="summary_large_image"/, 'site/index.html missing twitter:card');
+  assert.match(siteHtml, /id="compareGrid"/, 'site/index.html missing #compareGrid');
+  assert.match(siteHtml, /id="cmpAutoBtn"/, 'site/index.html missing #cmpAutoBtn');
+
+  assert.match(readmeEn, /\.\/assets\/compare-demo\.gif/, 'README.md must embed ./assets/compare-demo.gif');
+  assert.match(readmeZh, /\.\/assets\/compare-demo\.gif/, 'README.zh-CN.md must embed ./assets/compare-demo.gif');
+
+  const ogStat = fs.statSync(path.join(ROOT, 'assets/og-cover.png'));
+  const gifStat = fs.statSync(path.join(ROOT, 'assets/compare-demo.gif'));
+  assert.ok(ogStat.size > 10_000, 'assets/og-cover.png looks empty');
+  assert.ok(gifStat.size > 20_000 && gifStat.size < 3_000_000, `assets/compare-demo.gif size unexpected: ${gifStat.size}`);
+
   const llms = fs.readFileSync(llmsPath, 'utf8');
   for (const id of ids) {
     assert.ok(llms.includes(`motion-md/${id}/MOTION.md`), `llms.txt missing ${id}`);
