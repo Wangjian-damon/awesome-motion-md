@@ -373,6 +373,14 @@ export const REQUIRED_SECTIONS = [
   '7. Known Gaps & Verification Gate',
 ];
 
+export const REQUIRED_SECTIONS_UNIVERSAL = [
+  '1. Motion Philosophy & Tempo',
+  '2. Universal Physics & Continuity Laws',
+  '3. Web, Mobile & Native Parity',
+  '4. Signature Feel',
+  '5. Do NOT Animate & Reduced Motion',
+];
+
 export const REQUIRED_SECTIONS_V2 = [
   '1. Motion Philosophy',
   '2. Tempo, Easing & Scale Contract',
@@ -609,12 +617,17 @@ export function parseMotionMd(rawText) {
 
   const secByPrefix = (prefix) => sections.find((s) => s.heading.startsWith(prefix))?.content || '';
   const isV2 = String(meta.version || '') === '2.0';
+  const isPattern = meta.kind === 'pattern';
+  const isUniversalV2 = isV2 && !isPattern && sections.length === REQUIRED_SECTIONS_UNIVERSAL.length;
   const philosophy = secByPrefix('1.');
-  const platformMatrix = isV2 ? parseMarkdownTable(secByPrefix('3.')) : { headers: [], rows: [] };
-  const componentMatrix = isV2 ? parseMarkdownTable(secByPrefix('4.')) : { headers: [], rows: [] };
-  const primitives = extractPrimitives(secByPrefix(isV2 ? '5.' : '4.'));
-  const doNotAnimate = extractBullets(secByPrefix(isV2 ? '6.' : '5.'));
-  const knownGapsSection = secByPrefix(isV2 ? '8.' : '7.');
+  const platformMatrix = isV2 && isPattern ? parseMarkdownTable(secByPrefix('3.')) : { headers: [], rows: [] };
+  const componentMatrix = isV2 && isPattern ? parseMarkdownTable(secByPrefix('4.')) : { headers: [], rows: [] };
+  const primitives = extractPrimitives(secByPrefix(isUniversalV2 ? '4.' : (isV2 ? '5.' : '4.')));
+  const rawDonts = extractBullets(secByPrefix(isUniversalV2 ? '5.' : (isV2 ? '6.' : '5.')));
+  const doNotAnimate = isUniversalV2
+    ? rawDonts.filter((b) => !/prefers-reduced-motion|Verification Gate/i.test(b))
+    : rawDonts;
+  const knownGapsSection = isUniversalV2 ? '' : secByPrefix(isV2 ? '8.' : '7.');
   const gapsMatch = knownGapsSection.match(/###\s+Known Gaps([\s\S]*?)(?:###|$)/i);
   const knownGaps = gapsMatch ? extractBullets(gapsMatch[1]) : [];
 
@@ -711,7 +724,10 @@ function validateCoreMetaAndSections(parsed, { expectedId = null, raw = '', requ
   }
 
   const isV2 = verStr === '2.0';
-  const reqSections = isV2 ? REQUIRED_SECTIONS_V2 : REQUIRED_SECTIONS;
+  const isPattern = meta.kind === 'pattern';
+  const reqSections = isV2
+    ? (isPattern ? REQUIRED_SECTIONS_V2 : REQUIRED_SECTIONS_UNIVERSAL)
+    : REQUIRED_SECTIONS;
   const actualHeadings = (parsed?.sections || []).map((s) => s.heading);
   for (let i = 0; i < reqSections.length; i++) {
     const req = reqSections[i];
@@ -721,7 +737,7 @@ function validateCoreMetaAndSections(parsed, { expectedId = null, raw = '', requ
   }
 
   if ((parsed?.doNotAnimate || []).length < 3) {
-    errors.push(`Section ${isV2 ? '6' : '5'} (Do NOT Animate) must list at least 3 explicit exclusions`);
+    errors.push(`Section ${isPattern ? '6' : '5'} (Do NOT Animate) must list at least 3 explicit exclusions`);
   }
 
   const sourceToScan = raw || parsed?.body || '';
@@ -813,7 +829,15 @@ export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
   }
 
   if (verStr === '2.0') {
-    validateV2SurfaceContracts(meta, parsed, errors, { requireFormsCanvas: true, minComponentRows: 20 });
+    const nm = meta.native_mapping || {};
+    for (const plat of ['ios', 'android', 'miniprogram']) {
+      if (!nm[plat] || typeof nm[plat] !== 'string' || !nm[plat].trim()) {
+        errors.push(`Missing native_mapping.${plat}`);
+      }
+    }
+    if ((parsed?.lineCount || 0) > 165) {
+      errors.push(`Universal MOTION.md must stay concise (<= 165 lines), got ${parsed.lineCount}`);
+    }
   }
 
   return { ok: errors.length === 0, errors };
@@ -831,9 +855,6 @@ export function validateStandardMd(parsed, { raw = '' } = {}) {
   }
   if (!meta.name_zh || typeof meta.name_zh !== 'string') {
     errors.push('Missing required frontmatter string: name_zh');
-  }
-  if ((parsed?.componentMatrix?.rows || []).length < 70) {
-    errors.push(`standard/MOTION.md Section 4 must enumerate at least 70 components & flows, got ${(parsed?.componentMatrix?.rows || []).length}`);
   }
   if (!Array.isArray(meta.primitives_zh) || meta.primitives_zh.length < 3) {
     errors.push('standard/MOTION.md primitives_zh must contain at least 3 localized Chinese primitives');
@@ -952,149 +973,61 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
     const dontLines = zhDonts.length
       ? zhDonts.map((item) => `  - ${cleanMdInline(item)}`)
       : donts.map((d) => `  - ${d}`);
-    const macroLines = macro
-      ? [
-          '- 整页与场景级动态契约（路由 / 滚动 / 数据 / 手势）：',
-          `  · 页面与浮层转场：${describeMacro('page_transition', macro.page_transition, 'zh')}`,
-          `  · 滚动与视窗编排：${describeMacro('scroll', macro.scroll, 'zh')}`,
-          `  · 实时数据与列表反馈：${describeMacro('data_feedback', macro.data_feedback, 'zh')}`,
-          `  · 手势与物理拖拽：${describeMacro('gesture', macro.gesture, 'zh')}`,
-        ]
-      : [];
-    const formLines = forms
-      ? [
-          '- 表单全组件动效契约（覆盖输入、开关、选择器、滑块、上传与校验）：',
-          `  · 输入框聚焦与浮动标签：${describeForm('input_focus', forms.input_focus, 'zh')}`,
-          `  · 开关 / 复选 / 单选：${describeForm('toggle', forms.toggle, 'zh')}`,
-          `  · 下拉 / 日期选择：${describeForm('select', forms.select, 'zh')}`,
-          `  · 滑块 / 步进器：${describeForm('slider_stepper', forms.slider_stepper, 'zh')}`,
-          `  · 文件上传 / 拖拽区：${describeForm('upload', forms.upload, 'zh')}`,
-          `  · 校验错误与提交反馈：${describeForm('validation', forms.validation, 'zh')}`,
-        ]
-      : [];
-    const canvasLines = canvas
-      ? [
-          '- 画布拖拽、框选、快捷键与 Showcase 3D 边界：',
-          `  · 列表/看板拖拽排序：${describeCanvas('dnd', canvas.dnd, 'zh')}`,
-          `  · 框选与块级手柄：${describeCanvas('selection', canvas.selection, 'zh')}`,
-          `  · 快捷键 HUD：${describeCanvas('shortcuts', canvas.shortcuts, 'zh')}`,
-          ...(meta.spatial_3d ? [`  · 3D 与材质边界：${describeSpatial3d(meta.spatial_3d, 'zh')}`] : []),
-        ]
-      : [];
+    const macroLine = macro
+      ? `- 整页与场景级动态契约：路由 ${describeMacro('page_transition', macro.page_transition, 'zh')} ｜ 滚动 ${describeMacro('scroll', macro.scroll, 'zh')} ｜ 数据 ${describeMacro('data_feedback', macro.data_feedback, 'zh')} ｜ 手势 ${describeMacro('gesture', macro.gesture, 'zh')}`
+      : '';
     const platformLines = nm
       ? [
-          '- Web 桌面端、移动端与原生实现对照契约：',
-          '  · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键',
-          '  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚',
-          `  · iOS (SwiftUI / UIKit)：${nm.ios}`,
-          `  · Android (Jetpack Compose)：${nm.android}`,
-          `  · 小程序 (WXS / Skyline)：${nm.miniprogram}`,
+          '- Web ⇄ 移动端与原生通则：桌面端 :hover 严锁 @media (hover: hover) 且弹层锚定触发角；移动端/小程序零 hover、>=44px 热区、>4 选项切安全区 Bottom Sheet、报错避开软键盘、拖拽必绑 pointercancel（禁止 touchmove 调 setData）。',
+          `  · 原生映射：iOS ${nm.ios} ｜ Android ${nm.android} ｜ 小程序 ${nm.miniprogram}`,
         ]
       : [];
-    const matrixRows = Array.isArray(parsedOrBrand?.componentMatrix?.rows) ? parsedOrBrand.componentMatrix.rows : [];
-    const matrixSummaryLine = matrixRows.length
-      ? [`- 全组件与业务流覆盖（共 ${matrixRows.length} 项契约）：${matrixRows.slice(0, 12).map((r) => cleanMdInline(r[1])).join('、')}${matrixRows.length > 12 ? ` 等 ${matrixRows.length} 项（完整表格见对应 MOTION.md 第 4 节）` : ''}`]
-      : [];
     const intro = isStandard
-      ? `请严格遵循《${meta.name_zh || name}（MOTION.md v2.0 开放标准）》来设计或升级当前全套交互动效（与 DESIGN.md 正交，绝不改动原有视觉色板与字体）：`
-      : `请按「${name}」MOTION.md v2.0 物理动效标准升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：`;
+      ? `请遵循《${meta.name_zh || name}（MOTION.md v2.0）》统一把控当前项目所有 UI 动效（严格保留原有 DESIGN.md 配色、字体与布局）：`
+      : `请按「${name}」MOTION.md 动效气质升级当前界面（严格保留现有 DESIGN.md 视觉，只统一节奏、手感与克制底线）：`;
     return [
       intro,
       '',
-      `- 动态定位：${meta.tagline_zh || meta.tagline}`,
-      `- 时长阶梯：按压 ${tempo.press} ｜ 微交互 ${tempo.micro} ｜ 浮层入场 ${tempo.enter} ｜ 面板 ${tempo.panel} ｜ 硬上限 ${tempo.max}`,
-      `- 缓动曲线：入场 ${easing.enter} ｜ 形变位移 ${easing.move} ｜ 退场 ${easing.exit}${springLine}`,
-      '- 基础控件与浮层机制：',
-      `  · 按压反馈：${describeMechanic('press', mech.press, 'zh')}`,
-      `  · 浮层/菜单弹出：${describeMechanic('popover', mech.popover, 'zh')}`,
-      `  · 按钮态变：${describeMechanic('state_button', mech.state_button, 'zh')}`,
-      `  · 错误/拒绝反馈：${describeMechanic('error', mech.error, 'zh')}`,
-      `  · 通知/Toast：${describeMechanic('toast', mech.toast, 'zh')}`,
-      `  · 折叠展开：${describeMechanic('accordion', mech.accordion, 'zh')}`,
-      ...macroLines,
-      ...formLines,
-      ...canvasLines,
+      `- 气质定位：${meta.tagline_zh || meta.tagline}`,
+      `- 时长与曲线：按压 ${tempo.press} ｜ 微交互 ${tempo.micro} ｜ 浮层 ${tempo.enter} ｜ 上限 ${tempo.max} ｜ 入场 ${easing.enter} ｜ 退场 ${easing.exit}${springLine}`,
+      `- 通用物理手感：按压 ${describeMechanic('press', mech.press, 'zh')} ｜ 弹层 ${describeMechanic('popover', mech.popover, 'zh')} ｜ 按钮态变 ${describeMechanic('state_button', mech.state_button, 'zh')} ｜ 报错 ${describeMechanic('error', mech.error, 'zh')} ｜ 通知 ${describeMechanic('toast', mech.toast, 'zh')} ｜ 展开 ${describeMechanic('accordion', mech.accordion, 'zh')}`,
+      ...(macroLine ? [macroLine] : []),
       ...platformLines,
-      ...matrixSummaryLine,
       ...(sigLines.length ? ['- 重点招牌原语：', ...sigLines] : []),
       ...(dontLines.length ? ['- 明确不要加动效（Do NOT Animate）：', ...dontLines] : []),
-      '- 工程底线：仅动 transform / opacity / grid-template-rows / stroke-dashoffset（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。',
+      '- 工程底线：仅动合成层（transform / opacity / grid-template-rows / stroke-dashoffset；禁 transition: all 与 width/height 过渡）；弹层禁 scale(0)；输入/排序/切 Tab 内容保持 0ms；补齐 :focus-visible、inert 与 prefers-reduced-motion: reduce；数字用 tabular-nums。',
       '',
-      `来源：awesome-motion-md · ${isStandard ? 'Open Standard v2.0' : `${name} MOTION.md`}（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）`,
+      `来源：awesome-motion-md · ${isStandard ? '通用基准 MOTION.md' : `${name} MOTION.md`}（零安装，直接粘贴给任意 AI）`,
     ].join('\n');
   }
 
   const sigLines = primitives.map((p, idx) => `  ${idx + 1}. ${p.title} (${p.id}): ${cleanMdInline(p.details?.[0] || '')}`);
   const dontLines = donts.map((d) => `  - ${d}`);
-  const macroLines = macro
+  const macroLineEn = macro
+    ? `- Macro & full-page motion contract: Route ${describeMacro('page_transition', macro.page_transition, 'en')} | Scroll ${describeMacro('scroll', macro.scroll, 'en')} | Data ${describeMacro('data_feedback', macro.data_feedback, 'en')} | Gesture ${describeMacro('gesture', macro.gesture, 'en')}`
+    : '';
+  const platformLinesEn = nm
     ? [
-        '- Macro & full-page motion contract (routes / scroll / data / gestures):',
-        `  * Page & route transition: ${describeMacro('page_transition', macro.page_transition, 'en')}`,
-        `  * Scroll choreography: ${describeMacro('scroll', macro.scroll, 'en')}`,
-        `  * Data & feed updates: ${describeMacro('data_feedback', macro.data_feedback, 'en')}`,
-        `  * Gesture physics: ${describeMacro('gesture', macro.gesture, 'en')}`,
+        '- Web <-> Mobile & Native parity: Scope :hover inside @media (hover: hover) on desktop; on mobile/MiniProgram use zero hover, >=44px hit areas, safe-area Bottom Sheets for multi-option selects, keyboard-safe non-occluded errors, and mandatory pointercancel rollback.',
+        `  * Native: iOS ${nm.ios} | Android ${nm.android} | MiniProgram ${nm.miniprogram}`,
       ]
-    : [];
-  const formLines = forms
-    ? [
-        '- Full form component contract (inputs, toggles, selects, sliders, uploads, validation):',
-        `  * Input & Label: ${describeForm('input_focus', forms.input_focus, 'en')}`,
-        `  * Toggles: ${describeForm('toggle', forms.toggle, 'en')}`,
-        `  * Select / Datepicker: ${describeForm('select', forms.select, 'en')}`,
-        `  * Slider / Stepper: ${describeForm('slider_stepper', forms.slider_stepper, 'en')}`,
-        `  * Upload / Dropzone: ${describeForm('upload', forms.upload, 'en')}`,
-        `  * Validation / Inline Error: ${describeForm('validation', forms.validation, 'en')}`,
-      ]
-    : [];
-  const canvasLines = canvas
-    ? [
-        '- Canvas DnD, selection, shortcuts & Showcase 3D scope:',
-        `  * DnD reorder: ${describeCanvas('dnd', canvas.dnd, 'en')}`,
-        `  * Selection: ${describeCanvas('selection', canvas.selection, 'en')}`,
-        `  * Shortcut HUD: ${describeCanvas('shortcuts', canvas.shortcuts, 'en')}`,
-        ...(meta.spatial_3d ? [`  * 3D & material boundary: ${describeSpatial3d(meta.spatial_3d, 'en')}`] : []),
-      ]
-    : [];
-  const platformLines = nm
-    ? [
-        '- Web Desktop vs. Mobile & Native implementation contract:',
-        '  * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation',
-        '  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel',
-        `  * iOS (SwiftUI / UIKit): ${nm.ios}`,
-        `  * Android (Jetpack Compose): ${nm.android}`,
-        `  * MiniProgram (WXS / Skyline): ${nm.miniprogram}`,
-      ]
-    : [];
-  const matrixRowsEn = Array.isArray(parsedOrBrand?.componentMatrix?.rows) ? parsedOrBrand.componentMatrix.rows : [];
-  const matrixSummaryEn = matrixRowsEn.length
-    ? [`- Enumerated component & flow coverage (${matrixRowsEn.length} contracts): ${matrixRowsEn.slice(0, 12).map((r) => cleanMdInline(r[1])).join(' · ')}${matrixRowsEn.length > 12 ? ` (+${matrixRowsEn.length - 12} more in Section 4 of MOTION.md)` : ''}`]
     : [];
   const introEn = isStandard
-    ? `Adopt the ${name} v2.0 specification to govern full-surface UI motion across Web, Mobile, and Native (preserve my existing colors, fonts, and DESIGN.md untouched):`
-    : `Upgrade this UI's motion physics and full component contract to match ${name} (${meta.version === '2.0' ? 'SPEC v2.0' : 'SPEC v1.1'} — preserve my existing DESIGN.md colors and fonts):`;
+    ? `Follow the universal ${name} v2.0 contract to govern all UI motion consistently (preserve existing DESIGN.md colors, fonts, and layout untouched):`
+    : `Apply the ${name} MOTION.md physics language across this UI (preserve existing DESIGN.md visual tokens untouched):`;
   return [
     introEn,
     '',
     `- Kinetic character: ${meta.tagline}`,
-    `- Tempo ladder: press ${tempo.press} | micro ${tempo.micro} | enter ${tempo.enter} | panel ${tempo.panel} | hard max ${tempo.max}`,
-    `- Curves: enter ${easing.enter} | move ${easing.move} | exit ${easing.exit}${springLine}`,
-    '- Core controls & overlay mechanics:',
-    `  * Press: ${describeMechanic('press', mech.press, 'en')}`,
-    `  * Popover / menu: ${describeMechanic('popover', mech.popover, 'en')}`,
-    `  * State button: ${describeMechanic('state_button', mech.state_button, 'en')}`,
-    `  * Error / rejection: ${describeMechanic('error', mech.error, 'en')}`,
-    `  * Toast / alert: ${describeMechanic('toast', mech.toast, 'en')}`,
-    `  * Accordion: ${describeMechanic('accordion', mech.accordion, 'en')}`,
-    ...macroLines,
-    ...formLines,
-    ...canvasLines,
-    ...platformLines,
-    ...matrixSummaryEn,
+    `- Tempo & curves: press ${tempo.press} | micro ${tempo.micro} | enter ${tempo.enter} | max ${tempo.max} | enter ${easing.enter} | exit ${easing.exit}${springLine}`,
+    `- Universal mechanics: Press ${describeMechanic('press', mech.press, 'en')} | Popover ${describeMechanic('popover', mech.popover, 'en')} | State button ${describeMechanic('state_button', mech.state_button, 'en')} | Error ${describeMechanic('error', mech.error, 'en')} | Toast ${describeMechanic('toast', mech.toast, 'en')} | Accordion ${describeMechanic('accordion', mech.accordion, 'en')}`,
+    ...(macroLineEn ? [macroLineEn] : []),
+    ...platformLinesEn,
     ...(sigLines.length ? ['- Signature primitives:', ...sigLines] : []),
     ...(dontLines.length ? ['- Do NOT animate:', ...dontLines] : []),
-    '- Engineering floor: compositor-only (transform / opacity / grid-template-rows / stroke-dashoffset; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; min-w-0 + truncate on flex/grid text; tabular-nums on numbers.',
+    '- Engineering floor: compositor-only (transform / opacity / grid-template-rows / stroke-dashoffset; NO transition: all, NO width/height); NO scale(0); 0ms typing/sorting/tab bodies; visible :focus-visible, inert on hidden panels, tabular-nums, and prefers-reduced-motion: reduce.',
     '',
-    `Source: awesome-motion-md · ${isStandard ? 'Universal Base Standard v2.0' : `${name} MOTION.md`} (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)`,
+    `Source: awesome-motion-md · ${isStandard ? 'Universal MOTION.md' : `${name} MOTION.md`} (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)`,
   ].join('\n');
 }
 

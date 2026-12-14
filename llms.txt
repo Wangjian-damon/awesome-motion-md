@@ -17,7 +17,7 @@
 
 ## MOTION.md v2.0 Open Standard (Universal Starter)
 
-- **MOTION.md Open Standard / MOTION.md 通用基准标准** (`standard` | max 380ms | web, desktop, ios, android, miniprogram): Neutral full-surface motion baseline — 72 component & flow contracts across Forms, Form Flow, Mobile Forms, Controls, Overlays, Data, Canvas, Scroll, Gestures, AI, 3D, and 4-platform parity.
+- **MOTION.md Open Standard / MOTION.md 通用基准标准** (`standard` | max 380ms | web, desktop, ios, android, miniprogram): One concise ~100-line universal motion contract — drop into any UI for refined tempo, zero-shift continuity, and Web/Mobile parity.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/standard/MOTION.md
 
 ## Motion Pattern Categories (8)
