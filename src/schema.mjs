@@ -1049,7 +1049,7 @@ export function buildRepoSetupPrompt(item, { lang = 'en' } = {}) {
     return [
       `请为当前仓库持久化接入「${name}」MOTION.md v2.0 规范（与 DESIGN.md 互补）：`,
       '',
-      `1. 运行 \`npx github:Wangjian-damon/awesome-motion-md add ${id}\`（或下载 ${rawUrl}）保存规范文档至 \`./MOTION.md\`。`,
+      `1. 运行 \`npx awesome-motion-md add ${id}\`（或下载 ${rawUrl}）保存规范文档至 \`./MOTION.md\`。`,
       `2. 在 \`AGENTS.md\` / \`CLAUDE.md\`（或 Cursor 规则）追加两行：「构建或修改 UI 前，先读 \`./DESIGN.md\` 继承视觉 Token，再读 \`./MOTION.md\` 严格遵守 Web/移动端契约、全组件动作矩阵与 Do NOT Animate 克制清单。」`,
       `3. 严禁覆盖 \`./DESIGN.md\` 配色与字体；常规过渡 <= ${tempoMax}，所有 :hover 包在 \`@media (hover: hover)\`，完整实现 \`prefers-reduced-motion: reduce\`。`,
       `4. 交付前运行 \`npx github:Wangjian-damon/motion-kit lint ./src\` 做静态体检。`,
@@ -1059,7 +1059,7 @@ export function buildRepoSetupPrompt(item, { lang = 'en' } = {}) {
   return [
     `Persist the ${name} MOTION.md v2.0 specification into this repository (the dynamic companion to DESIGN.md):`,
     '',
-    `1. Run \`npx github:Wangjian-damon/awesome-motion-md add ${id}\` (or fetch ${rawUrl}) to save \`./MOTION.md\` at project root.`,
+    `1. Run \`npx awesome-motion-md add ${id}\` (or fetch ${rawUrl}) to save \`./MOTION.md\` at project root.`,
     `2. Add two lines to \`AGENTS.md\` / \`CLAUDE.md\` (or Cursor rules): "Before building or editing UI, read \`./DESIGN.md\` for visual tokens and \`./MOTION.md\` for the Web/Mobile contract, component motion matrix, and Do-NOT-Animate rules."`,
     `3. Preserve all brand tokens from \`./DESIGN.md\`; keep routine transitions <= ${tempoMax}, scope :hover inside \`@media (hover: hover)\`, and honor \`prefers-reduced-motion: reduce\`.`,
     `4. Before shipping UI changes, run \`npx github:Wangjian-damon/motion-kit lint ./src\`.`,

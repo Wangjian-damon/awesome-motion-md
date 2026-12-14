@@ -1330,7 +1330,7 @@
     const rawCode = $('#rawMdCode');
     if (rawCode) rawCode.textContent = brand.raw;
     const cliEl = $('#inspCliAdd');
-    if (cliEl) cliEl.textContent = `npx github:Wangjian-damon/awesome-motion-md add ${brand.id}`;
+    if (cliEl) cliEl.textContent = `npx awesome-motion-md add ${brand.id}`;
   }
 
   function renderAddonsGrid() {
@@ -5161,7 +5161,7 @@
 
     $('#copyRawBtn')?.addEventListener('click', (e) => copyWithFeedback(getActiveItem().raw, e.currentTarget));
     $('#shareLinkBtn')?.addEventListener('click', (e) => copyWithFeedback(location.href, e.currentTarget));
-    $('#copyCliAddBtn')?.addEventListener('click', (e) => copyWithFeedback(`npx github:Wangjian-damon/awesome-motion-md add ${getActiveItem().id}`, e.currentTarget));
+    $('#copyCliAddBtn')?.addEventListener('click', (e) => copyWithFeedback(`npx awesome-motion-md add ${getActiveItem().id}`, e.currentTarget));
 
     $('#downloadRawBtn').addEventListener('click', () => {
       const item = getActiveItem();

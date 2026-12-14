@@ -3,6 +3,7 @@
 # Awesome MOTION.md
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141311.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/awesome-motion-md?color=cb3837&label=npm)](https://www.npmjs.com/package/awesome-motion-md)
 [![CI](https://github.com/Wangjian-damon/awesome-motion-md/actions/workflows/ci.yml/badge.svg)](https://github.com/Wangjian-damon/awesome-motion-md/actions/workflows/ci.yml)
 [![Spec v2.0](https://img.shields.io/badge/MOTION.md%20Spec-v2.0-c94718.svg)](./SPEC.md)
 [![Universal Contract](https://img.shields.io/badge/Universal%20Standard-5%20Laws%20%C2%B7%20~130%20Lines-111111.svg)](./standard/MOTION.md)
@@ -45,10 +46,10 @@ npx skills add Wangjian-damon/awesome-motion-md
 
 ```bash
 # Universal neutral baseline (~130 lines, works on any UI)
-npx github:Wangjian-damon/awesome-motion-md add standard
+npx awesome-motion-md add standard
 
 # Or switch to any brand feel (linear | apple | stripe | duolingo | claude | wechat ...)
-npx github:Wangjian-damon/awesome-motion-md add apple
+npx awesome-motion-md add apple
 ```
 
 ---

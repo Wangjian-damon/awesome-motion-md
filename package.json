@@ -5,8 +5,8 @@
   "type": "module",
   "license": "MIT",
   "bin": {
-    "awesome-motion-md": "./bin/cli.mjs",
-    "getmotion": "./bin/cli.mjs"
+    "awesome-motion-md": "bin/cli.mjs",
+    "getmotion": "bin/cli.mjs"
   },
   "exports": {
     ".": "./src/schema.mjs"
@@ -44,7 +44,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Wangjian-damon/awesome-motion-md.git"
+    "url": "git+https://github.com/Wangjian-damon/awesome-motion-md.git"
   },
   "homepage": "https://wangjian-damon.github.io/awesome-motion-md/",
   "engines": {

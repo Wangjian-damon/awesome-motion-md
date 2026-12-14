@@ -404,9 +404,9 @@ await test('CLI list, show, prompt (instant & setup), validate, and add work end
   assert.doesNotMatch(patPromptOut, /\bnpx\b/);
 
   const setupOut = execFileSync(process.execPath, [cli, 'prompt', 'claude', '--mode', 'setup', '--lang', 'en'], { encoding: 'utf8' });
-  assert.match(setupOut, /npx github:Wangjian-damon\/awesome-motion-md add claude/);
+  assert.match(setupOut, /npx awesome-motion-md add claude/);
   const setupPatOut = execFileSync(process.execPath, [cli, 'prompt', 'spatial-3d', '--mode', 'setup', '--lang', 'en'], { encoding: 'utf8' });
-  assert.match(setupPatOut, /npx github:Wangjian-damon\/awesome-motion-md add spatial-3d/);
+  assert.match(setupPatOut, /npx awesome-motion-md add spatial-3d/);
 
   const valOut = execFileSync(process.execPath, [cli, 'validate'], { encoding: 'utf8' });
   assert.match(valOut, /1\/1 standard/);

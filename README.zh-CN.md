@@ -3,6 +3,7 @@
 # Awesome MOTION.md
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141311.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/awesome-motion-md?color=cb3837&label=npm)](https://www.npmjs.com/package/awesome-motion-md)
 [![CI](https://github.com/Wangjian-damon/awesome-motion-md/actions/workflows/ci.yml/badge.svg)](https://github.com/Wangjian-damon/awesome-motion-md/actions/workflows/ci.yml)
 [![Spec v2.0](https://img.shields.io/badge/MOTION.md%20Spec-v2.0-c94718.svg)](./SPEC.md)
 [![Universal Contract](https://img.shields.io/badge/通用标准-5%20条法则%20%C2%B7%20约%20130%20行-111111.svg)](./standard/MOTION.md)
@@ -43,10 +44,10 @@ npx skills add Wangjian-damon/awesome-motion-md
 
 ```bash
 # 通用中立基准（约 130 行，适配任意 UI）
-npx github:Wangjian-damon/awesome-motion-md add standard
+npx awesome-motion-md add standard
 
 # 或直接选用知名品牌手感（linear | apple | stripe | duolingo | claude | wechat ...）
-npx github:Wangjian-damon/awesome-motion-md add apple
+npx awesome-motion-md add apple
 ```
 
 ---

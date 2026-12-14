@@ -51,17 +51,17 @@ function printHelp() {
 awesome-motion-md · MOTION.md v${SPEC_VERSION} Open Standard + 8 motion categories & 25 iconic websites/apps
 
 Usage:
-  npx github:Wangjian-damon/awesome-motion-md list
-  npx github:Wangjian-damon/awesome-motion-md prompt <standard|brand|category> [--mode instant|setup] [--lang en|zh]
-  npx github:Wangjian-damon/awesome-motion-md add <standard|brand|category> [--out MOTION.md] [--force]
-  npx github:Wangjian-damon/awesome-motion-md show <standard|brand|category>
-  npx github:Wangjian-damon/awesome-motion-md validate
+  npx awesome-motion-md list
+  npx awesome-motion-md prompt <standard|brand|category> [--mode instant|setup] [--lang en|zh]
+  npx awesome-motion-md add <standard|brand|category> [--out MOTION.md] [--force]
+  npx awesome-motion-md show <standard|brand|category>
+  npx awesome-motion-md validate
 
 Examples:
-  npx github:Wangjian-damon/awesome-motion-md prompt standard --lang zh   # Universal Open Standard prompt
-  npx github:Wangjian-damon/awesome-motion-md add standard               # Write neutral standard ./MOTION.md
-  npx github:Wangjian-damon/awesome-motion-md prompt data-viz --lang zh  # Category AI prompt (Data Viz & Charts)
-  npx github:Wangjian-damon/awesome-motion-md prompt linear             # Brand AI prompt
+  npx awesome-motion-md prompt standard --lang zh   # Universal Open Standard prompt
+  npx awesome-motion-md add standard               # Write neutral standard ./MOTION.md
+  npx awesome-motion-md prompt data-viz --lang zh  # Category AI prompt (Data Viz & Charts)
+  npx awesome-motion-md prompt linear             # Brand AI prompt
 
 Verify compliance in any repo with MotionKit's zero-dep static auditor:
   npx github:Wangjian-damon/motion-kit lint ./src
@@ -106,8 +106,8 @@ if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
       `  ${m.id.padEnd(13)} ${m.name.padEnd(18)} max ${(m.tempo?.max || '').padEnd(6)} [${m.tone.padEnd(10)}] ${m.tagline}`,
     );
   }
-  console.log('\nZero-setup AI prompt: npx github:Wangjian-damon/awesome-motion-md prompt <standard|brand|category>');
-  console.log('Write to repo root:   npx github:Wangjian-damon/awesome-motion-md add <standard|brand|category>\n');
+  console.log('\nZero-setup AI prompt: npx awesome-motion-md prompt <standard|brand|category>');
+  console.log('Write to repo root:   npx awesome-motion-md add <standard|brand|category>\n');
 } else if (cmd === 'show') {
   const target = findTarget(standard, brands, patterns, positional[1]);
   if (!target) {
