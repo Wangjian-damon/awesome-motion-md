@@ -1,0 +1,130 @@
+---
+version: "1.1"
+kind: pattern
+id: scroll-editorial
+name: Scroll & Editorial
+name_zh: 滚动编排与官网叙事
+tagline: Once-only viewport chapter reveals with <=45ms stagger caps, 1:1 scrubbed reading progress, and calm sticky header elevation.
+tagline_zh: 仅触发一次的章节揭示（交错 <=45ms 封顶）、1:1 跟手滚动进度与克制吸顶描边抬升，零滚动劫持。
+tier: core
+tone: showcase
+platforms:
+  - web
+  - desktop
+inherits: ./DESIGN.md
+surface_polarity: light
+accent_hint: "#c94718"
+related_brands:
+  - framer
+  - apple
+  - stripe
+  - tiktok
+tempo:
+  press: 80ms
+  micro: 160ms
+  enter: 260ms
+  panel: 380ms
+  max: 440ms
+easing:
+  enter: cubic-bezier(0.22, 1, 0.36, 1)
+  move: cubic-bezier(0.16, 1, 0.3, 1)
+  exit: cubic-bezier(0.4, 0, 1, 1)
+  press: cubic-bezier(0.2, 0, 0, 1)
+budget:
+  max_specs: 4
+  specs:
+    - scroll-progress-bar
+    - once-only-reveal
+    - sticky-header-elevation
+    - hero-word-choreography
+primitives_zh:
+  - "1:1 跟手进度条与视差（scroll-progress-bar）：顶部阅读进度条严格通过 transform: scaleX(progress)（transform-origin: left）由滚动偏移 1:1 驱动，绝不劫持滚轮惯性"
+  - "仅触发一次章节揭示（once-only-reveal）：IntersectionObserver 进入视窗后以 translateY(16px)→0 + opacity 280ms 揭示；相邻元素交错 <=45ms 封顶且永不二次隐藏"
+  - "克制吸顶与边缘渐变（sticky-header-elevation）：滚过 8px 触发吸顶栏发丝描边（160ms）；横滑长廊两侧用 CSS mask 渐隐羽化，到边界自动归零"
+  - "克制 Hero 词组编排（hero-word-choreography）：首屏大标题按行或短语 <=3 批稳健上浮（<=400ms），不打字机逐字延迟阻碍阅读"
+do_not_zh:
+  - "滚动劫持（Scroll Hijacking）覆盖浏览器原生鼠标滚轮或触控板惯性物理 — 读者必须 100% 掌控滚动速度"
+  - "向下滚露出、向上滚回时再次隐藏触发重复入场（once-only=false） — 回看文档时来回闪烁极度扰人"
+  - "长列表或栅格使用超过 45ms 的阶梯交错延迟（total > 300ms） — 下半屏内容迟迟不出现像页面卡死"
+  - "在 dense SaaS 后台表格或表单页强加滚动揭示 — 仅限官网、编辑长文与展示型落地页使用"
+reduced_motion:
+  core: instant
+  decorative: off
+  material: freeze
+analysis_basis: Editorial marketing architecture observed across Framer flagship showcases, Apple product stories, and Stripe Docs/Landing narratives.
+---
+
+# Scroll & Editorial — MOTION.md
+
+> Functional domain pattern for marketing landing pages, product launch stories, and long-form showcases. Preserve brand typography, grids, and palette from `./DESIGN.md`.
+
+## 1. Motion Philosophy
+
+Scroll choreography creates **editorial pacing and architectural rhythm** while honoring the user's native scroll physics above everything else. Elements reveal gently as chapters enter the viewport—never re-hiding when scrolling back up—while reading bars and depth parallax stay tied `1:1` to real scroll progress with zero synthetic inertia traps.
+
+All typographic hierarchy, column gutters, and brand colors come strictly from `./DESIGN.md`.
+
+## 2. Tempo, Easing & Scale Contract
+
+| Role | Duration | Easing | Allowed Properties |
+|---|---:|---|---|
+| Nav CTA / pill press | `80ms` | `cubic-bezier(0.2, 0, 0, 1)` | `transform` (`scale(0.98)`) |
+| Sticky header hairline fade | `160ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `border-color`, `opacity` |
+| Section chapter reveal (`once`) | `260–340ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `transform` (`translateY(16px->0)`), `opacity` |
+| Scroll progress & scrubbed parallax | `0ms` (1:1 linked) | continuous | `transform` (`scaleX`, `translate3d`) |
+| Hero title group reveal ceiling | `<= 440ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform`, `opacity` |
+
+- **Hard `<= 45ms` stagger cap**: Adjacent cards in a bento or feature grid may stagger at most `45ms` per item (capped at `<= 220ms` total delay across a group).
+- **Zero scroll hijacking**: Never override wheel deltas or trap native momentum scrolling inside standard web pages.
+
+## 3. Interaction State Matrix
+
+- **Hover**: Showcase cards elevate shadow opacity or shift hairline borders gently (`<= 180ms`) inside `@media (hover: hover)` without altering vertical flow.
+- **Active / Press**: Hero CTAs compress cleanly (`scale(0.97)` in `80ms`) with crisp `:focus-visible` outlines.
+- **Viewport Enter / Scroll**: Mark IntersectionObserver triggers `once: true` (`threshold: ~0.18`). Immediately reveal any above-the-fold sections on first paint without requiring scroll movement.
+- **Loading / Media Fallbacks**: Reserve explicit `aspect-ratio` containers on showcase media frames so progressive image decoding never causes vertical page jump (`CLS = 0`).
+- **Break-UI Resilience**: Wide headlines use fluid `clamp()` sizing with `min-w-0` container protection; horizontal showcase strips apply `scroll-fade` CSS edge masks without cutting off focus outlines.
+
+## 4. Signature Motion Primitives
+
+### 4.1 1:1 Scroll Progress & Scrub (`scroll-progress-bar`)
+- Bind top reading bars (`transform: scaleX(var(--progress))`, `transform-origin: left center`) and subtle hero parallax offsets directly inside passive scroll listeners or CSS scroll-driven timelines with zero eased lag on discrete scrub steps.
+
+### 4.2 Once-Only Chapter Reveal (`once-only-reveal`)
+- Transition entering chapters softly via `translateY(16px) -> 0` + `opacity: 0 -> 1` over `280ms cubic-bezier(0.16, 1, 0.3, 1)` with `<= 45ms` sibling stagger; disconnect observer after first trigger so scrolling back never replays.
+
+### 4.3 Sticky Header Elevation & Edge Fade (`sticky-header-elevation`)
+- Fade sticky header bottom hairlines cleanly past `8px` scroll offset (`160ms`), and mask overflowing horizontal carousels at edges so items dissolve cleanly into margins.
+
+### 4.4 Restrained Hero Choreography (`hero-word-choreography`)
+- Stagger Hero headline chunks (`<= 3` phrase steps, `<= 45ms` stagger) on mount so first-fold copy reads crisply inside `<= 440ms` without letter-by-letter waiting.
+
+## 5. Do NOT Animate
+
+- **Intercepting wheel / touch scroll velocity (scroll hijacking)** on editorial pages.
+- **Re-hiding chapters on scroll-up (`once: false`)** — feels erratic when readers revisit an earlier section.
+- **Long stagger chains (`> 45ms` per item or `> 300ms` total wait)** across grids or pricing tiers.
+- **Decorative scroll reveals inside SaaS productivity dashboards or forms** — keep workspace apps instant.
+
+## 6. Reduced Motion & Platform Pitfalls
+
+- **`prefers-reduced-motion: reduce`**:
+  - `core`: Render all chapters visible immediately at `opacity: 1; transform: none`, keep the scroll progress `scaleX` bar functional without bounce, and disable parallax translations.
+  - `decorative`: Off completely.
+  - `material`: Freeze blurred sticky backdrops to crisp solid surfaces.
+- **Invisible Page on Script Error / Deep Anchor Link**: Never leave below-the-fold sections stuck at `opacity: 0` if JS fails or a user lands mid-page via `#anchor`; initialize visible above/above-viewport sections immediately on observer check.
+
+## 7. Known Gaps & Verification Gate
+
+### Known Gaps
+- CSS `animation-timeline: scroll()` has varying Safari/browser support; keep JS `IntersectionObserver` + passive `requestAnimationFrame` scroll listeners as the rock-solid baseline.
+
+### Verification Gate
+- [ ] All chapter reveals run once (`once: true`) and never re-hide on upward scroll.
+- [ ] Total stagger span per visible grid stays `<= 220ms` (`<= 45ms` step).
+- [ ] Zero wheel-hijacking listeners and zero `CLS` from un-sized media boxes.
+- [ ] Static audit passes cleanly:
+
+```bash
+npx github:Wangjian-damon/motion-kit lint ./src
+```

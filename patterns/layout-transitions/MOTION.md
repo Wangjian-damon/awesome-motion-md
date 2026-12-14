@@ -1,0 +1,139 @@
+---
+version: "1.1"
+kind: pattern
+id: layout-transitions
+name: Layout & Transitions
+name_zh: 页面转场与空间布局
+tagline: Background Peek depth scaling, grid-template-rows fluid-height trays, directional tab pills, and top-anchored command palettes.
+tagline_zh: 背景景深缩退（Peek 视窗）、grid-template-rows 流体高度托盘、方向感 Tab 滑块与顶部 16vh 锚定指令面板。
+tier: core
+tone: balanced
+platforms:
+  - web
+  - desktop
+  - ios
+  - android
+inherits: ./DESIGN.md
+surface_polarity: dark
+accent_hint: "#0ea5e9"
+related_brands:
+  - family
+  - arc
+  - things
+  - xiaohongshu
+  - notion
+tempo:
+  press: 80ms
+  micro: 150ms
+  enter: 240ms
+  panel: 340ms
+  max: 400ms
+easing:
+  enter: cubic-bezier(0.22, 1, 0.36, 1)
+  move: cubic-bezier(0.32, 0.72, 0, 1)
+  exit: cubic-bezier(0.4, 0, 1, 1)
+  press: cubic-bezier(0.2, 0, 0, 1)
+budget:
+  max_specs: 5
+  specs:
+    - peek-depth-scale
+    - fluid-height-tray
+    - sliding-tab-pill
+    - command-palette-anchor
+    - shared-card-expand
+primitives_zh:
+  - "景深缩退视窗（peek-depth-scale）：Peek/弹窗弹出时底层父画布退至 scale(0.95) 配合圆角微收与原生 inert 聚焦隔离，关闭无条件恢复触发焦点"
+  - "真实流体高度托盘（fluid-height-tray）：多步确认与明细展开严格经由 CSS grid-template-rows (0fr→1fr) 在 320ms 内丝滑撑高/回缩，绝不动画 height"
+  - "方向感 Tab 药丸（sliding-tab-pill）：仅激活背景药丸以 200ms 沿 translateX 滑向目标标签，下方正文内容保持 0ms 瞬切零拖影"
+  - "顶部锚定指令面板（command-palette-anchor）：padding-top: min(16vh, 120px) 顶部锚定，搜词过滤减行时输入框位置纹丝不动"
+  - "卡片连续展开（shared-card-expand）：列表项展开或进入详情时维持视觉锚点连续，首帧就以自然高度呈现而非从 0px 撑开"
+do_not_zh:
+  - "过渡 CSS height / max-height 属性实现面板与抽屉伸缩 — 会引起严重布局重排掉帧"
+  - "导航栏/工作区 Tab 切换把整块正文文字做 300ms+ 交叉淡入延迟 — 正文切换必须 0ms 跟手"
+  - "模态层开启期间未对底层页面加 inert — 键盘 Tab 会漏进半暗化的背景按钮"
+  - "居中垂直定位指令面板（top: 50%） — 筛选列表缩减时搜索框会剧烈上下跳动"
+reduced_motion:
+  core: reduce-to-fade
+  decorative: off
+  material: freeze
+analysis_basis: Structural spatial choreography across Family App tray transitions, Arc Peek modals, Things 3 inline unfolds, and Linear Command Palette.
+---
+
+# Layout & Transitions — MOTION.md
+
+> Functional domain pattern for modals, drawers, multi-step trays, tabs, command palettes, and shared spatial transitions. Preserve surface hierarchy and border tokens from `./DESIGN.md`.
+
+## 1. Motion Philosophy
+
+Spatial layout transitions explain **depth and continuity without breaking speed**. When an overlay opens, pushing the parent surface back subtly (`scale(0.95)`) teaches layering without blur overload; when a multi-step flow changes size, CSS Grid tracks smoothly absorb new rows; and when switching dense workspace tabs, the indicator pill glides cleanly while the content swaps at `0ms` so workflows never lag.
+
+All surface colors, shadows, borders, and typography inherit directly from `./DESIGN.md`.
+
+## 2. Tempo, Easing & Scale Contract
+
+| Role | Duration | Easing | Allowed Properties |
+|---|---:|---|---|
+| Tab indicator pill glide | `180–220ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform` (`translateX`) |
+| Tab panel body swap | `0ms` | instant | none |
+| Fluid tray height morph | `280–340ms` | `cubic-bezier(0.32, 0.72, 0, 1)` | `grid-template-rows`, `opacity` |
+| Peek overlay + backdrop scale | `240–320ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform` (`scale(0.95)`), `opacity` |
+| Command palette enter | `160–200ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `transform`, `opacity` |
+
+- **Zero `height`/`max-height` transitions**: Morph vertical containers strictly via `grid-template-rows: 0fr -> 1fr` on dedicated track children with `overflow: hidden`.
+- **Natural first paint**: Trays, drawers, and modals must render at their natural initial height without animating up from `0px` on first mount.
+
+## 3. Interaction State Matrix
+
+- **Hover**: Tab items and list cards transition subtle tint (`<= 120ms`) inside `@media (hover: hover)`; never alter card layout dimensions on hover.
+- **Active / Press**: List triggers compress gently (`scale(0.985)` in `80ms`) right before opening an expanded detail layer.
+- **Focus (`:focus-visible`)**: Opening a modal or Peek overlay MUST save the triggering element, move focus cleanly inside, apply `inert` to obscured siblings/background, and restore exact trigger focus on `Escape`.
+- **Async Loading**: Swap sub-panel contents calmly without resizing the outer shell until new step height is known.
+- **Error / Empty States**: Expand inline empty or retry panels cleanly using Grid tracks without closing the active tray unexpectedly.
+- **Break-UI Resilience**: Multi-line headings and card descriptions inside expandable grids require `min-w-0` + clean overflow handling so Grid collapse never forces horizontal scrollbars.
+
+## 4. Signature Motion Primitives
+
+### 4.1 Background Peek Depth Scale (`peek-depth-scale`)
+- On opening a framed preview or sheet, regress the background canvas smoothly to `transform: scale(0.95)` + subtle dimming (`280ms cubic-bezier(0.22, 1, 0.36, 1)`) while setting `inert` on the scaled background.
+
+### 4.2 Fluid-Height Multi-Step Tray (`fluid-height-tray`)
+- Stack step views inside `grid-template-rows: 0fr -> 1fr` wrappers (`320ms cubic-bezier(0.32, 0.72, 0, 1)`) toggling native `inert` on inactive steps so height adapts effortlessly between short confirmations and detailed review rows.
+
+### 4.3 Directional Tab Indicator (`sliding-tab-pill`)
+- Slide the active pill indicator via `transform: translateX(...)` over `200ms` while swapping tab body panels cleanly at `0ms` so fast tab clicking feels instant.
+
+### 4.4 Top-Anchored Command Palette (`command-palette-anchor`)
+- Pin the command modal vertically via `padding-top: min(16vh, 120px)` so filtering down to zero results never makes the search input hop down the screen.
+
+### 4.5 Continuous Card Unfold (`shared-card-expand`)
+- Preserve spatial anchor continuity when expanding inline task cards or preview thumbnails (`scale(0.96) -> 1`, never `scale(0)`).
+
+## 5. Do NOT Animate
+
+- **CSS `height`, `max-height`, or `margin`** during accordion, tray, or drawer transitions.
+- **300ms+ fade delays on high-frequency workspace tab panels** — swap body panels immediately at `0ms`.
+- **Center-vertical alignment (`justify-content: center`) on filterable Command Palettes** — causes jarring vertical bounce while typing queries.
+- **Animating obscured background inputs without `inert`** — traps keyboard users inside dimmed background controls.
+
+## 6. Reduced Motion & Platform Pitfalls
+
+- **`prefers-reduced-motion: reduce`**:
+  - `core`: Disable background `scale(0.95)`, tray glides, and sliding pill travel (`1ms`), preserving instant `0fr/1fr` step switches, `inert` isolation, and focus restoration.
+  - `decorative`: Off completely.
+  - `material`: Freeze blurred overlay scrims to solid semi-opaque backdrops.
+- **`inert` Focus Trap Pitfall**: Always clear `inert` before moving focus back to a restored background trigger on close; moving focus onto an `inert` node silently drops focus to `<body>`.
+
+## 7. Known Gaps & Verification Gate
+
+### Known Gaps
+- True cross-route View Transitions (`document.startViewTransition`) require progressive fallback to clean `0ms` swap on browsers without View Transition support.
+
+### Verification Gate
+- [ ] Background canvas applies `inert` when Peek/Modal overlays open, and `Escape` restores exact trigger focus.
+- [ ] All collapsible trays and accordions use `grid-template-rows: 0fr -> 1fr` instead of `height` transitions.
+- [ ] Workspace tab bodies swap at `0ms` while only the pill indicator slides smoothly.
+- [ ] Static audit passes cleanly:
+
+```bash
+npx github:Wangjian-damon/motion-kit lint ./src
+```

@@ -127,8 +127,8 @@ Every `MOTION.md` MUST contain these **7 level-2 (`##`) sections** in order:
 
 The validator in `src/schema.mjs` enforces:
 
-1. Valid YAML Frontmatter with `version: "1.0"` or `"1.1"` and all required keys (including `mechanics` and, for `1.1`, `scenarios` + 4-axis `macro`).
-2. `id` matches the parent directory name (`motion-md/<id>/MOTION.md`) and is kebab-case.
+1. Valid YAML Frontmatter with `version: "1.0"` or `"1.1"` and all required keys (for brands: `mechanics` and for `1.1`, `scenarios` + 4-axis `macro`; for domain pattern categories under `patterns/<id>/MOTION.md`: `kind: pattern`, `name_zh`, `tier` in `core | showcase`, `related_brands`, `primitives_zh`, and `do_not_zh`).
+2. `id` matches the parent directory name (`motion-md/<id>/MOTION.md` or `patterns/<id>/MOTION.md`) and is kebab-case.
 3. `tone` is one of `restrained`, `balanced`, `showcase`.
 4. `tempo.max <= 450` (ms), and `tempo.press <= tempo.micro <= tempo.enter <= tempo.panel <= tempo.max`.
 5. `scale.popover_enter >= 0.9` and `scale.modal_enter >= 0.9` (forbids `scale(0)` popups).

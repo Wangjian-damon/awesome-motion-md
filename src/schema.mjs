@@ -9,6 +9,7 @@ export const SPEC_VERSION = '1.1';
 export const SUPPORTED_VERSIONS = new Set(['1.0', '1.1']);
 
 export const ALLOWED_TONES = new Set(['restrained', 'balanced', 'showcase']);
+export const ALLOWED_TIERS = new Set(['core', 'showcase']);
 export const ALLOWED_PLATFORMS = new Set(['web', 'desktop', 'ios', 'android', 'miniprogram']);
 export const ALLOWED_SCENARIOS = new Set([
   'ai-product',
@@ -323,6 +324,17 @@ const FEATURED_ORDER = [
   'shopify',
 ];
 
+export const PATTERN_ORDER = [
+  'data-viz',
+  'forms-validation',
+  'controls-feedback',
+  'layout-transitions',
+  'scroll-editorial',
+  'gestures-mobile',
+  'ai-multimodal',
+  'spatial-3d',
+];
+
 export function getBrandGroup(meta = {}) {
   const id = String(meta.id || '').toLowerCase();
   const cat = String(meta.category || '').toLowerCase();
@@ -494,7 +506,7 @@ export function parseMotionMd(rawText) {
   };
 }
 
-export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
+function validateCoreMetaAndSections(parsed, { expectedId = null, raw = '', requiredStrings = [] } = {}) {
   const errors = [];
   const meta = parsed?.meta || {};
 
@@ -504,7 +516,7 @@ export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
     errors.push(`version must be "1.0" or "1.1", got "${meta.version ?? ''}"`);
   }
 
-  for (const key of ['id', 'name', 'category', 'tagline', 'tagline_zh', 'personality', 'tone', 'inherits', 'analysis_basis']) {
+  for (const key of requiredStrings) {
     if (!meta[key] || typeof meta[key] !== 'string' || !meta[key].trim()) {
       errors.push(`Missing required frontmatter string: ${key}`);
     }
@@ -555,6 +567,49 @@ export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
     errors.push('easing.enter must not use ease-in (entrances must decelerate with ease-out)');
   }
 
+  const budget = meta.budget || {};
+  if (typeof budget.max_specs !== 'number' || budget.max_specs < 3 || budget.max_specs > 6) {
+    errors.push(`budget.max_specs must be between 3 and 6, got ${budget.max_specs}`);
+  }
+  if (!Array.isArray(budget.specs) || budget.specs.length === 0) {
+    errors.push('budget.specs must be a non-empty list');
+  } else if (typeof budget.max_specs === 'number' && budget.specs.length > budget.max_specs) {
+    errors.push(`budget.specs (${budget.specs.length}) exceeds budget.max_specs (${budget.max_specs})`);
+  }
+
+  const rm = meta.reduced_motion || {};
+  for (const k of ['core', 'decorative', 'material']) {
+    if (!rm[k]) errors.push(`Missing reduced_motion.${k}`);
+  }
+
+  const actualHeadings = (parsed?.sections || []).map((s) => s.heading);
+  for (let i = 0; i < REQUIRED_SECTIONS.length; i++) {
+    const req = REQUIRED_SECTIONS[i];
+    if (actualHeadings[i] !== req) {
+      errors.push(`Section #${i + 1} must be "## ${req}", got "${actualHeadings[i] ? `## ${actualHeadings[i]}` : '(missing)'}"`);
+    }
+  }
+
+  if ((parsed?.doNotAnimate || []).length < 3) {
+    errors.push('Section 5 (Do NOT Animate) must list at least 3 explicit exclusions');
+  }
+
+  const sourceToScan = raw || parsed?.body || '';
+  const leaks = [...new Set(sourceToScan.match(PRIVATE_LEAK_RE) || [])];
+  if (leaks.length > 0) errors.push(`Detected private library leak identifiers: ${leaks.join(', ')}`);
+
+  return errors;
+}
+
+export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
+  const meta = parsed?.meta || {};
+  const verStr = String(meta.version || '');
+  const errors = validateCoreMetaAndSections(parsed, {
+    expectedId,
+    raw,
+    requiredStrings: ['id', 'name', 'category', 'tagline', 'tagline_zh', 'personality', 'tone', 'inherits', 'analysis_basis'],
+  });
+
   const scale = meta.scale || {};
   if (typeof scale.press !== 'number' || scale.press < 0.9 || scale.press > 1) {
     errors.push(`scale.press must be between 0.90 and 1.0, got ${scale.press}`);
@@ -593,36 +648,43 @@ export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
     }
   }
 
-  const budget = meta.budget || {};
-  if (typeof budget.max_specs !== 'number' || budget.max_specs < 3 || budget.max_specs > 6) {
-    errors.push(`budget.max_specs must be between 3 and 6, got ${budget.max_specs}`);
+  return { ok: errors.length === 0, errors };
+}
+
+export function validatePatternMd(parsed, { expectedId = null, raw = '', knownBrandIds = null } = {}) {
+  const meta = parsed?.meta || {};
+  const errors = validateCoreMetaAndSections(parsed, {
+    expectedId,
+    raw,
+    requiredStrings: ['id', 'name', 'name_zh', 'tagline', 'tagline_zh', 'tier', 'tone', 'inherits', 'analysis_basis'],
+  });
+
+  if (String(meta.version || '') !== '1.1') {
+    errors.push(`Pattern category version must be "1.1", got "${meta.version ?? ''}"`);
   }
-  if (!Array.isArray(budget.specs) || budget.specs.length === 0) {
-    errors.push('budget.specs must be a non-empty list');
-  } else if (typeof budget.max_specs === 'number' && budget.specs.length > budget.max_specs) {
-    errors.push(`budget.specs (${budget.specs.length}) exceeds budget.max_specs (${budget.max_specs})`);
+  if (meta.kind !== 'pattern') {
+    errors.push(`Pattern category kind must be "pattern", got "${meta.kind ?? ''}"`);
+  }
+  if (meta.tier && !ALLOWED_TIERS.has(meta.tier)) {
+    errors.push(`tier "${meta.tier}" must be one of: ${[...ALLOWED_TIERS].join(', ')}`);
   }
 
-  const rm = meta.reduced_motion || {};
-  for (const k of ['core', 'decorative', 'material']) {
-    if (!rm[k]) errors.push(`Missing reduced_motion.${k}`);
-  }
-
-  const actualHeadings = (parsed?.sections || []).map((s) => s.heading);
-  for (let i = 0; i < REQUIRED_SECTIONS.length; i++) {
-    const req = REQUIRED_SECTIONS[i];
-    if (actualHeadings[i] !== req) {
-      errors.push(`Section #${i + 1} must be "## ${req}", got "${actualHeadings[i] ? `## ${actualHeadings[i]}` : '(missing)'}"`);
+  if (!Array.isArray(meta.related_brands) || meta.related_brands.length === 0) {
+    errors.push('related_brands must be a non-empty array');
+  } else if (knownBrandIds instanceof Set) {
+    for (const bId of meta.related_brands) {
+      if (!knownBrandIds.has(bId)) {
+        errors.push(`Unknown brand "${bId}" in related_brands`);
+      }
     }
   }
 
-  if ((parsed?.doNotAnimate || []).length < 3) {
-    errors.push('Section 5 (Do NOT Animate) must list at least 3 explicit exclusions');
+  if (!Array.isArray(meta.primitives_zh) || meta.primitives_zh.length < 3) {
+    errors.push('primitives_zh must contain at least 3 localized Chinese primitives');
   }
-
-  const sourceToScan = raw || parsed?.body || '';
-  const leaks = [...new Set(sourceToScan.match(PRIVATE_LEAK_RE) || [])];
-  if (leaks.length > 0) errors.push(`Detected private library leak identifiers: ${leaks.join(', ')}`);
+  if (!Array.isArray(meta.do_not_zh) || meta.do_not_zh.length < 3) {
+    errors.push('do_not_zh must contain at least 3 localized Chinese exclusions');
+  }
 
   return { ok: errors.length === 0, errors };
 }
@@ -762,6 +824,97 @@ export function buildRepoSetupPrompt(brand, { lang = 'en' } = {}) {
 
 export const buildAgentPrompt = buildRepoSetupPrompt;
 
+export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {}) {
+  const meta = parsedOrPattern?.meta || parsedOrPattern || {};
+  const primitives = parsedOrPattern?.primitives || [];
+  const donts = (parsedOrPattern?.doNotAnimate || []).map(cleanMdInline);
+  const nameEn = meta.name || meta.id;
+  const nameZh = meta.name_zh || nameEn;
+  const tempo = meta.tempo || {};
+  const easing = meta.easing || {};
+  const related = Array.isArray(meta.related_brands) ? meta.related_brands : [];
+  const isShowcase = meta.tier === 'showcase';
+  const useZh = String(lang).toLowerCase() === 'zh';
+
+  if (useZh) {
+    const zhPrimitives = Array.isArray(meta.primitives_zh) ? meta.primitives_zh.filter(Boolean) : [];
+    const zhDonts = Array.isArray(meta.do_not_zh) ? meta.do_not_zh.filter(Boolean) : [];
+    const sigLines = zhPrimitives.length
+      ? zhPrimitives.map((item, idx) => `  ${idx + 1}. ${cleanMdInline(item)}`)
+      : primitives.map((p, idx) => `  ${idx + 1}. ${p.title}（${p.id}）：${cleanMdInline(p.details?.[0] || '')}`);
+    const dontLines = zhDonts.length
+      ? zhDonts.map((item) => `  - ${cleanMdInline(item)}`)
+      : donts.map((d) => `  - ${d}`);
+    const tierNote = isShowcase
+      ? 'Showcase 展示级（仅限 Hero 主视觉 / 会员卡片 / 落地页焦点，严禁用于高频表单、表格或日常工作流）'
+      : 'Core 核心级（适用于高频业务与日常交互主界面）';
+
+    return [
+      `请按「${nameZh}（${nameEn}）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：`,
+      '',
+      `- 适用级别：${tierNote}`,
+      `- 场景动态原则：${meta.tagline_zh || meta.tagline}`,
+      `- 时长阶梯：按压 ${tempo.press} ｜ 微交互 ${tempo.micro} ｜ 入场 ${tempo.enter} ｜ 面板 ${tempo.panel} ｜ 硬上限 ${tempo.max}`,
+      `- 缓动曲线：入场 ${easing.enter} ｜ 形变位移 ${easing.move} ｜ 退场 ${easing.exit}`,
+      ...(related.length ? [`- 代表参考产品：${related.join(', ')}`] : []),
+      ...(sigLines.length ? ['- 核心原语规范：', ...sigLines] : []),
+      ...(dontLines.length ? ['- 明确不要加动效（Do NOT Animate）：', ...dontLines] : []),
+      '- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。',
+      '',
+      `来源：awesome-motion-md · ${nameZh} Pattern MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）`,
+    ].join('\n');
+  }
+
+  const sigLines = primitives.map((p, idx) => `  ${idx + 1}. ${p.title} (${p.id}): ${cleanMdInline(p.details?.[0] || '')}`);
+  const dontLines = donts.map((d) => `  - ${d}`);
+  const tierNote = isShowcase
+    ? 'Showcase tier (strictly for Hero cards, promo artifacts & landing focal moments — NEVER apply to dense tables, forms, or daily CRUD flows)'
+    : 'Core tier (safe for daily production workflows and high-frequency UI)';
+
+  return [
+    `Upgrade this component's motion architecture using the "${nameEn}" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):`,
+    '',
+    `- Usage tier: ${tierNote}`,
+    `- Domain feel: ${meta.tagline}`,
+    `- Tempo ladder: press ${tempo.press} | micro ${tempo.micro} | enter ${tempo.enter} | panel ${tempo.panel} | hard max ${tempo.max}`,
+    `- Curves: enter ${easing.enter} | move ${easing.move} | exit ${easing.exit}`,
+    ...(related.length ? [`- Reference products: ${related.join(', ')}`] : []),
+    ...(sigLines.length ? ['- Domain primitives:', ...sigLines] : []),
+    ...(dontLines.length ? ['- Do NOT animate:', ...dontLines] : []),
+    '- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.',
+    '',
+    `Source: awesome-motion-md · ${nameEn} Pattern MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)`,
+  ].join('\n');
+}
+
+export function buildPatternRepoSetupPrompt(pattern, { lang = 'en' } = {}) {
+  const id = pattern.id;
+  const name = pattern.name || id;
+  const nameZh = pattern.name_zh || name;
+  const rawUrl = `https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/${id}/MOTION.md`;
+  const tempoMax = pattern.tempo?.max || '420ms';
+
+  if (String(lang).toLowerCase() === 'zh') {
+    return [
+      `请为当前仓库持久化接入「${nameZh} (${name})」场景动效规范（与 DESIGN.md 互补）：`,
+      '',
+      `1. 运行 \`npx github:Wangjian-damon/awesome-motion-md add ${id}\`（或下载 ${rawUrl}）保存规范文档。`,
+      `2. 在 \`AGENTS.md\` / \`CLAUDE.md\` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。`,
+      `3. 严禁覆盖 \`./DESIGN.md\` 视觉 Token；常规过渡 <= ${tempoMax}，所有 :hover 包在 \`@media (hover: hover)\`，完整实现 \`prefers-reduced-motion: reduce\`。`,
+      `4. 交付前运行 \`npx github:Wangjian-damon/motion-kit lint ./src\` 做静态体检。`,
+    ].join('\n');
+  }
+
+  return [
+    `Persist the ${name} domain MOTION.md specification into this repository (complementary to DESIGN.md):`,
+    '',
+    `1. Run \`npx github:Wangjian-damon/awesome-motion-md add ${id}\` (or fetch ${rawUrl}) to save \`./MOTION.md\`.`,
+    `2. Reference it in \`AGENTS.md\` / \`CLAUDE.md\` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.`,
+    `3. Preserve all brand tokens from \`./DESIGN.md\`; keep routine transitions <= ${tempoMax}, scope :hover inside \`@media (hover: hover)\`, and honor \`prefers-reduced-motion: reduce\`.`,
+    `4. Before shipping UI changes, run \`npx github:Wangjian-damon/motion-kit lint ./src\`.`,
+  ].join('\n');
+}
+
 export function loadAllBrands(rootDir) {
   const baseDir = path.join(rootDir, 'motion-md');
   if (!fs.existsSync(baseDir)) return [];
@@ -786,7 +939,36 @@ export function loadAllBrands(rootDir) {
     const raw = fs.readFileSync(filePath, 'utf8');
     const parsed = parseMotionMd(raw);
     const validation = validateMotionMd(parsed, { expectedId: dirId, raw });
-    brands.push({ dirId, relPath: `motion-md/${dirId}/MOTION.md`, raw, parsed, validation });
+    brands.push({ dirId, kind: 'brand', relPath: `motion-md/${dirId}/MOTION.md`, raw, parsed, validation });
   }
   return brands;
+}
+
+export function loadAllPatterns(rootDir, { knownBrandIds = null } = {}) {
+  const baseDir = path.join(rootDir, 'patterns');
+  if (!fs.existsSync(baseDir)) return [];
+
+  const dirs = fs
+    .readdirSync(baseDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('_'))
+    .map((d) => d.name)
+    .sort((a, b) => {
+      const ia = PATTERN_ORDER.indexOf(a);
+      const ib = PATTERN_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b);
+    });
+
+  const patterns = [];
+  for (const dirId of dirs) {
+    const filePath = path.join(baseDir, dirId, 'MOTION.md');
+    if (!fs.existsSync(filePath)) continue;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const parsed = parseMotionMd(raw);
+    const validation = validatePatternMd(parsed, { expectedId: dirId, raw, knownBrandIds });
+    patterns.push({ dirId, kind: 'pattern', relPath: `patterns/${dirId}/MOTION.md`, raw, parsed, validation });
+  }
+  return patterns;
 }

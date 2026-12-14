@@ -4,15 +4,16 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141311.svg)](./LICENSE)
 [![Spec v1.1](https://img.shields.io/badge/MOTION.md%20Spec-v1.1-c94718.svg)](./SPEC.md)
-[![25 Iconic Brands](https://img.shields.io/badge/标杆合集-25%20个知名网站与%20App-15803d.svg)](#一键拷贝合集25-个知名网站消费品牌与国民级-app)
+[![8 大动效分类](https://img.shields.io/badge/8%20大动效分类-图表%20%C2%B7%20表单%20%C2%B7%203D%20材质-0f766e.svg)](#按动效功能分类8-大场景原语库)
+[![25 Iconic Brands](https://img.shields.io/badge/25%20个标杆品牌-网站与国民%20App-15803d.svg)](#一键拷贝合集25-个知名网站消费品牌与国民级-app)
 [![Zero Install Paste](https://img.shields.io/badge/零安装直出-一键复制给任意%20AI-c94718.svg)](#站内一键复制零安装-ai-极速指令)
 [![Powered by MotionKit](https://img.shields.io/badge/底层引擎-MotionKit-5e6ad2.svg)](https://github.com/Wangjian-damon/motion-kit)
 
 > **`DESIGN.md` 决定长什么样，`MOTION.md` 决定高级手感。**
 >
-> **一键复制**来自 **25 个知名网站、AI 产品与国民级 App**（覆盖 **AI 赛道** ChatGPT、Claude、Cursor、Perplexity、v0；**滚动官网与空间桌面** Framer、Arc、Apple；**效率与协同** Linear、Vercel、Raycast、Notion、Figma、飞书、Things 3；**商业转化** Stripe、Shopify、Airbnb；**消费与国民 App** 多邻国、Family、微信、小红书、抖音/TikTok、Telegram、Spotify）的 **6 轴微交互 + 4 轴整页/滚动/数据/手势** 物理规范。不用装 CLI、不用配环境，直接粘给 **Cursor、Claude、ChatGPT、v0、Lovable 或 Bolt**。
+> 双维导航直达：**8 大动效功能分类**（数据可视化图表、表单与校验、基础控件、空间布局转场、滚动叙事、手势物理、AI 流式多模态、Showcase 3D 与毛玻璃）× **25 个知名网站与国民级 App**（`Linear`、`Apple`、`Stripe`、`ChatGPT`、`Claude`、`Cursor`、`Framer`、`多邻国`、`微信`、`抖音`…）。**无需装 CLI**，在线试手感后一键粘给 **Cursor、Claude、ChatGPT、v0、Lovable 或 Bolt**。
 
-**[在线手感实验室 & 导出卡片 PNG](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[4 格同屏对比](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare)** · **[`MOTION.md` v1.1 规范](./SPEC.md)** · **[`llms.txt`](./llms.txt)** · **[MotionKit 引擎（Lint & MCP）](https://github.com/Wangjian-damon/motion-kit)**
+**[在线双模式实验室 & 导出卡片 PNG](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[数据图表交互台](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=data-viz&lang=zh)** · **[4 格同屏对比](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare)** · **[`MOTION.md` v1.1 规范](./SPEC.md)** · **[`llms.txt`](./llms.txt)**
 
 <p align="center">
   <a href="https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare">
@@ -37,6 +38,25 @@
 | **`MOTION.md`** | **UI / Motion Agent** | 页面怎么动与什么手感（**Feels**：时长上限、缓动物理、交互状态矩阵、封顶原语与 `Do NOT Animate` 克制清单） |
 
 本仓库每份 `MOTION.md` 都**与 `DESIGN.md` 严格正交**：绝不覆盖原有色板与字体，只补齐动态手感与工程底线。
+
+---
+
+## 按动效功能分类（8 大场景原语库）
+
+不再局限在保存按钮或错态抖动——针对**数据可视化图表生长**、**表单与验证码校验**、**Showcase 级 3D 倾角与毛玻璃材质**等高频研发痛点，按专业功能域拆出独立 `patterns/*/MOTION.md` 规范：
+
+<!-- AUTOGEN:PATTERNS_ZH:START -->
+| 动效功能分类 | 级别 | 时长上限 | 核心手感与原语 | 规范文档与交互台 |
+|---|---|---:|---|---|
+| **[数据可视化与图表 (Data Viz & Charts)](./patterns/data-viz/MOTION.md)** | `core` | `420ms` | 底线锚定的柱状生长、路径描边绘制、等宽数字连续滚动，以及零重排实时行情脉冲。 | [`MOTION.md`](./patterns/data-viz/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=data-viz&lang=zh) |
+| **[表单与校验交互 (Forms & Validation)](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | 基于 grid-template-rows 的零跳变行内报错、iOS 阻尼验证码横抖、等宽密码强度条与零宽跳提交按钮。 | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=zh) |
+| **[基础控件与交互反馈 (Controls & Feedback)](./patterns/controls-feedback/MOTION.md)** | `core` | `360ms` | 三档按压触感光谱、触发角锚定弹出菜单、三层景深堆叠通知、400ms→0ms 热身提示组与分级错态反馈。 | [`MOTION.md`](./patterns/controls-feedback/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=controls-feedback&lang=zh) |
+| **[页面转场与空间布局 (Layout & Transitions)](./patterns/layout-transitions/MOTION.md)** | `core` | `400ms` | 背景景深缩退（Peek 视窗）、grid-template-rows 流体高度托盘、方向感 Tab 滑块与顶部 16vh 锚定指令面板。 | [`MOTION.md`](./patterns/layout-transitions/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=layout-transitions&lang=zh) |
+| **[滚动编排与官网叙事 (Scroll & Editorial)](./patterns/scroll-editorial/MOTION.md)** | `core` | `440ms` | 仅触发一次的章节揭示（交错 <=45ms 封顶）、1:1 跟手滚动进度与克制吸顶描边抬升，零滚动劫持。 | [`MOTION.md`](./patterns/scroll-editorial/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=scroll-editorial&lang=zh) |
+| **[手势物理与移动端 (Gestures & Mobile)](./patterns/gestures-mobile/MOTION.md)** | `core` | `420ms` | iOS 双曲橡胶阻尼越界（c=0.55）、1:1 跟手滑动操作、带速度投影的半屏抽屉与 pointercancel 必回弹规范。 | [`MOTION.md`](./patterns/gestures-mobile/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=gestures-mobile&lang=zh) |
+| **[AI 与流式多模态 (AI & Multimodal)](./patterns/ai-multimodal/MOTION.md)** | `core` | `380ms` | 220ms 墨水柔显流式输出、36px 不抢滚轮智能锁底、自动收起思考块、三态语音球体与生成式 UI 渐清显影。 | [`MOTION.md`](./patterns/ai-multimodal/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=ai-multimodal&lang=zh) |
+| **[3D 空间与光影材质 (3D Spatial & Glass)](./patterns/spatial-3d/MOTION.md)** | `showcase` | `440ms` | Showcase 展示级规范：阻尼 3D 指针倾角卡片、高光扫光层、双面 3D 机械翻转与毛玻璃光学折射（严禁用于日常表单列表）。 | [`MOTION.md`](./patterns/spatial-3d/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=spatial-3d&lang=zh) |
+<!-- AUTOGEN:PATTERNS_ZH:END -->
 
 ---
 
@@ -962,12 +982,13 @@
 如果想让团队仓库里的 AI Agent 长期遵守同一套动态规范：
 
 ```bash
-# 1. 一行命令写入项目根目录 MOTION.md
+# 1. 一行命令写入任意分类或品牌规范为根目录 MOTION.md
+npx github:Wangjian-damon/awesome-motion-md add data-viz
+npx github:Wangjian-damon/awesome-motion-md add forms-validation
 npx github:Wangjian-damon/awesome-motion-md add linear
-npx github:Wangjian-damon/awesome-motion-md add duolingo
-npx github:Wangjian-damon/awesome-motion-md add wechat
 
 # 或直接在终端打印零安装 AI 极速提示词
+npx github:Wangjian-damon/awesome-motion-md prompt data-viz --lang zh
 npx github:Wangjian-damon/awesome-motion-md prompt xiaohongshu --lang zh
 
 # 2. 交付前用 MotionKit 18 条零依赖静态规则检查动效漂移

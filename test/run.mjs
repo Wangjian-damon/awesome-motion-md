@@ -28,12 +28,25 @@ console.log('\nawesome-motion-md · Test Suite\n');
 const {
   parseMotionMd,
   validateMotionMd,
+  validatePatternMd,
   parseDurationMs,
   buildInstantPrompt,
   buildRepoSetupPrompt,
+  buildPatternInstantPrompt,
   getBrandGroup,
   REQUIRED_SECTIONS,
 } = await import('../src/schema.mjs');
+
+const EXPECTED_PATTERNS = [
+  'ai-multimodal',
+  'controls-feedback',
+  'data-viz',
+  'forms-validation',
+  'gestures-mobile',
+  'layout-transitions',
+  'scroll-editorial',
+  'spatial-3d',
+];
 
 const EXPECTED_BRANDS = [
   'airbnb',
@@ -130,6 +143,24 @@ await test(`all ${EXPECTED_BRANDS.length} shipped brand MOTION.md files pass str
   }
 });
 
+await test(`all ${EXPECTED_PATTERNS.length} domain pattern MOTION.md files pass strict validation with zero leaks`, () => {
+  const brandSet = new Set(EXPECTED_BRANDS);
+  for (const id of EXPECTED_PATTERNS) {
+    assert.equal(brandSet.has(id), false, `Pattern id "${id}" collides with a brand id`);
+    const filePath = path.join(ROOT, 'patterns', id, 'MOTION.md');
+    assert.ok(fs.existsSync(filePath), `Missing ${filePath}`);
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const parsed = parseMotionMd(raw);
+    const res = validatePatternMd(parsed, { expectedId: id, raw, knownBrandIds: brandSet });
+    assert.equal(res.ok, true, `${id} pattern failed validation: ${res.errors.join('; ')}`);
+    const promptEn = buildPatternInstantPrompt(parsed, { lang: 'en' });
+    const promptZh = buildPatternInstantPrompt(parsed, { lang: 'zh' });
+    assert.doesNotMatch(promptEn, /\bnpx\b/);
+    assert.doesNotMatch(promptZh, /\bnpx\b/);
+    assert.match(promptZh, /核心原语规范：/);
+  }
+});
+
 await test('buildInstantPrompt generates zero-CLI, self-contained bilingual prompts', () => {
   const raw = fs.readFileSync(path.join(ROOT, 'motion-md/duolingo/MOTION.md'), 'utf8');
   const parsed = parseMotionMd(raw);
@@ -174,6 +205,26 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
   assert.equal(catalog.specVersion, '1.1');
   assert.equal(catalog.count, EXPECTED_BRANDS.length);
+  assert.equal(catalog.patternCount, EXPECTED_PATTERNS.length);
+  assert.ok(Array.isArray(catalog.patterns), 'Missing patterns array in catalog');
+  const patIds = catalog.patterns.map((p) => p.id).sort();
+  assert.deepEqual(patIds, EXPECTED_PATTERNS);
+  const brandSet = new Set(EXPECTED_BRANDS);
+  for (const p of catalog.patterns) {
+    assert.ok(p.instantPromptEn && p.instantPromptZh, `Missing instant prompts on pattern ${p.id}`);
+    assert.ok(Array.isArray(p.primitives_zh) && p.primitives_zh.length >= 3, `Missing >=3 primitives_zh on pattern ${p.id}`);
+    assert.ok(Array.isArray(p.do_not_zh) && p.do_not_zh.length >= 3, `Missing >=3 do_not_zh on pattern ${p.id}`);
+    assert.ok(Array.isArray(p.related_brands) && p.related_brands.length >= 1, `Missing related_brands on pattern ${p.id}`);
+    for (const rb of p.related_brands) {
+      assert.ok(brandSet.has(rb), `Unknown related_brand "${rb}" on pattern ${p.id}`);
+    }
+    const zhBlock = (p.instantPromptZh.split('- 核心原语规范：')[1] || '').split('- 工程底线：')[0] || '';
+    const zhBullets = zhBlock.split('\n').map((l) => l.trim()).filter((l) => /^(?:\d+\.|-)\s+/.test(l));
+    assert.ok(zhBullets.length >= 6, `Expected >=6 localized Chinese bullets on pattern ${p.id}, got ${zhBullets.length}`);
+    for (const line of zhBullets) {
+      assert.match(line, /[\u4e00-\u9fff]/, `Unlocalized bullet in pattern ${p.id}: ${line}`);
+    }
+  }
   const ids = catalog.brands.map((b) => b.id).sort();
   assert.deepEqual(ids, EXPECTED_BRANDS);
   const popovers = new Set();
@@ -241,6 +292,11 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.match(siteHtml, /twitter:card" content="summary_large_image"/, 'site/index.html missing twitter:card');
   assert.match(siteHtml, /id="compareGrid"/, 'site/index.html missing #compareGrid');
   assert.match(siteHtml, /id="cmpAutoBtn"/, 'site/index.html missing #cmpAutoBtn');
+  assert.match(siteHtml, /id="viewModeTabs"/, 'site/index.html missing #viewModeTabs');
+  assert.match(siteHtml, /id="categoryStage"/, 'site/index.html missing #categoryStage');
+  assert.match(siteHtml, /id="categoryStudioBody"/, 'site/index.html missing #categoryStudioBody');
+  assert.match(readmeEn, /\?view=category&cat=data-viz&lang=en/, 'README.md missing data-viz category link');
+  assert.match(readmeZh, /\?view=category&cat=data-viz&lang=zh/, 'README.zh-CN.md missing data-viz category link');
 
   assert.match(readmeEn, /\.\/assets\/compare-demo\.gif/, 'README.md must embed ./assets/compare-demo.gif');
   assert.match(readmeZh, /\.\/assets\/compare-demo\.gif/, 'README.zh-CN.md must embed ./assets/compare-demo.gif');
@@ -254,6 +310,9 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   for (const id of ids) {
     assert.ok(llms.includes(`motion-md/${id}/MOTION.md`), `llms.txt missing ${id}`);
   }
+  for (const pId of patIds) {
+    assert.ok(llms.includes(`patterns/${pId}/MOTION.md`), `llms.txt missing pattern ${pId}`);
+  }
 
   execFileSync(process.execPath, ['--check', siteDataPath], { stdio: 'pipe' });
   execFileSync(process.execPath, ['--check', path.join(ROOT, 'site/app.js')], { stdio: 'pipe' });
@@ -263,22 +322,34 @@ await test('CLI list, show, prompt (instant & setup), validate, and add work end
   const cli = path.join(ROOT, 'bin/cli.mjs');
 
   const listOut = execFileSync(process.execPath, [cli, 'list'], { encoding: 'utf8' });
+  assert.match(listOut, /data-viz/i);
+  assert.match(listOut, /forms-validation/i);
+  assert.match(listOut, /spatial-3d/i);
   assert.match(listOut, /duolingo/i);
   assert.match(listOut, /wechat/i);
   assert.match(listOut, /xiaohongshu/i);
 
   const showOut = execFileSync(process.execPath, [cli, 'show', 'duolingo'], { encoding: 'utf8' });
   assert.match(showOut, /# Duolingo — MOTION\.md/);
+  const showPatOut = execFileSync(process.execPath, [cli, 'show', 'data-viz'], { encoding: 'utf8' });
+  assert.match(showPatOut, /# Data Viz & Charts — MOTION\.md/);
 
   const instantOut = execFileSync(process.execPath, [cli, 'prompt', 'wechat', '--lang', 'zh'], { encoding: 'utf8' });
   assert.match(instantOut, /WeChat/);
   assert.doesNotMatch(instantOut, /\bnpx\b/);
 
+  const patPromptOut = execFileSync(process.execPath, [cli, 'prompt', 'forms-validation', '--lang', 'zh'], { encoding: 'utf8' });
+  assert.match(patPromptOut, /表单与校验交互/);
+  assert.doesNotMatch(patPromptOut, /\bnpx\b/);
+
   const setupOut = execFileSync(process.execPath, [cli, 'prompt', 'claude', '--mode', 'setup', '--lang', 'en'], { encoding: 'utf8' });
   assert.match(setupOut, /npx github:Wangjian-damon\/awesome-motion-md add claude/);
+  const setupPatOut = execFileSync(process.execPath, [cli, 'prompt', 'spatial-3d', '--mode', 'setup', '--lang', 'en'], { encoding: 'utf8' });
+  assert.match(setupPatOut, /npx github:Wangjian-damon\/awesome-motion-md add spatial-3d/);
 
   const valOut = execFileSync(process.execPath, [cli, 'validate'], { encoding: 'utf8' });
   assert.match(valOut, /25\/25/);
+  assert.match(valOut, /8\/8/);
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'amm-test-'));
   try {
@@ -293,6 +364,10 @@ await test('CLI list, show, prompt (instant & setup), validate, and add work end
       threw = true;
     }
     assert.equal(threw, true, 'add without --force should refuse overwriting existing MOTION.md');
+
+    execFileSync(process.execPath, [cli, 'add', 'data-viz', '--force'], { cwd: tmpDir, encoding: 'utf8' });
+    const patWritten = fs.readFileSync(path.join(tmpDir, 'MOTION.md'), 'utf8');
+    assert.match(patWritten, /# Data Viz & Charts — MOTION\.md/);
 
     execFileSync(process.execPath, [cli, 'add', 'linear', '--force'], { cwd: tmpDir, encoding: 'utf8' });
     const overwritten = fs.readFileSync(path.join(tmpDir, 'MOTION.md'), 'utf8');

@@ -2,7 +2,8 @@
   "name": "awesome-motion-md",
   "specVersion": "1.1",
   "count": 25,
-  "generatedFrom": "motion-md/*/MOTION.md",
+  "patternCount": 8,
+  "generatedFrom": "motion-md/*/MOTION.md + patterns/*/MOTION.md",
   "engineRepo": "https://github.com/Wangjian-damon/motion-kit",
   "brands": [
     {
@@ -3780,6 +3781,1071 @@
       "agentPromptEn": "Persist the Shopify MOTION.md specification into this repository (the dynamic companion to DESIGN.md):\n\n1. Run `npx github:Wangjian-damon/awesome-motion-md add shopify` (or fetch https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/shopify/MOTION.md) to save `./MOTION.md` at project root.\n2. Add two lines to `AGENTS.md` / `CLAUDE.md` (or Cursor rules): \"Before building or editing UI, read `./DESIGN.md` for visual tokens and `./MOTION.md` for motion tempo, interaction states, and Do-NOT-Animate rules.\"\n3. Preserve all brand tokens from `./DESIGN.md`; keep routine transitions <= 360ms, scope :hover inside `@media (hover: hover)`, and honor `prefers-reduced-motion: reduce`.\n4. Before shipping UI changes, run `npx github:Wangjian-damon/motion-kit lint ./src`.",
       "agentPromptZh": "请为当前仓库持久化接入 Shopify 风格的 MOTION.md 规范（与 DESIGN.md 互补）：\n\n1. 运行 `npx github:Wangjian-damon/awesome-motion-md add shopify`（或下载 https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/shopify/MOTION.md）保存为项目根目录 `./MOTION.md`。\n2. 在 `AGENTS.md` / `CLAUDE.md`（或 Cursor 规则）追加两行：「构建或修改 UI 前，先读 `./DESIGN.md` 继承视觉 Token，再读 `./MOTION.md` 严格遵守动态节奏、交互状态与 Do NOT Animate 克制清单。」\n3. 严禁覆盖 `./DESIGN.md` 配色与字体；常规过渡 <= 360ms，所有 :hover 包在 `@media (hover: hover)`，完整实现 `prefers-reduced-motion: reduce`。\n4. 交付前运行 `npx github:Wangjian-damon/motion-kit lint ./src` 做静态体检。",
       "raw": "---\nversion: \"1.1\"\nid: shopify\nname: Shopify\ncategory: E-Commerce & Retail Platforms\nscenarios:\n  - ecommerce\ntagline: High-conversion retail tactility — 180–280ms slide-out cart drawers, crisp SKU variant snaps, and tabular price updates.\ntagline_zh: 高转化电商触感 — 180–280ms 丝滑购物车抽屉、利落规格切换与零抖动等宽价格滚动。\nprimitives_zh:\n  - \"零宽跳加购态变按钮（state-button）：同格 Grid 叠放加购/处理中/已加购/售罄四态，220ms 干净滑换，最少锁定 400ms\"\n  - \"3D 透视折展浮层与侧滑购物车抽屉（bottom-sheet）：规格菜单从 perspective(640px) rotateX(-16deg) 折展，购物车抽屉沿 translate3d(100%,0,0) 300ms 滑出\"\n  - \"等宽小计滚字（number-flow）：加减数量或优惠码变更时，仅变化数位 240ms 滚动，币种与小数点纹丝不动\"\ndo_not_zh:\n  - \"加购动画播放期间锁死去结算（Checkout）按钮 — 结账入口任何时刻必须 0ms 可点\"\n  - \"商品网格做慢速 >400ms 整页延迟揭示 — 拖慢下单转化并隐藏商品\"\n  - \"商品图从原位置飞弧线丢进右上角购物车 — 既过时又拖慢连续选品\"\npersonality: retail-conversion-tactility\ntone: balanced\nplatforms:\n  - web\n  - ios\n  - android\npairs_with_design_md: https://getdesign.md/shopify/design-md\ninherits: ./DESIGN.md\nsurface_polarity: dark\naccent_hint: \"#95bf47\"\ntempo:\n  press: 80ms\n  micro: 150ms\n  enter: 220ms\n  panel: 300ms\n  max: 360ms\neasing:\n  enter: cubic-bezier(0.22, 1, 0.36, 1)\n  move: cubic-bezier(0.32, 0.72, 0, 1)\n  exit: cubic-bezier(0.4, 0, 1, 1)\n  press: cubic-bezier(0.2, 0, 0, 1)\nscale:\n  press: 0.97\n  popover_enter: 0.95\n  modal_enter: 0.95\nmechanics:\n  press: arrow-nudge\n  popover: perspective-fold\n  state_button: slide-clean\n  error: micro-nudge\n  toast: right-slide\n  accordion: mechanical-slide\nmacro:\n  page_transition: modal-scale-down\n  scroll: sticky-fade\n  data_feedback: tabular-roll\n  gesture: snap-sheet\nbudget:\n  max_specs: 5\n  specs:\n    - state-button\n    - bottom-sheet\n    - number-flow\n    - accordion\n    - toast-stack\nreduced_motion:\n  core: reduce-to-fade\n  decorative: off\n  material: freeze\nanalysis_basis: Public Shopify storefront, Shop Pay checkout, and admin merchant UX observations focused on friction-free add-to-cart and checkout trust.\n---\n\n# Shopify — MOTION.md\n\n> Independent motion analysis inspired by publicly observable UX across Shopify storefronts, checkout, and merchant tools. Not affiliated with or endorsed by Shopify Inc.\n\n## 1. Motion Philosophy\n\nE-commerce motion has one ruthless metric: **never slow down a buyer who is ready to purchase**. Every millisecond builds momentum toward checkout—selecting a size/color variant snaps crisply (`150ms`), hitting Add to Cart holds zero width jump through `Adding… -> Added ✓` (`state-button`), the slide-over cart drawer glides cleanly from the right or bottom (`300ms`), and subtotals roll smoothly in `tabular-nums` (`number-flow`) as quantities change.\n\nThis file governs **time, physics, interaction states, and restraint only**. Inherit merchant/Shopify palettes, high-contrast display headlines, and product surfaces untouched from `./DESIGN.md`.\n\n## 2. Tempo, Easing & Scale Contract\n\n| Role | Duration | Easing | Allowed Properties |\n|---|---:|---|---|\n| Add-to-Cart / variant chip press | `80ms` | `cubic-bezier(0.2, 0, 0, 1)` | `transform` (`scale(0.97)`) |\n| SKU swatch / quantity stepper / badge update | `150ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `border-color`, `background-color`, `opacity`, `transform` |\n| Quick-view popover / shipping accordion | `220ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform` (`perspective(640px) rotateX(-16deg)` -> `0deg`, `scale(0.95)` -> `1`), `opacity`, `grid-template-rows` |\n| Cart drawer / mobile SKU bottom sheet | `300ms` | `cubic-bezier(0.32, 0.72, 0, 1)` | `transform` (`translate3d`), `opacity` |\n| Dismiss / drawer close | `200ms` | `cubic-bezier(0.4, 0, 1, 1)` | `transform`, `opacity` |\n\n- **Compositor-only**: Slide drawers via `transform: translate3d(...)`, never `right` / `bottom` / `width`. Never write `transition: all`.\n- **Checkout safety**: Keep checkout and payment feedback calm and predictable—zero playful bounce on order totals.\n\n## 3. Interaction State Matrix\n\n- **Hover**: Guard product-card secondary image crossfade (`180ms opacity`) and Quick Add reveal strictly inside `@media (hover: hover)` so mobile shoppers never have to double-tap.\n- **Active / Press**: `scale(0.97)` (`80ms`) on Add to Cart, Checkout, and SKU chips.\n- **Focus (`:focus-visible`)**: High-contrast outer focus ring on size swatches, cart drawer close button, and promo code inputs; trap focus cleanly inside open cart drawers and restore focus on close.\n- **Add-to-Cart Async Guard**: Hold `Adding…` state `>= 400ms` once triggered (`aria-disabled=\"true\"` + `aria-busy=\"true\"`) to prevent accidental double quantity additions on slow networks.\n- **Mobile Touch & Safe Area**: Enforce `>= 44x44px` on size/quantity buttons and pad sticky mobile Buy Now bars with `env(safe-area-inset-bottom)`.\n- **Break-UI Resilience**: Long product titles, variant labels, and discount codes MUST combine `min-w-0` + `truncate`; all prices and subtotals MUST use `font-variant-numeric: tabular-nums`.\n\n## 4. Signature Motion Primitives\n\n### 4.1 Zero-Jump Add-to-Cart Button (`state-button`)\n- Stack `Add to Cart / Adding… / ✓ Added / Sold Out` inside `display: inline-grid` (`grid-area: 1 / 1`) so sticky buy bars never jump horizontally; enforce `400ms` minimum loading guard.\n\n### 4.2 Slide-Over Cart Drawer & Mobile SKU Sheet (`bottom-sheet`)\n- Desktop cart slides in from `translate3d(100%, 0, 0) -> 0` (`300ms`); mobile SKU selector slides up from `translate3d(0, 100%, 0) -> 0` (`300ms`) with `env(safe-area-inset-bottom)` clearance and clean backdrop fade (`200ms`).\n\n### 4.3 Tabular Cart Subtotal Roll (`number-flow`)\n- When shoppers increment quantity or apply a discount code, roll only changed digits smoothly (`240ms`) while keeping currency symbols and decimal alignment rock-steady.\n\n### 4.4 3D Perspective-Fold Quick Menu & Shipping Disclosure (`accordion`)\n- Unfold quick-action merchant/storefront menus via crisp 3D hinge folding (`perspective(640px) rotateX(-16deg) translateY(-8px)` -> flat `0deg`, `220ms cubic-bezier(0.22, 1, 0.36, 1)`), and keep validation rejections restrained to a subtle `micro-nudge` (`±3px`) without jarring checkout wobble.\n- Expand Sizing, Materials, and Shipping sections cleanly via `grid-template-rows: 0fr -> 1fr` (`220ms`) with `inert` applied while collapsed.\n\n### 4.5 Restrained Cart & Promo Toast (`toast-stack`)\n- Confirm promo applied or item removed (`Undo`) via concise bottom toast (`200ms`) without covering the Checkout button.\n\n## 5. Do NOT Animate\n\n- **Blocking the Checkout button while an Add-to-Cart animation plays** — Checkout must always be immediately clickable.\n- **Slow `> 400ms` full-page scroll-reveal delays on product grids** — hides buyable merchandise and hurts conversion.\n- **Double-tap hover traps on mobile product cards** — always wrap hover-only Quick Add reveals inside `@media (hover: hover)`.\n- **Flying thumbnail arcs across the entire viewport** — feels dated and lags behind rapid multi-item shopping.\n\n## 6. Reduced Motion & Platform Pitfalls\n\n- **`prefers-reduced-motion: reduce`**:\n  - `core`: Collapse cart drawer slides, subtotal digit rolls, and accordion glides to crisp `120ms` opacity/state transitions while keeping full drawer focus trapping and state feedback.\n  - `decorative`: Disable promotional hero video loops, marquee banners, and product image zoom hovers.\n  - `material`: Freeze sticky translucent buy-bars statically.\n- **Cart Focus Trap Pitfall**: Opening a slide-over cart drawer without moving focus into the drawer (and returning focus on `Escape`) leaves keyboard shoppers tabbing blindly behind the backdrop.\n\n## 7. Known Gaps & Verification Gate\n\n### Known Gaps\n- Individual Shopify storefronts customize themes heavily (Hydrogen, Dawn, Liquid); this spec captures the high-conversion baseline shared across modern Shopify commerce and Shop Pay flows.\n- Native Shop App 3D parcel tracking maps are platform-specific capabilities outside web CSS.\n\n### Verification Gate\n- [ ] Routine storefront transitions stay `<= 360ms`, cart drawers animate via `translate3d` (never `right`/`width`), and all prices enforce `tabular-nums`.\n- [ ] Sticky mobile buy bars include `env(safe-area-inset-bottom)`, `:hover` stays inside `@media (hover: hover)`, and `prefers-reduced-motion: reduce` disables travel cleanly.\n- [ ] Run automated static audit before merging:\n\n```bash\nnpx github:Wangjian-damon/motion-kit lint ./src\n```\n"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "data-viz",
+      "kind": "pattern",
+      "name": "Data Viz & Charts",
+      "name_zh": "数据可视化与图表",
+      "tier": "core",
+      "tone": "restrained",
+      "tagline": "Baseline-anchored chart growth, stroke-dashoffset path drawing, tabular-nums continuity, and zero-reflow live metric pulses.",
+      "tagline_zh": "底线锚定的柱状生长、路径描边绘制、等宽数字连续滚动，以及零重排实时行情脉冲。",
+      "platforms": [
+        "web",
+        "desktop",
+        "ios",
+        "android"
+      ],
+      "inherits": "./DESIGN.md",
+      "surface_polarity": "dark",
+      "accent_hint": "#10b981",
+      "related_brands": [
+        "stripe",
+        "vercel",
+        "lark",
+        "perplexity"
+      ],
+      "tempo": {
+        "press": "70ms",
+        "micro": "140ms",
+        "enter": "240ms",
+        "panel": "360ms",
+        "max": "420ms"
+      },
+      "tempo_ms": {
+        "press": 70,
+        "micro": 140,
+        "enter": 240,
+        "panel": 360,
+        "max": 420
+      },
+      "easing": {
+        "enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "move": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "press": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "budget": {
+        "max_specs": 5,
+        "specs": [
+          "bar-grow",
+          "sparkline-draw",
+          "progress-ring",
+          "cell-flash",
+          "number-flow"
+        ]
+      },
+      "reduced_motion": {
+        "core": "instant",
+        "decorative": "off",
+        "material": "freeze"
+      },
+      "analysis_basis": "Analytical telemetry conventions synthesized from Stripe Dashboard, Vercel Analytics, Lark Bitable, and modern SVG compositor chart engineering.",
+      "relPath": "patterns/data-viz/MOTION.md",
+      "lineCount": 143,
+      "charCount": 8263,
+      "philosophy": "Data visualization exists for **fast comprehension, comparison accuracy, and trust**. Every frame of animation in charts and telemetry must encode data change—never compete with reading numbers. Entrances reveal hierarchy once (from bottom baseline upward or left-to-right along the time axis), while live updates use restrained semantic tints so column alignment never shifts by a single pixel.\n\nAlways inherit colors, hairlines, dark/light polarity, and font scales from `./DESIGN.md`.",
+      "primitives": [
+        {
+          "id": "bar-grow",
+          "title": "Baseline-Anchored Bar Growth",
+          "heading": "4.1 Baseline-Anchored Bar Growth (`bar-grow`)",
+          "details": [
+            "Anchor bars at `transform-origin: center bottom` and drive elevation exclusively with `transform: scaleY(var(--bar-ratio))` over `320ms cubic-bezier(0.16, 1, 0.3, 1)` — never animating CSS `height`.",
+            "Cap stagger across adjacent bars at `<= 35ms` per bar (total stagger span `<= 180ms`) and remove stagger delays immediately on subsequent hover interactions."
+          ]
+        },
+        {
+          "id": "sparkline-draw",
+          "title": "Sparkline & Area Path Draw",
+          "heading": "4.2 Sparkline & Area Path Draw (`sparkline-draw`)",
+          "details": [
+            "Animate SVG trendlines via `stroke-dasharray` + `stroke-dashoffset` over `420ms cubic-bezier(0.16, 1, 0.3, 1)` on initial reveal, fading companion area fills in cleanly over `240ms`.",
+            "When switching datasets, interpolate point coordinates or path segments smoothly without tearing down the axes."
+          ]
+        },
+        {
+          "id": "progress-ring",
+          "title": "KPI Progress Ring",
+          "heading": "4.3 KPI Progress Ring (`progress-ring`)",
+          "details": [
+            "Sweep circular gauge arcs using `stroke-dashoffset` over `360ms cubic-bezier(0.22, 1, 0.36, 1)` while ticking the centered `tabular-nums` metric in lockstep.",
+            "Keep ring stroke caps rounded (`stroke-linecap=\"round\"`) and static once settled."
+          ]
+        },
+        {
+          "id": "cell-flash",
+          "title": "Semantic Live Cell Flash",
+          "heading": "4.4 Semantic Live Cell Flash (`cell-flash`)",
+          "details": [
+            "Highlight live ticker or collaborative table updates with a restrained `320ms` semantic tint wash (`emerald` positive / `crimson` negative tint fading to transparent) while keeping row height and cell width fixed.",
+            "Separate tick cadence (`>= 500ms` or user-driven updates) from ambient visual noise so numbers stay legible."
+          ]
+        },
+        {
+          "id": "number-flow",
+          "title": "Tabular Number Flow",
+          "heading": "4.5 Tabular Number Flow (`number-flow`)",
+          "details": [
+            "Roll only changed digits vertically inside fixed-width cells (`240ms cubic-bezier(0.22, 1, 0.36, 1)`) while currency symbols, decimals, and trailing units stay locked in place."
+          ]
+        }
+      ],
+      "primitives_zh": [
+        "底线生长柱图（bar-grow）：transform-origin 锚定 bottom center，仅动 scaleY(0.02→1)，相邻柱体交错 <=35ms（禁止直接过渡 height 触发重排）",
+        "路径描边折线（sparkline-draw）：SVG path 驱动 stroke-dashoffset 在 <=420ms 内顺畅绘出，切换季度/维度时直接丝滑插值过渡",
+        "环形进度指标（progress-ring）：圆弧 stroke-dashoffset 搭配圆心 tabular-nums 百分比同步到位，零旋转晕眩",
+        "实时数据微闪（cell-flash）：行情或协同数值变动后触发 240–360ms 语义底色微闪（涨绿/跌红），列宽与小数点纹丝不动",
+        "等宽数字滚轮（number-flow）：仅变化数位独立垂直滚动 240ms，配合 font-variant-numeric: tabular-nums 杜绝表格列宽抖动"
+      ],
+      "doNotAnimate": [
+        "**Table sorting, filtering, or pagination** — rows MUST snap into their updated order at `0ms`; multi-row FLIP shuffling disorients analysts comparing adjacent values.",
+        "**Continuous idle pulsing or bobbing on settled charts** — telemetry surfaces remain completely still until real data or user input arrives.",
+        "**Hover tooltip trailing latency** — data inspection tooltips MUST track the pointer or focused bar without >60ms spring lag or `scale(0)` zooms.",
+        "**CSS `height` / `width` layout transitions on bars or sparkline wrappers** — strictly forbidden due to frame drops across dashboards."
+      ],
+      "do_not_zh": [
+        "表格排序、搜索过滤与跨维度切 tab — 行顺序必须 0ms 瞬时落定，严禁整表 FLIP 洗牌重排",
+        "静态 KPI 卡片或图表的无限循环呼吸动画 — 数据区必须绝对冷静以保障可读性",
+        "柱状图与环图 Hover 十字准线/提示浮层延迟 — 指针跟随必须 0ms 贴手响应，不带拖泥带水延迟",
+        "使用 height / width / top 驱动柱状图或折线容器增长 — 必须全部走合成层 scaleY 与 SVG 描边属性"
+      ],
+      "knownGaps": [
+        "WebGL / Canvas heatmaps with >10,000 points require GPU instanced buffers rather than DOM SVG nodes; keep the same duration ceiling (`<= 420ms`) and instant sort rules."
+      ],
+      "instantPromptEn": "Upgrade this component's motion architecture using the \"Data Viz & Charts\" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):\n\n- Usage tier: Core tier (safe for daily production workflows and high-frequency UI)\n- Domain feel: Baseline-anchored chart growth, stroke-dashoffset path drawing, tabular-nums continuity, and zero-reflow live metric pulses.\n- Tempo ladder: press 70ms | micro 140ms | enter 240ms | panel 360ms | hard max 420ms\n- Curves: enter cubic-bezier(0.16, 1, 0.3, 1) | move cubic-bezier(0.22, 1, 0.36, 1) | exit cubic-bezier(0.4, 0, 1, 1)\n- Reference products: stripe, vercel, lark, perplexity\n- Domain primitives:\n  1. Baseline-Anchored Bar Growth (bar-grow): Anchor bars at `transform-origin: center bottom` and drive elevation exclusively with `transform: scaleY(var(--bar-ratio))` over `320ms cubic-bezier(0.16, 1, 0.3, 1)` — never animating CSS `height`.\n  2. Sparkline & Area Path Draw (sparkline-draw): Animate SVG trendlines via `stroke-dasharray` + `stroke-dashoffset` over `420ms cubic-bezier(0.16, 1, 0.3, 1)` on initial reveal, fading companion area fills in cleanly over `240ms`.\n  3. KPI Progress Ring (progress-ring): Sweep circular gauge arcs using `stroke-dashoffset` over `360ms cubic-bezier(0.22, 1, 0.36, 1)` while ticking the centered `tabular-nums` metric in lockstep.\n  4. Semantic Live Cell Flash (cell-flash): Highlight live ticker or collaborative table updates with a restrained `320ms` semantic tint wash (`emerald` positive / `crimson` negative tint fading to transparent) while keeping row height and cell width fixed.\n  5. Tabular Number Flow (number-flow): Roll only changed digits vertically inside fixed-width cells (`240ms cubic-bezier(0.22, 1, 0.36, 1)`) while currency symbols, decimals, and trailing units stay locked in place.\n- Do NOT animate:\n  - Table sorting, filtering, or pagination — rows MUST snap into their updated order at `0ms`; multi-row FLIP shuffling disorients analysts comparing adjacent values.\n  - Continuous idle pulsing or bobbing on settled charts — telemetry surfaces remain completely still until real data or user input arrives.\n  - Hover tooltip trailing latency — data inspection tooltips MUST track the pointer or focused bar without >60ms spring lag or `scale(0)` zooms.\n  - CSS `height` / `width` layout transitions on bars or sparkline wrappers — strictly forbidden due to frame drops across dashboards.\n- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.\n\nSource: awesome-motion-md · Data Viz & Charts Pattern MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)",
+      "instantPromptZh": "请按「数据可视化与图表（Data Viz & Charts）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：\n\n- 适用级别：Core 核心级（适用于高频业务与日常交互主界面）\n- 场景动态原则：底线锚定的柱状生长、路径描边绘制、等宽数字连续滚动，以及零重排实时行情脉冲。\n- 时长阶梯：按压 70ms ｜ 微交互 140ms ｜ 入场 240ms ｜ 面板 360ms ｜ 硬上限 420ms\n- 缓动曲线：入场 cubic-bezier(0.16, 1, 0.3, 1) ｜ 形变位移 cubic-bezier(0.22, 1, 0.36, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)\n- 代表参考产品：stripe, vercel, lark, perplexity\n- 核心原语规范：\n  1. 底线生长柱图（bar-grow）：transform-origin 锚定 bottom center，仅动 scaleY(0.02→1)，相邻柱体交错 <=35ms（禁止直接过渡 height 触发重排）\n  2. 路径描边折线（sparkline-draw）：SVG path 驱动 stroke-dashoffset 在 <=420ms 内顺畅绘出，切换季度/维度时直接丝滑插值过渡\n  3. 环形进度指标（progress-ring）：圆弧 stroke-dashoffset 搭配圆心 tabular-nums 百分比同步到位，零旋转晕眩\n  4. 实时数据微闪（cell-flash）：行情或协同数值变动后触发 240–360ms 语义底色微闪（涨绿/跌红），列宽与小数点纹丝不动\n  5. 等宽数字滚轮（number-flow）：仅变化数位独立垂直滚动 240ms，配合 font-variant-numeric: tabular-nums 杜绝表格列宽抖动\n- 明确不要加动效（Do NOT Animate）：\n  - 表格排序、搜索过滤与跨维度切 tab — 行顺序必须 0ms 瞬时落定，严禁整表 FLIP 洗牌重排\n  - 静态 KPI 卡片或图表的无限循环呼吸动画 — 数据区必须绝对冷静以保障可读性\n  - 柱状图与环图 Hover 十字准线/提示浮层延迟 — 指针跟随必须 0ms 贴手响应，不带拖泥带水延迟\n  - 使用 height / width / top 驱动柱状图或折线容器增长 — 必须全部走合成层 scaleY 与 SVG 描边属性\n- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。\n\n来源：awesome-motion-md · 数据可视化与图表 Pattern MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）",
+      "agentPromptEn": "Persist the Data Viz & Charts domain MOTION.md specification into this repository (complementary to DESIGN.md):\n\n1. Run `npx github:Wangjian-damon/awesome-motion-md add data-viz` (or fetch https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/data-viz/MOTION.md) to save `./MOTION.md`.\n2. Reference it in `AGENTS.md` / `CLAUDE.md` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.\n3. Preserve all brand tokens from `./DESIGN.md`; keep routine transitions <= 420ms, scope :hover inside `@media (hover: hover)`, and honor `prefers-reduced-motion: reduce`.\n4. Before shipping UI changes, run `npx github:Wangjian-damon/motion-kit lint ./src`.",
+      "agentPromptZh": "请为当前仓库持久化接入「数据可视化与图表 (Data Viz & Charts)」场景动效规范（与 DESIGN.md 互补）：\n\n1. 运行 `npx github:Wangjian-damon/awesome-motion-md add data-viz`（或下载 https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/data-viz/MOTION.md）保存规范文档。\n2. 在 `AGENTS.md` / `CLAUDE.md` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。\n3. 严禁覆盖 `./DESIGN.md` 视觉 Token；常规过渡 <= 420ms，所有 :hover 包在 `@media (hover: hover)`，完整实现 `prefers-reduced-motion: reduce`。\n4. 交付前运行 `npx github:Wangjian-damon/motion-kit lint ./src` 做静态体检。",
+      "raw": "---\nversion: \"1.1\"\nkind: pattern\nid: data-viz\nname: Data Viz & Charts\nname_zh: 数据可视化与图表\ntagline: Baseline-anchored chart growth, stroke-dashoffset path drawing, tabular-nums continuity, and zero-reflow live metric pulses.\ntagline_zh: 底线锚定的柱状生长、路径描边绘制、等宽数字连续滚动，以及零重排实时行情脉冲。\ntier: core\ntone: restrained\nplatforms:\n  - web\n  - desktop\n  - ios\n  - android\ninherits: ./DESIGN.md\nsurface_polarity: dark\naccent_hint: \"#10b981\"\nrelated_brands:\n  - stripe\n  - vercel\n  - lark\n  - perplexity\ntempo:\n  press: 70ms\n  micro: 140ms\n  enter: 240ms\n  panel: 360ms\n  max: 420ms\neasing:\n  enter: cubic-bezier(0.16, 1, 0.3, 1)\n  move: cubic-bezier(0.22, 1, 0.36, 1)\n  exit: cubic-bezier(0.4, 0, 1, 1)\n  press: cubic-bezier(0.2, 0, 0, 1)\nbudget:\n  max_specs: 5\n  specs:\n    - bar-grow\n    - sparkline-draw\n    - progress-ring\n    - cell-flash\n    - number-flow\nprimitives_zh:\n  - \"底线生长柱图（bar-grow）：transform-origin 锚定 bottom center，仅动 scaleY(0.02→1)，相邻柱体交错 <=35ms（禁止直接过渡 height 触发重排）\"\n  - \"路径描边折线（sparkline-draw）：SVG path 驱动 stroke-dashoffset 在 <=420ms 内顺畅绘出，切换季度/维度时直接丝滑插值过渡\"\n  - \"环形进度指标（progress-ring）：圆弧 stroke-dashoffset 搭配圆心 tabular-nums 百分比同步到位，零旋转晕眩\"\n  - \"实时数据微闪（cell-flash）：行情或协同数值变动后触发 240–360ms 语义底色微闪（涨绿/跌红），列宽与小数点纹丝不动\"\n  - \"等宽数字滚轮（number-flow）：仅变化数位独立垂直滚动 240ms，配合 font-variant-numeric: tabular-nums 杜绝表格列宽抖动\"\ndo_not_zh:\n  - \"表格排序、搜索过滤与跨维度切 tab — 行顺序必须 0ms 瞬时落定，严禁整表 FLIP 洗牌重排\"\n  - \"静态 KPI 卡片或图表的无限循环呼吸动画 — 数据区必须绝对冷静以保障可读性\"\n  - \"柱状图与环图 Hover 十字准线/提示浮层延迟 — 指针跟随必须 0ms 贴手响应，不带拖泥带水延迟\"\n  - \"使用 height / width / top 驱动柱状图或折线容器增长 — 必须全部走合成层 scaleY 与 SVG 描边属性\"\nreduced_motion:\n  core: instant\n  decorative: off\n  material: freeze\nanalysis_basis: Analytical telemetry conventions synthesized from Stripe Dashboard, Vercel Analytics, Lark Bitable, and modern SVG compositor chart engineering.\n---\n\n# Data Viz & Charts — MOTION.md\n\n> Functional domain pattern for charts, KPI rings, live tickers, and analytical tables. Preserve existing palette, typography, and grid tokens from `./DESIGN.md`.\n\n## 1. Motion Philosophy\n\nData visualization exists for **fast comprehension, comparison accuracy, and trust**. Every frame of animation in charts and telemetry must encode data change—never compete with reading numbers. Entrances reveal hierarchy once (from bottom baseline upward or left-to-right along the time axis), while live updates use restrained semantic tints so column alignment never shifts by a single pixel.\n\nAlways inherit colors, hairlines, dark/light polarity, and font scales from `./DESIGN.md`.\n\n## 2. Tempo, Easing & Scale Contract\n\n| Role | Duration | Easing | Allowed Properties |\n|---|---:|---|---|\n| Series filter tap / detent | `70ms` | `cubic-bezier(0.2, 0, 0, 1)` | `transform` (`scale(0.98)`), `opacity` |\n| Crosshair / tooltip follow | `0–140ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `transform`, `opacity` |\n| Bar / sparkline data transition | `240–360ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform` (`scaleY`), `stroke-dashoffset` |\n| Live cell semantic flash | `320ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `background-color`, `opacity` |\n| Chart mount path reveal ceiling | `<= 420ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `stroke-dashoffset`, `transform`, `opacity` |\n\n- **Compositor-only discipline**: Never transition bar `height`, `width`, or flex sizes. Scale bars from the baseline (`transform-origin: center bottom; transform: scaleY(var(--value))`).\n- **Tabular invariance**: Lock all metric cells, axes, and KPI readouts with `font-variant-numeric: tabular-nums` so numbers can roll without jiggling decimals or units.\n\n## 3. Interaction State Matrix\n\n- **Hover / Focus Crosshair**: Wrap bar/point hover highlights inside `@media (hover: hover)` and mirror full value inspection via keyboard focus (`:focus-visible`). Crosshair snap stays `<= 40ms` so scrubbing feels instant.\n- **Active / Dataset Switch**: Switching timeframes (`7D`, `Q1 -> Q2 -> Q3`) morphs existing series geometry directly over `240–320ms` rather than wiping to empty and re-mounting from zero.\n- **Async Loading**: Replace full-chart spinners with calm static skeletons or opacity dimming (`0.55`) while keeping axes and previous baselines anchored.\n- **Error / Empty States**: Render clear zero-line baselines and inline retry prompts (`0ms` layout jump). Never wobble data tables on fetch failures.\n- **Break-UI Resilience**: Chart titles, legend labels, and metric names inside flex/grid cards MUST pair `min-w-0` with `truncate` alongside generous clickable series pills (`>= 36px` desktop / `44px` touch).\n\n## 4. Signature Motion Primitives\n\n### 4.1 Baseline-Anchored Bar Growth (`bar-grow`)\n- Anchor bars at `transform-origin: center bottom` and drive elevation exclusively with `transform: scaleY(var(--bar-ratio))` over `320ms cubic-bezier(0.16, 1, 0.3, 1)` — never animating CSS `height`.\n- Cap stagger across adjacent bars at `<= 35ms` per bar (total stagger span `<= 180ms`) and remove stagger delays immediately on subsequent hover interactions.\n\n### 4.2 Sparkline & Area Path Draw (`sparkline-draw`)\n- Animate SVG trendlines via `stroke-dasharray` + `stroke-dashoffset` over `420ms cubic-bezier(0.16, 1, 0.3, 1)` on initial reveal, fading companion area fills in cleanly over `240ms`.\n- When switching datasets, interpolate point coordinates or path segments smoothly without tearing down the axes.\n\n### 4.3 KPI Progress Ring (`progress-ring`)\n- Sweep circular gauge arcs using `stroke-dashoffset` over `360ms cubic-bezier(0.22, 1, 0.36, 1)` while ticking the centered `tabular-nums` metric in lockstep.\n- Keep ring stroke caps rounded (`stroke-linecap=\"round\"`) and static once settled.\n\n### 4.4 Semantic Live Cell Flash (`cell-flash`)\n- Highlight live ticker or collaborative table updates with a restrained `320ms` semantic tint wash (`emerald` positive / `crimson` negative tint fading to transparent) while keeping row height and cell width fixed.\n- Separate tick cadence (`>= 500ms` or user-driven updates) from ambient visual noise so numbers stay legible.\n\n### 4.5 Tabular Number Flow (`number-flow`)\n- Roll only changed digits vertically inside fixed-width cells (`240ms cubic-bezier(0.22, 1, 0.36, 1)`) while currency symbols, decimals, and trailing units stay locked in place.\n\n## 5. Do NOT Animate\n\n- **Table sorting, filtering, or pagination** — rows MUST snap into their updated order at `0ms`; multi-row FLIP shuffling disorients analysts comparing adjacent values.\n- **Continuous idle pulsing or bobbing on settled charts** — telemetry surfaces remain completely still until real data or user input arrives.\n- **Hover tooltip trailing latency** — data inspection tooltips MUST track the pointer or focused bar without >60ms spring lag or `scale(0)` zooms.\n- **CSS `height` / `width` layout transitions on bars or sparkline wrappers** — strictly forbidden due to frame drops across dashboards.\n\n## 6. Reduced Motion & Platform Pitfalls\n\n- **`prefers-reduced-motion: reduce`**:\n  - `core`: Render bars (`scaleY(var(--v))`), sparklines (`stroke-dashoffset: 0`), progress rings, and final numbers immediately (`1ms`), preserving semantic `cell-flash` color indicators and full hover/focus tooltips.\n  - `decorative`: Disable stagger waves and digit slide rolls completely.\n  - `material`: Freeze any translucent chart tooltips to solid high-contrast surfaces.\n- **Canvas / SVG Clipping Pitfall**: Leave `4–8px` internal SVG viewBox padding above `100%` data peaks so rounded caps and peak nodes are never clipped against the frame border.\n- **Zero-Data Collapse Pitfall**: Enforce a minimum `scaleY(0.02)` visible hairline for non-zero series slots rather than disappearing cleanly so empty categories remain inspectable.\n\n## 7. Known Gaps & Verification Gate\n\n### Known Gaps\n- WebGL / Canvas heatmaps with >10,000 points require GPU instanced buffers rather than DOM SVG nodes; keep the same duration ceiling (`<= 420ms`) and instant sort rules.\n\n### Verification Gate\n- [ ] Zero CSS `transition: all` or `transition: height` on chart bars, gauges, or tables.\n- [ ] All numeric KPIs, axis ticks, and live cells declare `font-variant-numeric: tabular-nums`.\n- [ ] Toggling datasets (`Q1 -> Q2 -> Q3`) never shifts card geometry or axis heights.\n- [ ] Static craft audit passes cleanly:\n\n```bash\nnpx github:Wangjian-damon/motion-kit lint ./src\n```\n"
+    },
+    {
+      "id": "forms-validation",
+      "kind": "pattern",
+      "name": "Forms & Validation",
+      "name_zh": "表单与校验交互",
+      "tier": "core",
+      "tone": "balanced",
+      "tagline": "Zero-jump grid-template-rows inline errors, iOS damped passcode shakes, OTP entry rhythm, and scaleX strength meters.",
+      "tagline_zh": "基于 grid-template-rows 的零跳变行内报错、iOS 阻尼验证码横抖、等宽密码强度条与零宽跳提交按钮。",
+      "platforms": [
+        "web",
+        "desktop",
+        "ios",
+        "android",
+        "miniprogram"
+      ],
+      "inherits": "./DESIGN.md",
+      "surface_polarity": "light",
+      "accent_hint": "#2563eb",
+      "related_brands": [
+        "stripe",
+        "linear",
+        "apple",
+        "shopify"
+      ],
+      "tempo": {
+        "press": "70ms",
+        "micro": "140ms",
+        "enter": "200ms",
+        "panel": "280ms",
+        "max": "380ms"
+      },
+      "tempo_ms": {
+        "press": 70,
+        "micro": 140,
+        "enter": 200,
+        "panel": 280,
+        "max": 380
+      },
+      "easing": {
+        "enter": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "move": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "press": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "budget": {
+        "max_specs": 5,
+        "specs": [
+          "otp-entry-shake",
+          "inline-error-grid",
+          "strength-meter-bar",
+          "zero-jump-submit",
+          "focus-ring-detent"
+        ]
+      },
+      "reduced_motion": {
+        "core": "reduce-to-fade",
+        "decorative": "off",
+        "material": "freeze"
+      },
+      "analysis_basis": "Production checkout and authentication flows observed across Stripe Checkout, Apple ID passcode UI, Linear settings, and Shopify checkout validation.",
+      "relPath": "patterns/forms-validation/MOTION.md",
+      "lineCount": 144,
+      "charCount": 8407,
+      "philosophy": "Good form motion creates **calm confidence and unmistakable validation feedback** without ever interrupting fast typing or shifting targets under the user's cursor. Typing stays instant (`0ms`), focus shifts feel responsive, inline error disclosures glide smoothly via CSS Grid tracks (`0fr -> 1fr`) instead of jerking sibling controls, and localized passcode/OTP shakes clearly signal rejection while staying immediately re-editable.\n\nAll input tokens, label typography, and error colors remain strictly inherited from `./DESIGN.md`.",
+      "primitives": [
+        {
+          "id": "otp-entry-shake",
+          "title": "6-Digit OTP Entry & Passcode Shake",
+          "heading": "4.1 6-Digit OTP Entry & Passcode Shake (`otp-entry-shake`)",
+          "details": [
+            "Keep individual `1ch` monospace OTP cells locked at equal widths (`tabular-nums`) with a subtle `120ms` border-focus highlight and valid-entry tint stagger (`<= 30ms` per digit).",
+            "On wrong code submission, run a crisp 3-cycle damped horizontal shake (`±9px -> ±6px -> ±3px` over `380ms`) on the OTP row only, never shifting surrounding buttons, and allow immediate re-typing."
+          ]
+        },
+        {
+          "id": "inline-error-grid",
+          "title": "Zero-Jump Inline Error Grid",
+          "heading": "4.2 Zero-Jump Inline Error Grid (`inline-error-grid`)",
+          "details": [
+            "Wrap validation error rows in CSS Grid (`grid-template-rows: 0fr` -> `1fr` over `180ms cubic-bezier(0.22, 1, 0.36, 1)`) with `overflow: hidden` inner track and native `inert` while collapsed.",
+            "Below-field hints appear smoothly without teleporting submit controls downward unexpectedly."
+          ]
+        },
+        {
+          "id": "strength-meter-bar",
+          "title": "Compositor Strength Meter",
+          "heading": "4.3 Compositor Strength Meter (`strength-meter-bar`)",
+          "details": [
+            "Drive fill progress strictly with `transform: scaleX(var(--strength))` (`transform-origin: left center`) over `240ms` paired with crisp semantic color steps (`weak -> fair -> strong`).",
+            "Label text swaps cleanly in place (`120ms`) without wrapping lines or nudging the bar vertically."
+          ]
+        },
+        {
+          "id": "zero-jump-submit",
+          "title": "Zero-Width-Jump Submit Button",
+          "heading": "4.4 Zero-Width-Jump Submit Button (`zero-jump-submit`)",
+          "details": [
+            "Stack `idle`, `loading`, `success`, and `retry` slots inside CSS `grid-area: 1 / 1` so horizontal button bounds never change by even `1px` between states.",
+            "Hold `loading` for a minimum `400ms` window before settling into `success` or `error`."
+          ]
+        },
+        {
+          "id": "focus-ring-detent",
+          "title": "Focus Ring Detent",
+          "heading": "4.5 Focus Ring Detent (`focus-ring-detent`)",
+          "details": [
+            "Instant `0ms` focus ring visibility on keyboard navigation paired with clean `70ms` tactile press compression (`scale(0.985)`) on submit/toggle buttons."
+          ]
+        }
+      ],
+      "primitives_zh": [
+        "OTP 验证码与错码阻尼抖动（otp-entry-shake）：单格填入时微弹窗焦点框 120ms，输错触发经典 iOS 三段高频阻尼横抖（±9px→±6px→±3px，380ms）且保留输入聚焦可重试",
+        "零跳变行内校验（inline-error-grid）：错误提示用 CSS grid-template-rows: 0fr→1fr（180ms）并同步切换 inert，绝不突兀顶跳下方按钮，禁止 animate height/margin",
+        "合成层强度刻度条（strength-meter-bar）：密码强度条严格通过 transform: scaleX()（transform-origin: left）配合分段色阶平滑推进，零布局重排",
+        "零宽跳防误触提交（zero-jump-submit）：四态（默认/提交中/已通过/重试）同叠于 grid-area: 1/1，提交锁用 aria-disabled+400ms 防闪烁，按钮宽度像素级锁定",
+        "零延迟键盘聚焦环（focus-ring-detent）：Tab 切入输入框 0ms 亮起高对比焦点描边与标签高亮，不抢打字回显帧率"
+      ],
+      "doNotAnimate": [
+        "**Keystroke characters or caret movement** — typing latency must be `0ms`.",
+        "**Shaking entire page forms or checkout panels on a single field error** — localize feedback to the specific input or OTP row.",
+        "**Layout `height` / `margin` transitions for error banners** — always use `grid-template-rows: 0fr -> 1fr` or fixed reserved hint slots.",
+        "**Native `disabled` during async submission** — drops focus unexpectedly; use `aria-disabled=\"true\"` + `aria-busy=\"true\"` instead."
+      ],
+      "do_not_zh": [
+        "输入框按键回显与字符录入 — 必须 0ms 原生直出，绝不加字符逐字淡入或输入延迟",
+        "提交失败时晃动整张表单卡片或页面 — 仅允许轻抖出错字段组或闪烁红框，防止眩晕与误触",
+        "使用 display:none 突兀插入行内报错文本导致提交按钮瞬间下坠 — 必须用 grid-template-rows 或预留空间过渡",
+        "禁用提交按钮时直接使用原生 disabled 属性 — 需改用 aria-disabled + aria-busy 防止键盘焦点丢失"
+      ],
+      "knownGaps": [
+        "Browser native HTML5 constraint validation bubbles cannot be styled via CSS; suppress default browser popups (`novalidate` with JS validation) when rendering custom inline Grid errors while preserving native semantic attributes."
+      ],
+      "instantPromptEn": "Upgrade this component's motion architecture using the \"Forms & Validation\" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):\n\n- Usage tier: Core tier (safe for daily production workflows and high-frequency UI)\n- Domain feel: Zero-jump grid-template-rows inline errors, iOS damped passcode shakes, OTP entry rhythm, and scaleX strength meters.\n- Tempo ladder: press 70ms | micro 140ms | enter 200ms | panel 280ms | hard max 380ms\n- Curves: enter cubic-bezier(0.22, 1, 0.36, 1) | move cubic-bezier(0.25, 1, 0.5, 1) | exit cubic-bezier(0.4, 0, 1, 1)\n- Reference products: stripe, linear, apple, shopify\n- Domain primitives:\n  1. 6-Digit OTP Entry & Passcode Shake (otp-entry-shake): Keep individual `1ch` monospace OTP cells locked at equal widths (`tabular-nums`) with a subtle `120ms` border-focus highlight and valid-entry tint stagger (`<= 30ms` per digit).\n  2. Zero-Jump Inline Error Grid (inline-error-grid): Wrap validation error rows in CSS Grid (`grid-template-rows: 0fr` -> `1fr` over `180ms cubic-bezier(0.22, 1, 0.36, 1)`) with `overflow: hidden` inner track and native `inert` while collapsed.\n  3. Compositor Strength Meter (strength-meter-bar): Drive fill progress strictly with `transform: scaleX(var(--strength))` (`transform-origin: left center`) over `240ms` paired with crisp semantic color steps (`weak -> fair -> strong`).\n  4. Zero-Width-Jump Submit Button (zero-jump-submit): Stack `idle`, `loading`, `success`, and `retry` slots inside CSS `grid-area: 1 / 1` so horizontal button bounds never change by even `1px` between states.\n  5. Focus Ring Detent (focus-ring-detent): Instant `0ms` focus ring visibility on keyboard navigation paired with clean `70ms` tactile press compression (`scale(0.985)`) on submit/toggle buttons.\n- Do NOT animate:\n  - Keystroke characters or caret movement — typing latency must be `0ms`.\n  - Shaking entire page forms or checkout panels on a single field error — localize feedback to the specific input or OTP row.\n  - Layout `height` / `margin` transitions for error banners — always use `grid-template-rows: 0fr -> 1fr` or fixed reserved hint slots.\n  - Native `disabled` during async submission — drops focus unexpectedly; use `aria-disabled=\"true\"` + `aria-busy=\"true\"` instead.\n- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.\n\nSource: awesome-motion-md · Forms & Validation Pattern MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)",
+      "instantPromptZh": "请按「表单与校验交互（Forms & Validation）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：\n\n- 适用级别：Core 核心级（适用于高频业务与日常交互主界面）\n- 场景动态原则：基于 grid-template-rows 的零跳变行内报错、iOS 阻尼验证码横抖、等宽密码强度条与零宽跳提交按钮。\n- 时长阶梯：按压 70ms ｜ 微交互 140ms ｜ 入场 200ms ｜ 面板 280ms ｜ 硬上限 380ms\n- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.25, 1, 0.5, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)\n- 代表参考产品：stripe, linear, apple, shopify\n- 核心原语规范：\n  1. OTP 验证码与错码阻尼抖动（otp-entry-shake）：单格填入时微弹窗焦点框 120ms，输错触发经典 iOS 三段高频阻尼横抖（±9px→±6px→±3px，380ms）且保留输入聚焦可重试\n  2. 零跳变行内校验（inline-error-grid）：错误提示用 CSS grid-template-rows: 0fr→1fr（180ms）并同步切换 inert，绝不突兀顶跳下方按钮，禁止 animate height/margin\n  3. 合成层强度刻度条（strength-meter-bar）：密码强度条严格通过 transform: scaleX()（transform-origin: left）配合分段色阶平滑推进，零布局重排\n  4. 零宽跳防误触提交（zero-jump-submit）：四态（默认/提交中/已通过/重试）同叠于 grid-area: 1/1，提交锁用 aria-disabled+400ms 防闪烁，按钮宽度像素级锁定\n  5. 零延迟键盘聚焦环（focus-ring-detent）：Tab 切入输入框 0ms 亮起高对比焦点描边与标签高亮，不抢打字回显帧率\n- 明确不要加动效（Do NOT Animate）：\n  - 输入框按键回显与字符录入 — 必须 0ms 原生直出，绝不加字符逐字淡入或输入延迟\n  - 提交失败时晃动整张表单卡片或页面 — 仅允许轻抖出错字段组或闪烁红框，防止眩晕与误触\n  - 使用 display:none 突兀插入行内报错文本导致提交按钮瞬间下坠 — 必须用 grid-template-rows 或预留空间过渡\n  - 禁用提交按钮时直接使用原生 disabled 属性 — 需改用 aria-disabled + aria-busy 防止键盘焦点丢失\n- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。\n\n来源：awesome-motion-md · 表单与校验交互 Pattern MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）",
+      "agentPromptEn": "Persist the Forms & Validation domain MOTION.md specification into this repository (complementary to DESIGN.md):\n\n1. Run `npx github:Wangjian-damon/awesome-motion-md add forms-validation` (or fetch https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/forms-validation/MOTION.md) to save `./MOTION.md`.\n2. Reference it in `AGENTS.md` / `CLAUDE.md` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.\n3. Preserve all brand tokens from `./DESIGN.md`; keep routine transitions <= 380ms, scope :hover inside `@media (hover: hover)`, and honor `prefers-reduced-motion: reduce`.\n4. Before shipping UI changes, run `npx github:Wangjian-damon/motion-kit lint ./src`.",
+      "agentPromptZh": "请为当前仓库持久化接入「表单与校验交互 (Forms & Validation)」场景动效规范（与 DESIGN.md 互补）：\n\n1. 运行 `npx github:Wangjian-damon/awesome-motion-md add forms-validation`（或下载 https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/forms-validation/MOTION.md）保存规范文档。\n2. 在 `AGENTS.md` / `CLAUDE.md` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。\n3. 严禁覆盖 `./DESIGN.md` 视觉 Token；常规过渡 <= 380ms，所有 :hover 包在 `@media (hover: hover)`，完整实现 `prefers-reduced-motion: reduce`。\n4. 交付前运行 `npx github:Wangjian-damon/motion-kit lint ./src` 做静态体检。",
+      "raw": "---\nversion: \"1.1\"\nkind: pattern\nid: forms-validation\nname: Forms & Validation\nname_zh: 表单与校验交互\ntagline: Zero-jump grid-template-rows inline errors, iOS damped passcode shakes, OTP entry rhythm, and scaleX strength meters.\ntagline_zh: 基于 grid-template-rows 的零跳变行内报错、iOS 阻尼验证码横抖、等宽密码强度条与零宽跳提交按钮。\ntier: core\ntone: balanced\nplatforms:\n  - web\n  - desktop\n  - ios\n  - android\n  - miniprogram\ninherits: ./DESIGN.md\nsurface_polarity: light\naccent_hint: \"#2563eb\"\nrelated_brands:\n  - stripe\n  - linear\n  - apple\n  - shopify\ntempo:\n  press: 70ms\n  micro: 140ms\n  enter: 200ms\n  panel: 280ms\n  max: 380ms\neasing:\n  enter: cubic-bezier(0.22, 1, 0.36, 1)\n  move: cubic-bezier(0.25, 1, 0.5, 1)\n  exit: cubic-bezier(0.4, 0, 1, 1)\n  press: cubic-bezier(0.2, 0, 0, 1)\nbudget:\n  max_specs: 5\n  specs:\n    - otp-entry-shake\n    - inline-error-grid\n    - strength-meter-bar\n    - zero-jump-submit\n    - focus-ring-detent\nprimitives_zh:\n  - \"OTP 验证码与错码阻尼抖动（otp-entry-shake）：单格填入时微弹窗焦点框 120ms，输错触发经典 iOS 三段高频阻尼横抖（±9px→±6px→±3px，380ms）且保留输入聚焦可重试\"\n  - \"零跳变行内校验（inline-error-grid）：错误提示用 CSS grid-template-rows: 0fr→1fr（180ms）并同步切换 inert，绝不突兀顶跳下方按钮，禁止 animate height/margin\"\n  - \"合成层强度刻度条（strength-meter-bar）：密码强度条严格通过 transform: scaleX()（transform-origin: left）配合分段色阶平滑推进，零布局重排\"\n  - \"零宽跳防误触提交（zero-jump-submit）：四态（默认/提交中/已通过/重试）同叠于 grid-area: 1/1，提交锁用 aria-disabled+400ms 防闪烁，按钮宽度像素级锁定\"\n  - \"零延迟键盘聚焦环（focus-ring-detent）：Tab 切入输入框 0ms 亮起高对比焦点描边与标签高亮，不抢打字回显帧率\"\ndo_not_zh:\n  - \"输入框按键回显与字符录入 — 必须 0ms 原生直出，绝不加字符逐字淡入或输入延迟\"\n  - \"提交失败时晃动整张表单卡片或页面 — 仅允许轻抖出错字段组或闪烁红框，防止眩晕与误触\"\n  - \"使用 display:none 突兀插入行内报错文本导致提交按钮瞬间下坠 — 必须用 grid-template-rows 或预留空间过渡\"\n  - \"禁用提交按钮时直接使用原生 disabled 属性 — 需改用 aria-disabled + aria-busy 防止键盘焦点丢失\"\nreduced_motion:\n  core: reduce-to-fade\n  decorative: off\n  material: freeze\nanalysis_basis: Production checkout and authentication flows observed across Stripe Checkout, Apple ID passcode UI, Linear settings, and Shopify checkout validation.\n---\n\n# Forms & Validation — MOTION.md\n\n> Functional domain pattern for inputs, multi-step checkout, OTP verification, and inline validation. Preserve existing field borders, radii, and palette from `./DESIGN.md`.\n\n## 1. Motion Philosophy\n\nGood form motion creates **calm confidence and unmistakable validation feedback** without ever interrupting fast typing or shifting targets under the user's cursor. Typing stays instant (`0ms`), focus shifts feel responsive, inline error disclosures glide smoothly via CSS Grid tracks (`0fr -> 1fr`) instead of jerking sibling controls, and localized passcode/OTP shakes clearly signal rejection while staying immediately re-editable.\n\nAll input tokens, label typography, and error colors remain strictly inherited from `./DESIGN.md`.\n\n## 2. Tempo, Easing & Scale Contract\n\n| Role | Duration | Easing | Allowed Properties |\n|---|---:|---|---|\n| Keyboard focus ring onset | `0–90ms` | `cubic-bezier(0.2, 0, 0, 1)` | `border-color`, `box-shadow` |\n| Input button press detent | `70ms` | `cubic-bezier(0.2, 0, 0, 1)` | `transform` (`scale(0.985)`) |\n| Inline error / helper expand | `180ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `grid-template-rows`, `opacity` |\n| Strength meter advance | `240ms` | `cubic-bezier(0.25, 1, 0.5, 1)` | `transform` (`scaleX`), `background-color` |\n| Passcode / OTP error shake | `380ms` | `cubic-bezier(0.36, 0.07, 0.19, 0.97)` | `transform` (`translateX`) |\n\n- **Zero layout thrash**: Never animate `height`, `max-height`, `margin-top`, or button `width` during form state changes.\n- **Typing immediacy**: Character entry, backspace, and paste must remain `0ms` instantaneous with zero character animations.\n\n## 3. Interaction State Matrix\n\n- **Hover**: Border darken or tint transitions inside `@media (hover: hover)` in `<= 120ms`; never shift padding or vertical height on hover.\n- **Active / Focus (`:focus-visible`)**: High-contrast focus ring illuminates immediately (`0ms`). Multi-slot OTP inputs auto-advance focus without scroll jumping.\n- **Async Submit Loading**: Lock re-submission via `aria-disabled=\"true\"` and `aria-busy=\"true\"` (preserving keyboard focus) and hold a `>= 400ms` loading slot inside `grid-area: 1 / 1` so fast endpoints never flicker.\n- **Validation Error States**: Trigger an unmistakable error cue (instant semantic red border flash for dense SaaS forms, OR tight `380ms` horizontal damped shake `±9px -> ±6px -> ±3px` specifically for PIN/OTP rejection) paired with accessible `aria-live=\"polite\"` error text.\n- **Break-UI Resilience**: Labels, field descriptions, and inline validation copy inside flex/grid forms MUST use `min-w-0` + clean wrapping (`truncate` where appropriate), and every clickable pill/button maintains comfortable touch clearance (`>= 44px` on mobile).\n\n## 4. Signature Motion Primitives\n\n### 4.1 6-Digit OTP Entry & Passcode Shake (`otp-entry-shake`)\n- Keep individual `1ch` monospace OTP cells locked at equal widths (`tabular-nums`) with a subtle `120ms` border-focus highlight and valid-entry tint stagger (`<= 30ms` per digit).\n- On wrong code submission, run a crisp 3-cycle damped horizontal shake (`±9px -> ±6px -> ±3px` over `380ms`) on the OTP row only, never shifting surrounding buttons, and allow immediate re-typing.\n\n### 4.2 Zero-Jump Inline Error Grid (`inline-error-grid`)\n- Wrap validation error rows in CSS Grid (`grid-template-rows: 0fr` -> `1fr` over `180ms cubic-bezier(0.22, 1, 0.36, 1)`) with `overflow: hidden` inner track and native `inert` while collapsed.\n- Below-field hints appear smoothly without teleporting submit controls downward unexpectedly.\n\n### 4.3 Compositor Strength Meter (`strength-meter-bar`)\n- Drive fill progress strictly with `transform: scaleX(var(--strength))` (`transform-origin: left center`) over `240ms` paired with crisp semantic color steps (`weak -> fair -> strong`).\n- Label text swaps cleanly in place (`120ms`) without wrapping lines or nudging the bar vertically.\n\n### 4.4 Zero-Width-Jump Submit Button (`zero-jump-submit`)\n- Stack `idle`, `loading`, `success`, and `retry` slots inside CSS `grid-area: 1 / 1` so horizontal button bounds never change by even `1px` between states.\n- Hold `loading` for a minimum `400ms` window before settling into `success` or `error`.\n\n### 4.5 Focus Ring Detent (`focus-ring-detent`)\n- Instant `0ms` focus ring visibility on keyboard navigation paired with clean `70ms` tactile press compression (`scale(0.985)`) on submit/toggle buttons.\n\n## 5. Do NOT Animate\n\n- **Keystroke characters or caret movement** — typing latency must be `0ms`.\n- **Shaking entire page forms or checkout panels on a single field error** — localize feedback to the specific input or OTP row.\n- **Layout `height` / `margin` transitions for error banners** — always use `grid-template-rows: 0fr -> 1fr` or fixed reserved hint slots.\n- **Native `disabled` during async submission** — drops focus unexpectedly; use `aria-disabled=\"true\"` + `aria-busy=\"true\"` instead.\n\n## 6. Reduced Motion & Platform Pitfalls\n\n- **`prefers-reduced-motion: reduce`**:\n  - `core`: Collapse horizontal shake keyframes and strength-bar glide to instant (`1ms`), preserving instant semantic red/green borders, `grid-template-rows` error visibility, and clear text feedback.\n  - `decorative`: Off completely.\n  - `material`: Freeze any subtle frosted glass overlays inside auth cards to solid high-contrast surfaces.\n- **Mobile Autofill / Password Manager Warning**: Every form `<input>` and `<select>` MUST carry stable `id`, `name`, and accessible labels so browsers and password managers do not emit DOM warnings or misaligned autofill overlays.\n- **iOS Zoom-on-Focus Pitfall**: Ensure form `<input>` font size stays `>= 16px` on narrow mobile viewports so iOS Safari does not auto-zoom the viewport on focus.\n\n## 7. Known Gaps & Verification Gate\n\n### Known Gaps\n- Browser native HTML5 constraint validation bubbles cannot be styled via CSS; suppress default browser popups (`novalidate` with JS validation) when rendering custom inline Grid errors while preserving native semantic attributes.\n\n### Verification Gate\n- [ ] Triggering inline errors produces zero submit button width jump and zero sudden layout teleportation.\n- [ ] Every `<input>` has unique `id` + `name` and zero JS console autofill warnings.\n- [ ] Collapsing inline errors restores `inert` cleanly so hidden links cannot steal focus.\n- [ ] Static audit passes cleanly:\n\n```bash\nnpx github:Wangjian-damon/motion-kit lint ./src\n```\n"
+    },
+    {
+      "id": "controls-feedback",
+      "kind": "pattern",
+      "name": "Controls & Feedback",
+      "name_zh": "基础控件与交互反馈",
+      "tier": "core",
+      "tone": "balanced",
+      "tagline": "Tactile press physics spectrum, trigger-anchored popovers, depth-stacked toasts, warm-up tooltip groups, and graded error cues.",
+      "tagline_zh": "三档按压触感光谱、触发角锚定弹出菜单、三层景深堆叠通知、400ms→0ms 热身提示组与分级错态反馈。",
+      "platforms": [
+        "web",
+        "desktop",
+        "ios",
+        "android"
+      ],
+      "inherits": "./DESIGN.md",
+      "surface_polarity": "dark",
+      "accent_hint": "#5e6ad2",
+      "related_brands": [
+        "linear",
+        "duolingo",
+        "apple",
+        "stripe",
+        "figma"
+      ],
+      "tempo": {
+        "press": "75ms",
+        "micro": "130ms",
+        "enter": "180ms",
+        "panel": "260ms",
+        "max": "360ms"
+      },
+      "tempo_ms": {
+        "press": 75,
+        "micro": 130,
+        "enter": 180,
+        "panel": 260,
+        "max": 360
+      },
+      "easing": {
+        "enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "move": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "press": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "budget": {
+        "max_specs": 5,
+        "specs": [
+          "tactile-press-spectrum",
+          "anchor-popover",
+          "toast-stack",
+          "tooltip-warmup-group",
+          "error-gradient"
+        ]
+      },
+      "reduced_motion": {
+        "core": "reduce-to-fade",
+        "decorative": "off",
+        "material": "freeze"
+      },
+      "analysis_basis": "Direct comparison of Linear Command controls, Figma instrument dock, Apple Liquid Glass popovers, Stripe buttons, and Duolingo 3D keys.",
+      "relPath": "patterns/controls-feedback/MOTION.md",
+      "lineCount": 141,
+      "charCount": 7370,
+      "philosophy": "Core UI controls are touched hundreds of times a day. Their motion must stay **crisp, localized to the trigger, and aligned with the product's personality**—never slow, never bloated, and never blocking the user's next click. Pairing the right press depth, popover anchor origin, and error gravity makes an application feel deliberately engineered rather than AI-templated.\n\nAll colors, shadows, fonts, and borders are inherited untouched from `./DESIGN.md`.",
+      "primitives": [
+        {
+          "id": "tactile-press-spectrum",
+          "title": "Tactile Press Spectrum",
+          "heading": "4.1 Tactile Press Spectrum (`tactile-press-spectrum`)",
+          "details": [
+            "Calibrate `:active` physics to product personality: `flat-detent` (`70ms`, productivity), `3d-key-sink` (`75ms` collapsing `4px` bottom lip, consumer/gamified), or `squishy-spring` (`90ms`, expressive native)."
+          ]
+        },
+        {
+          "id": "anchor-popover",
+          "title": "Trigger-Anchored Popover",
+          "heading": "4.2 Trigger-Anchored Popover (`anchor-popover`)",
+          "details": [
+            "Pin `transform-origin` directly to the invoking corner (`top right`, `bottom left`, etc.) and scale from `0.88–0.98` + subtle `2–4px` Y offset (`150–200ms`).",
+            "Reset transitions cleanly across dynamic re-open triggers so menus never fly in from stale coordinates."
+          ]
+        },
+        {
+          "id": "toast-stack",
+          "title": "3-Layer Stacked Toasts",
+          "heading": "4.3 3-Layer Stacked Toasts (`toast-stack`)",
+          "details": [
+            "Stack up to 3 notifications with decreasing scale (`1.0`, `0.95`, `0.90`) and `8px` vertical offset; smoothly fan out on `@media (hover: hover)` pointer entry."
+          ]
+        },
+        {
+          "id": "tooltip-warmup-group",
+          "title": "Warm-Up Tooltip Group",
+          "heading": "4.4 Warm-Up Tooltip Group (`tooltip-warmup-group`)",
+          "details": [
+            "Guard toolbar tooltips behind an initial `400ms` dwell timer so fast pointer passes stay clutter-free; once warm, keep a `300ms` cooldown window where sibling buttons show tooltips at `0ms` lag."
+          ]
+        },
+        {
+          "id": "error-gradient",
+          "title": "Error Feedback Gradient",
+          "heading": "4.5 Error Feedback Gradient (`error-gradient`)",
+          "details": [
+            "Match error expression strictly to user context: silent `border-flash` (`180ms`) for high-focus enterprise dashboards, `micro-nudge` (`±3px`) for balanced SaaS, and `playful-tilt-shake` (`±7px`) only for forgiving consumer flows."
+          ]
+        }
+      ],
+      "primitives_zh": [
+        "三档触感按压光谱（tactile-press-spectrum）：区分极简棘轮（scale 0.985 / 70ms）、3D 实体键帽下沉（translateY 3px）与苹果压感回弹（scale 0.95）",
+        "触发角锚定菜单（anchor-popover）：严格将 transform-origin 设在触发角，从 scale(0.88–0.98) 轻快展开（严禁从 center 或 scale(0) 弹起）",
+        "三层景深堆叠通知（toast-stack）：最多保留 3 层（scale 1 / 0.95 / 0.90），悬停顺滑扇形展开，支持拖拽速度阈值滑动关闭",
+        "工具栏热身提示组（tooltip-warmup-group）：首个悬停静默等待 400ms，热身后 300ms 窗口内划过相邻图标 0ms 秒切提示框",
+        "分级报错光谱（error-gradient）：效率工具用零抖动红边脉冲，支付交互用单次 ±3px 微震，消费应用才用弹性晃动"
+      ],
+      "doNotAnimate": [
+        "**`scale(0)` or centered popups** that detach a dropdown menu from its button.",
+        "**Unscoped `:hover` transitions** outside `@media (hover: hover)`.",
+        "**`transition: all`** or width/height animations on stateful buttons.",
+        "**Stacked toast flooding (> 3 cards)** that obscures primary workspace actions."
+      ],
+      "do_not_zh": [
+        "弹窗或下拉菜单使用 transform: scale(0) 或居中放大 — 丢失空间来源指向且显廉价",
+        "无 @media (hover: hover) 保护的 :hover 悬停变色或阴影 — 移动端点击后会卡死粘滞高亮",
+        "使用 CSS transition: all 敷衍按钮或开关过渡 — 容易误带宽高与阴影重绘",
+        "无上限连弹十几条 Toast 通知占满整屏 — 超过 3 层必须折叠或淘汰最旧卡片"
+      ],
+      "knownGaps": [
+        "Browser `<dialog>` top-layer `::backdrop` transitions require `@starting-style` in modern Chromium/Safari or graceful opacity fallbacks on older engines."
+      ],
+      "instantPromptEn": "Upgrade this component's motion architecture using the \"Controls & Feedback\" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):\n\n- Usage tier: Core tier (safe for daily production workflows and high-frequency UI)\n- Domain feel: Tactile press physics spectrum, trigger-anchored popovers, depth-stacked toasts, warm-up tooltip groups, and graded error cues.\n- Tempo ladder: press 75ms | micro 130ms | enter 180ms | panel 260ms | hard max 360ms\n- Curves: enter cubic-bezier(0.16, 1, 0.3, 1) | move cubic-bezier(0.22, 1, 0.36, 1) | exit cubic-bezier(0.4, 0, 1, 1)\n- Reference products: linear, duolingo, apple, stripe, figma\n- Domain primitives:\n  1. Tactile Press Spectrum (tactile-press-spectrum): Calibrate `:active` physics to product personality: `flat-detent` (`70ms`, productivity), `3d-key-sink` (`75ms` collapsing `4px` bottom lip, consumer/gamified), or `squishy-spring` (`90ms`, expressive native).\n  2. Trigger-Anchored Popover (anchor-popover): Pin `transform-origin` directly to the invoking corner (`top right`, `bottom left`, etc.) and scale from `0.88–0.98` + subtle `2–4px` Y offset (`150–200ms`).\n  3. 3-Layer Stacked Toasts (toast-stack): Stack up to 3 notifications with decreasing scale (`1.0`, `0.95`, `0.90`) and `8px` vertical offset; smoothly fan out on `@media (hover: hover)` pointer entry.\n  4. Warm-Up Tooltip Group (tooltip-warmup-group): Guard toolbar tooltips behind an initial `400ms` dwell timer so fast pointer passes stay clutter-free; once warm, keep a `300ms` cooldown window where sibling buttons show tooltips at `0ms` lag.\n  5. Error Feedback Gradient (error-gradient): Match error expression strictly to user context: silent `border-flash` (`180ms`) for high-focus enterprise dashboards, `micro-nudge` (`±3px`) for balanced SaaS, and `playful-tilt-shake` (`±7px`) only for forgiving consumer flows.\n- Do NOT animate:\n  - `scale(0)` or centered popups that detach a dropdown menu from its button.\n  - Unscoped `:hover` transitions outside `@media (hover: hover)`.\n  - `transition: all` or width/height animations on stateful buttons.\n  - Stacked toast flooding (> 3 cards) that obscures primary workspace actions.\n- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.\n\nSource: awesome-motion-md · Controls & Feedback Pattern MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)",
+      "instantPromptZh": "请按「基础控件与交互反馈（Controls & Feedback）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：\n\n- 适用级别：Core 核心级（适用于高频业务与日常交互主界面）\n- 场景动态原则：三档按压触感光谱、触发角锚定弹出菜单、三层景深堆叠通知、400ms→0ms 热身提示组与分级错态反馈。\n- 时长阶梯：按压 75ms ｜ 微交互 130ms ｜ 入场 180ms ｜ 面板 260ms ｜ 硬上限 360ms\n- 缓动曲线：入场 cubic-bezier(0.16, 1, 0.3, 1) ｜ 形变位移 cubic-bezier(0.22, 1, 0.36, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)\n- 代表参考产品：linear, duolingo, apple, stripe, figma\n- 核心原语规范：\n  1. 三档触感按压光谱（tactile-press-spectrum）：区分极简棘轮（scale 0.985 / 70ms）、3D 实体键帽下沉（translateY 3px）与苹果压感回弹（scale 0.95）\n  2. 触发角锚定菜单（anchor-popover）：严格将 transform-origin 设在触发角，从 scale(0.88–0.98) 轻快展开（严禁从 center 或 scale(0) 弹起）\n  3. 三层景深堆叠通知（toast-stack）：最多保留 3 层（scale 1 / 0.95 / 0.90），悬停顺滑扇形展开，支持拖拽速度阈值滑动关闭\n  4. 工具栏热身提示组（tooltip-warmup-group）：首个悬停静默等待 400ms，热身后 300ms 窗口内划过相邻图标 0ms 秒切提示框\n  5. 分级报错光谱（error-gradient）：效率工具用零抖动红边脉冲，支付交互用单次 ±3px 微震，消费应用才用弹性晃动\n- 明确不要加动效（Do NOT Animate）：\n  - 弹窗或下拉菜单使用 transform: scale(0) 或居中放大 — 丢失空间来源指向且显廉价\n  - 无 @media (hover: hover) 保护的 :hover 悬停变色或阴影 — 移动端点击后会卡死粘滞高亮\n  - 使用 CSS transition: all 敷衍按钮或开关过渡 — 容易误带宽高与阴影重绘\n  - 无上限连弹十几条 Toast 通知占满整屏 — 超过 3 层必须折叠或淘汰最旧卡片\n- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。\n\n来源：awesome-motion-md · 基础控件与交互反馈 Pattern MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）",
+      "agentPromptEn": "Persist the Controls & Feedback domain MOTION.md specification into this repository (complementary to DESIGN.md):\n\n1. Run `npx github:Wangjian-damon/awesome-motion-md add controls-feedback` (or fetch https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/controls-feedback/MOTION.md) to save `./MOTION.md`.\n2. Reference it in `AGENTS.md` / `CLAUDE.md` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.\n3. Preserve all brand tokens from `./DESIGN.md`; keep routine transitions <= 360ms, scope :hover inside `@media (hover: hover)`, and honor `prefers-reduced-motion: reduce`.\n4. Before shipping UI changes, run `npx github:Wangjian-damon/motion-kit lint ./src`.",
+      "agentPromptZh": "请为当前仓库持久化接入「基础控件与交互反馈 (Controls & Feedback)」场景动效规范（与 DESIGN.md 互补）：\n\n1. 运行 `npx github:Wangjian-damon/awesome-motion-md add controls-feedback`（或下载 https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/controls-feedback/MOTION.md）保存规范文档。\n2. 在 `AGENTS.md` / `CLAUDE.md` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。\n3. 严禁覆盖 `./DESIGN.md` 视觉 Token；常规过渡 <= 360ms，所有 :hover 包在 `@media (hover: hover)`，完整实现 `prefers-reduced-motion: reduce`。\n4. 交付前运行 `npx github:Wangjian-damon/motion-kit lint ./src` 做静态体检。",
+      "raw": "---\nversion: \"1.1\"\nkind: pattern\nid: controls-feedback\nname: Controls & Feedback\nname_zh: 基础控件与交互反馈\ntagline: Tactile press physics spectrum, trigger-anchored popovers, depth-stacked toasts, warm-up tooltip groups, and graded error cues.\ntagline_zh: 三档按压触感光谱、触发角锚定弹出菜单、三层景深堆叠通知、400ms→0ms 热身提示组与分级错态反馈。\ntier: core\ntone: balanced\nplatforms:\n  - web\n  - desktop\n  - ios\n  - android\ninherits: ./DESIGN.md\nsurface_polarity: dark\naccent_hint: \"#5e6ad2\"\nrelated_brands:\n  - linear\n  - duolingo\n  - apple\n  - stripe\n  - figma\ntempo:\n  press: 75ms\n  micro: 130ms\n  enter: 180ms\n  panel: 260ms\n  max: 360ms\neasing:\n  enter: cubic-bezier(0.16, 1, 0.3, 1)\n  move: cubic-bezier(0.22, 1, 0.36, 1)\n  exit: cubic-bezier(0.4, 0, 1, 1)\n  press: cubic-bezier(0.2, 0, 0, 1)\nbudget:\n  max_specs: 5\n  specs:\n    - tactile-press-spectrum\n    - anchor-popover\n    - toast-stack\n    - tooltip-warmup-group\n    - error-gradient\nprimitives_zh:\n  - \"三档触感按压光谱（tactile-press-spectrum）：区分极简棘轮（scale 0.985 / 70ms）、3D 实体键帽下沉（translateY 3px）与苹果压感回弹（scale 0.95）\"\n  - \"触发角锚定菜单（anchor-popover）：严格将 transform-origin 设在触发角，从 scale(0.88–0.98) 轻快展开（严禁从 center 或 scale(0) 弹起）\"\n  - \"三层景深堆叠通知（toast-stack）：最多保留 3 层（scale 1 / 0.95 / 0.90），悬停顺滑扇形展开，支持拖拽速度阈值滑动关闭\"\n  - \"工具栏热身提示组（tooltip-warmup-group）：首个悬停静默等待 400ms，热身后 300ms 窗口内划过相邻图标 0ms 秒切提示框\"\n  - \"分级报错光谱（error-gradient）：效率工具用零抖动红边脉冲，支付交互用单次 ±3px 微震，消费应用才用弹性晃动\"\ndo_not_zh:\n  - \"弹窗或下拉菜单使用 transform: scale(0) 或居中放大 — 丢失空间来源指向且显廉价\"\n  - \"无 @media (hover: hover) 保护的 :hover 悬停变色或阴影 — 移动端点击后会卡死粘滞高亮\"\n  - \"使用 CSS transition: all 敷衍按钮或开关过渡 — 容易误带宽高与阴影重绘\"\n  - \"无上限连弹十几条 Toast 通知占满整屏 — 超过 3 层必须折叠或淘汰最旧卡片\"\nreduced_motion:\n  core: reduce-to-fade\n  decorative: off\n  material: freeze\nanalysis_basis: Direct comparison of Linear Command controls, Figma instrument dock, Apple Liquid Glass popovers, Stripe buttons, and Duolingo 3D keys.\n---\n\n# Controls & Feedback — MOTION.md\n\n> Functional domain pattern for buttons, dropdown menus, tooltips, stacked toasts, and state toggles. Preserve surface colors, shadows, and border radii from `./DESIGN.md`.\n\n## 1. Motion Philosophy\n\nCore UI controls are touched hundreds of times a day. Their motion must stay **crisp, localized to the trigger, and aligned with the product's personality**—never slow, never bloated, and never blocking the user's next click. Pairing the right press depth, popover anchor origin, and error gravity makes an application feel deliberately engineered rather than AI-templated.\n\nAll colors, shadows, fonts, and borders are inherited untouched from `./DESIGN.md`.\n\n## 2. Tempo, Easing & Scale Contract\n\n| Role | Duration | Easing | Allowed Properties |\n|---|---:|---|---|\n| Button press detent | `65–85ms` | `cubic-bezier(0.2, 0, 0, 1)` | `transform` (`scale(0.95–0.985)` or `translateY(3px)`) |\n| Hover tint / icon swap | `100–130ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `background-color`, `border-color`, `opacity` |\n| Trigger-anchored popover | `150–200ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `transform` (`>= 0.88`), `opacity` |\n| Stacked toast enter/shift | `200–240ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform`, `opacity` |\n| Tooltip warm-up threshold | `400ms -> 0ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `transform`, `opacity` |\n\n- **Exit faster than enter**: Dismissing a popover or tooltip should complete in `~70%` of its entrance duration using `ease-out` / clean exit deceleration.\n- **No `scale(0)`**: Popovers and menus ALWAYS start from `0.88–0.98` paired with trigger-aligned `transform-origin`.\n\n## 3. Interaction State Matrix\n\n- **Hover**: Wrap EVERY `:hover` rule inside `@media (hover: hover)` so touch taps never stick highlights. Keep hover shifts subtle and compositor-clean.\n- **Active / Press**: Choose deliberately across the product's tone: crisp flat micro-detent (`scale(0.985)`), physical 3D key sink (`translateY(3px)`), or weighted squeeze (`scale(0.95)`).\n- **Focus (`:focus-visible`)**: Crisp `0ms` onset outline offset `2px` from the control edge; return focus unconditionally when dismissing popovers via `Escape` or menu item selection.\n- **Async Loading**: Overlay state labels in `grid-area: 1 / 1` so buttons never change width; enforce a minimum `400ms` spinner hold before returning `success`/`error`.\n- **Toast & Error States**: Cap simultaneous stacked toasts at 3; calibrate errors (`border-flash`, `micro-nudge`, `playful-tilt-shake`) to the product's register.\n- **Break-UI Resilience**: Toast messages and menu labels MUST use `min-w-0` + `truncate`; icon-only close/action buttons MUST provide explicit `aria-label`.\n\n## 4. Signature Motion Primitives\n\n### 4.1 Tactile Press Spectrum (`tactile-press-spectrum`)\n- Calibrate `:active` physics to product personality: `flat-detent` (`70ms`, productivity), `3d-key-sink` (`75ms` collapsing `4px` bottom lip, consumer/gamified), or `squishy-spring` (`90ms`, expressive native).\n\n### 4.2 Trigger-Anchored Popover (`anchor-popover`)\n- Pin `transform-origin` directly to the invoking corner (`top right`, `bottom left`, etc.) and scale from `0.88–0.98` + subtle `2–4px` Y offset (`150–200ms`).\n- Reset transitions cleanly across dynamic re-open triggers so menus never fly in from stale coordinates.\n\n### 4.3 3-Layer Stacked Toasts (`toast-stack`)\n- Stack up to 3 notifications with decreasing scale (`1.0`, `0.95`, `0.90`) and `8px` vertical offset; smoothly fan out on `@media (hover: hover)` pointer entry.\n\n### 4.4 Warm-Up Tooltip Group (`tooltip-warmup-group`)\n- Guard toolbar tooltips behind an initial `400ms` dwell timer so fast pointer passes stay clutter-free; once warm, keep a `300ms` cooldown window where sibling buttons show tooltips at `0ms` lag.\n\n### 4.5 Error Feedback Gradient (`error-gradient`)\n- Match error expression strictly to user context: silent `border-flash` (`180ms`) for high-focus enterprise dashboards, `micro-nudge` (`±3px`) for balanced SaaS, and `playful-tilt-shake` (`±7px`) only for forgiving consumer flows.\n\n## 5. Do NOT Animate\n\n- **`scale(0)` or centered popups** that detach a dropdown menu from its button.\n- **Unscoped `:hover` transitions** outside `@media (hover: hover)`.\n- **`transition: all`** or width/height animations on stateful buttons.\n- **Stacked toast flooding (> 3 cards)** that obscures primary workspace actions.\n\n## 6. Reduced Motion & Platform Pitfalls\n\n- **`prefers-reduced-motion: reduce`**:\n  - `core`: Replace spatial scales/translates with `1ms` crisp opacity state changes, preserving focus rings, aria states, and toast dismiss controls.\n  - `decorative`: Off completely.\n  - `material`: Freeze translucent glass dropdown backdrops to solid high-contrast panels.\n- **Sticky Tooltip Overlap Pitfall**: Always clear pending open timers on `pointerleave` and `blur` so two tooltips never overlap when a user scrubs rapidly across an icon dock.\n\n## 7. Known Gaps & Verification Gate\n\n### Known Gaps\n- Browser `<dialog>` top-layer `::backdrop` transitions require `@starting-style` in modern Chromium/Safari or graceful opacity fallbacks on older engines.\n\n### Verification Gate\n- [ ] Every dropdown sets trigger-corner `transform-origin` and starts at scale `>= 0.88`.\n- [ ] Closing popovers via `Escape` or menu item click restores focus to the trigger button.\n- [ ] Toolbar tooltips demonstrate clean 400ms cold delay and 0ms sibling switching.\n- [ ] Static audit passes cleanly:\n\n```bash\nnpx github:Wangjian-damon/motion-kit lint ./src\n```\n"
+    },
+    {
+      "id": "layout-transitions",
+      "kind": "pattern",
+      "name": "Layout & Transitions",
+      "name_zh": "页面转场与空间布局",
+      "tier": "core",
+      "tone": "balanced",
+      "tagline": "Background Peek depth scaling, grid-template-rows fluid-height trays, directional tab pills, and top-anchored command palettes.",
+      "tagline_zh": "背景景深缩退（Peek 视窗）、grid-template-rows 流体高度托盘、方向感 Tab 滑块与顶部 16vh 锚定指令面板。",
+      "platforms": [
+        "web",
+        "desktop",
+        "ios",
+        "android"
+      ],
+      "inherits": "./DESIGN.md",
+      "surface_polarity": "dark",
+      "accent_hint": "#0ea5e9",
+      "related_brands": [
+        "family",
+        "arc",
+        "things",
+        "xiaohongshu",
+        "notion"
+      ],
+      "tempo": {
+        "press": "80ms",
+        "micro": "150ms",
+        "enter": "240ms",
+        "panel": "340ms",
+        "max": "400ms"
+      },
+      "tempo_ms": {
+        "press": 80,
+        "micro": 150,
+        "enter": 240,
+        "panel": 340,
+        "max": 400
+      },
+      "easing": {
+        "enter": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "move": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "press": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "budget": {
+        "max_specs": 5,
+        "specs": [
+          "peek-depth-scale",
+          "fluid-height-tray",
+          "sliding-tab-pill",
+          "command-palette-anchor",
+          "shared-card-expand"
+        ]
+      },
+      "reduced_motion": {
+        "core": "reduce-to-fade",
+        "decorative": "off",
+        "material": "freeze"
+      },
+      "analysis_basis": "Structural spatial choreography across Family App tray transitions, Arc Peek modals, Things 3 inline unfolds, and Linear Command Palette.",
+      "relPath": "patterns/layout-transitions/MOTION.md",
+      "lineCount": 140,
+      "charCount": 7430,
+      "philosophy": "Spatial layout transitions explain **depth and continuity without breaking speed**. When an overlay opens, pushing the parent surface back subtly (`scale(0.95)`) teaches layering without blur overload; when a multi-step flow changes size, CSS Grid tracks smoothly absorb new rows; and when switching dense workspace tabs, the indicator pill glides cleanly while the content swaps at `0ms` so workflows never lag.\n\nAll surface colors, shadows, borders, and typography inherit directly from `./DESIGN.md`.",
+      "primitives": [
+        {
+          "id": "peek-depth-scale",
+          "title": "Background Peek Depth Scale",
+          "heading": "4.1 Background Peek Depth Scale (`peek-depth-scale`)",
+          "details": [
+            "On opening a framed preview or sheet, regress the background canvas smoothly to `transform: scale(0.95)` + subtle dimming (`280ms cubic-bezier(0.22, 1, 0.36, 1)`) while setting `inert` on the scaled background."
+          ]
+        },
+        {
+          "id": "fluid-height-tray",
+          "title": "Fluid-Height Multi-Step Tray",
+          "heading": "4.2 Fluid-Height Multi-Step Tray (`fluid-height-tray`)",
+          "details": [
+            "Stack step views inside `grid-template-rows: 0fr -> 1fr` wrappers (`320ms cubic-bezier(0.32, 0.72, 0, 1)`) toggling native `inert` on inactive steps so height adapts effortlessly between short confirmations and detailed review rows."
+          ]
+        },
+        {
+          "id": "sliding-tab-pill",
+          "title": "Directional Tab Indicator",
+          "heading": "4.3 Directional Tab Indicator (`sliding-tab-pill`)",
+          "details": [
+            "Slide the active pill indicator via `transform: translateX(...)` over `200ms` while swapping tab body panels cleanly at `0ms` so fast tab clicking feels instant."
+          ]
+        },
+        {
+          "id": "command-palette-anchor",
+          "title": "Top-Anchored Command Palette",
+          "heading": "4.4 Top-Anchored Command Palette (`command-palette-anchor`)",
+          "details": [
+            "Pin the command modal vertically via `padding-top: min(16vh, 120px)` so filtering down to zero results never makes the search input hop down the screen."
+          ]
+        },
+        {
+          "id": "shared-card-expand",
+          "title": "Continuous Card Unfold",
+          "heading": "4.5 Continuous Card Unfold (`shared-card-expand`)",
+          "details": [
+            "Preserve spatial anchor continuity when expanding inline task cards or preview thumbnails (`scale(0.96) -> 1`, never `scale(0)`)."
+          ]
+        }
+      ],
+      "primitives_zh": [
+        "景深缩退视窗（peek-depth-scale）：Peek/弹窗弹出时底层父画布退至 scale(0.95) 配合圆角微收与原生 inert 聚焦隔离，关闭无条件恢复触发焦点",
+        "真实流体高度托盘（fluid-height-tray）：多步确认与明细展开严格经由 CSS grid-template-rows (0fr→1fr) 在 320ms 内丝滑撑高/回缩，绝不动画 height",
+        "方向感 Tab 药丸（sliding-tab-pill）：仅激活背景药丸以 200ms 沿 translateX 滑向目标标签，下方正文内容保持 0ms 瞬切零拖影",
+        "顶部锚定指令面板（command-palette-anchor）：padding-top: min(16vh, 120px) 顶部锚定，搜词过滤减行时输入框位置纹丝不动",
+        "卡片连续展开（shared-card-expand）：列表项展开或进入详情时维持视觉锚点连续，首帧就以自然高度呈现而非从 0px 撑开"
+      ],
+      "doNotAnimate": [
+        "**CSS `height`, `max-height`, or `margin`** during accordion, tray, or drawer transitions.",
+        "**300ms+ fade delays on high-frequency workspace tab panels** — swap body panels immediately at `0ms`.",
+        "**Center-vertical alignment (`justify-content: center`) on filterable Command Palettes** — causes jarring vertical bounce while typing queries.",
+        "**Animating obscured background inputs without `inert`** — traps keyboard users inside dimmed background controls."
+      ],
+      "do_not_zh": [
+        "过渡 CSS height / max-height 属性实现面板与抽屉伸缩 — 会引起严重布局重排掉帧",
+        "导航栏/工作区 Tab 切换把整块正文文字做 300ms+ 交叉淡入延迟 — 正文切换必须 0ms 跟手",
+        "模态层开启期间未对底层页面加 inert — 键盘 Tab 会漏进半暗化的背景按钮",
+        "居中垂直定位指令面板（top: 50%） — 筛选列表缩减时搜索框会剧烈上下跳动"
+      ],
+      "knownGaps": [
+        "True cross-route View Transitions (`document.startViewTransition`) require progressive fallback to clean `0ms` swap on browsers without View Transition support."
+      ],
+      "instantPromptEn": "Upgrade this component's motion architecture using the \"Layout & Transitions\" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):\n\n- Usage tier: Core tier (safe for daily production workflows and high-frequency UI)\n- Domain feel: Background Peek depth scaling, grid-template-rows fluid-height trays, directional tab pills, and top-anchored command palettes.\n- Tempo ladder: press 80ms | micro 150ms | enter 240ms | panel 340ms | hard max 400ms\n- Curves: enter cubic-bezier(0.22, 1, 0.36, 1) | move cubic-bezier(0.32, 0.72, 0, 1) | exit cubic-bezier(0.4, 0, 1, 1)\n- Reference products: family, arc, things, xiaohongshu, notion\n- Domain primitives:\n  1. Background Peek Depth Scale (peek-depth-scale): On opening a framed preview or sheet, regress the background canvas smoothly to `transform: scale(0.95)` + subtle dimming (`280ms cubic-bezier(0.22, 1, 0.36, 1)`) while setting `inert` on the scaled background.\n  2. Fluid-Height Multi-Step Tray (fluid-height-tray): Stack step views inside `grid-template-rows: 0fr -> 1fr` wrappers (`320ms cubic-bezier(0.32, 0.72, 0, 1)`) toggling native `inert` on inactive steps so height adapts effortlessly between short confirmations and detailed review rows.\n  3. Directional Tab Indicator (sliding-tab-pill): Slide the active pill indicator via `transform: translateX(...)` over `200ms` while swapping tab body panels cleanly at `0ms` so fast tab clicking feels instant.\n  4. Top-Anchored Command Palette (command-palette-anchor): Pin the command modal vertically via `padding-top: min(16vh, 120px)` so filtering down to zero results never makes the search input hop down the screen.\n  5. Continuous Card Unfold (shared-card-expand): Preserve spatial anchor continuity when expanding inline task cards or preview thumbnails (`scale(0.96) -> 1`, never `scale(0)`).\n- Do NOT animate:\n  - CSS `height`, `max-height`, or `margin` during accordion, tray, or drawer transitions.\n  - 300ms+ fade delays on high-frequency workspace tab panels — swap body panels immediately at `0ms`.\n  - Center-vertical alignment (`justify-content: center`) on filterable Command Palettes — causes jarring vertical bounce while typing queries.\n  - Animating obscured background inputs without `inert` — traps keyboard users inside dimmed background controls.\n- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.\n\nSource: awesome-motion-md · Layout & Transitions Pattern MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)",
+      "instantPromptZh": "请按「页面转场与空间布局（Layout & Transitions）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：\n\n- 适用级别：Core 核心级（适用于高频业务与日常交互主界面）\n- 场景动态原则：背景景深缩退（Peek 视窗）、grid-template-rows 流体高度托盘、方向感 Tab 滑块与顶部 16vh 锚定指令面板。\n- 时长阶梯：按压 80ms ｜ 微交互 150ms ｜ 入场 240ms ｜ 面板 340ms ｜ 硬上限 400ms\n- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.32, 0.72, 0, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)\n- 代表参考产品：family, arc, things, xiaohongshu, notion\n- 核心原语规范：\n  1. 景深缩退视窗（peek-depth-scale）：Peek/弹窗弹出时底层父画布退至 scale(0.95) 配合圆角微收与原生 inert 聚焦隔离，关闭无条件恢复触发焦点\n  2. 真实流体高度托盘（fluid-height-tray）：多步确认与明细展开严格经由 CSS grid-template-rows (0fr→1fr) 在 320ms 内丝滑撑高/回缩，绝不动画 height\n  3. 方向感 Tab 药丸（sliding-tab-pill）：仅激活背景药丸以 200ms 沿 translateX 滑向目标标签，下方正文内容保持 0ms 瞬切零拖影\n  4. 顶部锚定指令面板（command-palette-anchor）：padding-top: min(16vh, 120px) 顶部锚定，搜词过滤减行时输入框位置纹丝不动\n  5. 卡片连续展开（shared-card-expand）：列表项展开或进入详情时维持视觉锚点连续，首帧就以自然高度呈现而非从 0px 撑开\n- 明确不要加动效（Do NOT Animate）：\n  - 过渡 CSS height / max-height 属性实现面板与抽屉伸缩 — 会引起严重布局重排掉帧\n  - 导航栏/工作区 Tab 切换把整块正文文字做 300ms+ 交叉淡入延迟 — 正文切换必须 0ms 跟手\n  - 模态层开启期间未对底层页面加 inert — 键盘 Tab 会漏进半暗化的背景按钮\n  - 居中垂直定位指令面板（top: 50%） — 筛选列表缩减时搜索框会剧烈上下跳动\n- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。\n\n来源：awesome-motion-md · 页面转场与空间布局 Pattern MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）",
+      "agentPromptEn": "Persist the Layout & Transitions domain MOTION.md specification into this repository (complementary to DESIGN.md):\n\n1. Run `npx github:Wangjian-damon/awesome-motion-md add layout-transitions` (or fetch https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/layout-transitions/MOTION.md) to save `./MOTION.md`.\n2. Reference it in `AGENTS.md` / `CLAUDE.md` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.\n3. Preserve all brand tokens from `./DESIGN.md`; keep routine transitions <= 400ms, scope :hover inside `@media (hover: hover)`, and honor `prefers-reduced-motion: reduce`.\n4. Before shipping UI changes, run `npx github:Wangjian-damon/motion-kit lint ./src`.",
+      "agentPromptZh": "请为当前仓库持久化接入「页面转场与空间布局 (Layout & Transitions)」场景动效规范（与 DESIGN.md 互补）：\n\n1. 运行 `npx github:Wangjian-damon/awesome-motion-md add layout-transitions`（或下载 https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/layout-transitions/MOTION.md）保存规范文档。\n2. 在 `AGENTS.md` / `CLAUDE.md` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。\n3. 严禁覆盖 `./DESIGN.md` 视觉 Token；常规过渡 <= 400ms，所有 :hover 包在 `@media (hover: hover)`，完整实现 `prefers-reduced-motion: reduce`。\n4. 交付前运行 `npx github:Wangjian-damon/motion-kit lint ./src` 做静态体检。",
+      "raw": "---\nversion: \"1.1\"\nkind: pattern\nid: layout-transitions\nname: Layout & Transitions\nname_zh: 页面转场与空间布局\ntagline: Background Peek depth scaling, grid-template-rows fluid-height trays, directional tab pills, and top-anchored command palettes.\ntagline_zh: 背景景深缩退（Peek 视窗）、grid-template-rows 流体高度托盘、方向感 Tab 滑块与顶部 16vh 锚定指令面板。\ntier: core\ntone: balanced\nplatforms:\n  - web\n  - desktop\n  - ios\n  - android\ninherits: ./DESIGN.md\nsurface_polarity: dark\naccent_hint: \"#0ea5e9\"\nrelated_brands:\n  - family\n  - arc\n  - things\n  - xiaohongshu\n  - notion\ntempo:\n  press: 80ms\n  micro: 150ms\n  enter: 240ms\n  panel: 340ms\n  max: 400ms\neasing:\n  enter: cubic-bezier(0.22, 1, 0.36, 1)\n  move: cubic-bezier(0.32, 0.72, 0, 1)\n  exit: cubic-bezier(0.4, 0, 1, 1)\n  press: cubic-bezier(0.2, 0, 0, 1)\nbudget:\n  max_specs: 5\n  specs:\n    - peek-depth-scale\n    - fluid-height-tray\n    - sliding-tab-pill\n    - command-palette-anchor\n    - shared-card-expand\nprimitives_zh:\n  - \"景深缩退视窗（peek-depth-scale）：Peek/弹窗弹出时底层父画布退至 scale(0.95) 配合圆角微收与原生 inert 聚焦隔离，关闭无条件恢复触发焦点\"\n  - \"真实流体高度托盘（fluid-height-tray）：多步确认与明细展开严格经由 CSS grid-template-rows (0fr→1fr) 在 320ms 内丝滑撑高/回缩，绝不动画 height\"\n  - \"方向感 Tab 药丸（sliding-tab-pill）：仅激活背景药丸以 200ms 沿 translateX 滑向目标标签，下方正文内容保持 0ms 瞬切零拖影\"\n  - \"顶部锚定指令面板（command-palette-anchor）：padding-top: min(16vh, 120px) 顶部锚定，搜词过滤减行时输入框位置纹丝不动\"\n  - \"卡片连续展开（shared-card-expand）：列表项展开或进入详情时维持视觉锚点连续，首帧就以自然高度呈现而非从 0px 撑开\"\ndo_not_zh:\n  - \"过渡 CSS height / max-height 属性实现面板与抽屉伸缩 — 会引起严重布局重排掉帧\"\n  - \"导航栏/工作区 Tab 切换把整块正文文字做 300ms+ 交叉淡入延迟 — 正文切换必须 0ms 跟手\"\n  - \"模态层开启期间未对底层页面加 inert — 键盘 Tab 会漏进半暗化的背景按钮\"\n  - \"居中垂直定位指令面板（top: 50%） — 筛选列表缩减时搜索框会剧烈上下跳动\"\nreduced_motion:\n  core: reduce-to-fade\n  decorative: off\n  material: freeze\nanalysis_basis: Structural spatial choreography across Family App tray transitions, Arc Peek modals, Things 3 inline unfolds, and Linear Command Palette.\n---\n\n# Layout & Transitions — MOTION.md\n\n> Functional domain pattern for modals, drawers, multi-step trays, tabs, command palettes, and shared spatial transitions. Preserve surface hierarchy and border tokens from `./DESIGN.md`.\n\n## 1. Motion Philosophy\n\nSpatial layout transitions explain **depth and continuity without breaking speed**. When an overlay opens, pushing the parent surface back subtly (`scale(0.95)`) teaches layering without blur overload; when a multi-step flow changes size, CSS Grid tracks smoothly absorb new rows; and when switching dense workspace tabs, the indicator pill glides cleanly while the content swaps at `0ms` so workflows never lag.\n\nAll surface colors, shadows, borders, and typography inherit directly from `./DESIGN.md`.\n\n## 2. Tempo, Easing & Scale Contract\n\n| Role | Duration | Easing | Allowed Properties |\n|---|---:|---|---|\n| Tab indicator pill glide | `180–220ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform` (`translateX`) |\n| Tab panel body swap | `0ms` | instant | none |\n| Fluid tray height morph | `280–340ms` | `cubic-bezier(0.32, 0.72, 0, 1)` | `grid-template-rows`, `opacity` |\n| Peek overlay + backdrop scale | `240–320ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform` (`scale(0.95)`), `opacity` |\n| Command palette enter | `160–200ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `transform`, `opacity` |\n\n- **Zero `height`/`max-height` transitions**: Morph vertical containers strictly via `grid-template-rows: 0fr -> 1fr` on dedicated track children with `overflow: hidden`.\n- **Natural first paint**: Trays, drawers, and modals must render at their natural initial height without animating up from `0px` on first mount.\n\n## 3. Interaction State Matrix\n\n- **Hover**: Tab items and list cards transition subtle tint (`<= 120ms`) inside `@media (hover: hover)`; never alter card layout dimensions on hover.\n- **Active / Press**: List triggers compress gently (`scale(0.985)` in `80ms`) right before opening an expanded detail layer.\n- **Focus (`:focus-visible`)**: Opening a modal or Peek overlay MUST save the triggering element, move focus cleanly inside, apply `inert` to obscured siblings/background, and restore exact trigger focus on `Escape`.\n- **Async Loading**: Swap sub-panel contents calmly without resizing the outer shell until new step height is known.\n- **Error / Empty States**: Expand inline empty or retry panels cleanly using Grid tracks without closing the active tray unexpectedly.\n- **Break-UI Resilience**: Multi-line headings and card descriptions inside expandable grids require `min-w-0` + clean overflow handling so Grid collapse never forces horizontal scrollbars.\n\n## 4. Signature Motion Primitives\n\n### 4.1 Background Peek Depth Scale (`peek-depth-scale`)\n- On opening a framed preview or sheet, regress the background canvas smoothly to `transform: scale(0.95)` + subtle dimming (`280ms cubic-bezier(0.22, 1, 0.36, 1)`) while setting `inert` on the scaled background.\n\n### 4.2 Fluid-Height Multi-Step Tray (`fluid-height-tray`)\n- Stack step views inside `grid-template-rows: 0fr -> 1fr` wrappers (`320ms cubic-bezier(0.32, 0.72, 0, 1)`) toggling native `inert` on inactive steps so height adapts effortlessly between short confirmations and detailed review rows.\n\n### 4.3 Directional Tab Indicator (`sliding-tab-pill`)\n- Slide the active pill indicator via `transform: translateX(...)` over `200ms` while swapping tab body panels cleanly at `0ms` so fast tab clicking feels instant.\n\n### 4.4 Top-Anchored Command Palette (`command-palette-anchor`)\n- Pin the command modal vertically via `padding-top: min(16vh, 120px)` so filtering down to zero results never makes the search input hop down the screen.\n\n### 4.5 Continuous Card Unfold (`shared-card-expand`)\n- Preserve spatial anchor continuity when expanding inline task cards or preview thumbnails (`scale(0.96) -> 1`, never `scale(0)`).\n\n## 5. Do NOT Animate\n\n- **CSS `height`, `max-height`, or `margin`** during accordion, tray, or drawer transitions.\n- **300ms+ fade delays on high-frequency workspace tab panels** — swap body panels immediately at `0ms`.\n- **Center-vertical alignment (`justify-content: center`) on filterable Command Palettes** — causes jarring vertical bounce while typing queries.\n- **Animating obscured background inputs without `inert`** — traps keyboard users inside dimmed background controls.\n\n## 6. Reduced Motion & Platform Pitfalls\n\n- **`prefers-reduced-motion: reduce`**:\n  - `core`: Disable background `scale(0.95)`, tray glides, and sliding pill travel (`1ms`), preserving instant `0fr/1fr` step switches, `inert` isolation, and focus restoration.\n  - `decorative`: Off completely.\n  - `material`: Freeze blurred overlay scrims to solid semi-opaque backdrops.\n- **`inert` Focus Trap Pitfall**: Always clear `inert` before moving focus back to a restored background trigger on close; moving focus onto an `inert` node silently drops focus to `<body>`.\n\n## 7. Known Gaps & Verification Gate\n\n### Known Gaps\n- True cross-route View Transitions (`document.startViewTransition`) require progressive fallback to clean `0ms` swap on browsers without View Transition support.\n\n### Verification Gate\n- [ ] Background canvas applies `inert` when Peek/Modal overlays open, and `Escape` restores exact trigger focus.\n- [ ] All collapsible trays and accordions use `grid-template-rows: 0fr -> 1fr` instead of `height` transitions.\n- [ ] Workspace tab bodies swap at `0ms` while only the pill indicator slides smoothly.\n- [ ] Static audit passes cleanly:\n\n```bash\nnpx github:Wangjian-damon/motion-kit lint ./src\n```\n"
+    },
+    {
+      "id": "scroll-editorial",
+      "kind": "pattern",
+      "name": "Scroll & Editorial",
+      "name_zh": "滚动编排与官网叙事",
+      "tier": "core",
+      "tone": "showcase",
+      "tagline": "Once-only viewport chapter reveals with <=45ms stagger caps, 1:1 scrubbed reading progress, and calm sticky header elevation.",
+      "tagline_zh": "仅触发一次的章节揭示（交错 <=45ms 封顶）、1:1 跟手滚动进度与克制吸顶描边抬升，零滚动劫持。",
+      "platforms": [
+        "web",
+        "desktop"
+      ],
+      "inherits": "./DESIGN.md",
+      "surface_polarity": "light",
+      "accent_hint": "#c94718",
+      "related_brands": [
+        "framer",
+        "apple",
+        "stripe",
+        "tiktok"
+      ],
+      "tempo": {
+        "press": "80ms",
+        "micro": "160ms",
+        "enter": "260ms",
+        "panel": "380ms",
+        "max": "440ms"
+      },
+      "tempo_ms": {
+        "press": 80,
+        "micro": 160,
+        "enter": 260,
+        "panel": 380,
+        "max": 440
+      },
+      "easing": {
+        "enter": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "move": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "press": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "budget": {
+        "max_specs": 4,
+        "specs": [
+          "scroll-progress-bar",
+          "once-only-reveal",
+          "sticky-header-elevation",
+          "hero-word-choreography"
+        ]
+      },
+      "reduced_motion": {
+        "core": "instant",
+        "decorative": "off",
+        "material": "freeze"
+      },
+      "analysis_basis": "Editorial marketing architecture observed across Framer flagship showcases, Apple product stories, and Stripe Docs/Landing narratives.",
+      "relPath": "patterns/scroll-editorial/MOTION.md",
+      "lineCount": 131,
+      "charCount": 7053,
+      "philosophy": "Scroll choreography creates **editorial pacing and architectural rhythm** while honoring the user's native scroll physics above everything else. Elements reveal gently as chapters enter the viewport—never re-hiding when scrolling back up—while reading bars and depth parallax stay tied `1:1` to real scroll progress with zero synthetic inertia traps.\n\nAll typographic hierarchy, column gutters, and brand colors come strictly from `./DESIGN.md`.",
+      "primitives": [
+        {
+          "id": "scroll-progress-bar",
+          "title": "1:1 Scroll Progress & Scrub",
+          "heading": "4.1 1:1 Scroll Progress & Scrub (`scroll-progress-bar`)",
+          "details": [
+            "Bind top reading bars (`transform: scaleX(var(--progress))`, `transform-origin: left center`) and subtle hero parallax offsets directly inside passive scroll listeners or CSS scroll-driven timelines with zero eased lag on discrete scrub steps."
+          ]
+        },
+        {
+          "id": "once-only-reveal",
+          "title": "Once-Only Chapter Reveal",
+          "heading": "4.2 Once-Only Chapter Reveal (`once-only-reveal`)",
+          "details": [
+            "Transition entering chapters softly via `translateY(16px) -> 0` + `opacity: 0 -> 1` over `280ms cubic-bezier(0.16, 1, 0.3, 1)` with `<= 45ms` sibling stagger; disconnect observer after first trigger so scrolling back never replays."
+          ]
+        },
+        {
+          "id": "sticky-header-elevation",
+          "title": "Sticky Header Elevation & Edge Fade",
+          "heading": "4.3 Sticky Header Elevation & Edge Fade (`sticky-header-elevation`)",
+          "details": [
+            "Fade sticky header bottom hairlines cleanly past `8px` scroll offset (`160ms`), and mask overflowing horizontal carousels at edges so items dissolve cleanly into margins."
+          ]
+        },
+        {
+          "id": "hero-word-choreography",
+          "title": "Restrained Hero Choreography",
+          "heading": "4.4 Restrained Hero Choreography (`hero-word-choreography`)",
+          "details": [
+            "Stagger Hero headline chunks (`<= 3` phrase steps, `<= 45ms` stagger) on mount so first-fold copy reads crisply inside `<= 440ms` without letter-by-letter waiting."
+          ]
+        }
+      ],
+      "primitives_zh": [
+        "1:1 跟手进度条与视差（scroll-progress-bar）：顶部阅读进度条严格通过 transform: scaleX(progress)（transform-origin: left）由滚动偏移 1:1 驱动，绝不劫持滚轮惯性",
+        "仅触发一次章节揭示（once-only-reveal）：IntersectionObserver 进入视窗后以 translateY(16px)→0 + opacity 280ms 揭示；相邻元素交错 <=45ms 封顶且永不二次隐藏",
+        "克制吸顶与边缘渐变（sticky-header-elevation）：滚过 8px 触发吸顶栏发丝描边（160ms）；横滑长廊两侧用 CSS mask 渐隐羽化，到边界自动归零",
+        "克制 Hero 词组编排（hero-word-choreography）：首屏大标题按行或短语 <=3 批稳健上浮（<=400ms），不打字机逐字延迟阻碍阅读"
+      ],
+      "doNotAnimate": [
+        "**Intercepting wheel / touch scroll velocity (scroll hijacking)** on editorial pages.",
+        "**Re-hiding chapters on scroll-up (`once: false`)** — feels erratic when readers revisit an earlier section.",
+        "**Long stagger chains (`> 45ms` per item or `> 300ms` total wait)** across grids or pricing tiers.",
+        "**Decorative scroll reveals inside SaaS productivity dashboards or forms** — keep workspace apps instant."
+      ],
+      "do_not_zh": [
+        "滚动劫持（Scroll Hijacking）覆盖浏览器原生鼠标滚轮或触控板惯性物理 — 读者必须 100% 掌控滚动速度",
+        "向下滚露出、向上滚回时再次隐藏触发重复入场（once-only=false） — 回看文档时来回闪烁极度扰人",
+        "长列表或栅格使用超过 45ms 的阶梯交错延迟（total > 300ms） — 下半屏内容迟迟不出现像页面卡死",
+        "在 dense SaaS 后台表格或表单页强加滚动揭示 — 仅限官网、编辑长文与展示型落地页使用"
+      ],
+      "knownGaps": [
+        "CSS `animation-timeline: scroll()` has varying Safari/browser support; keep JS `IntersectionObserver` + passive `requestAnimationFrame` scroll listeners as the rock-solid baseline."
+      ],
+      "instantPromptEn": "Upgrade this component's motion architecture using the \"Scroll & Editorial\" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):\n\n- Usage tier: Core tier (safe for daily production workflows and high-frequency UI)\n- Domain feel: Once-only viewport chapter reveals with <=45ms stagger caps, 1:1 scrubbed reading progress, and calm sticky header elevation.\n- Tempo ladder: press 80ms | micro 160ms | enter 260ms | panel 380ms | hard max 440ms\n- Curves: enter cubic-bezier(0.22, 1, 0.36, 1) | move cubic-bezier(0.16, 1, 0.3, 1) | exit cubic-bezier(0.4, 0, 1, 1)\n- Reference products: framer, apple, stripe, tiktok\n- Domain primitives:\n  1. 1:1 Scroll Progress & Scrub (scroll-progress-bar): Bind top reading bars (`transform: scaleX(var(--progress))`, `transform-origin: left center`) and subtle hero parallax offsets directly inside passive scroll listeners or CSS scroll-driven timelines with zero eased lag on discrete scrub steps.\n  2. Once-Only Chapter Reveal (once-only-reveal): Transition entering chapters softly via `translateY(16px) -> 0` + `opacity: 0 -> 1` over `280ms cubic-bezier(0.16, 1, 0.3, 1)` with `<= 45ms` sibling stagger; disconnect observer after first trigger so scrolling back never replays.\n  3. Sticky Header Elevation & Edge Fade (sticky-header-elevation): Fade sticky header bottom hairlines cleanly past `8px` scroll offset (`160ms`), and mask overflowing horizontal carousels at edges so items dissolve cleanly into margins.\n  4. Restrained Hero Choreography (hero-word-choreography): Stagger Hero headline chunks (`<= 3` phrase steps, `<= 45ms` stagger) on mount so first-fold copy reads crisply inside `<= 440ms` without letter-by-letter waiting.\n- Do NOT animate:\n  - Intercepting wheel / touch scroll velocity (scroll hijacking) on editorial pages.\n  - Re-hiding chapters on scroll-up (`once: false`) — feels erratic when readers revisit an earlier section.\n  - Long stagger chains (`> 45ms` per item or `> 300ms` total wait) across grids or pricing tiers.\n  - Decorative scroll reveals inside SaaS productivity dashboards or forms — keep workspace apps instant.\n- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.\n\nSource: awesome-motion-md · Scroll & Editorial Pattern MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)",
+      "instantPromptZh": "请按「滚动编排与官网叙事（Scroll & Editorial）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：\n\n- 适用级别：Core 核心级（适用于高频业务与日常交互主界面）\n- 场景动态原则：仅触发一次的章节揭示（交错 <=45ms 封顶）、1:1 跟手滚动进度与克制吸顶描边抬升，零滚动劫持。\n- 时长阶梯：按压 80ms ｜ 微交互 160ms ｜ 入场 260ms ｜ 面板 380ms ｜ 硬上限 440ms\n- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.16, 1, 0.3, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)\n- 代表参考产品：framer, apple, stripe, tiktok\n- 核心原语规范：\n  1. 1:1 跟手进度条与视差（scroll-progress-bar）：顶部阅读进度条严格通过 transform: scaleX(progress)（transform-origin: left）由滚动偏移 1:1 驱动，绝不劫持滚轮惯性\n  2. 仅触发一次章节揭示（once-only-reveal）：IntersectionObserver 进入视窗后以 translateY(16px)→0 + opacity 280ms 揭示；相邻元素交错 <=45ms 封顶且永不二次隐藏\n  3. 克制吸顶与边缘渐变（sticky-header-elevation）：滚过 8px 触发吸顶栏发丝描边（160ms）；横滑长廊两侧用 CSS mask 渐隐羽化，到边界自动归零\n  4. 克制 Hero 词组编排（hero-word-choreography）：首屏大标题按行或短语 <=3 批稳健上浮（<=400ms），不打字机逐字延迟阻碍阅读\n- 明确不要加动效（Do NOT Animate）：\n  - 滚动劫持（Scroll Hijacking）覆盖浏览器原生鼠标滚轮或触控板惯性物理 — 读者必须 100% 掌控滚动速度\n  - 向下滚露出、向上滚回时再次隐藏触发重复入场（once-only=false） — 回看文档时来回闪烁极度扰人\n  - 长列表或栅格使用超过 45ms 的阶梯交错延迟（total > 300ms） — 下半屏内容迟迟不出现像页面卡死\n  - 在 dense SaaS 后台表格或表单页强加滚动揭示 — 仅限官网、编辑长文与展示型落地页使用\n- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。\n\n来源：awesome-motion-md · 滚动编排与官网叙事 Pattern MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）",
+      "agentPromptEn": "Persist the Scroll & Editorial domain MOTION.md specification into this repository (complementary to DESIGN.md):\n\n1. Run `npx github:Wangjian-damon/awesome-motion-md add scroll-editorial` (or fetch https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/scroll-editorial/MOTION.md) to save `./MOTION.md`.\n2. Reference it in `AGENTS.md` / `CLAUDE.md` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.\n3. Preserve all brand tokens from `./DESIGN.md`; keep routine transitions <= 440ms, scope :hover inside `@media (hover: hover)`, and honor `prefers-reduced-motion: reduce`.\n4. Before shipping UI changes, run `npx github:Wangjian-damon/motion-kit lint ./src`.",
+      "agentPromptZh": "请为当前仓库持久化接入「滚动编排与官网叙事 (Scroll & Editorial)」场景动效规范（与 DESIGN.md 互补）：\n\n1. 运行 `npx github:Wangjian-damon/awesome-motion-md add scroll-editorial`（或下载 https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/scroll-editorial/MOTION.md）保存规范文档。\n2. 在 `AGENTS.md` / `CLAUDE.md` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。\n3. 严禁覆盖 `./DESIGN.md` 视觉 Token；常规过渡 <= 440ms，所有 :hover 包在 `@media (hover: hover)`，完整实现 `prefers-reduced-motion: reduce`。\n4. 交付前运行 `npx github:Wangjian-damon/motion-kit lint ./src` 做静态体检。",
+      "raw": "---\nversion: \"1.1\"\nkind: pattern\nid: scroll-editorial\nname: Scroll & Editorial\nname_zh: 滚动编排与官网叙事\ntagline: Once-only viewport chapter reveals with <=45ms stagger caps, 1:1 scrubbed reading progress, and calm sticky header elevation.\ntagline_zh: 仅触发一次的章节揭示（交错 <=45ms 封顶）、1:1 跟手滚动进度与克制吸顶描边抬升，零滚动劫持。\ntier: core\ntone: showcase\nplatforms:\n  - web\n  - desktop\ninherits: ./DESIGN.md\nsurface_polarity: light\naccent_hint: \"#c94718\"\nrelated_brands:\n  - framer\n  - apple\n  - stripe\n  - tiktok\ntempo:\n  press: 80ms\n  micro: 160ms\n  enter: 260ms\n  panel: 380ms\n  max: 440ms\neasing:\n  enter: cubic-bezier(0.22, 1, 0.36, 1)\n  move: cubic-bezier(0.16, 1, 0.3, 1)\n  exit: cubic-bezier(0.4, 0, 1, 1)\n  press: cubic-bezier(0.2, 0, 0, 1)\nbudget:\n  max_specs: 4\n  specs:\n    - scroll-progress-bar\n    - once-only-reveal\n    - sticky-header-elevation\n    - hero-word-choreography\nprimitives_zh:\n  - \"1:1 跟手进度条与视差（scroll-progress-bar）：顶部阅读进度条严格通过 transform: scaleX(progress)（transform-origin: left）由滚动偏移 1:1 驱动，绝不劫持滚轮惯性\"\n  - \"仅触发一次章节揭示（once-only-reveal）：IntersectionObserver 进入视窗后以 translateY(16px)→0 + opacity 280ms 揭示；相邻元素交错 <=45ms 封顶且永不二次隐藏\"\n  - \"克制吸顶与边缘渐变（sticky-header-elevation）：滚过 8px 触发吸顶栏发丝描边（160ms）；横滑长廊两侧用 CSS mask 渐隐羽化，到边界自动归零\"\n  - \"克制 Hero 词组编排（hero-word-choreography）：首屏大标题按行或短语 <=3 批稳健上浮（<=400ms），不打字机逐字延迟阻碍阅读\"\ndo_not_zh:\n  - \"滚动劫持（Scroll Hijacking）覆盖浏览器原生鼠标滚轮或触控板惯性物理 — 读者必须 100% 掌控滚动速度\"\n  - \"向下滚露出、向上滚回时再次隐藏触发重复入场（once-only=false） — 回看文档时来回闪烁极度扰人\"\n  - \"长列表或栅格使用超过 45ms 的阶梯交错延迟（total > 300ms） — 下半屏内容迟迟不出现像页面卡死\"\n  - \"在 dense SaaS 后台表格或表单页强加滚动揭示 — 仅限官网、编辑长文与展示型落地页使用\"\nreduced_motion:\n  core: instant\n  decorative: off\n  material: freeze\nanalysis_basis: Editorial marketing architecture observed across Framer flagship showcases, Apple product stories, and Stripe Docs/Landing narratives.\n---\n\n# Scroll & Editorial — MOTION.md\n\n> Functional domain pattern for marketing landing pages, product launch stories, and long-form showcases. Preserve brand typography, grids, and palette from `./DESIGN.md`.\n\n## 1. Motion Philosophy\n\nScroll choreography creates **editorial pacing and architectural rhythm** while honoring the user's native scroll physics above everything else. Elements reveal gently as chapters enter the viewport—never re-hiding when scrolling back up—while reading bars and depth parallax stay tied `1:1` to real scroll progress with zero synthetic inertia traps.\n\nAll typographic hierarchy, column gutters, and brand colors come strictly from `./DESIGN.md`.\n\n## 2. Tempo, Easing & Scale Contract\n\n| Role | Duration | Easing | Allowed Properties |\n|---|---:|---|---|\n| Nav CTA / pill press | `80ms` | `cubic-bezier(0.2, 0, 0, 1)` | `transform` (`scale(0.98)`) |\n| Sticky header hairline fade | `160ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `border-color`, `opacity` |\n| Section chapter reveal (`once`) | `260–340ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `transform` (`translateY(16px->0)`), `opacity` |\n| Scroll progress & scrubbed parallax | `0ms` (1:1 linked) | continuous | `transform` (`scaleX`, `translate3d`) |\n| Hero title group reveal ceiling | `<= 440ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform`, `opacity` |\n\n- **Hard `<= 45ms` stagger cap**: Adjacent cards in a bento or feature grid may stagger at most `45ms` per item (capped at `<= 220ms` total delay across a group).\n- **Zero scroll hijacking**: Never override wheel deltas or trap native momentum scrolling inside standard web pages.\n\n## 3. Interaction State Matrix\n\n- **Hover**: Showcase cards elevate shadow opacity or shift hairline borders gently (`<= 180ms`) inside `@media (hover: hover)` without altering vertical flow.\n- **Active / Press**: Hero CTAs compress cleanly (`scale(0.97)` in `80ms`) with crisp `:focus-visible` outlines.\n- **Viewport Enter / Scroll**: Mark IntersectionObserver triggers `once: true` (`threshold: ~0.18`). Immediately reveal any above-the-fold sections on first paint without requiring scroll movement.\n- **Loading / Media Fallbacks**: Reserve explicit `aspect-ratio` containers on showcase media frames so progressive image decoding never causes vertical page jump (`CLS = 0`).\n- **Break-UI Resilience**: Wide headlines use fluid `clamp()` sizing with `min-w-0` container protection; horizontal showcase strips apply `scroll-fade` CSS edge masks without cutting off focus outlines.\n\n## 4. Signature Motion Primitives\n\n### 4.1 1:1 Scroll Progress & Scrub (`scroll-progress-bar`)\n- Bind top reading bars (`transform: scaleX(var(--progress))`, `transform-origin: left center`) and subtle hero parallax offsets directly inside passive scroll listeners or CSS scroll-driven timelines with zero eased lag on discrete scrub steps.\n\n### 4.2 Once-Only Chapter Reveal (`once-only-reveal`)\n- Transition entering chapters softly via `translateY(16px) -> 0` + `opacity: 0 -> 1` over `280ms cubic-bezier(0.16, 1, 0.3, 1)` with `<= 45ms` sibling stagger; disconnect observer after first trigger so scrolling back never replays.\n\n### 4.3 Sticky Header Elevation & Edge Fade (`sticky-header-elevation`)\n- Fade sticky header bottom hairlines cleanly past `8px` scroll offset (`160ms`), and mask overflowing horizontal carousels at edges so items dissolve cleanly into margins.\n\n### 4.4 Restrained Hero Choreography (`hero-word-choreography`)\n- Stagger Hero headline chunks (`<= 3` phrase steps, `<= 45ms` stagger) on mount so first-fold copy reads crisply inside `<= 440ms` without letter-by-letter waiting.\n\n## 5. Do NOT Animate\n\n- **Intercepting wheel / touch scroll velocity (scroll hijacking)** on editorial pages.\n- **Re-hiding chapters on scroll-up (`once: false`)** — feels erratic when readers revisit an earlier section.\n- **Long stagger chains (`> 45ms` per item or `> 300ms` total wait)** across grids or pricing tiers.\n- **Decorative scroll reveals inside SaaS productivity dashboards or forms** — keep workspace apps instant.\n\n## 6. Reduced Motion & Platform Pitfalls\n\n- **`prefers-reduced-motion: reduce`**:\n  - `core`: Render all chapters visible immediately at `opacity: 1; transform: none`, keep the scroll progress `scaleX` bar functional without bounce, and disable parallax translations.\n  - `decorative`: Off completely.\n  - `material`: Freeze blurred sticky backdrops to crisp solid surfaces.\n- **Invisible Page on Script Error / Deep Anchor Link**: Never leave below-the-fold sections stuck at `opacity: 0` if JS fails or a user lands mid-page via `#anchor`; initialize visible above/above-viewport sections immediately on observer check.\n\n## 7. Known Gaps & Verification Gate\n\n### Known Gaps\n- CSS `animation-timeline: scroll()` has varying Safari/browser support; keep JS `IntersectionObserver` + passive `requestAnimationFrame` scroll listeners as the rock-solid baseline.\n\n### Verification Gate\n- [ ] All chapter reveals run once (`once: true`) and never re-hide on upward scroll.\n- [ ] Total stagger span per visible grid stays `<= 220ms` (`<= 45ms` step).\n- [ ] Zero wheel-hijacking listeners and zero `CLS` from un-sized media boxes.\n- [ ] Static audit passes cleanly:\n\n```bash\nnpx github:Wangjian-damon/motion-kit lint ./src\n```\n"
+    },
+    {
+      "id": "gestures-mobile",
+      "kind": "pattern",
+      "name": "Gestures & Mobile",
+      "name_zh": "手势物理与移动端",
+      "tier": "core",
+      "tone": "balanced",
+      "tagline": "Hyperbolic c=0.55 rubber-band overscroll, 1:1 swipe row actions, velocity-projected snap sheets, and pointercancel safety.",
+      "tagline_zh": "iOS 双曲橡胶阻尼越界（c=0.55）、1:1 跟手滑动操作、带速度投影的半屏抽屉与 pointercancel 必回弹规范。",
+      "platforms": [
+        "ios",
+        "android",
+        "miniprogram",
+        "web"
+      ],
+      "inherits": "./DESIGN.md",
+      "surface_polarity": "light",
+      "accent_hint": "#07c160",
+      "related_brands": [
+        "apple",
+        "wechat",
+        "telegram",
+        "airbnb",
+        "tiktok"
+      ],
+      "tempo": {
+        "press": "85ms",
+        "micro": "160ms",
+        "enter": "260ms",
+        "panel": "360ms",
+        "max": "420ms"
+      },
+      "tempo_ms": {
+        "press": 85,
+        "micro": 160,
+        "enter": 260,
+        "panel": 360,
+        "max": 420
+      },
+      "easing": {
+        "enter": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "move": "cubic-bezier(0.34, 1.22, 0.64, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "press": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "budget": {
+        "max_specs": 5,
+        "specs": [
+          "rubber-band-c055",
+          "swipe-row-action",
+          "pull-to-refresh-damp",
+          "snap-bottom-sheet",
+          "safe-area-discipline"
+        ]
+      },
+      "reduced_motion": {
+        "core": "reduce-to-fade",
+        "decorative": "off",
+        "material": "freeze"
+      },
+      "analysis_basis": "Mobile gesture physics observed across Apple iOS UIScrollView/UISheetPresentationController, WeChat/MiniProgram native behaviors, and Telegram 120fps messaging.",
+      "relPath": "patterns/gestures-mobile/MOTION.md",
+      "lineCount": 140,
+      "charCount": 8139,
+      "philosophy": "Direct manipulation feels alive when **motion stays strictly `1:1` under the finger** (`transition: none` during active drag) and transitions seamlessly into physically grounded momentum or boundary resistance on release. Every gesture MUST remain interruptible mid-flight, recover cleanly on `pointercancel`, and respect home-indicator safe areas and scroll-axis locks (`touch-action`).\n\nAll visual colors, radii, elevation shadows, and typography inherit directly from `./DESIGN.md`.",
+      "primitives": [
+        {
+          "id": "rubber-band-c055",
+          "title": "Hyperbolic Rubber-Band",
+          "heading": "4.1 Hyperbolic Rubber-Band (`rubber-band-c055`)",
+          "details": [
+            "Track pointer `1:1` inside valid drag bounds; past edges, attenuate displacement `x` over dimension `dim` via `offset = (x * 0.55 * dim) / (dim + 0.55 * Math.abs(x))` and spring back smoothly on release or `pointercancel`."
+          ]
+        },
+        {
+          "id": "swipe-row-action",
+          "title": "Swipe-to-Reveal / Delete Row",
+          "heading": "4.2 Swipe-to-Reveal / Delete Row (`swipe-row-action`)",
+          "details": [
+            "Apply `touch-action: pan-y` on horizontal swipe rows so vertical list scrolling never locks up; commit reveal past `28%` drag distance or high horizontal flick velocity (`>= 0.45px/ms`)."
+          ]
+        },
+        {
+          "id": "pull-to-refresh-damp",
+          "title": "Damped Pull-to-Refresh",
+          "heading": "4.3 Damped Pull-to-Refresh (`pull-to-refresh-damp`)",
+          "details": [
+            "Grow pull progress along a damped curve (`max ~76px`) rotating indicator cleanly with drag progress (`0 -> 1`), locking cleanly at trigger detent (`~48px`) during async refresh before easing back to `0`."
+          ]
+        },
+        {
+          "id": "snap-bottom-sheet",
+          "title": "Velocity-Projected Snap Sheet",
+          "heading": "4.4 Velocity-Projected Snap Sheet (`snap-bottom-sheet`)",
+          "details": [
+            "Project release position (`projected = pos + velocity * 140ms`) across detent stops (`peek`, `half`, `dismiss`) so quick flicks close or expand effortlessly before crossing midpoint lines; guard bottom inset with `env(safe-area-inset-bottom)`."
+          ]
+        },
+        {
+          "id": "safe-area-discipline",
+          "title": "Safe Area & MiniProgram Discipline",
+          "heading": "4.5 Safe Area & MiniProgram Discipline (`safe-area-discipline`)",
+          "details": [
+            "Drive frame-by-frame drag coordinates via CSS custom properties (`el.style.setProperty('--drag-x', ...)`), WXS, or Skyline worklets — committing application state ONLY once on `pointerup`/`touchend`/`pointercancel`."
+          ]
+        }
+      ],
+      "primitives_zh": [
+        "双曲橡胶阻尼越界（rubber-band-c055）：拖拽过程 transition: none 保持 1:1 跟手，越界后按苹果公式 (x*0.55*dim)/(dim+0.55*|x|) 收敛，且必须监听 pointercancel 归位",
+        "列表行 1:1 横滑操作（swipe-row-action）：加 touch-action: pan-y 锁住纵向滚动，划过 >28% 或快速轻弹提交锁定操作，其余干净弹回",
+        "阻尼下拉刷新（pull-to-refresh-damp）：随拉距线性增大阻尼，跨过触发阈值给一次轻触感提示后回停在刷新态高度，结束后平稳收拢",
+        "多停靠速度投影抽屉（snap-bottom-sheet）：松手按 pos + velocity * 140ms 投影落向最近停靠档（peek/half/full），背景加 inert",
+        "安全区与小程序红线（safe-area-discipline）：底部动作条必加 env(safe-area-inset-bottom)；小程序/WebView 严禁在 touchmove 里高频 setData"
+      ],
+      "doNotAnimate": [
+        "**Missing `pointercancel` rollback handlers** — interrupted touches (incoming calls, system swipes) strand elements mid-drag.",
+        "**`setData` / `setState` inside `touchmove` / `pointermove`** — triggers React/MiniProgram bridge congestion and dropped frames.",
+        "**Linear or unbounded overscroll (`x * 0.5`)** — lacks tactile boundary tension and snaps awkwardly at limits.",
+        "**Sub-44px hit boxes or unguarded `:hover` highlights** on mobile web/hybrid views."
+      ],
+      "do_not_zh": [
+        "忘记监听 pointercancel / touchcancel 导致手机切后台或来电打断后界面卡死在半拉位置",
+        "使用线性越界阻尼（x * 0.5）或无上限平方根拉伸 — 手感飘软失真",
+        "在 touchmove / pointermove 高频路径里直接调用框架 setData / setState — 必须只更新 CSS 变量或 Worklet",
+        "移动端样式里写未被 @media (hover: hover) 保护的 :hover 或小于 44×44px 的触控按钮"
+      ],
+      "knownGaps": [
+        "Browser WebViews cannot trigger native CoreHaptics / UIImpactFeedbackGenerator impulses directly; simulate crisp micro-detents visually (`85ms` crisp snap) on web while pairing native `wx.vibrateShort({ type: 'light' })` or Haptics in native shells."
+      ],
+      "instantPromptEn": "Upgrade this component's motion architecture using the \"Gestures & Mobile\" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):\n\n- Usage tier: Core tier (safe for daily production workflows and high-frequency UI)\n- Domain feel: Hyperbolic c=0.55 rubber-band overscroll, 1:1 swipe row actions, velocity-projected snap sheets, and pointercancel safety.\n- Tempo ladder: press 85ms | micro 160ms | enter 260ms | panel 360ms | hard max 420ms\n- Curves: enter cubic-bezier(0.32, 0.72, 0, 1) | move cubic-bezier(0.34, 1.22, 0.64, 1) | exit cubic-bezier(0.4, 0, 1, 1)\n- Reference products: apple, wechat, telegram, airbnb, tiktok\n- Domain primitives:\n  1. Hyperbolic Rubber-Band (rubber-band-c055): Track pointer `1:1` inside valid drag bounds; past edges, attenuate displacement `x` over dimension `dim` via `offset = (x * 0.55 * dim) / (dim + 0.55 * Math.abs(x))` and spring back smoothly on release or `pointercancel`.\n  2. Swipe-to-Reveal / Delete Row (swipe-row-action): Apply `touch-action: pan-y` on horizontal swipe rows so vertical list scrolling never locks up; commit reveal past `28%` drag distance or high horizontal flick velocity (`>= 0.45px/ms`).\n  3. Damped Pull-to-Refresh (pull-to-refresh-damp): Grow pull progress along a damped curve (`max ~76px`) rotating indicator cleanly with drag progress (`0 -> 1`), locking cleanly at trigger detent (`~48px`) during async refresh before easing back to `0`.\n  4. Velocity-Projected Snap Sheet (snap-bottom-sheet): Project release position (`projected = pos + velocity * 140ms`) across detent stops (`peek`, `half`, `dismiss`) so quick flicks close or expand effortlessly before crossing midpoint lines; guard bottom inset with `env(safe-area-inset-bottom)`.\n  5. Safe Area & MiniProgram Discipline (safe-area-discipline): Drive frame-by-frame drag coordinates via CSS custom properties (`el.style.setProperty('--drag-x', ...)`), WXS, or Skyline worklets — committing application state ONLY once on `pointerup`/`touchend`/`pointercancel`.\n- Do NOT animate:\n  - Missing `pointercancel` rollback handlers — interrupted touches (incoming calls, system swipes) strand elements mid-drag.\n  - `setData` / `setState` inside `touchmove` / `pointermove` — triggers React/MiniProgram bridge congestion and dropped frames.\n  - Linear or unbounded overscroll (`x * 0.5`) — lacks tactile boundary tension and snaps awkwardly at limits.\n  - Sub-44px hit boxes or unguarded `:hover` highlights on mobile web/hybrid views.\n- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.\n\nSource: awesome-motion-md · Gestures & Mobile Pattern MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)",
+      "instantPromptZh": "请按「手势物理与移动端（Gestures & Mobile）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：\n\n- 适用级别：Core 核心级（适用于高频业务与日常交互主界面）\n- 场景动态原则：iOS 双曲橡胶阻尼越界（c=0.55）、1:1 跟手滑动操作、带速度投影的半屏抽屉与 pointercancel 必回弹规范。\n- 时长阶梯：按压 85ms ｜ 微交互 160ms ｜ 入场 260ms ｜ 面板 360ms ｜ 硬上限 420ms\n- 缓动曲线：入场 cubic-bezier(0.32, 0.72, 0, 1) ｜ 形变位移 cubic-bezier(0.34, 1.22, 0.64, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)\n- 代表参考产品：apple, wechat, telegram, airbnb, tiktok\n- 核心原语规范：\n  1. 双曲橡胶阻尼越界（rubber-band-c055）：拖拽过程 transition: none 保持 1:1 跟手，越界后按苹果公式 (x*0.55*dim)/(dim+0.55*|x|) 收敛，且必须监听 pointercancel 归位\n  2. 列表行 1:1 横滑操作（swipe-row-action）：加 touch-action: pan-y 锁住纵向滚动，划过 >28% 或快速轻弹提交锁定操作，其余干净弹回\n  3. 阻尼下拉刷新（pull-to-refresh-damp）：随拉距线性增大阻尼，跨过触发阈值给一次轻触感提示后回停在刷新态高度，结束后平稳收拢\n  4. 多停靠速度投影抽屉（snap-bottom-sheet）：松手按 pos + velocity * 140ms 投影落向最近停靠档（peek/half/full），背景加 inert\n  5. 安全区与小程序红线（safe-area-discipline）：底部动作条必加 env(safe-area-inset-bottom)；小程序/WebView 严禁在 touchmove 里高频 setData\n- 明确不要加动效（Do NOT Animate）：\n  - 忘记监听 pointercancel / touchcancel 导致手机切后台或来电打断后界面卡死在半拉位置\n  - 使用线性越界阻尼（x * 0.5）或无上限平方根拉伸 — 手感飘软失真\n  - 在 touchmove / pointermove 高频路径里直接调用框架 setData / setState — 必须只更新 CSS 变量或 Worklet\n  - 移动端样式里写未被 @media (hover: hover) 保护的 :hover 或小于 44×44px 的触控按钮\n- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。\n\n来源：awesome-motion-md · 手势物理与移动端 Pattern MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）",
+      "agentPromptEn": "Persist the Gestures & Mobile domain MOTION.md specification into this repository (complementary to DESIGN.md):\n\n1. Run `npx github:Wangjian-damon/awesome-motion-md add gestures-mobile` (or fetch https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/gestures-mobile/MOTION.md) to save `./MOTION.md`.\n2. Reference it in `AGENTS.md` / `CLAUDE.md` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.\n3. Preserve all brand tokens from `./DESIGN.md`; keep routine transitions <= 420ms, scope :hover inside `@media (hover: hover)`, and honor `prefers-reduced-motion: reduce`.\n4. Before shipping UI changes, run `npx github:Wangjian-damon/motion-kit lint ./src`.",
+      "agentPromptZh": "请为当前仓库持久化接入「手势物理与移动端 (Gestures & Mobile)」场景动效规范（与 DESIGN.md 互补）：\n\n1. 运行 `npx github:Wangjian-damon/awesome-motion-md add gestures-mobile`（或下载 https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/gestures-mobile/MOTION.md）保存规范文档。\n2. 在 `AGENTS.md` / `CLAUDE.md` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。\n3. 严禁覆盖 `./DESIGN.md` 视觉 Token；常规过渡 <= 420ms，所有 :hover 包在 `@media (hover: hover)`，完整实现 `prefers-reduced-motion: reduce`。\n4. 交付前运行 `npx github:Wangjian-damon/motion-kit lint ./src` 做静态体检。",
+      "raw": "---\nversion: \"1.1\"\nkind: pattern\nid: gestures-mobile\nname: Gestures & Mobile\nname_zh: 手势物理与移动端\ntagline: Hyperbolic c=0.55 rubber-band overscroll, 1:1 swipe row actions, velocity-projected snap sheets, and pointercancel safety.\ntagline_zh: iOS 双曲橡胶阻尼越界（c=0.55）、1:1 跟手滑动操作、带速度投影的半屏抽屉与 pointercancel 必回弹规范。\ntier: core\ntone: balanced\nplatforms:\n  - ios\n  - android\n  - miniprogram\n  - web\ninherits: ./DESIGN.md\nsurface_polarity: light\naccent_hint: \"#07c160\"\nrelated_brands:\n  - apple\n  - wechat\n  - telegram\n  - airbnb\n  - tiktok\ntempo:\n  press: 85ms\n  micro: 160ms\n  enter: 260ms\n  panel: 360ms\n  max: 420ms\neasing:\n  enter: cubic-bezier(0.32, 0.72, 0, 1)\n  move: cubic-bezier(0.34, 1.22, 0.64, 1)\n  exit: cubic-bezier(0.4, 0, 1, 1)\n  press: cubic-bezier(0.2, 0, 0, 1)\nbudget:\n  max_specs: 5\n  specs:\n    - rubber-band-c055\n    - swipe-row-action\n    - pull-to-refresh-damp\n    - snap-bottom-sheet\n    - safe-area-discipline\nprimitives_zh:\n  - \"双曲橡胶阻尼越界（rubber-band-c055）：拖拽过程 transition: none 保持 1:1 跟手，越界后按苹果公式 (x*0.55*dim)/(dim+0.55*|x|) 收敛，且必须监听 pointercancel 归位\"\n  - \"列表行 1:1 横滑操作（swipe-row-action）：加 touch-action: pan-y 锁住纵向滚动，划过 >28% 或快速轻弹提交锁定操作，其余干净弹回\"\n  - \"阻尼下拉刷新（pull-to-refresh-damp）：随拉距线性增大阻尼，跨过触发阈值给一次轻触感提示后回停在刷新态高度，结束后平稳收拢\"\n  - \"多停靠速度投影抽屉（snap-bottom-sheet）：松手按 pos + velocity * 140ms 投影落向最近停靠档（peek/half/full），背景加 inert\"\n  - \"安全区与小程序红线（safe-area-discipline）：底部动作条必加 env(safe-area-inset-bottom)；小程序/WebView 严禁在 touchmove 里高频 setData\"\ndo_not_zh:\n  - \"忘记监听 pointercancel / touchcancel 导致手机切后台或来电打断后界面卡死在半拉位置\"\n  - \"使用线性越界阻尼（x * 0.5）或无上限平方根拉伸 — 手感飘软失真\"\n  - \"在 touchmove / pointermove 高频路径里直接调用框架 setData / setState — 必须只更新 CSS 变量或 Worklet\"\n  - \"移动端样式里写未被 @media (hover: hover) 保护的 :hover 或小于 44×44px 的触控按钮\"\nreduced_motion:\n  core: reduce-to-fade\n  decorative: off\n  material: freeze\nanalysis_basis: Mobile gesture physics observed across Apple iOS UIScrollView/UISheetPresentationController, WeChat/MiniProgram native behaviors, and Telegram 120fps messaging.\n---\n\n# Gestures & Mobile — MOTION.md\n\n> Functional domain pattern for mobile webviews, native apps, and mini-programs (touch sheets, overscroll rails, swipe actions, pull-to-refresh). Preserve spacing, surfaces, and brand tokens from `./DESIGN.md`.\n\n## 1. Motion Philosophy\n\nDirect manipulation feels alive when **motion stays strictly `1:1` under the finger** (`transition: none` during active drag) and transitions seamlessly into physically grounded momentum or boundary resistance on release. Every gesture MUST remain interruptible mid-flight, recover cleanly on `pointercancel`, and respect home-indicator safe areas and scroll-axis locks (`touch-action`).\n\nAll visual colors, radii, elevation shadows, and typography inherit directly from `./DESIGN.md`.\n\n## 2. Tempo, Easing & Scale Contract\n\n| Role | Duration | Easing | Allowed Properties |\n|---|---:|---|---|\n| Active touch drag (`pointermove`) | `0ms` (`transition: none`) | `1:1` direct | `transform` (`translate3d`), CSS custom props |\n| Touch press feedback | `85ms` | `cubic-bezier(0.2, 0, 0, 1)` | `transform` (`scale(0.96)`), `background-color` |\n| Rubber-band spring rebound | `320–360ms` | `cubic-bezier(0.34, 1.22, 0.64, 1)` | `transform` |\n| Snap bottom sheet settle | `280–360ms` | `cubic-bezier(0.32, 0.72, 0, 1)` | `transform`, `opacity` |\n| Dismiss sheet exit | `220ms` | `cubic-bezier(0.4, 0, 1, 1)` | `transform`, `opacity` |\n\n- **Hyperbolic asymptote**: Never overshoot screen dimensions linearly beyond boundary limits; always converge smoothly with iOS `c = 0.55`.\n- **No mid-drag transitions**: Setting a CSS `transition` while `pointermove` updates `translate3d` adds visible rubber-lag behind the user's finger. Always clear transitions on `pointerdown` and re-enable on release.\n\n## 3. Interaction State Matrix\n\n- **Hover**: Strictly guard ALL `:hover` rules inside `@media (hover: hover)` so fingers never leave stuck hover highlights after tapping.\n- **Active / Pointer Drag**: Capture pointer (`setPointerCapture`), disable CSS transitions during drag, and handle BOTH `pointerup` AND `pointercancel` identically to reset or snap cleanly.\n- **Touch Targets & Safe Area**: Keep all interactive controls `>= 44×44px` (with transparent hit padding where visual icons are smaller), and pad fixed bottom bars/sheets with `calc(12px + env(safe-area-inset-bottom))`.\n- **Async Pull-to-Refresh**: Hold spinner settled above list header until request settles (`>= 400ms` min hold), then glide closed cleanly without clipping scrolled items.\n- **Modal / Sheet Focus**: Apply `inert` to obscured background views while an action sheet is open and return focus to the invoking trigger on close/`Escape`.\n- **Break-UI Resilience**: Swipeable list rows and sheet headers MUST pair `min-w-0` + `truncate` so long mobile strings never leak off-screen alongside trailing actions.\n\n## 4. Signature Motion Primitives\n\n### 4.1 Hyperbolic Rubber-Band (`rubber-band-c055`)\n- Track pointer `1:1` inside valid drag bounds; past edges, attenuate displacement `x` over dimension `dim` via `offset = (x * 0.55 * dim) / (dim + 0.55 * Math.abs(x))` and spring back smoothly on release or `pointercancel`.\n\n### 4.2 Swipe-to-Reveal / Delete Row (`swipe-row-action`)\n- Apply `touch-action: pan-y` on horizontal swipe rows so vertical list scrolling never locks up; commit reveal past `28%` drag distance or high horizontal flick velocity (`>= 0.45px/ms`).\n\n### 4.3 Damped Pull-to-Refresh (`pull-to-refresh-damp`)\n- Grow pull progress along a damped curve (`max ~76px`) rotating indicator cleanly with drag progress (`0 -> 1`), locking cleanly at trigger detent (`~48px`) during async refresh before easing back to `0`.\n\n### 4.4 Velocity-Projected Snap Sheet (`snap-bottom-sheet`)\n- Project release position (`projected = pos + velocity * 140ms`) across detent stops (`peek`, `half`, `dismiss`) so quick flicks close or expand effortlessly before crossing midpoint lines; guard bottom inset with `env(safe-area-inset-bottom)`.\n\n### 4.5 Safe Area & MiniProgram Discipline (`safe-area-discipline`)\n- Drive frame-by-frame drag coordinates via CSS custom properties (`el.style.setProperty('--drag-x', ...)`), WXS, or Skyline worklets — committing application state ONLY once on `pointerup`/`touchend`/`pointercancel`.\n\n## 5. Do NOT Animate\n\n- **Missing `pointercancel` rollback handlers** — interrupted touches (incoming calls, system swipes) strand elements mid-drag.\n- **`setData` / `setState` inside `touchmove` / `pointermove`** — triggers React/MiniProgram bridge congestion and dropped frames.\n- **Linear or unbounded overscroll (`x * 0.5`)** — lacks tactile boundary tension and snaps awkwardly at limits.\n- **Sub-44px hit boxes or unguarded `:hover` highlights** on mobile web/hybrid views.\n\n## 6. Reduced Motion & Platform Pitfalls\n\n- **`prefers-reduced-motion: reduce`**:\n  - `core`: Maintain `1:1` direct drag tracking during active touch interaction (users expect their finger to move content) while replacing bouncy spring rebounds and sheet slides with instant (`1ms`) opacity/detent settles.\n  - `decorative`: Disable trailing sparkles, continuous bounce hints, and excess rotation.\n  - `material`: Freeze blurred sheet backdrops to high-contrast opaque cards.\n- **Passive Listener Scroll Warning**: Attach non-preventing touch listeners cleanly or declare explicit `touch-action: pan-y` / `pan-x` CSS properties so browsers keep compositor scrolling silky smooth at 60/120fps.\n\n## 7. Known Gaps & Verification Gate\n\n### Known Gaps\n- Browser WebViews cannot trigger native CoreHaptics / UIImpactFeedbackGenerator impulses directly; simulate crisp micro-detents visually (`85ms` crisp snap) on web while pairing native `wx.vibrateShort({ type: 'light' })` or Haptics in native shells.\n\n### Verification Gate\n- [ ] Every pointer-drag handler attaches both `pointerup` and `pointercancel`.\n- [ ] Zero `touchmove` `setData` / `setState` bridge calls; live offsets update via CSS variables or `transform`.\n- [ ] Fixed bottom bars/sheets clear `env(safe-area-inset-bottom)` and interactive targets stay `>= 44×44px`.\n- [ ] Static audit passes cleanly:\n\n```bash\nnpx github:Wangjian-damon/motion-kit lint ./src\n```\n"
+    },
+    {
+      "id": "ai-multimodal",
+      "kind": "pattern",
+      "name": "AI & Multimodal",
+      "name_zh": "AI 与流式多模态",
+      "tier": "core",
+      "tone": "restrained",
+      "tagline": "220ms ink-soft streaming with 36px scroll-lock respect, auto-collapsing thinking blocks, 3-state voice orb, and blur-to-sharp emergence.",
+      "tagline_zh": "220ms 墨水柔显流式输出、36px 不抢滚轮智能锁底、自动收起思考块、三态语音球体与生成式 UI 渐清显影。",
+      "platforms": [
+        "web",
+        "desktop",
+        "ios",
+        "android"
+      ],
+      "inherits": "./DESIGN.md",
+      "surface_polarity": "dark",
+      "accent_hint": "#d97757",
+      "related_brands": [
+        "claude",
+        "chatgpt",
+        "cursor",
+        "perplexity",
+        "v0"
+      ],
+      "tempo": {
+        "press": "75ms",
+        "micro": "140ms",
+        "enter": "220ms",
+        "panel": "320ms",
+        "max": "380ms"
+      },
+      "tempo_ms": {
+        "press": 75,
+        "micro": 140,
+        "enter": 220,
+        "panel": 320,
+        "max": 380
+      },
+      "easing": {
+        "enter": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "move": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "press": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "budget": {
+        "max_specs": 5,
+        "specs": [
+          "ink-stream-36px-lock",
+          "voice-orb-states",
+          "thinking-auto-collapse",
+          "blur-to-sharp-emerge",
+          "inline-diff-flash"
+        ]
+      },
+      "reduced_motion": {
+        "core": "reduce-to-fade",
+        "decorative": "off",
+        "material": "freeze"
+      },
+      "analysis_basis": "Production conversational & generative UI patterns across Claude, ChatGPT Voice, Cursor inline diffs, Perplexity research steps, and v0 canvas emergence.",
+      "relPath": "patterns/ai-multimodal/MOTION.md",
+      "lineCount": 140,
+      "charCount": 7986,
+      "philosophy": "AI interfaces communicate **live cognitive progress without visual anxiety or scroll theft**. Calm ink softening (`220ms`) smooths jagged network chunks, strict `36px` scroll locking respects the human reader the instant they scroll upward to re-read, thinking traces collapse out of the way gracefully once the answer starts, and inline code diffs confirm edits with subtle color pulses rather than jarring height shifts.\n\nAll palette tokens, bubble surfaces, monochrome/syntax typography, and brand accents remain strictly inherited from `./DESIGN.md`.",
+      "primitives": [
+        {
+          "id": "ink-stream-36px-lock",
+          "title": "Ink-Soft Stream + 36px Smart Scroll Lock",
+          "heading": "4.1 Ink-Soft Stream + 36px Smart Scroll Lock (`ink-stream-36px-lock`)",
+          "details": [
+            "Append each streamed chunk as an immutable inline node fading cleanly over `220ms` (`opacity: 0.25 -> 1`, optional `blur(2px -> 0)`). Check `scrollHeight - (scrollTop + clientHeight) <= 36`; if user scrolls up beyond `36px`, unlock immediately and render a quiet jump pill."
+          ]
+        },
+        {
+          "id": "voice-orb-states",
+          "title": "3-State Compositor Voice Orb",
+          "heading": "4.2 3-State Compositor Voice Orb (`voice-orb-states`)",
+          "details": [
+            "Morph smoothly across `Listening` (steady calm scale detent), `Thinking` (tight concentric orbital shift), and `Speaking` (audio-driven compositor scale pulse) while keeping surrounding chat controls rock steady."
+          ]
+        },
+        {
+          "id": "thinking-auto-collapse",
+          "title": "Auto-Collapsing Thinking Block",
+          "heading": "4.3 Auto-Collapsing Thinking Block (`thinking-auto-collapse`)",
+          "details": [
+            "Wrap extended reasoning notes in `grid-template-rows: 0fr -> 1fr` (`inert` when folded) and auto-collapse smoothly (`260ms`) once the answer stream starts unless explicitly pinned open by the user."
+          ]
+        },
+        {
+          "id": "blur-to-sharp-emerge",
+          "title": "Blur-to-Sharp Generative UI Emergence",
+          "heading": "4.4 Blur-to-Sharp Generative UI Emergence (`blur-to-sharp-emerge`)",
+          "details": [
+            "Materialize generated UI blocks softly (`blur(6px) -> 0` + `scale(0.97) -> 1` + `opacity` over `280ms`), keeping Preview/Code mode switches strictly `0ms`."
+          ]
+        },
+        {
+          "id": "inline-diff-flash",
+          "title": "Zero-Shift Inline Code Diff Flash",
+          "heading": "4.5 Zero-Shift Inline Code Diff Flash (`inline-diff-flash`)",
+          "details": [
+            "Show ghost code inline at `0ms` latency; on accept (`⌘Y`) or reject (`⌘N`), flash the changed code lines briefly (`260ms` semantic green/crimson wash fading cleanly) with zero font size or indent shift."
+          ]
+        }
+      ],
+      "primitives_zh": [
+        "220ms 柔显与 36px 不抢滚轮（ink-stream-36px-lock）：每个到达的流式 Chunk 追加为不可变行内节点，经 220ms 去模糊柔显平滑网络抖动；用户上翻超出 36px 立即解除自动滚底",
+        "三态合成层语音球体（voice-orb-states）：聆听 / 思考 / 播报三态仅靠规模与频率微调平滑过渡，严禁炫耀性 blur-3xl 紫蓝光斑与重绘滤镜",
+        "自动收起思考过程（thinking-auto-collapse）：推理阶段展开展示进程，首字作答落地瞬间经 grid-template-rows 轻柔收拢且不顶跳已有正文",
+        "生成式 UI 渐清显影（blur-to-sharp-emerge）：流式生成组件画布以 blur(6px)→0 + opacity 280ms 柔和落地，切预览/源码 Tab 保持 0ms",
+        "行内代码 Diff 采纳微闪（inline-diff-flash）：0ms 弹出幽灵补全，确认/拒绝仅给变动行 260ms 绿/红极轻底色脉冲，代码行数与缩进纹丝不动"
+      ],
+      "doNotAnimate": [
+        "**Re-writing parent container HTML per streamed token** — breaks text selection and jitters reading flow.",
+        "**Auto-scrolling to bottom when the reader scrolled up (`> 36px` tolerance)** — always respect manual scroll control.",
+        "**Cliché purple-blue `blur-3xl` glow blobs or bouncing AI sparkle icons** cluttering chat canvases.",
+        "**Latency on IDE inline code completions or Stop Generating buttons** — keep controls `0ms` responsive."
+      ],
+      "do_not_zh": [
+        "在用户手动向上滚动重读历史时强行把滚动条拉回底部 — AI 产品第一大负向体验",
+        "每收到一个新 Token 就重写整段容器 innerHTML — 破坏用户正在拖选复制文字的选区并引发高度闪烁",
+        "装饰性紫蓝渐变背景或巨型 blur-3xl 发光球遮挡对话核心内容",
+        "在高频编程 IDE（类 Cursor）对行内补全或文件树加慢速滑动延迟 — 补全提示必须 0ms 直出"
+      ],
+      "knownGaps": [
+        "True microphone amplitude reactivity requires Web Audio `AnalyserNode` binding; showcase clean deterministic idle/thinking/speaking states when microphone permission is absent."
+      ],
+      "instantPromptEn": "Upgrade this component's motion architecture using the \"AI & Multimodal\" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):\n\n- Usage tier: Core tier (safe for daily production workflows and high-frequency UI)\n- Domain feel: 220ms ink-soft streaming with 36px scroll-lock respect, auto-collapsing thinking blocks, 3-state voice orb, and blur-to-sharp emergence.\n- Tempo ladder: press 75ms | micro 140ms | enter 220ms | panel 320ms | hard max 380ms\n- Curves: enter cubic-bezier(0.22, 1, 0.36, 1) | move cubic-bezier(0.25, 1, 0.5, 1) | exit cubic-bezier(0.4, 0, 1, 1)\n- Reference products: claude, chatgpt, cursor, perplexity, v0\n- Domain primitives:\n  1. Ink-Soft Stream + 36px Smart Scroll Lock (ink-stream-36px-lock): Append each streamed chunk as an immutable inline node fading cleanly over `220ms` (`opacity: 0.25 -> 1`, optional `blur(2px -> 0)`). Check `scrollHeight - (scrollTop + clientHeight) <= 36`; if user scrolls up beyond `36px`, unlock immediately and render a quiet jump pill.\n  2. 3-State Compositor Voice Orb (voice-orb-states): Morph smoothly across `Listening` (steady calm scale detent), `Thinking` (tight concentric orbital shift), and `Speaking` (audio-driven compositor scale pulse) while keeping surrounding chat controls rock steady.\n  3. Auto-Collapsing Thinking Block (thinking-auto-collapse): Wrap extended reasoning notes in `grid-template-rows: 0fr -> 1fr` (`inert` when folded) and auto-collapse smoothly (`260ms`) once the answer stream starts unless explicitly pinned open by the user.\n  4. Blur-to-Sharp Generative UI Emergence (blur-to-sharp-emerge): Materialize generated UI blocks softly (`blur(6px) -> 0` + `scale(0.97) -> 1` + `opacity` over `280ms`), keeping Preview/Code mode switches strictly `0ms`.\n  5. Zero-Shift Inline Code Diff Flash (inline-diff-flash): Show ghost code inline at `0ms` latency; on accept (`⌘Y`) or reject (`⌘N`), flash the changed code lines briefly (`260ms` semantic green/crimson wash fading cleanly) with zero font size or indent shift.\n- Do NOT animate:\n  - Re-writing parent container HTML per streamed token — breaks text selection and jitters reading flow.\n  - Auto-scrolling to bottom when the reader scrolled up (`> 36px` tolerance) — always respect manual scroll control.\n  - Cliché purple-blue `blur-3xl` glow blobs or bouncing AI sparkle icons cluttering chat canvases.\n  - Latency on IDE inline code completions or Stop Generating buttons — keep controls `0ms` responsive.\n- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.\n\nSource: awesome-motion-md · AI & Multimodal Pattern MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)",
+      "instantPromptZh": "请按「AI 与流式多模态（AI & Multimodal）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：\n\n- 适用级别：Core 核心级（适用于高频业务与日常交互主界面）\n- 场景动态原则：220ms 墨水柔显流式输出、36px 不抢滚轮智能锁底、自动收起思考块、三态语音球体与生成式 UI 渐清显影。\n- 时长阶梯：按压 75ms ｜ 微交互 140ms ｜ 入场 220ms ｜ 面板 320ms ｜ 硬上限 380ms\n- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.25, 1, 0.5, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)\n- 代表参考产品：claude, chatgpt, cursor, perplexity, v0\n- 核心原语规范：\n  1. 220ms 柔显与 36px 不抢滚轮（ink-stream-36px-lock）：每个到达的流式 Chunk 追加为不可变行内节点，经 220ms 去模糊柔显平滑网络抖动；用户上翻超出 36px 立即解除自动滚底\n  2. 三态合成层语音球体（voice-orb-states）：聆听 / 思考 / 播报三态仅靠规模与频率微调平滑过渡，严禁炫耀性 blur-3xl 紫蓝光斑与重绘滤镜\n  3. 自动收起思考过程（thinking-auto-collapse）：推理阶段展开展示进程，首字作答落地瞬间经 grid-template-rows 轻柔收拢且不顶跳已有正文\n  4. 生成式 UI 渐清显影（blur-to-sharp-emerge）：流式生成组件画布以 blur(6px)→0 + opacity 280ms 柔和落地，切预览/源码 Tab 保持 0ms\n  5. 行内代码 Diff 采纳微闪（inline-diff-flash）：0ms 弹出幽灵补全，确认/拒绝仅给变动行 260ms 绿/红极轻底色脉冲，代码行数与缩进纹丝不动\n- 明确不要加动效（Do NOT Animate）：\n  - 在用户手动向上滚动重读历史时强行把滚动条拉回底部 — AI 产品第一大负向体验\n  - 每收到一个新 Token 就重写整段容器 innerHTML — 破坏用户正在拖选复制文字的选区并引发高度闪烁\n  - 装饰性紫蓝渐变背景或巨型 blur-3xl 发光球遮挡对话核心内容\n  - 在高频编程 IDE（类 Cursor）对行内补全或文件树加慢速滑动延迟 — 补全提示必须 0ms 直出\n- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。\n\n来源：awesome-motion-md · AI 与流式多模态 Pattern MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）",
+      "agentPromptEn": "Persist the AI & Multimodal domain MOTION.md specification into this repository (complementary to DESIGN.md):\n\n1. Run `npx github:Wangjian-damon/awesome-motion-md add ai-multimodal` (or fetch https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/ai-multimodal/MOTION.md) to save `./MOTION.md`.\n2. Reference it in `AGENTS.md` / `CLAUDE.md` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.\n3. Preserve all brand tokens from `./DESIGN.md`; keep routine transitions <= 380ms, scope :hover inside `@media (hover: hover)`, and honor `prefers-reduced-motion: reduce`.\n4. Before shipping UI changes, run `npx github:Wangjian-damon/motion-kit lint ./src`.",
+      "agentPromptZh": "请为当前仓库持久化接入「AI 与流式多模态 (AI & Multimodal)」场景动效规范（与 DESIGN.md 互补）：\n\n1. 运行 `npx github:Wangjian-damon/awesome-motion-md add ai-multimodal`（或下载 https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/ai-multimodal/MOTION.md）保存规范文档。\n2. 在 `AGENTS.md` / `CLAUDE.md` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。\n3. 严禁覆盖 `./DESIGN.md` 视觉 Token；常规过渡 <= 380ms，所有 :hover 包在 `@media (hover: hover)`，完整实现 `prefers-reduced-motion: reduce`。\n4. 交付前运行 `npx github:Wangjian-damon/motion-kit lint ./src` 做静态体检。",
+      "raw": "---\nversion: \"1.1\"\nkind: pattern\nid: ai-multimodal\nname: AI & Multimodal\nname_zh: AI 与流式多模态\ntagline: 220ms ink-soft streaming with 36px scroll-lock respect, auto-collapsing thinking blocks, 3-state voice orb, and blur-to-sharp emergence.\ntagline_zh: 220ms 墨水柔显流式输出、36px 不抢滚轮智能锁底、自动收起思考块、三态语音球体与生成式 UI 渐清显影。\ntier: core\ntone: restrained\nplatforms:\n  - web\n  - desktop\n  - ios\n  - android\ninherits: ./DESIGN.md\nsurface_polarity: dark\naccent_hint: \"#d97757\"\nrelated_brands:\n  - claude\n  - chatgpt\n  - cursor\n  - perplexity\n  - v0\ntempo:\n  press: 75ms\n  micro: 140ms\n  enter: 220ms\n  panel: 320ms\n  max: 380ms\neasing:\n  enter: cubic-bezier(0.22, 1, 0.36, 1)\n  move: cubic-bezier(0.25, 1, 0.5, 1)\n  exit: cubic-bezier(0.4, 0, 1, 1)\n  press: cubic-bezier(0.2, 0, 0, 1)\nbudget:\n  max_specs: 5\n  specs:\n    - ink-stream-36px-lock\n    - voice-orb-states\n    - thinking-auto-collapse\n    - blur-to-sharp-emerge\n    - inline-diff-flash\nprimitives_zh:\n  - \"220ms 柔显与 36px 不抢滚轮（ink-stream-36px-lock）：每个到达的流式 Chunk 追加为不可变行内节点，经 220ms 去模糊柔显平滑网络抖动；用户上翻超出 36px 立即解除自动滚底\"\n  - \"三态合成层语音球体（voice-orb-states）：聆听 / 思考 / 播报三态仅靠规模与频率微调平滑过渡，严禁炫耀性 blur-3xl 紫蓝光斑与重绘滤镜\"\n  - \"自动收起思考过程（thinking-auto-collapse）：推理阶段展开展示进程，首字作答落地瞬间经 grid-template-rows 轻柔收拢且不顶跳已有正文\"\n  - \"生成式 UI 渐清显影（blur-to-sharp-emerge）：流式生成组件画布以 blur(6px)→0 + opacity 280ms 柔和落地，切预览/源码 Tab 保持 0ms\"\n  - \"行内代码 Diff 采纳微闪（inline-diff-flash）：0ms 弹出幽灵补全，确认/拒绝仅给变动行 260ms 绿/红极轻底色脉冲，代码行数与缩进纹丝不动\"\ndo_not_zh:\n  - \"在用户手动向上滚动重读历史时强行把滚动条拉回底部 — AI 产品第一大负向体验\"\n  - \"每收到一个新 Token 就重写整段容器 innerHTML — 破坏用户正在拖选复制文字的选区并引发高度闪烁\"\n  - \"装饰性紫蓝渐变背景或巨型 blur-3xl 发光球遮挡对话核心内容\"\n  - \"在高频编程 IDE（类 Cursor）对行内补全或文件树加慢速滑动延迟 — 补全提示必须 0ms 直出\"\nreduced_motion:\n  core: reduce-to-fade\n  decorative: off\n  material: freeze\nanalysis_basis: Production conversational & generative UI patterns across Claude, ChatGPT Voice, Cursor inline diffs, Perplexity research steps, and v0 canvas emergence.\n---\n\n# AI & Multimodal — MOTION.md\n\n> Functional domain pattern for streaming LLMs, multimodal voice orbs, reasoning disclosures, generative UI previews, and AI code diffs. Preserve brand colors, dark/light surfaces, and typography from `./DESIGN.md`.\n\n## 1. Motion Philosophy\n\nAI interfaces communicate **live cognitive progress without visual anxiety or scroll theft**. Calm ink softening (`220ms`) smooths jagged network chunks, strict `36px` scroll locking respects the human reader the instant they scroll upward to re-read, thinking traces collapse out of the way gracefully once the answer starts, and inline code diffs confirm edits with subtle color pulses rather than jarring height shifts.\n\nAll palette tokens, bubble surfaces, monochrome/syntax typography, and brand accents remain strictly inherited from `./DESIGN.md`.\n\n## 2. Tempo, Easing & Scale Contract\n\n| Role | Duration | Easing | Allowed Properties |\n|---|---:|---|---|\n| Prompt action / diff key detent | `75ms` | `cubic-bezier(0.2, 0, 0, 1)` | `transform` (`scale(0.98)`) |\n| Ghost completion / Tab code preview | `0ms` | instant | `opacity` |\n| Streamed chunk ink soften | `220ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `opacity`, subtle `filter: blur(2px->0)` |\n| Thinking block `grid-template-rows` fold | `260ms` | `cubic-bezier(0.25, 1, 0.5, 1)` | `grid-template-rows`, `opacity` |\n| Generative UI emerge & Voice state | `280–340ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform`, `opacity`, restrained `blur` |\n\n- **Compositor-only Voice Orb**: Animate voice states (`Listening / Thinking / Speaking`) with crisp `transform: scale()` and `opacity` layers — NEVER `box-shadow` blur spreads or CPU-heavy multi-layer `blur-3xl` glow blobs.\n- **Scroll-respect invariant**: Never fight `scrollTop` once the user is `> 36px` away from bottom. Offer a quiet floating `↓ Jump to latest` pill instead.\n\n## 3. Interaction State Matrix\n\n- **Hover**: Prompt suggestion chips, copy buttons, and citation pills highlight within `@media (hover: hover)` in `<= 120ms`.\n- **Active / Thinking State**: While reasoning runs, display calm single-line step progression or expandable thinking trace (`grid-template-rows`); auto-collapse gracefully as soon as final tokens stream unless user manually pinned it open.\n- **Focus (`:focus-visible`)**: Keep prompt composer textarea, Stop Generating button, and Diff Accept/Reject buttons cleanly reachable with crisp `0ms` focus outlines.\n- **Async Streaming**: Append new text spans incrementally (`appendChild`) so active DOM text selection (`window.getSelection()`) is NEVER wiped mid-stream.\n- **Error / Interrupted Stream**: Preserve streamed partial text in place, show a calm inline Retry control (`0ms` layout jump), and never shake the conversation thread.\n- **Break-UI Resilience**: Long citation titles, branch names, and code file paths in AI chips MUST pair `min-w-0` + `truncate`; streamed stage counts use `tabular-nums`.\n\n## 4. Signature Motion Primitives\n\n### 4.1 Ink-Soft Stream + 36px Smart Scroll Lock (`ink-stream-36px-lock`)\n- Append each streamed chunk as an immutable inline node fading cleanly over `220ms` (`opacity: 0.25 -> 1`, optional `blur(2px -> 0)`). Check `scrollHeight - (scrollTop + clientHeight) <= 36`; if user scrolls up beyond `36px`, unlock immediately and render a quiet jump pill.\n\n### 4.2 3-State Compositor Voice Orb (`voice-orb-states`)\n- Morph smoothly across `Listening` (steady calm scale detent), `Thinking` (tight concentric orbital shift), and `Speaking` (audio-driven compositor scale pulse) while keeping surrounding chat controls rock steady.\n\n### 4.3 Auto-Collapsing Thinking Block (`thinking-auto-collapse`)\n- Wrap extended reasoning notes in `grid-template-rows: 0fr -> 1fr` (`inert` when folded) and auto-collapse smoothly (`260ms`) once the answer stream starts unless explicitly pinned open by the user.\n\n### 4.4 Blur-to-Sharp Generative UI Emergence (`blur-to-sharp-emerge`)\n- Materialize generated UI blocks softly (`blur(6px) -> 0` + `scale(0.97) -> 1` + `opacity` over `280ms`), keeping Preview/Code mode switches strictly `0ms`.\n\n### 4.5 Zero-Shift Inline Code Diff Flash (`inline-diff-flash`)\n- Show ghost code inline at `0ms` latency; on accept (`⌘Y`) or reject (`⌘N`), flash the changed code lines briefly (`260ms` semantic green/crimson wash fading cleanly) with zero font size or indent shift.\n\n## 5. Do NOT Animate\n\n- **Re-writing parent container HTML per streamed token** — breaks text selection and jitters reading flow.\n- **Auto-scrolling to bottom when the reader scrolled up (`> 36px` tolerance)** — always respect manual scroll control.\n- **Cliché purple-blue `blur-3xl` glow blobs or bouncing AI sparkle icons** cluttering chat canvases.\n- **Latency on IDE inline code completions or Stop Generating buttons** — keep controls `0ms` responsive.\n\n## 6. Reduced Motion & Platform Pitfalls\n\n- **`prefers-reduced-motion: reduce`**:\n  - `core`: Render incoming streamed chunks directly at `opacity: 1; filter: none`, replace pulsing voice orbs with static status rings/labels, and collapse thinking blocks crisply (`1ms`).\n  - `decorative`: Disable ink blur filters and continuous speaking oscillations.\n  - `material`: Freeze blurred glass citation popovers to opaque high-contrast panels.\n- **Selection Wipe Pitfall**: Never replace existing streamed paragraphs during live updates; append only new span fragments so users can highlight and copy earlier sentences mid-generation.\n\n## 7. Known Gaps & Verification Gate\n\n### Known Gaps\n- True microphone amplitude reactivity requires Web Audio `AnalyserNode` binding; showcase clean deterministic idle/thinking/speaking states when microphone permission is absent.\n\n### Verification Gate\n- [ ] Scrolling upward `> 36px` mid-stream immediately disengages auto-follow and surfaces a clean jump-to-bottom control.\n- [ ] Text selection inside streamed output survives live token arrival unbroken.\n- [ ] Voice Orb uses compositor-only transforms without `blur-3xl` cliché gradients.\n- [ ] Static audit passes cleanly:\n\n```bash\nnpx github:Wangjian-damon/motion-kit lint ./src\n```\n"
+    },
+    {
+      "id": "spatial-3d",
+      "kind": "pattern",
+      "name": "3D Spatial & Glass",
+      "name_zh": "3D 空间与光影材质",
+      "tier": "showcase",
+      "tone": "showcase",
+      "tagline": "Showcase-only 3D perspective tilt, pointer-coupled metallic sheen, backface-hidden flips, and Liquid Glass refraction.",
+      "tagline_zh": "Showcase 展示级规范：阻尼 3D 指针倾角卡片、高光扫光层、双面 3D 机械翻转与毛玻璃光学折射（严禁用于日常表单列表）。",
+      "platforms": [
+        "web",
+        "desktop",
+        "ios"
+      ],
+      "inherits": "./DESIGN.md",
+      "surface_polarity": "dark",
+      "accent_hint": "#f59e0b",
+      "related_brands": [
+        "apple",
+        "framer",
+        "arc",
+        "stripe"
+      ],
+      "tempo": {
+        "press": "90ms",
+        "micro": "180ms",
+        "enter": "280ms",
+        "panel": "380ms",
+        "max": "440ms"
+      },
+      "tempo_ms": {
+        "press": 90,
+        "micro": 180,
+        "enter": 280,
+        "panel": 380,
+        "max": 440
+      },
+      "easing": {
+        "enter": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "move": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "exit": "cubic-bezier(0.4, 0, 1, 1)",
+        "press": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "budget": {
+        "max_specs": 4,
+        "specs": [
+          "pointer-3d-tilt-card",
+          "holo-sheen-layer",
+          "mechanical-flip-card",
+          "liquid-glass-refraction"
+        ]
+      },
+      "reduced_motion": {
+        "core": "instant",
+        "decorative": "off",
+        "material": "freeze"
+      },
+      "analysis_basis": "Showcase artifact craft observed in Apple OS Liquid Glass surfaces, Stripe hardware/billing cards, Arc spatial UI, and Framer hero showcases.",
+      "relPath": "patterns/spatial-3d/MOTION.md",
+      "lineCount": 132,
+      "charCount": 8130,
+      "philosophy": "Physical 3D depth and optical glass earn their frame cost only when **material behavior feels grounded and scarce**. A card responds lightly within clamped bounds (`±10deg`), specular light tracks pointer coordinates cleanly at restrained opacity, double-sided cards expose hidden telemetry on a deliberate click (`rotateY` with `backface-visibility: hidden`), and translucent Liquid Glass capsules sit over chromatic tiles so refraction depth is immediately legible—then everything freezes cleanly flat under `prefers-reduced-motion`.\n\nAll surface base tokens, brand accents, and typography come strictly from `./DESIGN.md`.",
+      "primitives": [
+        {
+          "id": "pointer-3d-tilt-card",
+          "title": "Damped 3D Pointer Tilt Card",
+          "heading": "4.1 Damped 3D Pointer Tilt Card (`pointer-3d-tilt-card`)",
+          "details": [
+            "Apply `transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))` clamped strictly to `[-10deg, +10deg]` on desktop pointer hover; smoothly ease back to `0deg` over `320ms` on `pointerleave`."
+          ]
+        },
+        {
+          "id": "holo-sheen-layer",
+          "title": "Pointer-Coupled Metallic Sheen",
+          "heading": "4.2 Pointer-Coupled Metallic Sheen (`holo-sheen-layer`)",
+          "details": [
+            "Update CSS variables `--mx` and `--my` (`0%–100%`) to position a crisp low-opacity (`<= 0.22`) specular sheen overlay inside `@media (hover: hover)`, using warm neutral/titanium/gold highlights rather than neon rainbow clutter."
+          ]
+        },
+        {
+          "id": "mechanical-flip-card",
+          "title": "Mechanical Double-Sided Card Flip",
+          "heading": "4.3 Mechanical Double-Sided Card Flip (`mechanical-flip-card`)",
+          "details": [
+            "Pair `transform-style: preserve-3d` with `backface-visibility: hidden` on front and back planes rotating `0deg -> 180deg` over `420ms cubic-bezier(0.22, 1, 0.36, 1)`, managing interactive accessibility via `inert` on the hidden face."
+          ]
+        },
+        {
+          "id": "liquid-glass-refraction",
+          "title": "Liquid Glass Optical Refraction",
+          "heading": "4.4 Liquid Glass Optical Refraction (`liquid-glass-refraction`)",
+          "details": [
+            "Combine translucent fill, `backdrop-filter: blur(18px) saturate(180%)`, subtle inset specular top edge (`rgba(255,255,255,0.45)`), and saturated background swatch tiles underneath so refraction depth reads cleanly across both light and dark polarity."
+          ]
+        }
+      ],
+      "primitives_zh": [
+        "阻尼 3D 指针倾角卡（pointer-3d-tilt-card）：使用 perspective(900px) rotateX/rotateY 严格限幅在 ±10deg 内随指针微倾，移出后平滑归零；手机端提供离散倾角按钮不强制陀螺仪",
+        "指针跟随高光扫光（holo-sheen-layer）：高光层仅跟 --mx / --my 更新 radial-gradient 位置且保持低透明度（<=0.22），克制金属钛金/暖琥珀调，绝不用俗套紫蓝霓虹",
+        "双面 3D 机械翻转（mechanical-flip-card）：preserve-3d + backface-visibility: hidden 实现干脆翻转（rotateY 180deg 或翻页钟式 rotateX，<=420ms），正反面均保持文字可聚焦可读",
+        "液态毛玻璃光学折射（liquid-glass-refraction）：backdrop-filter: blur(18px) saturate(180%) 叠加顶部发丝高光边框与内阴影，必须在色彩丰富的底景上方才显通透材质感"
+      ],
+      "doNotAnimate": [
+        "**Applying 3D tilt or frosted blur across repetitive table rows, form fields, or scrollable news feeds** — strictly Showcase artifacts only.",
+        "**Unclamped perspective angles (`> ±12deg`)** or continuous idle 3D spinning when user pointer is idle.",
+        "**Leaving 3D transforms active under `prefers-reduced-motion: reduce`** — all 3D perspective MUST flatten immediately (`transform: none`) for motion-sensitive users.",
+        "**Cliché `#6366f1 -> #3b82f6` gradients or `blur-3xl` glow blobs** masquerading as optical depth."
+      ],
+      "do_not_zh": [
+        "在高频 CRUD 表单、数据表格行、侧边栏菜单或长列表每张卡片上滥用 3D 旋转与毛玻璃（Showcase 级仅限 Hero 主视觉、会员卡与营销焦点）",
+        "无封顶超过 ±15deg 的夸张 3D 翻转导致文字锯齿模糊与用户眩晕",
+        "在 prefers-reduced-motion: reduce 环境下仍保留透视旋转与高光晃动 — 必须彻底展平冻结为二维静态材质（transform: none）",
+        "套用高饱和紫蓝（#6366f1→#3b82f6）渐变成块或巨型 blur-3xl 光晕充当材质质感"
+      ],
+      "knownGaps": [
+        "Firefox/Chromium compositing of nested `backdrop-filter` elements inside `transform-style: preserve-3d` can disable blur selectively; keep Liquid Glass capsules outside transformed `preserve-3d` parents."
+      ],
+      "instantPromptEn": "Upgrade this component's motion architecture using the \"3D Spatial & Glass\" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):\n\n- Usage tier: Showcase tier (strictly for Hero cards, promo artifacts & landing focal moments — NEVER apply to dense tables, forms, or daily CRUD flows)\n- Domain feel: Showcase-only 3D perspective tilt, pointer-coupled metallic sheen, backface-hidden flips, and Liquid Glass refraction.\n- Tempo ladder: press 90ms | micro 180ms | enter 280ms | panel 380ms | hard max 440ms\n- Curves: enter cubic-bezier(0.22, 1, 0.36, 1) | move cubic-bezier(0.16, 1, 0.3, 1) | exit cubic-bezier(0.4, 0, 1, 1)\n- Reference products: apple, framer, arc, stripe\n- Domain primitives:\n  1. Damped 3D Pointer Tilt Card (pointer-3d-tilt-card): Apply `transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))` clamped strictly to `[-10deg, +10deg]` on desktop pointer hover; smoothly ease back to `0deg` over `320ms` on `pointerleave`.\n  2. Pointer-Coupled Metallic Sheen (holo-sheen-layer): Update CSS variables `--mx` and `--my` (`0%–100%`) to position a crisp low-opacity (`<= 0.22`) specular sheen overlay inside `@media (hover: hover)`, using warm neutral/titanium/gold highlights rather than neon rainbow clutter.\n  3. Mechanical Double-Sided Card Flip (mechanical-flip-card): Pair `transform-style: preserve-3d` with `backface-visibility: hidden` on front and back planes rotating `0deg -> 180deg` over `420ms cubic-bezier(0.22, 1, 0.36, 1)`, managing interactive accessibility via `inert` on the hidden face.\n  4. Liquid Glass Optical Refraction (liquid-glass-refraction): Combine translucent fill, `backdrop-filter: blur(18px) saturate(180%)`, subtle inset specular top edge (`rgba(255,255,255,0.45)`), and saturated background swatch tiles underneath so refraction depth reads cleanly across both light and dark polarity.\n- Do NOT animate:\n  - Applying 3D tilt or frosted blur across repetitive table rows, form fields, or scrollable news feeds — strictly Showcase artifacts only.\n  - Unclamped perspective angles (`> ±12deg`) or continuous idle 3D spinning when user pointer is idle.\n  - Leaving 3D transforms active under `prefers-reduced-motion: reduce` — all 3D perspective MUST flatten immediately (`transform: none`) for motion-sensitive users.\n  - Cliché `#6366f1 -> #3b82f6` gradients or `blur-3xl` glow blobs masquerading as optical depth.\n- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.\n\nSource: awesome-motion-md · 3D Spatial & Glass Pattern MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)",
+      "instantPromptZh": "请按「3D 空间与光影材质（3D Spatial & Glass）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：\n\n- 适用级别：Showcase 展示级（仅限 Hero 主视觉 / 会员卡片 / 落地页焦点，严禁用于高频表单、表格或日常工作流）\n- 场景动态原则：Showcase 展示级规范：阻尼 3D 指针倾角卡片、高光扫光层、双面 3D 机械翻转与毛玻璃光学折射（严禁用于日常表单列表）。\n- 时长阶梯：按压 90ms ｜ 微交互 180ms ｜ 入场 280ms ｜ 面板 380ms ｜ 硬上限 440ms\n- 缓动曲线：入场 cubic-bezier(0.22, 1, 0.36, 1) ｜ 形变位移 cubic-bezier(0.16, 1, 0.3, 1) ｜ 退场 cubic-bezier(0.4, 0, 1, 1)\n- 代表参考产品：apple, framer, arc, stripe\n- 核心原语规范：\n  1. 阻尼 3D 指针倾角卡（pointer-3d-tilt-card）：使用 perspective(900px) rotateX/rotateY 严格限幅在 ±10deg 内随指针微倾，移出后平滑归零；手机端提供离散倾角按钮不强制陀螺仪\n  2. 指针跟随高光扫光（holo-sheen-layer）：高光层仅跟 --mx / --my 更新 radial-gradient 位置且保持低透明度（<=0.22），克制金属钛金/暖琥珀调，绝不用俗套紫蓝霓虹\n  3. 双面 3D 机械翻转（mechanical-flip-card）：preserve-3d + backface-visibility: hidden 实现干脆翻转（rotateY 180deg 或翻页钟式 rotateX，<=420ms），正反面均保持文字可聚焦可读\n  4. 液态毛玻璃光学折射（liquid-glass-refraction）：backdrop-filter: blur(18px) saturate(180%) 叠加顶部发丝高光边框与内阴影，必须在色彩丰富的底景上方才显通透材质感\n- 明确不要加动效（Do NOT Animate）：\n  - 在高频 CRUD 表单、数据表格行、侧边栏菜单或长列表每张卡片上滥用 3D 旋转与毛玻璃（Showcase 级仅限 Hero 主视觉、会员卡与营销焦点）\n  - 无封顶超过 ±15deg 的夸张 3D 翻转导致文字锯齿模糊与用户眩晕\n  - 在 prefers-reduced-motion: reduce 环境下仍保留透视旋转与高光晃动 — 必须彻底展平冻结为二维静态材质（transform: none）\n  - 套用高饱和紫蓝（#6366f1→#3b82f6）渐变成块或巨型 blur-3xl 光晕充当材质质感\n- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。\n\n来源：awesome-motion-md · 3D 空间与光影材质 Pattern MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）",
+      "agentPromptEn": "Persist the 3D Spatial & Glass domain MOTION.md specification into this repository (complementary to DESIGN.md):\n\n1. Run `npx github:Wangjian-damon/awesome-motion-md add spatial-3d` (or fetch https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/spatial-3d/MOTION.md) to save `./MOTION.md`.\n2. Reference it in `AGENTS.md` / `CLAUDE.md` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.\n3. Preserve all brand tokens from `./DESIGN.md`; keep routine transitions <= 440ms, scope :hover inside `@media (hover: hover)`, and honor `prefers-reduced-motion: reduce`.\n4. Before shipping UI changes, run `npx github:Wangjian-damon/motion-kit lint ./src`.",
+      "agentPromptZh": "请为当前仓库持久化接入「3D 空间与光影材质 (3D Spatial & Glass)」场景动效规范（与 DESIGN.md 互补）：\n\n1. 运行 `npx github:Wangjian-damon/awesome-motion-md add spatial-3d`（或下载 https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/spatial-3d/MOTION.md）保存规范文档。\n2. 在 `AGENTS.md` / `CLAUDE.md` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。\n3. 严禁覆盖 `./DESIGN.md` 视觉 Token；常规过渡 <= 440ms，所有 :hover 包在 `@media (hover: hover)`，完整实现 `prefers-reduced-motion: reduce`。\n4. 交付前运行 `npx github:Wangjian-damon/motion-kit lint ./src` 做静态体检。",
+      "raw": "---\nversion: \"1.1\"\nkind: pattern\nid: spatial-3d\nname: 3D Spatial & Glass\nname_zh: 3D 空间与光影材质\ntagline: Showcase-only 3D perspective tilt, pointer-coupled metallic sheen, backface-hidden flips, and Liquid Glass refraction.\ntagline_zh: Showcase 展示级规范：阻尼 3D 指针倾角卡片、高光扫光层、双面 3D 机械翻转与毛玻璃光学折射（严禁用于日常表单列表）。\ntier: showcase\ntone: showcase\nplatforms:\n  - web\n  - desktop\n  - ios\ninherits: ./DESIGN.md\nsurface_polarity: dark\naccent_hint: \"#f59e0b\"\nrelated_brands:\n  - apple\n  - framer\n  - arc\n  - stripe\ntempo:\n  press: 90ms\n  micro: 180ms\n  enter: 280ms\n  panel: 380ms\n  max: 440ms\neasing:\n  enter: cubic-bezier(0.22, 1, 0.36, 1)\n  move: cubic-bezier(0.16, 1, 0.3, 1)\n  exit: cubic-bezier(0.4, 0, 1, 1)\n  press: cubic-bezier(0.2, 0, 0, 1)\nbudget:\n  max_specs: 4\n  specs:\n    - pointer-3d-tilt-card\n    - holo-sheen-layer\n    - mechanical-flip-card\n    - liquid-glass-refraction\nprimitives_zh:\n  - \"阻尼 3D 指针倾角卡（pointer-3d-tilt-card）：使用 perspective(900px) rotateX/rotateY 严格限幅在 ±10deg 内随指针微倾，移出后平滑归零；手机端提供离散倾角按钮不强制陀螺仪\"\n  - \"指针跟随高光扫光（holo-sheen-layer）：高光层仅跟 --mx / --my 更新 radial-gradient 位置且保持低透明度（<=0.22），克制金属钛金/暖琥珀调，绝不用俗套紫蓝霓虹\"\n  - \"双面 3D 机械翻转（mechanical-flip-card）：preserve-3d + backface-visibility: hidden 实现干脆翻转（rotateY 180deg 或翻页钟式 rotateX，<=420ms），正反面均保持文字可聚焦可读\"\n  - \"液态毛玻璃光学折射（liquid-glass-refraction）：backdrop-filter: blur(18px) saturate(180%) 叠加顶部发丝高光边框与内阴影，必须在色彩丰富的底景上方才显通透材质感\"\ndo_not_zh:\n  - \"在高频 CRUD 表单、数据表格行、侧边栏菜单或长列表每张卡片上滥用 3D 旋转与毛玻璃（Showcase 级仅限 Hero 主视觉、会员卡与营销焦点）\"\n  - \"无封顶超过 ±15deg 的夸张 3D 翻转导致文字锯齿模糊与用户眩晕\"\n  - \"在 prefers-reduced-motion: reduce 环境下仍保留透视旋转与高光晃动 — 必须彻底展平冻结为二维静态材质（transform: none）\"\n  - \"套用高饱和紫蓝（#6366f1→#3b82f6）渐变成块或巨型 blur-3xl 光晕充当材质质感\"\nreduced_motion:\n  core: instant\n  decorative: off\n  material: freeze\nanalysis_basis: Showcase artifact craft observed in Apple OS Liquid Glass surfaces, Stripe hardware/billing cards, Arc spatial UI, and Framer hero showcases.\n---\n\n# 3D Spatial & Glass — MOTION.md\n\n> **SHOWCASE TIER GUARDRAIL**: Restrict 3D perspective, metallic sheen, card flips, and Liquid Glass surfaces strictly to Hero sections, membership/checkout showcase artifacts, or product landing focal points. **NEVER** apply to dense tables, CRUD forms, or mobile battery-critical scroll lists. Preserve palette and typography from `./DESIGN.md`.\n\n## 1. Motion Philosophy\n\nPhysical 3D depth and optical glass earn their frame cost only when **material behavior feels grounded and scarce**. A card responds lightly within clamped bounds (`±10deg`), specular light tracks pointer coordinates cleanly at restrained opacity, double-sided cards expose hidden telemetry on a deliberate click (`rotateY` with `backface-visibility: hidden`), and translucent Liquid Glass capsules sit over chromatic tiles so refraction depth is immediately legible—then everything freezes cleanly flat under `prefers-reduced-motion`.\n\nAll surface base tokens, brand accents, and typography come strictly from `./DESIGN.md`.\n\n## 2. Tempo, Easing & Scale Contract\n\n| Role | Duration | Easing | Allowed Properties |\n|---|---:|---|---|\n| Active pointer 3D tracking | `60–80ms` / direct | `cubic-bezier(0.16, 1, 0.3, 1)` | `transform` (`perspective(900px) rotateX/Y`), CSS `--mx/--my` |\n| Tilt reset on `pointerleave` | `320ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform`, `opacity` |\n| Double-sided card flip (`rotateY`) | `420ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform` |\n| Liquid Glass pill glide | `280ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `transform`, `opacity` |\n\n- **Tilt angle clamp (`<= ±10deg`)**: Never allow steep perspective angles that distort typography or trigger aliasing.\n- **No purple-blue AI slop**: Use restrained brushed titanium, amber (`#f59e0b`), emerald (`#10b981`), or sky highlights synced with `./DESIGN.md` rather than generic neon gradients.\n\n## 3. Interaction State Matrix\n\n- **Hover / Pointer Move**: Guard metallic sheen reveals inside `@media (hover: hover)` so touch taps never freeze an awkward glare corner on screen. Provide accessible preset/toggle controls for keyboard and mobile testing.\n- **Active / Flip Trigger**: Use a real `<button type=\"button\">` for card flip interactions; toggle `aria-pressed` and hide/mark back faces with `inert` when inactive so screen readers and Tab focus stay on the visible side.\n- **Focus (`:focus-visible`)**: Keep crisp outer `2px` outlines visible cleanly outside `overflow: hidden` card bounds (`outline-offset: 3px`).\n- **Backdrop Contrast**: Whenever rendering `backdrop-filter: blur(18px) saturate(180%)` Liquid Glass capsules, guarantee readable contrast (`>= 4.5:1`) with layered translucent fill and a subtle `1px` specular top border.\n- **Break-UI Resilience**: 3D card typography and specular badges use `min-w-0` + `truncate`; fixed `perspective` parents never collapse vertical siblings during flip.\n\n## 4. Signature Motion Primitives\n\n### 4.1 Damped 3D Pointer Tilt Card (`pointer-3d-tilt-card`)\n- Apply `transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))` clamped strictly to `[-10deg, +10deg]` on desktop pointer hover; smoothly ease back to `0deg` over `320ms` on `pointerleave`.\n\n### 4.2 Pointer-Coupled Metallic Sheen (`holo-sheen-layer`)\n- Update CSS variables `--mx` and `--my` (`0%–100%`) to position a crisp low-opacity (`<= 0.22`) specular sheen overlay inside `@media (hover: hover)`, using warm neutral/titanium/gold highlights rather than neon rainbow clutter.\n\n### 4.3 Mechanical Double-Sided Card Flip (`mechanical-flip-card`)\n- Pair `transform-style: preserve-3d` with `backface-visibility: hidden` on front and back planes rotating `0deg -> 180deg` over `420ms cubic-bezier(0.22, 1, 0.36, 1)`, managing interactive accessibility via `inert` on the hidden face.\n\n### 4.4 Liquid Glass Optical Refraction (`liquid-glass-refraction`)\n- Combine translucent fill, `backdrop-filter: blur(18px) saturate(180%)`, subtle inset specular top edge (`rgba(255,255,255,0.45)`), and saturated background swatch tiles underneath so refraction depth reads cleanly across both light and dark polarity.\n\n## 5. Do NOT Animate\n\n- **Applying 3D tilt or frosted blur across repetitive table rows, form fields, or scrollable news feeds** — strictly Showcase artifacts only.\n- **Unclamped perspective angles (`> ±12deg`)** or continuous idle 3D spinning when user pointer is idle.\n- **Leaving 3D transforms active under `prefers-reduced-motion: reduce`** — all 3D perspective MUST flatten immediately (`transform: none`) for motion-sensitive users.\n- **Cliché `#6366f1 -> #3b82f6` gradients or `blur-3xl` glow blobs** masquerading as optical depth.\n\n## 6. Reduced Motion & Platform Pitfalls\n\n- **`prefers-reduced-motion: reduce`**:\n  - `core`: Flatten 3D tilt immediately (`transform: none !important`), cross-fade or swap card back faces cleanly (`1ms`) without 3D rotation, and remove pointer sheen drift.\n  - `decorative`: Disable specular sheen overlays completely.\n  - `material`: Freeze animated glass sweeps to static translucent or high-contrast solid surfaces.\n- **Safari `overflow: hidden` + `preserve-3d` Pitfall**: Do not set `overflow: hidden` on the same element carrying `transform-style: preserve-3d`, which flattens 3D children in WebKit; clip inside each `.face` child with `backface-visibility: hidden` instead.\n- **Mobile Touch Battery & Missing Hover**: Never attach `DeviceOrientation` prompts or `gyro` clutter unexpectedly; expose clean tap presets or click-to-flip triggers on touch screens.\n\n## 7. Known Gaps & Verification Gate\n\n### Known Gaps\n- Firefox/Chromium compositing of nested `backdrop-filter` elements inside `transform-style: preserve-3d` can disable blur selectively; keep Liquid Glass capsules outside transformed `preserve-3d` parents.\n\n### Verification Gate\n- [ ] Usage stays isolated to Showcase surfaces (zero 3D tilts inside data tables or dense forms).\n- [ ] Under `prefers-reduced-motion: reduce`, 3D tilt locks flat (`transform: none`) and flip transitions become instant.\n- [ ] Zero WebKit `preserve-3d` + `overflow: hidden` conflicts and zero cliché purple-blue gradients.\n- [ ] Static audit passes cleanly:\n\n```bash\nnpx github:Wangjian-damon/motion-kit lint ./src\n```\n"
     }
   ]
 }

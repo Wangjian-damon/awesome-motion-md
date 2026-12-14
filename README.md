@@ -4,15 +4,16 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141311.svg)](./LICENSE)
 [![Spec v1.1](https://img.shields.io/badge/MOTION.md%20Spec-v1.1-c94718.svg)](./SPEC.md)
-[![25 Iconic Brands](https://img.shields.io/badge/Curated%20Collection-25%20Websites%20%26%20Apps-15803d.svg)](#1-click-copy-collection-25-iconic-websites-brands--apps)
+[![8 Motion Categories](https://img.shields.io/badge/8%20Motion%20Categories-Data%20Viz%20%C2%B7%20Forms%20%C2%B7%203D-0f766e.svg)](#browse-by-motion-category-8-functional-domains)
+[![25 Iconic Brands](https://img.shields.io/badge/Curated%20Brands-25%20Websites%20%26%20Apps-15803d.svg)](#1-click-copy-collection-25-iconic-websites-brands--apps)
 [![Zero Install Paste](https://img.shields.io/badge/Zero%20Install-1--Click%20AI%20Copy-c94718.svg)](#instant-1-click-ai-prompts-zero-install)
 [![Powered by MotionKit](https://img.shields.io/badge/Engine-MotionKit-5e6ad2.svg)](https://github.com/Wangjian-damon/motion-kit)
 
 > **`DESIGN.md` defines how it looks. `MOTION.md` defines how it feels.**
 >
-> **One-click copy** battle-tested motion physics (6-axis micro mechanics + 4-axis route/scroll/data/gesture contracts) from **25 iconic websites, brands, and apps** — across **AI** (ChatGPT, Claude, Cursor, Perplexity, v0), **Landing Scroll** (Framer, Apple, Arc), **Tools & Workspaces** (Linear, Vercel, Raycast, Notion, Figma, Lark, Things 3), **Commerce** (Stripe, Shopify, Airbnb), and **Consumer Apps** (Duolingo, Family, WeChat, Xiaohongshu, TikTok, Telegram, Spotify). Paste straight into **Cursor, Claude, ChatGPT, v0, Lovable, or Bolt**.
+> Explore **8 Functional Motion Categories** (Data Viz & Charts, Forms & Validation, Controls, Layout, Scroll, Gestures, AI Streams, Showcase 3D & Glass) alongside **25 Iconic Websites & Apps** (`Linear`, `Apple`, `Stripe`, `ChatGPT`, `Claude`, `Cursor`, `Framer`, `Duolingo`, `WeChat`, `TikTok`…). Feel every physics signature live and **1-click copy** straight into **Cursor, Claude, ChatGPT, v0, Lovable, or Bolt**.
 
-**[Live Feel Lab & 1-Click Gallery](https://wangjian-damon.github.io/awesome-motion-md/)** · **[4× Compare Arena](https://wangjian-damon.github.io/awesome-motion-md/#compare)** · **[`MOTION.md` Spec v1.1](./SPEC.md)** · **[`llms.txt`](./llms.txt)** · **[MotionKit Engine (Lint & MCP)](https://github.com/Wangjian-damon/motion-kit)**
+**[Live Category Studios & Brand Lab](https://wangjian-damon.github.io/awesome-motion-md/)** · **[Data Viz Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=data-viz&lang=en)** · **[4× Compare Arena](https://wangjian-damon.github.io/awesome-motion-md/#compare)** · **[`MOTION.md` Spec v1.1](./SPEC.md)** · **[`llms.txt`](./llms.txt)**
 
 <p align="center">
   <a href="https://wangjian-damon.github.io/awesome-motion-md/?lang=en#compare">
@@ -37,6 +38,25 @@ Without a motion contract, AI agents still ship `transition: all`, `scale(0)` po
 | **`MOTION.md`** | **UI & Motion agents** | How the interface **feels & moves** (tempo ceiling, easing physics, hover/loading states, capped primitives & `Do NOT Animate` restraint) |
 
 Every `MOTION.md` is **strictly orthogonal to `DESIGN.md`**: it preserves your visual tokens untouched and upgrades ONLY **timing, physics, interaction states, and restraint**.
+
+---
+
+## Browse by Motion Category (8 Functional Domains)
+
+Need domain-specific motion beyond generic buttons and error shakes — like animated **SVG Data Viz charts**, zero-jump **Forms & OTP validation**, or strict Showcase-only **3D tilt & Liquid Glass**? Start with our **8 functional `patterns/*/MOTION.md` specs**:
+
+<!-- AUTOGEN:PATTERNS_EN:START -->
+| Category | Tier | Max Tempo | Signature Mechanics | Files & Interactive Studio |
+|---|---|---:|---|---|
+| **[Data Viz & Charts](./patterns/data-viz/MOTION.md)** | `core` | `420ms` | Baseline-anchored chart growth, stroke-dashoffset path drawing, tabular-nums continuity, and zero-reflow live metric pulses. | [`MOTION.md`](./patterns/data-viz/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=data-viz&lang=en) |
+| **[Forms & Validation](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | Zero-jump grid-template-rows inline errors, iOS damped passcode shakes, OTP entry rhythm, and scaleX strength meters. | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=en) |
+| **[Controls & Feedback](./patterns/controls-feedback/MOTION.md)** | `core` | `360ms` | Tactile press physics spectrum, trigger-anchored popovers, depth-stacked toasts, warm-up tooltip groups, and graded error cues. | [`MOTION.md`](./patterns/controls-feedback/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=controls-feedback&lang=en) |
+| **[Layout & Transitions](./patterns/layout-transitions/MOTION.md)** | `core` | `400ms` | Background Peek depth scaling, grid-template-rows fluid-height trays, directional tab pills, and top-anchored command palettes. | [`MOTION.md`](./patterns/layout-transitions/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=layout-transitions&lang=en) |
+| **[Scroll & Editorial](./patterns/scroll-editorial/MOTION.md)** | `core` | `440ms` | Once-only viewport chapter reveals with <=45ms stagger caps, 1:1 scrubbed reading progress, and calm sticky header elevation. | [`MOTION.md`](./patterns/scroll-editorial/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=scroll-editorial&lang=en) |
+| **[Gestures & Mobile](./patterns/gestures-mobile/MOTION.md)** | `core` | `420ms` | Hyperbolic c=0.55 rubber-band overscroll, 1:1 swipe row actions, velocity-projected snap sheets, and pointercancel safety. | [`MOTION.md`](./patterns/gestures-mobile/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=gestures-mobile&lang=en) |
+| **[AI & Multimodal](./patterns/ai-multimodal/MOTION.md)** | `core` | `380ms` | 220ms ink-soft streaming with 36px scroll-lock respect, auto-collapsing thinking blocks, 3-state voice orb, and blur-to-sharp emergence. | [`MOTION.md`](./patterns/ai-multimodal/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=ai-multimodal&lang=en) |
+| **[3D Spatial & Glass](./patterns/spatial-3d/MOTION.md)** | `showcase` | `440ms` | Showcase-only 3D perspective tilt, pointer-coupled metallic sheen, backface-hidden flips, and Liquid Glass refraction. | [`MOTION.md`](./patterns/spatial-3d/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=spatial-3d&lang=en) |
+<!-- AUTOGEN:PATTERNS_EN:END -->
 
 ---
 
@@ -962,12 +982,13 @@ Source: awesome-motion-md · Shopify MOTION.md (zero deps — paste into Cursor,
 Want your coding agent to remember the motion contract permanently across an entire repository?
 
 ```bash
-# 1. Drop a brand MOTION.md into project root
+# 1. Drop any brand OR category MOTION.md into project root
+npx github:Wangjian-damon/awesome-motion-md add data-viz
+npx github:Wangjian-damon/awesome-motion-md add forms-validation
 npx github:Wangjian-damon/awesome-motion-md add linear
-npx github:Wangjian-damon/awesome-motion-md add duolingo
-npx github:Wangjian-damon/awesome-motion-md add apple
 
 # Or print a zero-setup instant AI prompt in terminal
+npx github:Wangjian-damon/awesome-motion-md prompt data-viz --lang en
 npx github:Wangjian-damon/awesome-motion-md prompt wechat --lang zh
 
 # 2. Verify compliance before shipping (18 zero-dep rules powered by MotionKit)
