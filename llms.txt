@@ -1,18 +1,24 @@
 # awesome-motion-md
 
-> Curated MOTION.md specifications across 8 functional motion domains and 25 iconic websites, brands, and apps — the missing dynamic half of DESIGN.md for AI coding agents.
+> Open MOTION.md v2.0 standard (30+ UI components across Forms, Controls, Overlays, Data, Canvas, Gestures, AI, and Showcase 3D + Web/Mobile/iOS/Android/MiniProgram parity), compiled into 8 functional domains and 25 iconic brand specs.
 
 ## The AI Frontend Triad
 - `AGENTS.md`: How the codebase works (architecture, tests, boundaries)
 - `DESIGN.md`: How the UI looks (colors, typography, spacing, static surfaces)
-- `MOTION.md`: How the UI feels & moves (tempo, easing, 6-axis micro mechanics, 4-axis macro contracts, physics budget, Do-NOT-Animate restraint)
+- `MOTION.md`: How the UI feels & moves (full-component matrix, Web/Mobile/Native contract, tempo, easing, mechanics, physics budget, Do-NOT-Animate restraint)
 
 ## Specification & Zero-Setup Tooling
-- Spec v1.1: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/SPEC.md
-- Print zero-setup instant AI prompt: `npx github:Wangjian-damon/awesome-motion-md prompt <brand-or-category>`
-- Drop MOTION.md into repo root: `npx github:Wangjian-damon/awesome-motion-md add <brand-or-category>`
+- Spec v2.0: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/SPEC.md
+- Universal Open Standard (`standard/MOTION.md`): https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/standard/MOTION.md
+- Print zero-setup instant AI prompt: `npx github:Wangjian-damon/awesome-motion-md prompt <standard|brand|category>`
+- Drop MOTION.md into repo root: `npx github:Wangjian-damon/awesome-motion-md add <standard|brand|category>`
 - Static Motion & UI Craft Auditor (MotionKit engine): `npx github:Wangjian-damon/motion-kit lint ./src`
 - MotionKit MCP & 73 Atomic Physics Specs: https://github.com/Wangjian-damon/motion-kit
+
+## MOTION.md v2.0 Open Standard (Universal Starter)
+
+- **MOTION.md Open Standard / MOTION.md 通用基准标准** (`standard` | max 380ms | web, desktop, ios, android, miniprogram): Neutral full-surface motion baseline — 30+ components across Forms, Controls, Data, Canvas, Gestures, AI, and Web/Mobile/Native parity.
+  - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/standard/MOTION.md
 
 ## Motion Pattern Categories (8)
 

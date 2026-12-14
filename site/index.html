@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>MOTION.md — Motion Physics from 25 Iconic Websites, Brands &amp; Apps</title>
-<meta name="description" content="DESIGN.md defines how it looks. MOTION.md defines how it feels. Interactive motion physics, macro scroll/route/gesture contracts, and one-click AI prompts from 25 iconic websites and apps." />
+<title>MOTION.md v2.0 — Open Motion Standard, 8 Functional Domains &amp; 25 Iconic Brands</title>
+<meta name="description" content="DESIGN.md defines how it looks. MOTION.md v2.0 defines how 30+ components feel across Web Desktop, Mobile H5, iOS/Android, and MiniProgram. Interactive standard, 8 domains, and 25 iconic brands." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://wangjian-damon.github.io/awesome-motion-md/" />
 <meta property="og:title" content="MOTION.md — The Missing Dynamic Half of DESIGN.md" />
@@ -32,10 +32,11 @@
       </a>
 
       <nav class="topnav" aria-label="Primary navigation">
+        <a id="navStandard" href="#workbench" data-i18n="nav_standard">Standard v2.0</a>
         <a id="navCategories" href="#workbench" data-i18n="nav_categories">Categories (8)</a>
         <a id="navBrands" href="#workbench" data-i18n="nav_brands">Brands (25)</a>
         <a href="#compare" data-i18n="nav_compare">4× Compare</a>
-        <a href="https://github.com/Wangjian-damon/awesome-motion-md/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer" data-i18n="nav_spec">Spec v1.1</a>
+        <a href="https://github.com/Wangjian-damon/awesome-motion-md/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer" data-i18n="nav_spec">Spec v2.0</a>
         <a href="https://github.com/Wangjian-damon/motion-kit" target="_blank" rel="noopener noreferrer" data-i18n="nav_engine">MotionKit</a>
         <a href="https://github.com/Wangjian-damon/awesome-motion-md" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span class="nav-divider" aria-hidden="true"></span>
@@ -54,7 +55,7 @@
             MOTION.md defines how it feels.
           </h1>
           <p class="intro-sub" data-i18n="hero_sub">
-            8 functional motion categories (Data Viz charts, Forms, Showcase 3D &amp; Glass, AI streams) alongside 25 iconic websites &amp; apps. Test physics live and 1-click copy for Cursor, Claude, ChatGPT, v0, or Lovable.
+            Open MOTION.md v2.0 standard covering 30+ components (Forms, Controls, Charts, Canvas DnD, 3D) with Web ⇄ Mobile ⇄ Native parity, plus 8 functional domains and 25 iconic brands. Test live and 1-click copy to any AI.
           </p>
         </div>
 
@@ -78,10 +79,11 @@
     <!-- Unified Master-Detail Workbench (By Category 8 + By Brand 25 + Live Studios) -->
     <section class="workbench-section" id="workbench">
       <div class="container">
-        <!-- Browse Mode Switch: By Category (8) vs By Brand (25) -->
+        <!-- Browse Mode Switch: Open Standard v2.0 vs By Category (8) vs By Brand (25) -->
         <div class="workbench-mode-bar">
           <div id="viewModeTabs" class="mode-tabs" role="tablist" aria-label="Browse mode">
-            <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-view-mode="category" data-i18n="mode_category">By Category <span>8</span></button>
+            <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-view-mode="standard" data-i18n="mode_standard">Open Standard <span>v2.0</span></button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-view-mode="category" data-i18n="mode_category">By Category <span>8</span></button>
             <button type="button" class="mode-tab" role="tab" aria-selected="false" data-view-mode="brand" data-i18n="mode_brand">By Brand <span>25</span></button>
           </div>
           <p id="modeHint" class="mode-hint"></p>
@@ -175,8 +177,8 @@
               </div>
             </div>
 
-            <!-- Live Interactive Stage -->
-            <div id="previewStage" class="preview-stage" data-surface="dark" data-raw="false" data-brand="linear">
+            <!-- Live Interactive Stage (Dual Platform: Web Desktop <-> Mobile Touch) -->
+            <div id="previewStage" class="preview-stage" data-surface="dark" data-raw="false" data-brand="standard" data-platform="web">
               <div class="stage-top-row">
                 <div class="stage-heading min-w-0">
                   <div class="stage-label-row">
@@ -185,55 +187,295 @@
                   </div>
                 </div>
 
-                <!-- Trigger-Anchored Popover -->
-                <div class="popover-wrap">
-                  <button id="demoPopoverBtn" class="stage-btn" type="button" aria-expanded="false" aria-controls="demoPopoverMenu" data-i18n="demo_actions">
-                    Actions ▾
-                  </button>
-                  <div id="demoPopoverMenu" class="stage-popover" role="menu" aria-hidden="true">
-                    <button type="button" class="popover-item" role="menuitem" data-i18n="pop_copy_link" data-toast-key="pop_toast_copy">Copy link</button>
-                    <button type="button" class="popover-item" role="menuitem" data-i18n="pop_dup_rule" data-toast-key="pop_toast_dup">Duplicate rule</button>
-                    <button type="button" class="popover-item" role="menuitem" data-i18n="pop_export_snap" data-toast-key="pop_toast_export">Export snapshot</button>
+                <div class="stage-top-controls">
+                  <div id="stagePlatformSwitch" class="platform-switch" role="group" aria-label="Target platform">
+                    <button type="button" class="plat-btn is-active" data-platform="web" aria-pressed="true" data-i18n="plat_web">Web Desktop</button>
+                    <button type="button" class="plat-btn" data-platform="mobile" aria-pressed="false" data-i18n="plat_mobile">Mobile Touch</button>
                   </div>
-                </div>
-              </div>
 
-              <!-- Shared Controls: Zero-Width-Jump State Button + Error Shake + Toast -->
-              <div class="stage-action-bar">
-                <button id="demoStateBtn" class="state-btn" type="button" data-state="idle">
-                  <span class="sb-slot" data-for="idle" data-i18n="sb_idle">Deploy Changes</span>
-                  <span class="sb-slot" data-for="loading" aria-hidden="true">
-                    <span class="sb-spinner" aria-hidden="true"></span>
-                    <span data-i18n="sb_loading">Syncing…</span>
-                  </span>
-                  <span class="sb-slot" data-for="success" aria-hidden="true" data-i18n="sb_success">✓ Saved</span>
-                  <span class="sb-slot" data-for="error" aria-hidden="true" data-i18n="sb_error">Retry Failed</span>
-                </button>
-
-                <button id="demoFailBtn" class="stage-btn" type="button" data-i18n="demo_test_error">Trigger Error</button>
-                <button id="demoToastBtn" class="stage-btn" type="button" data-i18n="demo_push_toast">Push Toast</button>
-              </div>
-
-              <!-- Smooth Grid Accordion -->
-              <div class="stage-accordion">
-                <button id="demoAccBtn" class="acc-trigger" type="button" aria-expanded="false" aria-controls="demoAccPanel">
-                  <span class="min-w-0 truncate" data-i18n="demo_acc_title">Guardrail policy &amp; reduced-motion fallback</span>
-                  <span class="acc-chev" aria-hidden="true">⌄</span>
-                </button>
-                <div id="demoAccPanel" class="acc-grid" inert>
-                  <div class="acc-inner">
-                    <div class="acc-body" data-i18n="demo_acc_body">
-                      Expands via CSS grid-template-rows (0fr → 1fr) with zero height animation reflow, and toggles native inert so keyboard focus never enters hidden controls.
+                  <!-- Trigger-Anchored Popover -->
+                  <div class="popover-wrap">
+                    <button id="demoPopoverBtn" class="stage-btn" type="button" aria-expanded="false" aria-controls="demoPopoverMenu" data-i18n="demo_actions">
+                      Actions ▾
+                    </button>
+                    <div id="demoPopoverMenu" class="stage-popover" role="menu" aria-hidden="true">
+                      <button type="button" class="popover-item" role="menuitem" data-i18n="pop_copy_link" data-toast-key="pop_toast_copy">Copy link</button>
+                      <button type="button" class="popover-item" role="menuitem" data-i18n="pop_dup_rule" data-toast-key="pop_toast_dup">Duplicate rule</button>
+                      <button type="button" class="popover-item" role="menuitem" data-i18n="pop_export_snap" data-toast-key="pop_toast_export">Export snapshot</button>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Brand Signature Module -->
-              <div id="brandSignatureBox" class="signature-box"></div>
+              <!-- 5 Interactive Capability Suite Tabs -->
+              <div id="stageLabTabs" class="stage-lab-tabs" role="tablist" aria-label="Component interaction suite">
+                <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-lab-tab="forms" data-i18n="lab_forms">Forms Suite</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="controls" data-i18n="lab_controls">Controls &amp; Overlays</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="data" data-i18n="lab_data">Data &amp; Canvas</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="mobile" data-i18n="lab_mobile">Mobile &amp; Native</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-tab="signature" data-i18n="lab_signature">Signature</button>
+              </div>
 
-              <!-- Stacked Toast Area -->
-              <div id="demoToastStack" class="toast-stack" aria-live="polite" aria-label="Notification stack"></div>
+              <!-- Platform Viewport Frame (Web Desktop full width <-> Mobile 412px frame + Safe-Area Sheet) -->
+              <div id="stageViewportFrame" class="stage-viewport-frame" data-platform="web">
+                <div class="mobile-chrome-bar" aria-hidden="true">
+                  <span class="mobile-chrome-time">9:41</span>
+                  <span class="mobile-chrome-pill">H5 / iOS / MiniProgram</span>
+                  <span class="mobile-chrome-meta">44px+ hit · safe-area</span>
+                </div>
+
+                <!-- Panel 1: Full Forms Suite -->
+                <div class="lab-panel is-active" data-lab-panel="forms">
+                  <div class="std-forms-grid">
+                    <!-- Floating Label Input + 0fr->1fr Inline Validation -->
+                    <div class="std-form-card">
+                      <div class="std-float-field" id="stdFloatWrap">
+                        <input id="stdEmailInput" name="std_email" type="email" class="std-float-input" placeholder=" " autocomplete="email" />
+                        <label for="stdEmailInput" class="std-float-label" data-i18n="std_email_label">Work email (0ms typing, 160ms float)</label>
+                      </div>
+                      <div id="stdEmailErrGrid" class="fv-err-grid" inert>
+                        <div class="fv-err-inner">
+                          <div id="stdEmailErrText" class="fv-err-msg" data-i18n="std_email_err">Valid domain required — revealed via 0fr → 1fr grid with 0px jump.</div>
+                        </div>
+                      </div>
+
+                      <!-- Switch / Checkbox / Radio -->
+                      <div class="std-toggle-row">
+                        <button id="stdSwitchBtn" type="button" class="std-switch" role="switch" aria-checked="true" aria-labelledby="stdSwitchLbl">
+                          <span class="std-switch-thumb" aria-hidden="true"></span>
+                        </button>
+                        <span id="stdSwitchLbl" class="std-control-caption" data-i18n="std_switch_lbl">Reduced Motion</span>
+
+                        <label class="std-check-label" for="stdCheckInput">
+                          <input id="stdCheckInput" name="std_agree" type="checkbox" class="std-native-check" checked />
+                          <span class="std-check-box" aria-hidden="true"></span>
+                          <span data-i18n="std_check_lbl">Compositor-only</span>
+                        </label>
+
+                        <div class="std-radio-group" role="radiogroup" aria-label="Motion preset tier">
+                          <label class="std-radio-label" for="stdRadioCore">
+                            <input id="stdRadioCore" name="std_tier" type="radio" class="std-native-radio" value="core" checked />
+                            <span class="std-radio-dot" aria-hidden="true"></span>
+                            <span>Core</span>
+                          </label>
+                          <label class="std-radio-label" for="stdRadioShow">
+                            <input id="stdRadioShow" name="std_tier" type="radio" class="std-native-radio" value="showcase" />
+                            <span class="std-radio-dot" aria-hidden="true"></span>
+                            <span>3D</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <!-- Platform-Adaptive Select (Corner Dropdown on Web vs Bottom ActionSheet on Mobile) -->
+                      <div class="std-select-wrap">
+                        <span id="stdSelectTitle" class="std-sub-label" data-i18n="std_select_lbl">Target Surface (auto ActionSheet in Mobile Touch)</span>
+                        <div class="std-select-box">
+                          <button id="stdSelectBtn" type="button" class="std-select-trigger" aria-expanded="false" aria-controls="stdSelectMenu">
+                            <span id="stdSelectVal">Web SaaS Dashboard</span>
+                            <span class="acc-chev" aria-hidden="true">▾</span>
+                          </button>
+                          <div id="stdSelectMenu" class="std-select-menu" role="listbox" aria-labelledby="stdSelectTitle" aria-hidden="true">
+                            <button type="button" class="popover-item is-selected" role="option" aria-selected="true" data-val="Web SaaS Dashboard">Web SaaS Dashboard</button>
+                            <button type="button" class="popover-item" role="option" aria-selected="false" data-val="Mobile / H5 App">Mobile / H5 App</button>
+                            <button type="button" class="popover-item" role="option" aria-selected="false" data-val="WeChat MiniProgram">WeChat MiniProgram</button>
+                            <button type="button" class="popover-item" role="option" aria-selected="false" data-val="AI Streaming Workspace">AI Streaming Workspace</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Slider + Stepper + scaleX File Dropzone + Form Actions -->
+                    <div class="std-form-card">
+                      <div class="std-slider-row">
+                        <div class="std-slider-head">
+                          <label for="stdSlider" class="std-sub-label" data-i18n="std_slider_lbl">Spring Stiffness &amp; Stepper</label>
+                          <span id="stdSliderReadout" class="mono-num">240ms</span>
+                        </div>
+                        <div class="std-slider-controls">
+                          <input id="stdSlider" name="std_tempo_slider" class="std-range" type="range" min="120" max="420" step="20" value="240" />
+                          <div class="std-stepper" role="group" aria-label="Step adjustment">
+                            <button id="stdStepMinus" type="button" class="std-step-btn" aria-label="Decrease step">−</button>
+                            <span id="stdStepVal" class="std-step-val mono-num">3</span>
+                            <button id="stdStepPlus" type="button" class="std-step-btn" aria-label="Increase step">+</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- File Upload Dropzone (scaleX bar) -->
+                      <button id="stdDropzoneBtn" type="button" class="std-dropzone">
+                        <div class="std-dz-top">
+                          <span id="stdDzTitle" data-i18n="std_dz_idle">Drop MOTION.md or click to test scaleX upload</span>
+                          <span id="stdDzPct" class="mono-num">0%</span>
+                        </div>
+                        <div class="fv-meter-track">
+                          <div id="stdUploadFill" class="fv-meter-fill std-upload-fill"></div>
+                        </div>
+                      </button>
+
+                      <div class="std-form-actions">
+                        <button id="stdFormSubmitBtn" type="button" class="state-btn std-submit-btn" data-state="idle">
+                          <span class="sb-slot" data-for="idle" data-i18n="std_submit">Validate &amp; Save</span>
+                          <span class="sb-slot" data-for="loading" aria-hidden="true">
+                            <span class="sb-spinner" aria-hidden="true"></span>
+                            <span data-i18n="sb_loading">Syncing…</span>
+                          </span>
+                          <span class="sb-slot" data-for="success" aria-hidden="true" data-i18n="sb_success">✓ Saved</span>
+                          <span class="sb-slot" data-for="error" aria-hidden="true" data-i18n="sb_error">Retry Failed</span>
+                        </button>
+                        <button id="stdFormErrBtn" type="button" class="stage-btn" data-i18n="std_toggle_err">Toggle Error</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Shared Controls & Overlays -->
+                <div class="lab-panel" data-lab-panel="controls">
+                  <!-- Shared Controls: Zero-Width-Jump State Button + Error Shake + Toast -->
+                  <div class="stage-action-bar">
+                    <button id="demoStateBtn" class="state-btn" type="button" data-state="idle">
+                      <span class="sb-slot" data-for="idle" data-i18n="sb_idle">Deploy Changes</span>
+                      <span class="sb-slot" data-for="loading" aria-hidden="true">
+                        <span class="sb-spinner" aria-hidden="true"></span>
+                        <span data-i18n="sb_loading">Syncing…</span>
+                      </span>
+                      <span class="sb-slot" data-for="success" aria-hidden="true" data-i18n="sb_success">✓ Saved</span>
+                      <span class="sb-slot" data-for="error" aria-hidden="true" data-i18n="sb_error">Retry Failed</span>
+                    </button>
+
+                    <button id="demoFailBtn" class="stage-btn" type="button" data-i18n="demo_test_error">Trigger Error</button>
+                    <button id="demoToastBtn" class="stage-btn" type="button" data-i18n="demo_push_toast">Push Toast</button>
+                  </div>
+
+                  <!-- Smooth Grid Accordion -->
+                  <div class="stage-accordion">
+                    <button id="demoAccBtn" class="acc-trigger" type="button" aria-expanded="false" aria-controls="demoAccPanel">
+                      <span class="min-w-0 truncate" data-i18n="demo_acc_title">Guardrail policy &amp; reduced-motion fallback</span>
+                      <span class="acc-chev" aria-hidden="true">⌄</span>
+                    </button>
+                    <div id="demoAccPanel" class="acc-grid" inert>
+                      <div class="acc-inner">
+                        <div class="acc-body" data-i18n="demo_acc_body">
+                          Expands via CSS grid-template-rows (0fr → 1fr) with zero height animation reflow, and toggles native inert so keyboard focus never enters hidden controls.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Data Chart & Canvas DnD + Command HUD -->
+                <div class="lab-panel" data-lab-panel="data">
+                  <div class="std-data-grid">
+                    <div class="std-form-card">
+                      <div class="std-slider-head">
+                        <span class="std-sub-label" data-i18n="std_chart_title">Baseline Chart &amp; 0ms Table Sort</span>
+                        <div class="std-mini-btns">
+                          <button id="stdChartSortBtn" type="button" class="stage-btn std-btn-xs" data-i18n="std_sort_btn">Sort 0ms</button>
+                          <button id="stdChartReplayBtn" type="button" class="stage-btn std-btn-xs" data-i18n="std_replay_btn">Replay</button>
+                        </div>
+                      </div>
+                      <div id="stdChartBars" class="dv-bars-stage std-mini-bars"></div>
+                    </div>
+
+                    <div class="std-form-card">
+                      <div class="std-slider-head">
+                        <span class="std-sub-label" data-i18n="std_dnd_title">Canvas DnD (2px Drop Line) &amp; ⌘K HUD</span>
+                        <button id="stdCmdBtn" type="button" class="stage-btn std-btn-xs">⌘K HUD</button>
+                      </div>
+                      <div id="stdDndList" class="std-dnd-list" role="list">
+                        <div class="std-dnd-row" role="listitem" data-slot="0">
+                          <span class="std-dnd-handle" aria-hidden="true">⋮⋮</span>
+                          <span class="std-dnd-text">1. Forms &amp; Validation Contract</span>
+                          <div class="std-dnd-arrows">
+                            <button type="button" class="std-move-btn" data-dir="-1" aria-label="Move item up">↑</button>
+                            <button type="button" class="std-move-btn" data-dir="1" aria-label="Move item down">↓</button>
+                          </div>
+                        </div>
+                        <div class="std-dnd-row" role="listitem" data-slot="1">
+                          <span class="std-dnd-handle" aria-hidden="true">⋮⋮</span>
+                          <span class="std-dnd-text">2. Mobile Safe-Area ActionSheet</span>
+                          <div class="std-dnd-arrows">
+                            <button type="button" class="std-move-btn" data-dir="-1" aria-label="Move item up">↑</button>
+                            <button type="button" class="std-move-btn" data-dir="1" aria-label="Move item down">↓</button>
+                          </div>
+                        </div>
+                        <div class="std-dnd-row" role="listitem" data-slot="2">
+                          <span class="std-dnd-handle" aria-hidden="true">⋮⋮</span>
+                          <span class="std-dnd-text">3. Zero-Reflow Upload Bar (scaleX)</span>
+                          <div class="std-dnd-arrows">
+                            <button type="button" class="std-move-btn" data-dir="-1" aria-label="Move item up">↑</button>
+                            <button type="button" class="std-move-btn" data-dir="1" aria-label="Move item down">↓</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div id="stdCmdHud" class="std-cmd-hud" hidden>
+                        <div class="std-cmd-box">
+                          <span class="mono-code">⌘K</span>
+                          <span data-i18n="std_hud_msg">Top-16vh Command HUD · Instant row focus · Esc closes</span>
+                          <button id="stdCmdCloseBtn" type="button" class="std-step-btn" aria-label="Close Command HUD">×</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 4: Mobile Touch Gestures & Native Equivalences -->
+                <div class="lab-panel" data-lab-panel="mobile">
+                  <div class="std-mobile-grid">
+                    <div class="std-form-card">
+                      <div class="std-slider-head">
+                        <span class="std-sub-label" data-i18n="std_swipe_title">Touch Drag / Swipe Row + pointercancel Guard</span>
+                        <button id="stdSwipeToggleBtn" type="button" class="stage-btn std-btn-xs" data-i18n="std_swipe_btn">Reveal Actions</button>
+                      </div>
+                      <div class="std-swipe-shell">
+                        <div class="std-swipe-actions">
+                          <span data-i18n="std_swipe_act">Archive · ≥44px</span>
+                        </div>
+                        <div id="stdSwipeRow" class="std-swipe-card">
+                          <span data-i18n="std_swipe_card">Drag left or tap “Reveal Actions” — snaps via translate3d + Safe Area</span>
+                        </div>
+                      </div>
+                      <div id="stdPlatformRuleNote" class="std-rule-note"></div>
+                    </div>
+
+                    <div class="std-form-card">
+                      <div class="std-slider-head">
+                        <span class="std-sub-label" data-i18n="std_native_title">iOS / Android / MiniProgram Parity</span>
+                        <span class="cat-tier-pill">4 Targets</span>
+                      </div>
+                      <div id="stdStageNativeList" class="std-native-mini"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 5: Brand Signature / Standard 8-Section Checklist -->
+                <div class="lab-panel" data-lab-panel="signature">
+                  <div id="brandSignatureBox" class="signature-box"></div>
+                </div>
+
+                <!-- Mobile Bottom ActionSheet (Rendered automatically on Mobile Touch platform when Select clicked) -->
+                <div id="stdActionSheetScrim" class="std-sheet-scrim" hidden>
+                  <div id="stdActionSheet" class="std-action-sheet" role="dialog" aria-modal="true" aria-label="Target Surface ActionSheet">
+                    <div class="std-sheet-handle" aria-hidden="true"></div>
+                    <div class="std-sheet-head">
+                      <span data-i18n="std_sheet_title">Choose Target Surface (Safe-Area Bottom Sheet)</span>
+                      <button id="stdSheetCloseBtn" type="button" class="std-step-btn" aria-label="Close sheet">×</button>
+                    </div>
+                    <div class="std-sheet-list">
+                      <button type="button" class="std-sheet-opt" data-val="Web SaaS Dashboard">Web SaaS Dashboard</button>
+                      <button type="button" class="std-sheet-opt" data-val="Mobile / H5 App">Mobile / H5 App</button>
+                      <button type="button" class="std-sheet-opt" data-val="WeChat MiniProgram">WeChat MiniProgram</button>
+                      <button type="button" class="std-sheet-opt" data-val="AI Streaming Workspace">AI Streaming Workspace</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Stacked Toast Area -->
+                <div id="demoToastStack" class="toast-stack" aria-live="polite" aria-label="Notification stack"></div>
+
+                <div class="mobile-safe-homebar" aria-hidden="true">
+                  <span class="mobile-home-pill"></span>
+                </div>
+              </div>
             </div>
 
             <!-- Dedicated Category Studio Canvas (By Category mode — zero generic boilerplate) -->
@@ -254,6 +496,8 @@
             <div class="doc-tabs-bar" role="tablist" aria-label="Prompt and specification views">
               <div class="doc-tabs">
                 <button type="button" class="doc-tab is-active" role="tab" aria-selected="true" data-insp="instant" data-i18n="tab_instant">AI Prompt (0-Setup)</button>
+                <button type="button" class="doc-tab" role="tab" aria-selected="false" data-insp="components" data-i18n="tab_components">Component Matrix</button>
+                <button type="button" class="doc-tab" role="tab" aria-selected="false" data-insp="platforms" data-i18n="tab_platforms">Web / Mobile / Native</button>
                 <button type="button" class="doc-tab" role="tab" aria-selected="false" data-insp="raw" data-i18n="tab_raw">MOTION.md</button>
                 <button type="button" class="doc-tab" role="tab" aria-selected="false" data-insp="digest" data-i18n="tab_digest">Rules &amp; Do NOT</button>
                 <button type="button" class="doc-tab" role="tab" aria-selected="false" data-insp="cli" data-i18n="tab_cli">CLI &amp; Lint</button>
@@ -272,6 +516,28 @@
                   <button id="copyPromptBtn" class="btn-subtle" type="button" data-i18n="btn_copy">Copy</button>
                 </div>
                 <pre id="inspPromptCode" class="code-view"></pre>
+              </div>
+
+              <!-- Tab 2: Full Component Motion Matrix (Section 4) -->
+              <div class="doc-panel" data-insp-panel="components">
+                <div class="panel-caption-row">
+                  <p class="panel-caption" id="compMatrixCaption" data-i18n="insp_comp_sub">Enumerated component behavior contract compiled directly from Section 4 of the active MOTION.md v2.0 spec.</p>
+                  <div id="compDomainFilters" class="comp-domain-filters" role="group" aria-label="Filter component domains"></div>
+                </div>
+                <div class="spec-table-wrap">
+                  <table id="compMatrixTable" class="spec-table"></table>
+                </div>
+              </div>
+
+              <!-- Tab 3: Web, Mobile & Native Platform Contract (Section 3 + native_mapping) -->
+              <div class="doc-panel" data-insp-panel="platforms">
+                <div class="panel-caption-row">
+                  <p class="panel-caption" data-i18n="insp_plat_sub">Cross-platform behavioral parity across Web Desktop, Mobile H5, Native iOS/Android, and WeChat MiniProgram.</p>
+                </div>
+                <div id="nativeMapCards" class="native-map-grid"></div>
+                <div class="spec-table-wrap">
+                  <table id="platMatrixTable" class="spec-table"></table>
+                </div>
               </div>
 
               <!-- Tab 2: Full MOTION.md -->
