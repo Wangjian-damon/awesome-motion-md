@@ -30,9 +30,12 @@
       hint_mobile: 'Mobile Touch · 44px+ hit · auto Bottom Sheet',
       btn_copy_cli: 'Copy CLI',
       addons_title: 'Optional Domain Add-Ons (8)',
-      addons_sub: 'One universal MOTION.md covers 95% of UI. Need a deep checklist for a specialized surface? Grab an optional add-on:',
+      addons_sub: 'One universal MOTION.md covers 95% of UI. Click any specialized domain below to preview its live interactive lab or copy its add-on:',
+      addon_preview: 'Preview',
       addon_copy_ai: 'Copy AI',
       addon_copy_md: 'Copy .md',
+      modal_tab_demo: 'Interactive Demo',
+      modal_tab_spec: 'MOTION.md',
       mode_standard: 'Open Standard <span>v2.0</span>',
       mode_category: 'By Category <span>8</span>',
       mode_brand: 'By Brand <span>25</span>',
@@ -177,9 +180,12 @@
       hint_mobile: '移动端触控 · >=44px 热区 · 下拉自动切底部 Sheet',
       btn_copy_cli: '复制 CLI',
       addons_title: '可选场景扩展包（8 大领域）',
-      addons_sub: '一份通用 MOTION.md 即可覆盖 95% 常规界面；如需针对表单、图表、3D 或 AI 流式做深度细化，可按需一键拷贝：',
-      addon_copy_ai: '复制 AI 指令',
+      addons_sub: '一份通用 MOTION.md 即可覆盖 95% 常规界面；点击下方任意领域可弹出实时交互预览，或按需一键拷贝：',
+      addon_preview: '预览',
+      addon_copy_ai: '复制 AI',
       addon_copy_md: '复制 .md',
+      modal_tab_demo: '交互演示',
+      modal_tab_spec: 'MOTION.md 原文',
       mode_standard: '通用标准 <span>v2.0</span>',
       mode_category: '按动效分类 <span>8</span>',
       mode_brand: '按品牌风格 <span>25</span>',
@@ -423,6 +429,11 @@
     stdDropFlashTimer: null,
     stdSheetHideTimer: null,
     activeCategoryId: initialCategory,
+    modalCatId: null,
+    modalTab: 'demo',
+    modalSurface: null,
+    modalCloseTimer: null,
+    modalTriggerEl: null,
     activeBrandId: initialBrand,
     catTimers: [],
     dvQuarter: 0,
@@ -639,7 +650,7 @@
 
     ctx.fillStyle = '#71717a';
     ctx.font = `600 14px ${monoFont}`;
-    ctx.fillText(`MOTION.md v1.1  /  ${subTag.toUpperCase()}  /  ${item.tone.toUpperCase()}`, 72, 86);
+    ctx.fillText(`MOTION.md v2.0  /  ${subTag.toUpperCase()}  /  ${item.tone.toUpperCase()}`, 72, 86);
 
     ctx.fillStyle = accent;
     ctx.beginPath();
@@ -827,33 +838,6 @@
 
     const searchEl = $('#brandSearch');
     if (searchEl) searchEl.placeholder = t('search_placeholder');
-    const compSearchEl = $('#compMatrixSearch');
-    if (compSearchEl) compSearchEl.placeholder = t('comp_search_placeholder');
-    syncModeChrome();
-  }
-
-  function syncModeChrome() {
-    const isStd = state.viewMode === 'standard' && Boolean(standardSpec);
-    const isCat = state.viewMode === 'category';
-    for (const tab of $$('#viewModeTabs .mode-tab')) {
-      const on = tab.getAttribute('data-view-mode') === state.viewMode;
-      tab.classList.toggle('is-active', on);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-    }
-    const hintEl = $('#modeHint');
-    if (hintEl) {
-      hintEl.textContent = isStd
-        ? t('mode_hint_standard')
-        : (isCat ? t('mode_hint_category') : t('mode_hint_brand'));
-    }
-    const filtersWrap = $('#brandFiltersWrap');
-    if (filtersWrap) filtersWrap.hidden = state.viewMode !== 'brand';
-    const railLeft = $('#railColLeft');
-    if (railLeft) {
-      railLeft.textContent = isStd
-        ? t('rail_standard')
-        : (isCat ? t('rail_category') : t('rail_brand'));
-    }
   }
 
   function syncUrl() {
@@ -1220,9 +1204,6 @@
 
     const effectiveSurface = state.surface || item.surface_polarity || 'dark';
     const brandStage = $('#previewStage');
-    const catStage = $('#categoryStage');
-
-    if (catStage) catStage.hidden = true;
     brandStage.hidden = false;
 
     const mech = item.mechanics || {};
@@ -1270,57 +1251,6 @@
     const surfaceLabel = $('#surfaceModeLabel');
     surfaceBtn.setAttribute('aria-pressed', effectiveSurface === 'dark' ? 'true' : 'false');
     surfaceLabel.textContent = effectiveSurface === 'dark' ? t('toggle_dark') : t('toggle_light');
-  }
-
-  function formatSpecCell(str) {
-    return escHtml(str)
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  }
-
-  function renderStageNativeMini(item) {
-    const wrap = $('#stdStageNativeList');
-    if (!wrap) return;
-    const nm = item?.native_mapping || {};
-    const rows = [
-      { label: 'iOS (SwiftUI / UIKit)', val: nm.ios || 'UIViewPropertyAnimator / SwiftUI .snappy(0.24)' },
-      { label: 'Android (Jetpack Compose)', val: nm.android || 'tween(200ms, FastOutSlowInEasing) + windowInsets' },
-      { label: 'WeChat MiniProgram (WXS / Skyline)', val: nm.miniprogram || 'WXSS transform/opacity + WXS Worklet (0 setData in touchmove)' },
-    ];
-    wrap.innerHTML = rows
-      .map((r) => `<div class="std-native-row"><strong>${escHtml(r.label)}</strong><span>${escHtml(r.val)}</span></div>`)
-      .join('');
-  }
-
-  function renderStdMiniBars() {
-    const host = $('#stdChartBars');
-    if (!host) return;
-    const baseData = [
-      { label: 'Input', val: 48, p: 0.48 },
-      { label: 'Switch', val: 72, p: 0.72 },
-      { label: 'Sheet', val: 94, p: 0.94 },
-      { label: 'Upload', val: 64, p: 0.64 },
-      { label: 'Canvas', val: 85, p: 0.85 },
-    ];
-    const items = state.stdChartSorted ? [...baseData].sort((a, b) => b.val - a.val) : baseData;
-    host.innerHTML = items
-      .map((d, idx) => `
-        <div class="dv-bar-col">
-          <div class="dv-bar-val mono-num">${d.val}</div>
-          <div class="dv-bar-track">
-            <div class="dv-bar-fill" style="--bar-p:${d.p};transition-delay:${state.stdChartSorted ? 0 : idx * 35}ms"></div>
-          </div>
-          <div class="dv-bar-lbl">${escHtml(d.label)}</div>
-        </div>
-      `)
-      .join('');
-    if (!state.stdChartSorted && !state.rawMode) {
-      for (const fill of host.querySelectorAll('.dv-bar-fill')) {
-        fill.classList.add('is-replaying');
-        void fill.offsetWidth;
-        fill.classList.remove('is-replaying');
-      }
-    }
   }
 
   function closeStdSelectMenu() {
@@ -1381,93 +1311,6 @@
     closeMobileActionSheet(false);
   }
 
-  function syncLabTabUi() {
-    for (const tab of $$('#stageLabTabs .lab-tab')) {
-      const on = tab.getAttribute('data-lab-tab') === state.labTab;
-      tab.classList.toggle('is-active', on);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-    }
-    for (const panel of $$('#stageViewportFrame .lab-panel')) {
-      panel.classList.toggle('is-active', panel.getAttribute('data-lab-panel') === state.labTab);
-    }
-  }
-
-  function renderCompMatrixTable(brand) {
-    const filtersWrap = $('#compDomainFilters');
-    const tableEl = $('#compMatrixTable');
-    if (!filtersWrap || !tableEl) return;
-
-    const matrix = brand.componentMatrix;
-    if (!matrix || !Array.isArray(matrix.rows) || !matrix.rows.length) {
-      filtersWrap.innerHTML = '';
-      tableEl.innerHTML = `<tbody><tr><td>${escHtml(state.lang === 'zh' ? '当前规范暂无组件表。' : 'No component matrix rows compiled.')}</td></tr></tbody>`;
-      return;
-    }
-
-    const domains = [];
-    const seen = new Set();
-    for (const row of matrix.rows) {
-      const dom = String(row[0] || '').trim();
-      if (dom && !seen.has(dom)) {
-        seen.add(dom);
-        domains.push(dom);
-      }
-    }
-    if (state.compDomainFilter !== 'all' && !seen.has(state.compDomainFilter)) {
-      state.compDomainFilter = 'all';
-    }
-
-    const isZh = state.lang === 'zh';
-    const allLabel = isZh ? `全部 (${matrix.rows.length})` : `All (${matrix.rows.length})`;
-    filtersWrap.innerHTML = [
-      `<button type="button" class="comp-filter-btn${state.compDomainFilter === 'all' ? ' is-active' : ''}" data-comp-domain="all">${escHtml(allLabel)}</button>`,
-      ...domains.map((dom) => `<button type="button" class="comp-filter-btn${state.compDomainFilter === dom ? ' is-active' : ''}" data-comp-domain="${escHtml(dom)}">${escHtml(dom)}</button>`),
-    ].join('');
-
-    const q = state.compSearchQuery.trim().toLowerCase();
-    const visibleRows = matrix.rows.filter((r) => {
-      if (state.compDomainFilter !== 'all' && String(r[0] || '').trim() !== state.compDomainFilter) return false;
-      if (!q) return true;
-      return r.join(' ').toLowerCase().includes(q);
-    });
-
-    const thead = `<thead><tr>${matrix.headers.map((h) => `<th>${escHtml(h)}</th>`).join('')}</tr></thead>`;
-    const tbody = visibleRows.length
-      ? `<tbody>${visibleRows
-          .map((row) => `<tr>${row.map((cell, i) => (i === 0 ? `<td><span class="spec-domain-badge">${escHtml(cell)}</span></td>` : `<td>${formatSpecCell(cell)}</td>`)).join('')}</tr>`)
-          .join('')}</tbody>`
-      : `<tbody><tr><td colspan="${matrix.headers.length}">${escHtml(isZh ? '没有匹配的组件契约。' : 'No matching component contracts.')}</td></tr></tbody>`;
-    tableEl.innerHTML = thead + tbody;
-  }
-
-  function renderPlatMatrixTab(brand) {
-    const cardsEl = $('#nativeMapCards');
-    const tableEl = $('#platMatrixTable');
-    if (cardsEl) {
-      const nm = brand.native_mapping || {};
-      const cards = [
-        { title: 'iOS (SwiftUI / UIKit)', val: nm.ios || 'UIViewPropertyAnimator / SwiftUI spring + haptics' },
-        { title: 'Android (Jetpack Compose)', val: nm.android || 'tween / spring AnimationSpec + windowInsetsPadding' },
-        { title: 'WeChat MiniProgram (WXS / Skyline)', val: nm.miniprogram || 'WXSS transform/opacity + WXS Worklet (0 setData in touchmove)' },
-      ];
-      cardsEl.innerHTML = cards
-        .map((c) => `<div class="native-map-card"><strong>${escHtml(c.title)}</strong><code>${escHtml(c.val)}</code></div>`)
-        .join('');
-    }
-    if (tableEl) {
-      const pm = brand.platformMatrix;
-      if (!pm || !Array.isArray(pm.rows) || !pm.rows.length) {
-        tableEl.innerHTML = '';
-        return;
-      }
-      const thead = `<thead><tr>${pm.headers.map((h) => `<th>${escHtml(h)}</th>`).join('')}</tr></thead>`;
-      const tbody = `<tbody>${pm.rows
-        .map((row) => `<tr>${row.map((cell) => `<td>${formatSpecCell(cell)}</td>`).join('')}</tr>`)
-        .join('')}</tbody>`;
-      tableEl.innerHTML = thead + tbody;
-    }
-  }
-
   function renderDocs(brand) {
     const promptEl = $('#inspPromptCode');
     if (promptEl) promptEl.textContent = state.lang === 'zh' ? brand.instantPromptZh : brand.instantPromptEn;
@@ -1487,10 +1330,10 @@
       .map((p) => {
         const title = isZh ? (p.name_zh || p.name) : p.name;
         const desc = isZh ? (p.tagline_zh || p.tagline) : p.tagline;
-        const rowsCnt = p.componentMatrix?.rows?.length || 0;
+        const rowsCnt = p.specCount ?? p.componentMatrix?.rows?.length ?? 0;
         const badge = rowsCnt ? (isZh ? `${rowsCnt} 项` : `${rowsCnt} specs`) : p.tempo.max;
         return `
-          <article class="addon-card">
+          <article class="addon-card" data-addon-card="${escHtml(p.id)}">
             <div class="addon-card-top">
               <span class="addon-card-title min-w-0 truncate">
                 <span class="br-dot" style="background:${escHtml(p.accent_hint)}" aria-hidden="true"></span>
@@ -1500,6 +1343,7 @@
             </div>
             <p class="addon-desc">${escHtml(desc)}</p>
             <div class="addon-actions">
+              <button type="button" class="btn-primary std-btn-xs" data-addon-preview="${escHtml(p.id)}">${escHtml(t('addon_preview'))}</button>
               <button type="button" class="btn-subtle std-btn-xs" data-addon-copy-ai="${escHtml(p.id)}">${escHtml(t('addon_copy_ai'))}</button>
               <button type="button" class="btn-subtle std-btn-xs" data-addon-copy-md="${escHtml(p.id)}">${escHtml(t('addon_copy_md'))}</button>
             </div>
@@ -1507,6 +1351,128 @@
         `;
       })
       .join('');
+  }
+
+  function syncAddonModalTabs() {
+    for (const btn of $$('[data-modal-tab]')) {
+      const on = btn.getAttribute('data-modal-tab') === state.modalTab;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    $('#addonModalDemoPane')?.classList.toggle('is-active', state.modalTab === 'demo');
+    $('#addonModalSpecPane')?.classList.toggle('is-active', state.modalTab === 'spec');
+  }
+
+  function renderAddonModal() {
+    if (!state.modalCatId) return;
+    const p = getPattern(state.modalCatId);
+    if (!p) return;
+    const isZh = state.lang === 'zh';
+    const title = isZh ? (p.name_zh || p.name) : p.name;
+    const desc = isZh ? (p.tagline_zh || p.tagline) : p.tagline;
+    const rowsCnt = p.specCount ?? p.componentMatrix?.rows?.length ?? 0;
+    const badge = rowsCnt ? (isZh ? `${rowsCnt} 项 · ${p.tempo.max}` : `${rowsCnt} specs · ${p.tempo.max}`) : p.tempo.max;
+
+    const dotEl = $('#addonModalDot');
+    if (dotEl) dotEl.style.background = p.accent_hint || '#0a0a0a';
+    const titleEl = $('#addonModalTitle');
+    if (titleEl) titleEl.textContent = title;
+    const badgeEl = $('#addonModalBadge');
+    if (badgeEl) badgeEl.textContent = badge;
+    const descEl = $('#addonModalDesc');
+    if (descEl) descEl.textContent = desc;
+
+    const pillsEl = $('#addonModalPills');
+    if (pillsEl) {
+      pillsEl.innerHTML = patterns
+        .map((item) => {
+          const active = item.id === p.id;
+          const lbl = isZh ? (item.name_zh || item.name) : item.name;
+          return `
+            <button type="button" class="addon-pill-btn${active ? ' is-active' : ''}" role="tab" aria-selected="${active ? 'true' : 'false'}" data-modal-pill="${escHtml(item.id)}">
+              <span class="br-dot" style="background:${escHtml(item.accent_hint)}" aria-hidden="true"></span>
+              <span>${escHtml(lbl)}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    const metaEl = $('#addonModalMeta');
+    if (metaEl) metaEl.textContent = `${p.relPath} · ${p.lineCount} lines`;
+    const rawEl = $('#addonModalRawCode');
+    if (rawEl) rawEl.textContent = p.raw;
+
+    const effSurface = state.modalSurface || p.surface_polarity || 'light';
+    const catStage = $('#categoryStage');
+    if (catStage) {
+      catStage.hidden = false;
+      catStage.setAttribute('data-surface', effSurface);
+      catStage.setAttribute('data-raw', state.rawMode ? 'true' : 'false');
+    }
+    const slowBtn = $('#addonModalSlowBtn');
+    if (slowBtn) slowBtn.setAttribute('aria-pressed', state.slowMo ? 'true' : 'false');
+    const rawBtn = $('#addonModalRawBtn');
+    if (rawBtn) rawBtn.setAttribute('aria-pressed', state.rawMode ? 'true' : 'false');
+    const surfBtn = $('#addonModalSurfaceBtn');
+    if (surfBtn) surfBtn.setAttribute('aria-pressed', effSurface === 'dark' ? 'true' : 'false');
+    const surfLbl = $('#addonModalSurfaceLabel');
+    if (surfLbl) surfLbl.textContent = effSurface === 'dark' ? t('toggle_dark') : t('toggle_light');
+
+    syncAddonModalTabs();
+    applyBrandMotionVars(p);
+    renderCategoryStudio(p);
+  }
+
+  function openAddonModal(catId, triggerEl = null) {
+    const p = getPattern(catId);
+    if (!p) return;
+    const scrim = $('#addonModalScrim');
+    if (!scrim) return;
+    if (state.modalCloseTimer) {
+      clearTimeout(state.modalCloseTimer);
+      state.modalCloseTimer = null;
+    }
+    if (!state.modalCatId) {
+      state.modalTriggerEl = triggerEl || document.activeElement;
+    }
+    state.modalCatId = p.id;
+    state.activeCategoryId = p.id;
+    state.modalTab = 'demo';
+    state.modalSurface = p.surface_polarity || 'light';
+    scrim.hidden = false;
+    scrim.removeAttribute('inert');
+    document.body.classList.add('modal-open');
+    renderAddonModal();
+    requestAnimationFrame(() => {
+      scrim.classList.add('is-open');
+      $('#addonModalCloseBtn')?.focus();
+    });
+  }
+
+  function closeAddonModal() {
+    if (!state.modalCatId) return;
+    const scrim = $('#addonModalScrim');
+    state.modalCatId = null;
+    clearCategoryTimers();
+    applyBrandMotionVars(getActiveItem());
+    if (scrim) {
+      scrim.classList.remove('is-open');
+      scrim.setAttribute('inert', '');
+      state.modalCloseTimer = setTimeout(() => {
+        scrim.hidden = true;
+        document.body.classList.remove('modal-open');
+        const host = $('#categoryStudioBody');
+        if (host) host.innerHTML = '';
+        if (state.modalTriggerEl && state.modalTriggerEl.isConnected) {
+          state.modalTriggerEl.focus();
+        }
+        state.modalTriggerEl = null;
+        state.modalCloseTimer = null;
+      }, 170);
+    } else {
+      document.body.classList.remove('modal-open');
+    }
   }
 
   /* ========================================================================
@@ -2940,19 +2906,6 @@
     applySlotButtonState(btn, prevState, nextState);
   }
 
-  function setStdFormButton(nextState) {
-    const btn = $('#stdFormSubmitBtn');
-    const prevState = state.stdFormBtnState;
-    state.stdFormBtnState = nextState;
-    applySlotButtonState(btn, prevState, nextState);
-  }
-
-  function clearStdFormTimers() {
-    while (state.stdFormTimers.length) clearTimeout(state.stdFormTimers.pop());
-    clearTimeout(state.stdUploadTimer);
-    state.stdUploadTimer = null;
-  }
-
   const ERROR_CLASSES = [
     'err-border-flash',
     'err-ios-passcode-shake',
@@ -3161,27 +3114,6 @@
   }
 
   function initStandardLabWidgets() {
-    setStdFormButton('idle');
-
-    $('#stagePlatformSwitch')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-platform]');
-      if (!btn) return;
-      state.platform = btn.getAttribute('data-platform') || 'web';
-      syncPlatformUi();
-    });
-
-    $('#stageLabTabs')?.addEventListener('click', (e) => {
-      const tab = e.target.closest('[data-lab-tab]');
-      if (!tab) return;
-      state.labTab = tab.getAttribute('data-lab-tab') || 'forms';
-      if (state.viewMode === 'standard') {
-        state.stdRailKey = state.labTab;
-        renderDirectory();
-      }
-      syncLabTabUi();
-      if (state.labTab === 'data') renderStdMiniBars();
-    });
-
     $('#stdSwitchBtn')?.addEventListener('click', (e) => {
       const btn = e.currentTarget;
       const checked = btn.getAttribute('aria-checked') === 'true';
@@ -3237,354 +3169,15 @@
         e.preventDefault();
         closeMobileActionSheet(true);
       }
-      if ($('#stdCmdHud') && !$('#stdCmdHud').hidden) {
-        e.preventDefault();
-        $('#stdCmdHud').hidden = true;
-        $('#stdCmdBtn')?.focus();
-      }
-    });
-
-    $('#stdSlider')?.addEventListener('input', (e) => {
-      const out = $('#stdSliderReadout');
-      if (out) out.textContent = `${e.target.value}ms`;
-    });
-
-    const updateStepper = (delta) => {
-      state.stdStepCount = Math.max(1, Math.min(9, state.stdStepCount + delta));
-      const valEl = $('#stdStepVal');
-      if (valEl) valEl.textContent = String(state.stdStepCount);
-    };
-    $('#stdStepMinus')?.addEventListener('click', () => updateStepper(-1));
-    $('#stdStepPlus')?.addEventListener('click', () => updateStepper(1));
-
-    $('#stdDropzoneBtn')?.addEventListener('click', () => {
-      const dz = $('#stdDropzoneBtn');
-      const fill = $('#stdUploadFill');
-      const pctEl = $('#stdDzPct');
-      const titleEl = $('#stdDzTitle');
-      if (!dz || !fill) return;
-      clearTimeout(state.stdUploadTimer);
-      const isZh = state.lang === 'zh';
-      const steps = [0.28, 0.64, 1];
-      let idx = 0;
-      dz.classList.add('is-uploading');
-      fill.style.setProperty('--upload-p', '0.08');
-      if (pctEl) pctEl.textContent = '8%';
-      const tick = () => {
-        if (!dz.isConnected) return;
-        const p = steps[idx++];
-        fill.style.setProperty('--upload-p', String(p));
-        if (pctEl) pctEl.textContent = `${Math.round(p * 100)}%`;
-        if (idx < steps.length) {
-          state.stdUploadTimer = setTimeout(tick, state.rawMode ? 30 : 200);
-        } else {
-          if (titleEl) titleEl.textContent = isZh ? '✓ MOTION.md 已上传（纯 scaleX 零重排）' : '✓ MOTION.md uploaded (pure scaleX)';
-          state.stdUploadTimer = setTimeout(() => {
-            if (!dz.isConnected) return;
-            dz.classList.remove('is-uploading');
-            fill.style.setProperty('--upload-p', '0');
-            if (pctEl) pctEl.textContent = '0%';
-            if (titleEl) titleEl.textContent = t('std_dz_idle');
-          }, 1500);
-        }
-      };
-      state.stdUploadTimer = setTimeout(tick, state.rawMode ? 20 : 120);
-    });
-
-    const setStdDirty = (dirty) => {
-      state.stdDirty = dirty;
-      const bar = $('#stdDirtyBar');
-      if (bar) bar.hidden = !dirty;
-    };
-
-    $('#stdCondCheck')?.addEventListener('change', (e) => {
-      const open = Boolean(e.target.checked);
-      const grid = $('#stdCondGrid');
-      if (grid) {
-        grid.classList.toggle('is-open', open);
-        if (open) grid.removeAttribute('inert');
-        else grid.setAttribute('inert', '');
-      }
-      setStdDirty(true);
-    });
-
-    $('#stdRatingGroup')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-star]');
-      if (!btn) return;
-      const val = Number(btn.getAttribute('data-star')) || 4;
-      state.stdRating = val;
-      for (const s of $$('#stdRatingGroup .std-star-btn')) {
-        const n = Number(s.getAttribute('data-star'));
-        s.classList.toggle('is-on', n <= val);
-        s.classList.remove('is-pop');
-      }
-      if (!state.rawMode) {
-        void btn.offsetWidth;
-        btn.classList.add('is-pop');
-      }
-      setStdDirty(true);
-    });
-
-    $('#stdDirtyDiscardBtn')?.addEventListener('click', () => {
-      setStdDirty(false);
-      pushToast(state.lang === 'zh' ? '已放弃未保存更改' : 'Discarded unsaved changes');
-    });
-
-    $('#stdDirtySaveBtn')?.addEventListener('click', () => {
-      setStdDirty(false);
-      pushToast(state.lang === 'zh' ? '✓ 已保存表单配置（底部挽留条收起）' : '✓ Saved changes (dirty bar dismissed)');
     });
 
     $('#stdEmailInput')?.addEventListener('input', (e) => {
       if (state.stdErrOpen && e.target.value.includes('@')) setStdErrorOpen(false);
-      setStdDirty(true);
     });
-    $('#stdSlider')?.addEventListener('change', () => setStdDirty(true));
-    $('#stdCheckInput')?.addEventListener('change', () => setStdDirty(true));
 
     $('#stdFormErrBtn')?.addEventListener('click', () => {
       setStdErrorOpen(!state.stdErrOpen);
-      if (state.stdErrOpen && (state.platform === 'mobile' || state.stdKbOpen)) {
-        const topErr = $('#stdTopErrBanner');
-        if (topErr) topErr.hidden = false;
-      } else if (!state.stdErrOpen) {
-        const topErr = $('#stdTopErrBanner');
-        if (topErr) topErr.hidden = true;
-      }
     });
-
-    $('#stdTopErrCloseBtn')?.addEventListener('click', () => {
-      const topErr = $('#stdTopErrBanner');
-      if (topErr) topErr.hidden = true;
-    });
-
-    // Morphing Cart Stepper (+ -> - 1 +)
-    const syncStdMorph = (qty) => {
-      state.stdMorphQty = Math.max(0, Math.min(9, qty));
-      const el = $('#stdMorphStepper');
-      const valEl = $('#stdMorphVal');
-      if (el) el.setAttribute('data-qty', String(state.stdMorphQty));
-      if (valEl) valEl.textContent = String(state.stdMorphQty);
-    };
-    $('#stdMorphPlus')?.addEventListener('click', () => { syncStdMorph(state.stdMorphQty + 1); setStdDirty(true); });
-    $('#stdMorphMinus')?.addEventListener('click', () => { syncStdMorph(state.stdMorphQty - 1); setStdDirty(true); });
-
-    // Simulated Mobile Soft Keyboard + Keyboard-Docked Accessory Bar
-    const syncStdKb = (open) => {
-      state.stdKbOpen = open;
-      const kb = $('#stdVirtualKb');
-      const btn = $('#stdKbToggleBtn');
-      if (kb) kb.hidden = !open;
-      if (btn) btn.setAttribute('aria-pressed', open ? 'true' : 'false');
-    };
-    $('#stdKbToggleBtn')?.addEventListener('click', () => syncStdKb(!state.stdKbOpen));
-    $('#stdKbDoneBtn')?.addEventListener('click', () => syncStdKb(false));
-    $('#stdVirtualKb')?.addEventListener('click', (e) => {
-      const chip = e.target.closest('[data-kb-insert]');
-      if (!chip) return;
-      const inp = $('#stdEmailInput');
-      if (inp) {
-        inp.value = `${inp.value.replace(/@.*$/, '')}${chip.getAttribute('data-kb-insert')}`;
-        inp.focus();
-        setStdDirty(true);
-      }
-    });
-
-    // 3-Level Half-Screen Region Cascader (WeChat / Taobao pattern)
-    const REGION_DATA = {
-      '浙江': { '杭州': ['西湖区', '余杭区', '滨江区'], '宁波': ['鄞州区', '海曙区'] },
-      '北京': { '北京市': ['朝阳区', '海淀区', '东城区'] },
-      '广东': { '深圳': ['南山区', '福田区', '宝安区'], '广州': ['天河区', '越秀区'] },
-    };
-    const renderStdCascader = () => {
-      const crumbsEl = $('#stdCascCrumbs');
-      const listEl = $('#stdCascList');
-      if (!crumbsEl || !listEl) return;
-      const [prov, city, dist] = state.stdCascPath;
-      const labels = [
-        prov || (state.lang === 'zh' ? '请选择省' : 'Province'),
-        city || (state.lang === 'zh' ? '请选择市' : 'City'),
-        dist || (state.lang === 'zh' ? '请选择区' : 'District'),
-      ];
-      crumbsEl.innerHTML = labels
-        .slice(0, Math.min(3, state.stdCascLevel + 1))
-        .map((lbl, idx) => `<button type="button" class="casc-crumb-btn${idx === state.stdCascLevel ? ' is-active' : ''}" data-casc-lvl="${idx}">${escHtml(lbl)}</button>`)
-        .join('');
-      let opts = [];
-      if (state.stdCascLevel === 0) opts = Object.keys(REGION_DATA);
-      else if (state.stdCascLevel === 1) opts = Object.keys(REGION_DATA[prov] || REGION_DATA['浙江']);
-      else opts = (REGION_DATA[prov]?.[city]) || REGION_DATA['浙江']['杭州'];
-      listEl.innerHTML = opts
-        .map((opt) => `<button type="button" class="std-sheet-opt${opt === state.stdCascPath[state.stdCascLevel] ? ' is-selected' : ''}" data-casc-val="${escHtml(opt)}">${escHtml(opt)}</button>`)
-        .join('');
-    };
-    const openStdCascader = () => {
-      const scrim = $('#stdCascaderScrim');
-      if (!scrim) return;
-      state.stdCascLevel = 0;
-      renderStdCascader();
-      clearTimeout(state.stdCascHideTimer);
-      scrim.hidden = false;
-      scrim.removeAttribute('inert');
-      if (state.rawMode) scrim.classList.add('is-open');
-      else {
-        scrim.classList.remove('is-open');
-        requestAnimationFrame(() => { if (scrim.isConnected && !scrim.hidden) scrim.classList.add('is-open'); });
-      }
-    };
-    const closeStdCascader = (restoreFocus = false) => {
-      const scrim = $('#stdCascaderScrim');
-      if (!scrim || scrim.hidden) return;
-      scrim.classList.remove('is-open');
-      scrim.setAttribute('inert', '');
-      clearTimeout(state.stdCascHideTimer);
-      if (state.rawMode) scrim.hidden = true;
-      else state.stdCascHideTimer = setTimeout(() => { if (scrim.isConnected && !scrim.classList.contains('is-open')) scrim.hidden = true; }, 240);
-      if (restoreFocus) $('#stdCascaderBtn')?.focus();
-    };
-    $('#stdCascaderBtn')?.addEventListener('click', openStdCascader);
-    $('#stdCascaderScrim')?.addEventListener('click', (e) => {
-      const crumb = e.target.closest('[data-casc-lvl]');
-      if (crumb) {
-        state.stdCascLevel = Number(crumb.getAttribute('data-casc-lvl')) || 0;
-        renderStdCascader();
-        return;
-      }
-      const opt = e.target.closest('[data-casc-val]');
-      if (opt) {
-        const val = opt.getAttribute('data-casc-val');
-        if (state.stdCascLevel === 0) {
-          const firstCity = Object.keys(REGION_DATA[val])[0];
-          state.stdCascPath = [val, firstCity, REGION_DATA[val][firstCity][0]];
-          state.stdCascLevel = 1;
-          renderStdCascader();
-        } else if (state.stdCascLevel === 1) {
-          const prov = state.stdCascPath[0];
-          state.stdCascPath = [prov, val, REGION_DATA[prov][val][0]];
-          state.stdCascLevel = 2;
-          renderStdCascader();
-        } else {
-          state.stdCascPath[2] = val;
-          const lbl = $('#stdCascaderVal');
-          if (lbl) lbl.textContent = state.stdCascPath.join(' · ');
-          closeStdCascader(true);
-          setStdDirty(true);
-          pushToast(`Region → ${state.stdCascPath.join(' / ')}`);
-        }
-        return;
-      }
-      if (e.target.id === 'stdCascaderScrim' || e.target.closest('#stdCascCloseBtn')) closeStdCascader(true);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && $('#stdCascaderScrim') && !$('#stdCascaderScrim').hidden) {
-        e.preventDefault();
-        closeStdCascader(true);
-      }
-    });
-
-    $('#stdFormSubmitBtn')?.addEventListener('click', () => {
-      if (state.stdFormBtnState === 'loading' || state.stdFormBtnState === 'success') return;
-      const inp = $('#stdEmailInput');
-      const email = String(inp?.value || '').trim();
-      const item = getActiveItem();
-      const mult = state.slowMo ? 2 : 1;
-      clearStdFormTimers();
-
-      if (!email || !email.includes('@')) {
-        setStdErrorOpen(true);
-        const btn = $('#stdFormSubmitBtn');
-        const errMode = item.mechanics?.error || 'border-flash';
-        if (btn && !state.rawMode && errMode !== 'hud-alert') {
-          btn.classList.remove(...ERROR_CLASSES);
-          void btn.offsetWidth;
-          btn.classList.add(`err-${errMode}`);
-        }
-        pushToast(state.lang === 'zh' ? '请先输入有效邮箱（或继续体验行内 0fr→1fr 校验）' : 'Inline 0fr→1fr validation error shown with 0px layout jump');
-        return;
-      }
-
-      setStdErrorOpen(false);
-      setStdFormButton('loading');
-      const tDone = setTimeout(() => {
-        if (!$('#stdFormSubmitBtn')?.isConnected) return;
-        setStdFormButton('success');
-        pushToast(state.lang === 'zh' ? `${item.name_zh || item.name} · 表单零跳变提交通过` : `${item.name} · zero-jump form submit verified`);
-        state.stdFormTimers.push(setTimeout(() => {
-          if ($('#stdFormSubmitBtn')?.isConnected) setStdFormButton('idle');
-        }, 1400));
-      }, state.rawMode ? 60 : 420 * mult);
-      state.stdFormTimers.push(tDone);
-    });
-
-    $('#stdChartSortBtn')?.addEventListener('click', () => {
-      state.stdChartSorted = !state.stdChartSorted;
-      renderStdMiniBars();
-      pushToast(state.lang === 'zh' ? '表格/图表已按 0ms 即时重排' : 'Re-sorted at 0ms (no slow staggered list lag)');
-    });
-
-    $('#stdChartReplayBtn')?.addEventListener('click', () => renderStdMiniBars());
-
-    $('#stdDndList')?.addEventListener('click', (e) => {
-      const mv = e.target.closest('.std-move-btn');
-      if (!mv) return;
-      const list = $('#stdDndList');
-      const row = mv.closest('.std-dnd-row');
-      if (!list || !row) return;
-      const dir = Number(mv.getAttribute('data-dir'));
-      const sibling = dir < 0 ? row.previousElementSibling : row.nextElementSibling;
-      if (!sibling) return;
-      if (dir < 0) list.insertBefore(row, sibling);
-      else list.insertBefore(sibling, row);
-      for (const r of list.querySelectorAll('.std-dnd-row')) r.classList.remove('is-dropped');
-      row.classList.add('is-dropped');
-      clearTimeout(state.stdDropFlashTimer);
-      state.stdDropFlashTimer = setTimeout(() => {
-        if (row.isConnected) row.classList.remove('is-dropped');
-      }, 650);
-    });
-
-    $('#stdCmdBtn')?.addEventListener('click', () => {
-      const hud = $('#stdCmdHud');
-      if (hud) hud.hidden = !hud.hidden;
-    });
-    $('#stdCmdCloseBtn')?.addEventListener('click', () => {
-      const hud = $('#stdCmdHud');
-      if (hud) hud.hidden = true;
-    });
-
-    const swipeCard = $('#stdSwipeRow');
-    const applySwipeX = (px) => {
-      if (swipeCard) swipeCard.style.setProperty('--swipe-x', `${px}px`);
-    };
-    $('#stdSwipeToggleBtn')?.addEventListener('click', () => {
-      state.stdSwipeOpen = !state.stdSwipeOpen;
-      applySwipeX(state.stdSwipeOpen ? -112 : 0);
-    });
-    if (swipeCard) {
-      let startX = null;
-      swipeCard.addEventListener('pointerdown', (e) => {
-        startX = e.clientX;
-        swipeCard.classList.add('is-dragging');
-        if (swipeCard.setPointerCapture) {
-          try { swipeCard.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-        }
-      });
-      swipeCard.addEventListener('pointermove', (e) => {
-        if (startX === null) return;
-        const dx = Math.max(-124, Math.min(12, e.clientX - startX + (state.stdSwipeOpen ? -112 : 0)));
-        applySwipeX(dx);
-      });
-      const finishSwipe = (e, cancelled) => {
-        if (startX === null) return;
-        const dx = cancelled ? 0 : (e.clientX - startX);
-        swipeCard.classList.remove('is-dragging');
-        state.stdSwipeOpen = cancelled ? false : (dx < -40 || (state.stdSwipeOpen && dx < 32));
-        applySwipeX(state.stdSwipeOpen ? -112 : 0);
-        startX = null;
-      };
-      swipeCard.addEventListener('pointerup', (e) => finishSwipe(e, false));
-      swipeCard.addEventListener('pointercancel', (e) => finishSwipe(e, true));
-    }
   }
 
   /* ========================================================================
@@ -3832,7 +3425,7 @@
             <button type="button" class="plat-btn${state.fvStudioTrack === 'web' ? ' is-active' : ''}" role="tab" aria-selected="${state.fvStudioTrack === 'web' ? 'true' : 'false'}" data-fv-track="web">${isZh ? 'Web & 通用全套 (6 卡片)' : 'Web & Core Forms (6 Cards)'}</button>
             <button type="button" class="plat-btn${state.fvStudioTrack === 'mobile' ? ' is-active' : ''}" role="tab" aria-selected="${state.fvStudioTrack === 'mobile' ? 'true' : 'false'}" data-fv-track="mobile">${isZh ? '移动端原生标杆 (6 大模式 + 取舍)' : 'Mobile Native Benchmarks (6 + Trade-Offs)'}</button>
           </div>
-          <span class="cat-card-note">${isZh ? '共 27 项 Web + 移动端双轨契约（下方“全组件枚举”可检索）' : '27 Web + Mobile Form contracts enumerated below'}</span>
+          <span class="cat-card-note">${isZh ? '共 27 项 Web + 移动端双轨契约（切「MOTION.md 原文」查看完整表）' : '27 Web + Mobile Form contracts (see MOTION.md tab for full table)'}</span>
         </div>
       `;
 
@@ -4651,7 +4244,7 @@
                 <div class="s3d-sheen" aria-hidden="true"></div>
                 <div style="display:flex;justify-content:space-between;align-items:center">
                   <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.06em;color:rgba(248,250,252,0.72)">MOTION.md TITANIUM</span>
-                  <span style="font-family:var(--font-mono);font-size:11px;color:#fbbf24">v1.1 SHOWCASE</span>
+                  <span style="font-family:var(--font-mono);font-size:11px;color:#fbbf24">v2.0 SHOWCASE</span>
                 </div>
                 <div>
                   <strong style="font-size:16px;display:block;letter-spacing:-0.02em">${isZh ? '空间透视会员卡 · 限幅 ±10°' : 'Spatial Spec Card · ±10° Clamp'}</strong>
@@ -5285,9 +4878,7 @@
   function resetPreviewStageControls(item) {
     clearSbTimers();
     clearSignatureTimers();
-    clearCategoryTimers();
     setStateButton('idle');
-    setStdFormButton('idle');
     const toastStack = $('#demoToastStack');
     if (toastStack) toastStack.innerHTML = '';
     const popMenu = $('#demoPopoverMenu');
@@ -5298,7 +4889,6 @@
       $('#demoPopoverBtn')?.setAttribute('aria-expanded', 'false');
     }
     applyBrandMotionVars(item);
-    syncModeChrome();
     renderDirectory();
     renderSpecimenHeaderAndTelemetry(item);
     if (popMenu) {
@@ -5322,16 +4912,12 @@
     }
   }
 
-  function selectStandard({ labTab = null, docTab = null, scrollTop = false } = {}) {
+  function selectStandard({ docTab = null, scrollTop = false } = {}) {
     if (!standardSpec) {
       selectBrand(state.activeBrandId, { scrollTop });
       return;
     }
-    const prevMode = state.viewMode;
     state.viewMode = 'standard';
-    if (labTab) state.labTab = labTab;
-    else if (prevMode !== 'standard') state.labTab = 'forms';
-    state.stdRailKey = docTab ? `doc:${docTab}` : state.labTab;
     state.surface = null;
     resetPreviewStageControls(standardSpec);
     if (docTab) {
@@ -5341,44 +4927,13 @@
     if (scrollTop) $('#workbench')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function selectCategory(catId, { scrollTop = false } = {}) {
-    const pattern = getPattern(catId);
-    if (!pattern) return;
-    state.viewMode = 'category';
-    state.activeCategoryId = pattern.id;
-    state.surface = null;
-    clearSbTimers();
-    clearSignatureTimers();
-    clearCategoryTimers();
-    applyBrandMotionVars(pattern);
-    syncModeChrome();
-    renderDirectory();
-    renderSpecimenHeaderAndTelemetry(pattern);
-    renderDocs(pattern);
-    renderCategoryStudio(pattern);
-    syncUrl();
-    if (scrollTop) $('#workbench')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
   function selectBrand(brandId, { scrollTop = false } = {}) {
     const brand = getBrand(brandId);
-    const prevMode = state.viewMode;
     state.viewMode = 'brand';
     state.activeBrandId = brand.id;
-    if (prevMode !== 'brand') state.labTab = 'signature';
     state.surface = null;
     resetPreviewStageControls(brand);
     if (scrollTop) $('#workbench')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function switchViewMode(mode, { brandId = null, catId = null, scrollTop = false } = {}) {
-    if (mode === 'standard' && standardSpec) {
-      selectStandard({ scrollTop });
-    } else if (mode === 'category' && patterns.length) {
-      selectCategory(catId || state.activeCategoryId, { scrollTop });
-    } else {
-      selectBrand(brandId || state.activeBrandId, { scrollTop });
-    }
   }
 
   function bindEvents() {
@@ -5393,6 +4948,7 @@
       renderSpecimenHeaderAndTelemetry(item);
       renderDocs(item);
       renderSignatureModule(item);
+      if (state.modalCatId) renderAddonModal();
       syncUrl();
     });
 
@@ -5437,7 +4993,71 @@
       if (mdBtn) {
         const p = getPattern(mdBtn.getAttribute('data-addon-copy-md'));
         if (p) copyWithFeedback(p.raw, mdBtn);
+        return;
       }
+      const prevBtn = e.target.closest('[data-addon-preview]');
+      if (prevBtn) {
+        openAddonModal(prevBtn.getAttribute('data-addon-preview'), prevBtn);
+        return;
+      }
+      const card = e.target.closest('[data-addon-card]');
+      if (card) {
+        openAddonModal(card.getAttribute('data-addon-card'), card);
+      }
+    });
+
+    $('#addonModalCloseBtn')?.addEventListener('click', closeAddonModal);
+    $('#addonModalScrim')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeAddonModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.modalCatId) closeAddonModal();
+    });
+    $('#addonModalPills')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-modal-pill]');
+      if (!btn) return;
+      const nextId = btn.getAttribute('data-modal-pill');
+      const p = getPattern(nextId);
+      if (!p) return;
+      state.modalCatId = p.id;
+      state.activeCategoryId = p.id;
+      state.modalSurface = p.surface_polarity || 'light';
+      renderAddonModal();
+    });
+    for (const btn of $$('[data-modal-tab]')) {
+      btn.addEventListener('click', () => {
+        state.modalTab = btn.getAttribute('data-modal-tab') || 'demo';
+        syncAddonModalTabs();
+      });
+    }
+    $('#addonModalCopyAiBtn')?.addEventListener('click', (e) => {
+      const p = getPattern(state.modalCatId);
+      if (p) copyWithFeedback(state.lang === 'zh' ? p.instantPromptZh : p.instantPromptEn, e.currentTarget);
+    });
+    $('#addonModalCopyMdBtn')?.addEventListener('click', (e) => {
+      const p = getPattern(state.modalCatId);
+      if (p) copyWithFeedback(p.raw, e.currentTarget);
+    });
+    $('#addonModalSpecCopyBtn')?.addEventListener('click', (e) => {
+      const p = getPattern(state.modalCatId);
+      if (p) copyWithFeedback(p.raw, e.currentTarget);
+    });
+    $('#addonModalSlowBtn')?.addEventListener('click', () => {
+      state.slowMo = !state.slowMo;
+      $('#slowMoBtn')?.setAttribute('aria-pressed', state.slowMo ? 'true' : 'false');
+      renderAddonModal();
+    });
+    $('#addonModalRawBtn')?.addEventListener('click', () => {
+      state.rawMode = !state.rawMode;
+      $('#rawModeBtn')?.setAttribute('aria-pressed', state.rawMode ? 'true' : 'false');
+      renderSpecimenHeaderAndTelemetry(getActiveItem());
+      renderAddonModal();
+    });
+    $('#addonModalSurfaceBtn')?.addEventListener('click', () => {
+      const p = getPattern(state.modalCatId);
+      const cur = state.modalSurface || p?.surface_polarity || 'light';
+      state.modalSurface = cur === 'dark' ? 'light' : 'dark';
+      renderAddonModal();
     });
 
     $('#cmpPopBtn')?.addEventListener('click', () => triggerComparePopovers());
@@ -5506,18 +5126,6 @@
       renderSpecimenHeaderAndTelemetry(item);
     });
 
-    $('#compMatrixSearch')?.addEventListener('input', (e) => {
-      state.compSearchQuery = e.target.value;
-      renderCompMatrixTable(getActiveItem());
-    });
-
-    $('#compDomainFilters')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-comp-domain]');
-      if (!btn) return;
-      state.compDomainFilter = btn.getAttribute('data-comp-domain') || 'all';
-      renderCompMatrixTable(getActiveItem());
-    });
-
     for (const tab of $$('.doc-tab')) {
       tab.addEventListener('click', () => {
         activateDocTab(tab.getAttribute('data-insp'));
@@ -5532,7 +5140,6 @@
     $('#copyRawBtn')?.addEventListener('click', (e) => copyWithFeedback(getActiveItem().raw, e.currentTarget));
     $('#shareLinkBtn')?.addEventListener('click', (e) => copyWithFeedback(location.href, e.currentTarget));
     $('#copyCliAddBtn')?.addEventListener('click', (e) => copyWithFeedback(`npx github:Wangjian-damon/awesome-motion-md add ${getActiveItem().id}`, e.currentTarget));
-    $('#copyLintBtn')?.addEventListener('click', (e) => copyWithFeedback('npx github:Wangjian-damon/motion-kit lint ./src', e.currentTarget));
 
     $('#downloadRawBtn').addEventListener('click', () => {
       const item = getActiveItem();
@@ -5556,5 +5163,8 @@
   if (state.viewMode === 'brand') selectBrand(state.activeBrandId);
   else if (standardSpec) selectStandard();
   else selectBrand(state.activeBrandId);
-  if (urlCat) $('#addons')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (urlCat) {
+    $('#addons')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    openAddonModal(urlCat);
+  }
 })();

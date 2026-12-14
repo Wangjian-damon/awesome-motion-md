@@ -1,6 +1,6 @@
 # awesome-motion-md
 
-> Open MOTION.md v2.0 standard (30+ UI components across Forms, Controls, Overlays, Data, Canvas, Gestures, AI, and Showcase 3D + Web/Mobile/iOS/Android/MiniProgram parity), compiled into 8 functional domains and 25 iconic brand specs.
+> Open MOTION.md v2.0 standard — one ~130-line universal motion contract built on 5 physics laws (Web + Mobile + iOS/Android/MiniProgram parity), plus 25 iconic brand feels and 8 optional domain add-ons.
 
 ## The AI Frontend Triad
 - `AGENTS.md`: How the codebase works (architecture, tests, boundaries)

@@ -336,6 +336,8 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.match(siteHtml, /id="stageViewportFrame"/, 'site/index.html missing #stageViewportFrame');
   assert.match(siteHtml, /id="stdActionSheet"/, 'site/index.html missing #stdActionSheet');
   assert.match(siteHtml, /id="addonsGrid"/, 'site/index.html missing #addonsGrid');
+  assert.match(siteHtml, /id="addonModalScrim"/, 'site/index.html missing #addonModalScrim');
+  assert.match(siteHtml, /id="categoryStudioBody"/, 'site/index.html missing #categoryStudioBody');
   assert.match(readmeEn, /\?view=category&cat=data-viz&lang=en/, 'README.md missing data-viz category link');
   assert.match(readmeZh, /\?view=category&cat=data-viz&lang=zh/, 'README.zh-CN.md missing data-viz category link');
 

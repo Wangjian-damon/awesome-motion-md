@@ -357,6 +357,59 @@
     </div>
   </footer>
 
+  <!-- On-Demand 8-Domain Add-On Preview Modal -->
+  <div id="addonModalScrim" class="addon-modal-scrim" hidden inert>
+    <div id="addonModal" class="addon-modal" role="dialog" aria-modal="true" aria-labelledby="addonModalTitle">
+      <div class="addon-modal-head">
+        <div class="addon-modal-title-group min-w-0">
+          <div class="addon-modal-title-row">
+            <span id="addonModalDot" class="brand-swatch" aria-hidden="true"></span>
+            <h3 id="addonModalTitle" class="truncate">Domain Add-On</h3>
+            <span id="addonModalBadge" class="addon-count"></span>
+          </div>
+          <p id="addonModalDesc" class="addon-modal-desc"></p>
+        </div>
+        <div class="addon-modal-actions">
+          <button id="addonModalCopyAiBtn" type="button" class="btn-primary std-btn-xs" data-i18n="addon_copy_ai">Copy AI</button>
+          <button id="addonModalCopyMdBtn" type="button" class="btn-subtle std-btn-xs" data-i18n="addon_copy_md">Copy .md</button>
+          <button id="addonModalCloseBtn" type="button" class="addon-modal-close" aria-label="Close preview">×</button>
+        </div>
+      </div>
+
+      <div id="addonModalPills" class="addon-modal-pills" role="tablist" aria-label="Switch domain add-on"></div>
+
+      <div class="addon-modal-toolbar">
+        <div class="addon-modal-view-tabs" role="tablist" aria-label="Preview or spec">
+          <button type="button" class="addon-view-tab is-active" role="tab" aria-selected="true" data-modal-tab="demo" data-i18n="modal_tab_demo">Interactive Demo</button>
+          <button type="button" class="addon-view-tab" role="tab" aria-selected="false" data-modal-tab="spec" data-i18n="modal_tab_spec">MOTION.md</button>
+        </div>
+        <div class="stage-toggles" role="group" aria-label="Modal preview controls">
+          <button id="addonModalSlowBtn" type="button" class="toggle-chip" aria-pressed="false" data-i18n="toggle_slowmo">0.25×</button>
+          <button id="addonModalRawBtn" type="button" class="toggle-chip" aria-pressed="false" data-i18n="toggle_raw">No Motion</button>
+          <button id="addonModalSurfaceBtn" type="button" class="toggle-chip" aria-pressed="false">
+            <span id="addonModalSurfaceLabel" data-i18n="toggle_dark">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="addon-modal-body">
+        <div id="addonModalDemoPane" class="addon-modal-pane is-active">
+          <div id="categoryStage" class="preview-stage category-stage" data-surface="light" data-raw="false" data-brand="standard">
+            <div id="categoryStudioBody"></div>
+          </div>
+        </div>
+
+        <div id="addonModalSpecPane" class="addon-modal-pane">
+          <div class="panel-caption-row">
+            <code id="addonModalMeta" class="panel-caption mono-code"></code>
+            <button id="addonModalSpecCopyBtn" type="button" class="btn-subtle std-btn-xs" data-i18n="btn_copy">Copy</button>
+          </div>
+          <pre id="addonModalRawCode" class="code-view code-view-tall"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./catalog.data.js"></script>
   <script src="./app.js"></script>
 </body>
