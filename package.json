@@ -11,6 +11,20 @@
   "exports": {
     ".": "./src/schema.mjs"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "standard/",
+    "motion-md/",
+    "patterns/",
+    "skills/",
+    "SPEC.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node bin/cli.mjs validate",

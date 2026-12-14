@@ -1,0 +1,52 @@
+name: Request a Brand MOTION.md
+description: Propose an iconic website, product, or mobile app to reverse-engineer into a concise MOTION.md feel preset.
+title: "[Brand]: "
+labels: ["brand-request"]
+body:
+  - type: input
+    id: brand_name
+    attributes:
+      label: Brand / Product Name
+      placeholder: e.g., Superhuman, Craft, Arc Search, Discord, Bilibili
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Public Website or App Store Link
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Primary Surface
+      options:
+        - Web Desktop & SaaS
+        - Mobile App (iOS / Android)
+        - Marketing / Editorial Website
+        - AI & Multimodal Interface
+        - Commerce & Conversion
+    validations:
+      required: true
+
+  - type: textarea
+    id: signature_feels
+    attributes:
+      label: What makes its motion feel unmistakable?
+      description: Name 2–3 concrete interactions (press feedback, popover origin, gesture damping, error recovery, or restraint) that make this product feel distinct.
+      placeholder: |
+        - e.g., 0ms keyboard focus switching with instant command palette
+        - e.g., 1:1 swipe gesture with crisp velocity projection
+        - e.g., What it explicitly does NOT animate
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: willingness
+    attributes:
+      label: Contribution
+      options:
+        - label: I'm willing to open a PR following SPEC.md v2.0 (<= 165 lines, 5 Universal Laws)
