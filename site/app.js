@@ -9,6 +9,8 @@
 
   const I18N = {
     en: {
+      nav_playground: 'Playground',
+      nav_addons: 'Add-ons (8)',
       nav_standard: 'Standard v2.0',
       nav_categories: 'Categories (8)',
       nav_brands: 'Brands (25)',
@@ -16,10 +18,21 @@
       nav_spec: 'Spec v2.0',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md defines how it looks.</span><br />MOTION.md defines how it feels.',
-      hero_sub: 'Open MOTION.md v2.0 standard enumerating 72 component & flow contracts (27 Web + Mobile Form contracts, plus 104 across 8 domains) with 4-platform parity and 25 iconic brands.',
+      hero_sub: 'One ~100-line universal motion contract built on 5 physics laws. Drop it into any UI — buttons, forms, overlays, charts, Web & Mobile automatically share the same refined feel.',
       triad_agents: 'How it works — code rules & tests',
       triad_design: 'How it looks — palette, type & surfaces',
-      triad_motion: 'How it feels — timing, states & restraint',
+      triad_motion: 'How it feels — timing, continuity & restraint',
+      rail_preset: 'Motion Feel',
+      rail_brands_group: '25 Brand Feels',
+      toggle_mobile: 'Mobile',
+      toggle_web: 'Desktop',
+      hint_web: 'Web Desktop · @media (hover: hover) · corner menus',
+      hint_mobile: 'Mobile Touch · 44px+ hit · auto Bottom Sheet',
+      btn_copy_cli: 'Copy CLI',
+      addons_title: 'Optional Domain Add-Ons (8)',
+      addons_sub: 'One universal MOTION.md covers 95% of UI. Need a deep checklist for a specialized surface? Grab an optional add-on:',
+      addon_copy_ai: 'Copy AI',
+      addon_copy_md: 'Copy .md',
       mode_standard: 'Open Standard <span>v2.0</span>',
       mode_category: 'By Category <span>8</span>',
       mode_brand: 'By Brand <span>25</span>',
@@ -33,8 +46,8 @@
       lab_data: 'Data & Canvas',
       lab_mobile: 'Mobile & Native',
       lab_signature: 'Signature',
-      std_email_label: 'Work email (0ms typing, 160ms float)',
-      std_email_err: 'Valid domain required — revealed via 0fr → 1fr grid with 0px jump.',
+      std_email_label: 'Work email (0ms typing)',
+      std_email_err: 'Inline validation via 0fr → 1fr — zero layout jump.',
       std_switch_lbl: 'iOS Stretch Switch',
       std_check_lbl: 'Compositor-only',
       std_select_lbl: 'Target Surface (auto ActionSheet in Mobile Touch)',
@@ -43,7 +56,7 @@
       std_rating_lbl: 'Rating (0.88→1.12→1 tap pop)',
       std_dz_idle: 'Drop MOTION.md or click to test scaleX upload',
       std_submit: 'Validate & Save',
-      std_toggle_err: 'Toggle Error',
+      std_toggle_err: 'Validate',
       std_top_err: 'Top-docked error — stays visible above soft keyboard',
       std_kb_btn: 'Soft Keyboard',
       std_kb_done: 'Done',
@@ -69,7 +82,7 @@
       insp_plat_sub: 'Cross-platform behavioral parity across Web Desktop, Mobile H5, Native iOS/Android, and WeChat MiniProgram.',
       rail_standard: 'Standard Sections',
       search_label: 'Search brands, apps, or scenarios',
-      search_placeholder: 'Filter 25 brands (Linear, ChatGPT, Framer, Duolingo, Apple, 抖音…)',
+      search_placeholder: 'Filter 25 brand feels…',
       filter_all: 'All <span>25</span>',
       filter_apps: 'Apps <span>10</span>',
       filter_websites: 'Web <span>8</span>',
@@ -143,17 +156,30 @@
       footer_audit: 'UI Auditor',
     },
     zh: {
+      nav_playground: '在线体验',
+      nav_addons: '场景扩展 (8)',
       nav_standard: '通用标准 v2.0',
       nav_categories: '按动效分类 (8)',
       nav_brands: '按品牌风格 (25)',
       nav_compare: '4 格对比',
       nav_spec: '规范 v2.0',
       nav_engine: 'MotionKit',
-      hero_title: '<span class="h1-muted">DESIGN.md 决定长什么样，</span><br />MOTION.md 决定交互手感。',
-      hero_sub: '开放 MOTION.md v2.0 通用交互标准——完整枚举 72 项通用组件与流转契约（含 27 项 Web + 移动端双轨表单与校验，8 大功能域共 104 项细分契约）及 4 端跨平台规范。',
+      hero_title: '<span class="h1-muted">DESIGN.md 决定长什么样，</span><br />MOTION.md 决定怎么动。',
+      hero_sub: '一份约 100 行、仅 5 条通用物理法则的动效协议。放进任意项目，你的按钮、表单、浮层、图表与移动端自动拥有统一的高级手感。',
       triad_agents: '怎么写 — 工程规范与测试',
       triad_design: '长什么样 — 色板、字体与表面',
-      triad_motion: '什么手感 — 时长、状态与克制边界',
+      triad_motion: '什么手感 — 节奏、连续与克制边界',
+      rail_preset: '选择动效气质',
+      rail_brands_group: '25 套标杆品牌气质',
+      toggle_mobile: '切移动端',
+      toggle_web: '切桌面端',
+      hint_web: 'Web 桌面端 · @media (hover: hover) · 触发角弹层',
+      hint_mobile: '移动端触控 · >=44px 热区 · 下拉自动切底部 Sheet',
+      btn_copy_cli: '复制 CLI',
+      addons_title: '可选场景扩展包（8 大领域）',
+      addons_sub: '一份通用 MOTION.md 即可覆盖 95% 常规界面；如需针对表单、图表、3D 或 AI 流式做深度细化，可按需一键拷贝：',
+      addon_copy_ai: '复制 AI 指令',
+      addon_copy_md: '复制 .md',
       mode_standard: '通用标准 <span>v2.0</span>',
       mode_category: '按动效分类 <span>8</span>',
       mode_brand: '按品牌风格 <span>25</span>',
@@ -167,8 +193,8 @@
       lab_data: '图表与画布',
       lab_mobile: '移动与原生',
       lab_signature: '架构/签名',
-      std_email_label: '工作邮箱（键入 0ms · 浮动标签 160ms）',
-      std_email_err: '请输入有效域名邮箱 — grid-template-rows (0fr→1fr) 零跳变展开报错。',
+      std_email_label: '工作邮箱（键入 0ms）',
+      std_email_err: '行内校验通过 0fr → 1fr 展开，零布局跳动。',
       std_switch_lbl: 'iOS 拉长开关',
       std_check_lbl: '仅合成层属性',
       std_select_lbl: '目标端选择（移动触控态自动切底部 ActionSheet）',
@@ -177,7 +203,7 @@
       std_rating_lbl: '评分星级（0.88→1.12→1 轻过冲）',
       std_dz_idle: '点击测试文件上传进度（纯 transform: scaleX）',
       std_submit: '校验并提交',
-      std_toggle_err: '触发行内错态',
+      std_toggle_err: '校验',
       std_top_err: '顶部避让红条 — 软键盘弹起时绝不遮挡报错',
       std_kb_btn: '模拟软键盘',
       std_kb_done: '完成',
@@ -203,7 +229,7 @@
       insp_plat_sub: '覆盖 Web 桌面端、移动 H5、iOS / Android 原生与微信小程序的跨端行为对照契约。',
       rail_standard: '标准模块直达',
       search_label: '搜索品牌、App、场景或动效原语',
-      search_placeholder: '筛选 25 个产品（Linear、ChatGPT、Framer、Cursor、飞书、抖音…）',
+      search_placeholder: '筛选 25 套品牌气质…',
       filter_all: '全部 <span>25</span>',
       filter_apps: 'App <span>10</span>',
       filter_websites: '网站 <span>8</span>',
@@ -348,11 +374,9 @@
   const urlBrand = params.get('brand');
   const initialBrand = CATALOG.brands.find((b) => b.id === urlBrand)?.id || CATALOG.brands[0].id;
   const initialCategory = patterns.find((p) => p.id === urlCat)?.id || patterns[0]?.id || 'data-viz';
-  const initialViewMode = urlView === 'brand' || (urlBrand && urlView !== 'category' && urlView !== 'standard' && !urlCat)
+  const initialViewMode = urlView === 'brand' || (urlBrand && urlView !== 'standard')
     ? 'brand'
-    : (urlView === 'category' || (urlCat && urlView !== 'standard')
-        ? (patterns.length ? 'category' : 'brand')
-        : (standardSpec ? 'standard' : (patterns.length ? 'category' : 'brand')));
+    : (standardSpec ? 'standard' : 'brand');
 
   const state = {
     lang: initialLang,
@@ -388,7 +412,7 @@
     fvWizDir: 1,
     fvDirty: false,
     fvPwdHidden: false,
-    stdSelectedSurface: 'Web SaaS Dashboard',
+    stdSelectedSurface: 'Web SaaS',
     stdStepCount: 3,
     stdErrOpen: false,
     stdUploadTimer: null,
@@ -775,8 +799,8 @@
   function applyI18n() {
     document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
     document.title = state.lang === 'zh'
-      ? 'MOTION.md v2.0 — 通用跨端动效标准 × 8 大分类 × 25 个标杆产品'
-      : 'MOTION.md v2.0 — Open Motion Standard × 8 Domains × 25 Iconic Brands';
+      ? 'MOTION.md — 一份通用动效协议，统管任意 UI 手感'
+      : 'MOTION.md — Universal Motion Language for Any UI & AI';
     $('#langToggle').textContent = state.lang === 'zh' ? 'EN' : '中文';
 
     const counts = { all: CATALOG.brands.length, apps: 0, websites: 0, commerce: 0, ai: 0 };
@@ -874,99 +898,47 @@
 
   function renderDirectory() {
     const list = $('#brandList');
+    if (!list) return;
     const isZh = state.lang === 'zh';
-
-    if (state.viewMode === 'standard' && standardSpec) {
-      const totalRows = standardSpec.componentMatrix?.rows?.length || 72;
-      const stdRows = [
-        { key: 'forms', nameEn: 'Forms Suite', nameZh: '全套表单交互', subEn: 'Web + Mobile Keyboard, Cascader, Morph Stepper', subZh: 'Web+移动键盘 · 联动 · 步进 · 保存条', badge: '27 contracts', color: '#0a0a0a' },
-        { key: 'controls', nameEn: 'Controls & Overlays', nameZh: '基础控件与浮层', subEn: 'Press, Popover, Accordion, Toast', subZh: '按压 · 弹层 · 折叠 · 堆叠通知', badge: '75–280ms', color: '#0f766e' },
-        { key: 'data', nameEn: 'Data & Canvas DnD', nameZh: '图表与画布拖拽', subEn: '0ms sort, scaleY bars, 2px drop, HUD', subZh: '0ms 排序 · 底线图 · 拖拽与 HUD', badge: '0ms / 240ms', color: '#2563eb' },
-        { key: 'mobile', nameEn: 'Mobile & Native Parity', nameZh: '移动端与原生对照', subEn: '44px touch, Safe Area, iOS/Compose/WXS', subZh: '热区 · 安全区 · iOS/安卓/小程序', badge: '4 targets', color: '#c94718' },
-        { key: 'signature', nameEn: '8-Section Blueprint', nameZh: 'v2.0 八段标准全览', subEn: 'Philosophy, Tempo, Rules & Fallbacks', subZh: '设计哲学 · 时长 · 护栏与降级', badge: 'v2.0', color: '#52525b' },
-        { key: 'doc:components', nameEn: `${totalRows}-Component Matrix ↓`, nameZh: `${totalRows} 项全组件枚举表 ↓`, subEn: 'Inspect & 0ms-search full table below', subZh: '跳转下方第 4 节全组件矩阵', badge: `${totalRows} rows`, color: '#15803d' },
-        { key: 'doc:platforms', nameEn: 'Web / Mobile / Native ↓', nameZh: 'Web/移动/小程序契约 ↓', subEn: 'Inspect platform & native API table', subZh: '跳转下方跨端对比与原生映射', badge: '4 platforms', color: '#7c3aed' },
-      ];
-      list.innerHTML = stdRows
-        .map((row) => {
-          const active = row.key === state.stdRailKey;
-          const title = isZh ? row.nameZh : row.nameEn;
-          const sub = isZh ? row.subZh : row.subEn;
-          return `
-            <div class="brand-row${active ? ' is-active' : ''}" data-std-row="${escHtml(row.key)}">
-              <button
-                type="button"
-                class="brand-select-btn"
-                role="option"
-                aria-selected="${active ? 'true' : 'false'}"
-                data-std-section="${escHtml(row.key)}"
-              >
-                <span class="br-left">
-                  <span class="br-dot" style="background:${escHtml(row.color)}" aria-hidden="true"></span>
-                  <span class="br-text">
-                    <span class="br-name truncate">${escHtml(title)}</span>
-                    <span class="br-sub truncate">${escHtml(sub)}</span>
-                  </span>
-                </span>
-                <span class="br-tempo">${escHtml(row.badge)}</span>
-              </button>
-              <button
-                type="button"
-                class="br-quick-copy"
-                data-row-copy-std="1"
-                aria-label="Copy Open Standard AI prompt"
-              >${escHtml(t('row_copy'))}</button>
-            </div>
-          `;
-        })
-        .join('');
-      return;
-    }
-
-    if (state.viewMode === 'category') {
-      list.innerHTML = patterns
-        .map((p) => {
-          const active = p.id === state.activeCategoryId;
-          const title = isZh ? (p.name_zh || p.name) : p.name;
-          const sub = isZh
-            ? `${p.name}${p.tier === 'showcase' ? ' · Showcase 限用' : ''}`
-            : (p.tier === 'showcase' ? 'Showcase only · Hero/Landing' : 'Core pattern');
-          return `
-            <div class="brand-row${active ? ' is-active' : ''}" data-cat-row="${escHtml(p.id)}">
-              <button
-                type="button"
-                class="brand-select-btn"
-                role="option"
-                aria-selected="${active ? 'true' : 'false'}"
-                data-select-cat="${escHtml(p.id)}"
-              >
-                <span class="br-left">
-                  <span class="br-dot" style="background:${escHtml(p.accent_hint)}" aria-hidden="true"></span>
-                  <span class="br-text">
-                    <span class="br-name truncate">${escHtml(title)}</span>
-                    <span class="br-sub truncate">${escHtml(sub)}</span>
-                  </span>
-                </span>
-                <span class="br-tempo">${escHtml(p.tempo.max)}</span>
-              </button>
-              <button
-                type="button"
-                class="br-quick-copy"
-                data-row-copy-cat="${escHtml(p.id)}"
-                aria-label="Copy ${escHtml(p.name)} AI prompt"
-              >${escHtml(t('row_copy'))}</button>
-            </div>
-          `;
-        })
-        .join('');
-      return;
-    }
-
     const q = state.searchQuery.trim().toLowerCase();
 
+    const parts = [];
+    if (standardSpec) {
+      const stdHay = `${standardSpec.id} ${standardSpec.name} ${standardSpec.name_zh} universal standard 通用 基准`.toLowerCase();
+      if (!q || stdHay.includes(q)) {
+        const stdActive = state.viewMode === 'standard';
+        const stdName = isZh ? '通用基准标准' : 'Universal Standard';
+        const stdSub = isZh ? '5 条通用法则 · 适用任意 UI' : '5 Universal Laws · Any UI';
+        parts.push(`
+          <div class="brand-row${stdActive ? ' is-active' : ''}" data-std-row="standard">
+            <button
+              type="button"
+              class="brand-select-btn"
+              role="option"
+              aria-selected="${stdActive ? 'true' : 'false'}"
+              data-select-standard="1"
+            >
+              <span class="br-left">
+                <span class="br-dot" style="background:#0a0a0a" aria-hidden="true"></span>
+                <span class="br-text">
+                  <span class="br-name truncate">${escHtml(stdName)}</span>
+                  <span class="br-sub truncate">${escHtml(stdSub)}</span>
+                </span>
+              </span>
+              <span class="br-tempo">${escHtml(standardSpec.tempo.max)}</span>
+            </button>
+            <button
+              type="button"
+              class="br-quick-copy"
+              data-row-copy-std="1"
+              aria-label="Copy Universal Standard AI prompt"
+            >${escHtml(t('row_copy'))}</button>
+          </div>
+        `);
+      }
+    }
+
     const filtered = CATALOG.brands.filter((b) => {
-      if (state.groupFilter !== 'all' && b.group !== state.groupFilter) return false;
-      if (state.scenarioFilter !== 'all' && !(b.scenarios || []).includes(state.scenarioFilter)) return false;
       if (!q) return true;
       const hay = [
         b.id,
@@ -977,22 +949,16 @@
         b.tagline_zh,
         b.personality,
         ...(b.scenarios || []),
-        ...(b.macro ? Object.values(b.macro) : []),
-        ...(b.budget?.specs || []),
         ...(b.platforms || []),
       ].join(' ').toLowerCase();
       return hay.includes(q);
     });
 
-    if (!filtered.length) {
-      list.innerHTML = `<div class="empty-rail">${escHtml(t('empty_rail'))}</div>`;
-      return;
-    }
-
-    list.innerHTML = filtered
-      .map((b) => {
-        const active = b.id === state.activeBrandId;
-        return `
+    if (filtered.length) {
+      parts.push(`<div class="rail-divider">${escHtml(t('rail_brands_group'))}</div>`);
+      for (const b of filtered) {
+        const active = state.viewMode === 'brand' && b.id === state.activeBrandId;
+        parts.push(`
           <div class="brand-row${active ? ' is-active' : ''}" data-brand-row="${escHtml(b.id)}">
             <button
               type="button"
@@ -1017,9 +983,16 @@
               aria-label="Copy ${escHtml(b.name)} AI prompt"
             >${escHtml(t('row_copy'))}</button>
           </div>
-        `;
-      })
-      .join('');
+        `);
+      }
+    }
+
+    if (!parts.length) {
+      list.innerHTML = `<div class="empty-rail">${escHtml(t('empty_rail'))}</div>`;
+      return;
+    }
+
+    list.innerHTML = parts.join('');
   }
 
   /* ========================================================================
@@ -1222,10 +1195,8 @@
     $('#specDot').style.background = item.accent_hint || '#0a0a0a';
     $('#specName').textContent = (isPattern || isStandard) && isZh ? (item.name_zh || item.name) : item.name;
     $('#specCategory').textContent = isStandard
-      ? (isZh ? `通用基准规范 · ${item.componentMatrix?.rows?.length || 66} 项组件与流转契约` : `Universal Open Standard · ${item.componentMatrix?.rows?.length || 66} Components & Flows`)
-      : (isPattern
-          ? (isZh ? (item.tier === 'showcase' ? 'Showcase 展示级动效分类' : 'Core 核心动效分类') : (item.tier === 'showcase' ? 'Showcase Domain Pattern' : 'Core Domain Pattern'))
-          : item.category);
+      ? (isZh ? '5 条通用法则 · 约 100 行 · 适用任意 UI' : '5 Universal Laws · ~100 Lines · Any UI')
+      : item.category;
     $('#specTagline').textContent = isZh ? item.tagline_zh : item.tagline;
 
     const designLink = $('#pairDesignLink');
@@ -1251,117 +1222,49 @@
     const brandStage = $('#previewStage');
     const catStage = $('#categoryStage');
 
-    if (isPattern) {
-      brandStage.hidden = true;
-      catStage.hidden = false;
+    if (catStage) catStage.hidden = true;
+    brandStage.hidden = false;
 
-      const specsCount = item.budget?.specs?.length || 0;
-      const tierText = item.tier === 'showcase'
-        ? (isZh ? 'Showcase 展示级（Hero/营销限用）' : 'Showcase Tier (Hero Only)')
-        : (isZh ? 'Core 核心级' : 'Core Tier');
-      const dnaItems = isZh
-        ? [
-            `适用级别: ${tierText}`,
-            `预算: ${specsCount} 个专用原语`,
-            `上限: ${item.tempo.max}`,
-            `代表产品: ${(item.related_brands || []).join(', ')}`,
-          ]
-        : [
-            `tier: ${tierText}`,
-            `budget: ${specsCount} primitives`,
-            `ceiling: ${item.tempo.max}`,
-            `refs: ${(item.related_brands || []).join(', ')}`,
-          ];
-      $('#mechanicsReadout').innerHTML = dnaItems.map((x) => `<span>${escHtml(x)}</span>`).join('');
+    const mech = item.mechanics || {};
+    const fmtMech = (axis) => {
+      const val = mech[axis] || '';
+      if (isZh) return MECH_LABELS_ZH[axis]?.[val] || val;
+      return val;
+    };
+    const macro = item.macro || {};
+    const dnaItems = isZh
+      ? [
+          `弹窗: ${fmtMech('popover')}`,
+          `错态: ${fmtMech('error')}`,
+          `通知: ${fmtMech('toast')}`,
+          `滚动: ${MECH_LABELS_ZH.macro_scroll?.[macro.scroll] || macro.scroll || '原生'}`,
+          `手势: ${MECH_LABELS_ZH.macro_gesture?.[macro.gesture] || macro.gesture || '无'}`,
+        ]
+      : [
+          `popover: ${fmtMech('popover')}`,
+          `error: ${fmtMech('error')}`,
+          `toast: ${fmtMech('toast')}`,
+          `scroll: ${macro.scroll || 'none'}`,
+          `gesture: ${macro.gesture || 'none'}`,
+        ];
+    $('#mechanicsReadout').innerHTML = dnaItems.map((x) => `<span>${escHtml(x)}</span>`).join('');
 
-      const catStatus = $('#catStageStatus');
-      catStatus.classList.toggle('is-raw', state.rawMode);
-      catStatus.textContent = state.rawMode
-        ? t('stage_raw')
-        : (state.slowMo ? `${t('stage_studio')} · 0.25×` : t('stage_studio'));
+    const statusEl = $('#stageStatusLabel');
+    statusEl.classList.toggle('is-raw', state.rawMode);
+    statusEl.textContent = state.rawMode
+      ? t('stage_raw')
+      : (state.slowMo ? `${t('stage_active')} · 0.25×` : t('stage_active'));
 
-      const tierPill = $('#catTierPill');
-      tierPill.classList.toggle('is-showcase', item.tier === 'showcase');
-      tierPill.textContent = item.tier === 'showcase'
-        ? (isZh ? 'Showcase 限用' : 'Showcase Only')
-        : (isZh ? 'Core 核心' : 'Core');
-
-      const relWrap = $('#catRelatedBrands');
-      const refHtml = (item.related_brands || [])
-        .map((bId) => {
-          const b = getBrand(bId);
-          return `<button type="button" class="cat-brand-chip" data-jump-brand="${escHtml(b.id)}"><span class="br-dot" style="background:${escHtml(b.accent_hint)}" aria-hidden="true"></span><span>${escHtml(b.name)}</span></button>`;
-        })
-        .join('');
-      relWrap.innerHTML = `<span class="cat-related-label">${escHtml(t('cat_related_label'))}</span>${refHtml}`;
-
-      catStage.setAttribute('data-surface', effectiveSurface);
-      catStage.setAttribute('data-raw', state.rawMode ? 'true' : 'false');
-      catStage.setAttribute('data-cat', item.id);
-    } else {
-      catStage.hidden = true;
-      brandStage.hidden = false;
-
-      const mech = item.mechanics || {};
-      const fmtMech = (axis) => {
-        const val = mech[axis] || '';
-        if (isZh) return MECH_LABELS_ZH[axis]?.[val] || val;
-        return val;
-      };
-      const macro = item.macro || {};
-      const forms = item.forms || {};
-      const canvas = item.canvas || {};
-      const dnaItems = isStandard
-        ? (isZh
-            ? [
-                `表单契约: ${forms.input_focus || 'border-tint'} / ${forms.validation || 'inline-grid-0fr'}`,
-                `画布/HUD: ${canvas.dnd || 'drop-line-2px'} · ${canvas.shortcuts || 'top-16vh-hud'}`,
-                `跨端覆盖: 4 端 (${item.componentMatrix?.rows?.length || 31} 组件)`,
-                `3D 约束: ${item.spatial_3d || 'hero-only'}`,
-              ]
-            : [
-                `forms: ${forms.input_focus || 'border-tint'} / ${forms.validation || 'inline-grid-0fr'}`,
-                `canvas: ${canvas.dnd || 'drop-line-2px'} · ${canvas.shortcuts || 'top-16vh-hud'}`,
-                `coverage: ${item.componentMatrix?.rows?.length || 31} components × 4 platforms`,
-                `3D scope: ${item.spatial_3d || 'hero-only'}`,
-              ])
-        : (isZh
-            ? [
-                `弹窗: ${fmtMech('popover')}`,
-                `错态: ${fmtMech('error')}`,
-                `通知: ${fmtMech('toast')}`,
-                `表单校验: ${forms.validation || 'inline-grid-0fr'}`,
-                `滚动/手势: ${MECH_LABELS_ZH.macro_scroll?.[macro.scroll] || macro.scroll || '原生'} · ${MECH_LABELS_ZH.macro_gesture?.[macro.gesture] || macro.gesture || '无'}`,
-              ]
-            : [
-                `popover: ${fmtMech('popover')}`,
-                `error: ${fmtMech('error')}`,
-                `toast: ${fmtMech('toast')}`,
-                `forms: ${forms.validation || 'inline-grid-0fr'}`,
-                `scroll/gesture: ${macro.scroll || 'none'} · ${macro.gesture || 'none'}`,
-              ]);
-      $('#mechanicsReadout').innerHTML = dnaItems.map((x) => `<span>${escHtml(x)}</span>`).join('');
-
-      const statusEl = $('#stageStatusLabel');
-      statusEl.classList.toggle('is-raw', state.rawMode);
-      statusEl.textContent = state.rawMode
-        ? t('stage_raw')
-        : (state.slowMo ? `${t('stage_active')} · 0.25×` : t('stage_active'));
-
-      brandStage.setAttribute('data-surface', effectiveSurface);
-      brandStage.setAttribute('data-raw', state.rawMode ? 'true' : 'false');
-      brandStage.setAttribute('data-brand', item.id);
-      brandStage.setAttribute('data-press', mech.press || 'flat-detent');
-      brandStage.setAttribute('data-popover', mech.popover || 'snap-sharp');
-      brandStage.setAttribute('data-state-btn', mech.state_button || 'crisp-swap');
-      brandStage.setAttribute('data-error', mech.error || 'border-flash');
-      brandStage.setAttribute('data-toast', mech.toast || 'compact-bottom');
-      brandStage.setAttribute('data-accordion', mech.accordion || 'crisp-snap');
-      syncPlatformUi();
-      syncLabTabUi();
-      renderStageNativeMini(item);
-      renderStdMiniBars();
-    }
+    brandStage.setAttribute('data-surface', effectiveSurface);
+    brandStage.setAttribute('data-raw', state.rawMode ? 'true' : 'false');
+    brandStage.setAttribute('data-brand', item.id);
+    brandStage.setAttribute('data-press', mech.press || 'flat-detent');
+    brandStage.setAttribute('data-popover', mech.popover || 'snap-sharp');
+    brandStage.setAttribute('data-state-btn', mech.state_button || 'crisp-swap');
+    brandStage.setAttribute('data-error', mech.error || 'border-flash');
+    brandStage.setAttribute('data-toast', mech.toast || 'compact-bottom');
+    brandStage.setAttribute('data-accordion', mech.accordion || 'crisp-snap');
+    syncPlatformUi();
 
     const surfaceBtn = $('#surfaceModeBtn');
     const surfaceLabel = $('#surfaceModeLabel');
@@ -1468,25 +1371,14 @@
     const frame = $('#stageViewportFrame');
     if (stage) stage.setAttribute('data-platform', state.platform);
     if (frame) frame.setAttribute('data-platform', state.platform);
-    for (const btn of $$('#stagePlatformSwitch .plat-btn')) {
-      const on = btn.getAttribute('data-platform') === state.platform;
-      btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
+    const platBtn = $('#platformToggleBtn');
+    const platLbl = $('#platformToggleLabel');
+    if (platBtn) platBtn.setAttribute('aria-pressed', isMob ? 'true' : 'false');
+    if (platLbl) platLbl.textContent = isMob ? t('toggle_web') : t('toggle_mobile');
+    const hintEl = $('#stagePlatformHint');
+    if (hintEl) hintEl.textContent = isMob ? t('hint_mobile') : t('hint_web');
     closeStdSelectMenu();
     closeMobileActionSheet(false);
-
-    const ruleEl = $('#stdPlatformRuleNote');
-    if (ruleEl) {
-      const isZh = state.lang === 'zh';
-      ruleEl.textContent = isMob
-        ? (isZh
-            ? '当前模拟移动端触控态：禁用了所有粘滞 :hover，热区 >= 44px，Select 下拉自动切为底部安全区 ActionSheet，拖拽强制绑定 pointercancel。'
-            : 'Mobile Touch target active: sticky :hover disabled, >=44px hit targets enforced, <select> converts to Bottom ActionSheet with safe-area padding, and pointercancel always snaps back.')
-        : (isZh
-            ? '当前模拟 Web 桌面端：hover 包裹在 @media (hover: hover)，下拉/Popovers 就近触发角锚定，支持 ⌘K 快捷键与 0ms 表格排序。'
-            : 'Web Desktop target active: :hover scoped in @media (hover: hover), dropdowns/popovers anchor to trigger corners, and keyboard triage / table sort remain 0ms.');
-    }
   }
 
   function syncLabTabUi() {
@@ -1577,48 +1469,43 @@
   }
 
   function renderDocs(brand) {
-    $('#inspPromptCode').textContent = state.lang === 'zh' ? brand.instantPromptZh : brand.instantPromptEn;
-    $('#rawMetaInfo').textContent = `${brand.relPath} · ${brand.lineCount} lines`;
-    $('#rawMdCode').textContent = brand.raw;
-    $('#inspCliAdd').textContent = `npx github:Wangjian-damon/awesome-motion-md add ${brand.id}`;
-    renderCompMatrixTable(brand);
-    renderPlatMatrixTab(brand);
+    const promptEl = $('#inspPromptCode');
+    if (promptEl) promptEl.textContent = state.lang === 'zh' ? brand.instantPromptZh : brand.instantPromptEn;
+    const rawInfo = $('#rawMetaInfo');
+    if (rawInfo) rawInfo.textContent = `${brand.relPath} · ${brand.lineCount} lines`;
+    const rawCode = $('#rawMdCode');
+    if (rawCode) rawCode.textContent = brand.raw;
+    const cliEl = $('#inspCliAdd');
+    if (cliEl) cliEl.textContent = `npx github:Wangjian-damon/awesome-motion-md add ${brand.id}`;
+  }
 
+  function renderAddonsGrid() {
+    const grid = $('#addonsGrid');
+    if (!grid) return;
     const isZh = state.lang === 'zh';
-    if (isZh && Array.isArray(brand.primitives_zh) && brand.primitives_zh.length) {
-      $('#digestPrimitives').innerHTML = brand.primitives_zh
-        .map((line) => {
-          const [head, body] = String(line).split('：');
-          return `
-            <div class="digest-item">
-              <strong>${escHtml(head)}</strong>
-              ${body ? `<p>${escHtml(body)}</p>` : ''}
+    grid.innerHTML = patterns
+      .map((p) => {
+        const title = isZh ? (p.name_zh || p.name) : p.name;
+        const desc = isZh ? (p.tagline_zh || p.tagline) : p.tagline;
+        const rowsCnt = p.componentMatrix?.rows?.length || 0;
+        const badge = rowsCnt ? (isZh ? `${rowsCnt} 项` : `${rowsCnt} specs`) : p.tempo.max;
+        return `
+          <article class="addon-card">
+            <div class="addon-card-top">
+              <span class="addon-card-title min-w-0 truncate">
+                <span class="br-dot" style="background:${escHtml(p.accent_hint)}" aria-hidden="true"></span>
+                <span class="truncate">${escHtml(title)}</span>
+              </span>
+              <span class="addon-count">${escHtml(badge)}</span>
             </div>
-          `;
-        })
-        .join('');
-    } else {
-      $('#digestPrimitives').innerHTML = (brand.primitives || [])
-        .map((p) => `
-          <div class="digest-item">
-            <strong>${escHtml(p.title)}</strong>
-            <code>${escHtml(p.id)}</code>
-            <p>${escHtml(p.details[0] || '')}</p>
-          </div>
-        `)
-        .join('');
-    }
-
-    const dontSource = isZh && Array.isArray(brand.do_not_zh) && brand.do_not_zh.length
-      ? brand.do_not_zh
-      : (brand.doNotAnimate || []);
-    $('#digestDontList').innerHTML = dontSource
-      .map((item) => `<li>${escHtml(item.replace(/\*\*/g, ''))}</li>`)
-      .join('');
-
-    $('#digestBasis').textContent = brand.analysis_basis;
-    $('#digestGapsList').innerHTML = (brand.knownGaps || [])
-      .map((g) => `<li>${escHtml(g)}</li>`)
+            <p class="addon-desc">${escHtml(desc)}</p>
+            <div class="addon-actions">
+              <button type="button" class="btn-subtle std-btn-xs" data-addon-copy-ai="${escHtml(p.id)}">${escHtml(t('addon_copy_ai'))}</button>
+              <button type="button" class="btn-subtle std-btn-xs" data-addon-copy-md="${escHtml(p.id)}">${escHtml(t('addon_copy_md'))}</button>
+            </div>
+          </article>
+        `;
+      })
       .join('');
   }
 
@@ -1658,30 +1545,28 @@
     const isZh = state.lang === 'zh';
 
     if (brand.id === 'standard') {
-      const blocks = isZh
+      const laws = isZh
         ? [
-            { title: '1. 动效哲学 & 与 DESIGN.md 正交', desc: '绝不覆盖原有色板、字体与圆角；只定义操作确认、空间锚定与异步吸收，其余 0ms 直切。' },
-            { title: '2. 速率阶梯 & 纯合成层底线', desc: '按压 75ms · 微交互 140ms · 浮层 200ms · 面板 <=380ms；严禁 transition: all 或 width/height 过渡。' },
-            { title: '3. Web / 移动 / 小程序 / 原生 4 端映射', desc: 'Web hover 锁 @media(hover:hover)；移动自动切换 ActionSheet + 安全区；小程序 touchmove 禁调用 setData。' },
-            { title: `4. ${brand.componentMatrix?.rows?.length || 66} 项全组件与流转枚举`, desc: '完整涵盖 21 项全链路表单（含异步查重/Tag 芯片/条件联动/错项定位/脏数据条）、控件、图表、Canvas、手势、AI 与 3D。' },
-            { title: '5. 全套表单零跳变规范', desc: '输入回显 0ms，grid-template-rows (0fr→1fr) 报错不顶动表单，提交按钮 grid-area: 1/1 零宽跳。' },
-            { title: '6. 数据与画布效率约束', desc: '排序/过滤/分页强制 0ms，数字锁定 tabular-nums，Canvas DnD 用 2px 插入线替代半透拖影乱飞。' },
+            { title: '1. 节奏阶梯', desc: '键入、排序、切 Tab 0ms；按压 75ms，退场快于入场。' },
+            { title: '2. 合成层物理', desc: '仅动 transform、opacity 与 Grid，弹层禁 scale(0)。' },
+            { title: '3. 零跳变连续', desc: '报错/折叠用 0fr → 1fr 与 inert，按钮与数字锁宽。' },
+            { title: '4. Web / 移动', desc: '桌面锁 hover；移动 >=44px、自动底栏 Sheet 与避键盘。' },
+            { title: '5. 克制红线', desc: '禁 transition: all 与表单 3D；完整支持减弱动效。' },
           ]
         : [
-            { title: '1. Orthogonal to DESIGN.md', desc: 'Never touches colors, typography, or surfaces; strictly governs immediate feedback, spatial continuity, and restraint.' },
-            { title: '2. Tempo Ladder & Compositor Lock', desc: '75ms press · 140ms micro · 200ms overlay · max 380ms; never transition layout properties or use scale(0).' },
-            { title: '3. Web / Mobile / Native / MiniProgram', desc: 'Scoped @media (hover: hover) on Web, safe-area Bottom ActionSheets on Mobile, WXS Worklet on MiniProgram touchmove.' },
-            { title: `4. ${brand.componentMatrix?.rows?.length || 66}-Component & Flow Matrix`, desc: 'Explicit contracts across 21 Forms/Form Flows, Controls, Overlays, Data Charts, Canvas DnD, ⌘K HUD, Gestures, AI & 3D.' },
-            { title: '5. Zero-Reflow Forms Suite', desc: '0ms keystroke echo, 0fr→1fr inline error reveals with inert gating, scaleX upload fills, and zero-width-jump submit.' },
-            { title: '6. Data & Canvas Discipline', desc: '0ms table sorts/filters, tabular-nums continuity, 2px DnD drop-lines, and Hero-only <= ±10deg Showcase 3D guardrails.' },
+            { title: '1. Tempo', desc: '0ms typing/sorting/tabs; 75ms press; exit faster than enter.' },
+            { title: '2. Physics', desc: 'Compositor-only; origin-anchored overlays (no scale(0)).' },
+            { title: '3. Zero-Shift', desc: '0fr → 1fr + inert disclosures; width-locked controls.' },
+            { title: '4. Web & Mobile', desc: 'Scoped desktop hover; >=44px touch, auto Bottom Sheets.' },
+            { title: '5. Restraint', desc: 'No transition: all or form 3D; full reduced-motion fallback.' },
           ];
       box.innerHTML = `
         <div class="sig-head">
-          <span class="sig-title">${isZh ? 'MOTION.md v2.0 通用开放标准 · 八段规范总览' : 'MOTION.md v2.0 Open Standard · Architecture Overview'}</span>
-          <span class="sig-hint">${isZh ? '点击下方“全组件枚举”与“Web/移动/原生”查看完整机器可读矩阵' : 'Inspect the full 31-component & 4-platform tables below'}</span>
+          <span class="sig-title">${isZh ? '5 条通用法则 · 放进任意项目自动生效' : '5 Universal Laws · Applies to Any UI'}</span>
+          <span class="sig-hint">${isZh ? '点击左侧任意品牌气质，看同一套界面瞬间换魂' : 'Pick any brand feel on the left to re-skin this exact UI'}</span>
         </div>
-        <div class="std-sig-grid">
-          ${blocks.map((b) => `<div class="std-sig-card"><strong>${escHtml(b.title)}</strong><span>${escHtml(b.desc)}</span></div>`).join('')}
+        <div class="laws-grid">
+          ${laws.map((l) => `<div class="law-card"><strong>${escHtml(l.title)}</strong><span>${escHtml(l.desc)}</span></div>`).join('')}
         </div>
       `;
       return;
@@ -5502,94 +5387,28 @@
       try { localStorage.setItem('amm_lang', state.lang); } catch { /* ignore */ }
       applyI18n();
       renderCompareArena();
+      renderAddonsGrid();
       const item = getActiveItem();
       renderDirectory();
       renderSpecimenHeaderAndTelemetry(item);
       renderDocs(item);
-      if (state.viewMode === 'category') renderCategoryStudio(item);
-      else renderSignatureModule(item);
+      renderSignatureModule(item);
       syncUrl();
     });
 
-    $('#viewModeTabs')?.addEventListener('click', (e) => {
-      const tab = e.target.closest('[data-view-mode]');
-      if (!tab) return;
-      switchViewMode(tab.getAttribute('data-view-mode'));
-    });
-
-    $('#navStandard')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchViewMode('standard', { scrollTop: true });
-    });
-
-    $('#navCategories')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchViewMode('category', { scrollTop: true });
-    });
-
-    $('#navBrands')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      switchViewMode('brand', { scrollTop: true });
-    });
-
-    $('#catRelatedBrands')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-jump-brand]');
-      if (!btn) return;
-      switchViewMode('brand', { brandId: btn.getAttribute('data-jump-brand') });
-    });
-
-    $('#brandSearch').addEventListener('input', (e) => {
+    $('#brandSearch')?.addEventListener('input', (e) => {
       state.searchQuery = e.target.value;
       renderDirectory();
     });
 
-    $('#groupFilters').addEventListener('click', (e) => {
-      const tab = e.target.closest('[data-group]');
-      if (!tab) return;
-      state.groupFilter = tab.getAttribute('data-group');
-      for (const tBtn of $$('#groupFilters .group-tab')) tBtn.classList.toggle('is-active', tBtn === tab);
-      renderDirectory();
-    });
-
-    $('#scenarioFilters')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-scenario]');
-      if (!btn) return;
-      state.scenarioFilter = btn.getAttribute('data-scenario');
-      for (const sBtn of $$('#scenarioFilters .scenario-link')) sBtn.classList.toggle('is-active', sBtn === btn);
-      renderDirectory();
-    });
-
-    $('#brandList').addEventListener('click', (e) => {
+    $('#brandList')?.addEventListener('click', (e) => {
       const copyStdBtn = e.target.closest('[data-row-copy-std]');
       if (copyStdBtn && standardSpec) {
         copyWithFeedback(state.lang === 'zh' ? standardSpec.instantPromptZh : standardSpec.instantPromptEn, copyStdBtn);
         return;
       }
-      const selStdBtn = e.target.closest('[data-std-section]');
-      if (selStdBtn) {
-        const key = selStdBtn.getAttribute('data-std-section') || 'forms';
-        state.stdRailKey = key;
-        if (key.startsWith('doc:')) {
-          renderDirectory();
-          activateDocTab(key.slice(4));
-          $('.doc-tabs-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          state.labTab = key;
-          renderDirectory();
-          syncLabTabUi();
-          if (state.labTab === 'data') renderStdMiniBars();
-        }
-        return;
-      }
-      const copyCatBtn = e.target.closest('[data-row-copy-cat]');
-      if (copyCatBtn) {
-        const p = getPattern(copyCatBtn.getAttribute('data-row-copy-cat'));
-        copyWithFeedback(state.lang === 'zh' ? p.instantPromptZh : p.instantPromptEn, copyCatBtn);
-        return;
-      }
-      const selCatBtn = e.target.closest('[data-select-cat]');
-      if (selCatBtn) {
-        selectCategory(selCatBtn.getAttribute('data-select-cat'));
+      if (e.target.closest('[data-select-standard]')) {
+        selectStandard();
         return;
       }
       const copyBtn = e.target.closest('[data-row-copy]');
@@ -5600,6 +5419,25 @@
       }
       const selBtn = e.target.closest('[data-select-brand]');
       if (selBtn) selectBrand(selBtn.getAttribute('data-select-brand'));
+    });
+
+    $('#platformToggleBtn')?.addEventListener('click', () => {
+      state.platform = state.platform === 'mobile' ? 'web' : 'mobile';
+      syncPlatformUi();
+    });
+
+    $('#addonsGrid')?.addEventListener('click', (e) => {
+      const aiBtn = e.target.closest('[data-addon-copy-ai]');
+      if (aiBtn) {
+        const p = getPattern(aiBtn.getAttribute('data-addon-copy-ai'));
+        if (p) copyWithFeedback(state.lang === 'zh' ? p.instantPromptZh : p.instantPromptEn, aiBtn);
+        return;
+      }
+      const mdBtn = e.target.closest('[data-addon-copy-md]');
+      if (mdBtn) {
+        const p = getPattern(mdBtn.getAttribute('data-addon-copy-md'));
+        if (p) copyWithFeedback(p.raw, mdBtn);
+      }
     });
 
     $('#cmpPopBtn')?.addEventListener('click', () => triggerComparePopovers());
@@ -5691,10 +5529,10 @@
       copyWithFeedback(state.lang === 'zh' ? item.instantPromptZh : item.instantPromptEn, e.currentTarget);
     });
 
-    $('#copyRawBtn').addEventListener('click', (e) => copyWithFeedback(getActiveItem().raw, e.currentTarget));
-    $('#shareLinkBtn').addEventListener('click', (e) => copyWithFeedback(location.href, e.currentTarget));
-    $('#copyCliAddBtn').addEventListener('click', (e) => copyWithFeedback(`npx github:Wangjian-damon/awesome-motion-md add ${getActiveItem().id}`, e.currentTarget));
-    $('#copyLintBtn').addEventListener('click', (e) => copyWithFeedback('npx github:Wangjian-damon/motion-kit lint ./src', e.currentTarget));
+    $('#copyRawBtn')?.addEventListener('click', (e) => copyWithFeedback(getActiveItem().raw, e.currentTarget));
+    $('#shareLinkBtn')?.addEventListener('click', (e) => copyWithFeedback(location.href, e.currentTarget));
+    $('#copyCliAddBtn')?.addEventListener('click', (e) => copyWithFeedback(`npx github:Wangjian-damon/awesome-motion-md add ${getActiveItem().id}`, e.currentTarget));
+    $('#copyLintBtn')?.addEventListener('click', (e) => copyWithFeedback('npx github:Wangjian-damon/motion-kit lint ./src', e.currentTarget));
 
     $('#downloadRawBtn').addEventListener('click', () => {
       const item = getActiveItem();
@@ -5712,9 +5550,11 @@
 
   applyI18n();
   renderCompareArena();
+  renderAddonsGrid();
   initSharedWidgets();
   bindEvents();
-  if (state.viewMode === 'standard' && standardSpec) selectStandard();
-  else if (state.viewMode === 'category' && patterns.length) selectCategory(state.activeCategoryId);
+  if (state.viewMode === 'brand') selectBrand(state.activeBrandId);
+  else if (standardSpec) selectStandard();
   else selectBrand(state.activeBrandId);
+  if (urlCat) $('#addons')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 })();

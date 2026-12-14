@@ -3757,6 +3757,8 @@ body {
 }
 
 .stage-viewport-frame[data-platform="mobile"] .std-forms-grid,
+.stage-viewport-frame[data-platform="mobile"] .uni-grid,
+.stage-viewport-frame[data-platform="mobile"] .laws-grid,
 .stage-viewport-frame[data-platform="mobile"] .std-data-grid,
 .stage-viewport-frame[data-platform="mobile"] .std-mobile-grid,
 .stage-viewport-frame[data-platform="mobile"] .std-sig-grid {
@@ -5185,6 +5187,200 @@ body {
 }
 
 /* ==========================================================================
+   Simplified Single-Entry Workbench, 5 Laws Strip & Optional Add-Ons Grid
+   ========================================================================== */
+
+.rail-search-wrap {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.search-field-compact {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+}
+
+.search-field-compact .search-input {
+  min-height: 32px;
+  font-size: 12.5px;
+  padding: 5px 10px 5px 30px;
+}
+
+.rail-divider {
+  padding: 7px 14px 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.uni-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.uni-form-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.uni-select-flex {
+  flex: 1 1 120px;
+  min-width: 110px;
+}
+
+.laws-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.law-card {
+  border-radius: 8px;
+  border: 1px solid var(--st-border);
+  background: var(--st-surface);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.law-card strong {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--st-fg);
+}
+
+.law-card span {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--st-muted);
+  overflow-wrap: break-word;
+}
+
+.stage-viewport-frame[data-platform="mobile"] .laws-grid {
+  gap: 5px;
+}
+
+.stage-viewport-frame[data-platform="mobile"] .law-card {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 8px;
+}
+
+.stage-viewport-frame[data-platform="mobile"] .law-card strong {
+  flex: 0 0 auto;
+}
+
+.cli-inline-strip {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cli-inline-strip code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.addons-section {
+  margin-top: 44px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+.addons-head h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.addons-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.addon-card {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 140ms var(--ease-ui);
+}
+
+@media (hover: hover) {
+  .addon-card:hover { border-color: var(--line-strong); }
+}
+
+.addon-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.addon-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+.addon-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.addon-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  flex: 1 1 auto;
+}
+
+.addon-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+@media (max-width: 1080px) {
+  .addons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .laws-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 
@@ -5217,6 +5413,9 @@ body {
   .s3d-stage-grid,
   .cf-press-row,
   .std-forms-grid,
+  .uni-grid,
+  .laws-grid,
+  .addons-grid,
   .std-data-grid,
   .std-mobile-grid,
   .std-sig-grid,
