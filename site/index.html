@@ -32,9 +32,10 @@
       </a>
 
       <nav class="topnav" aria-label="Primary navigation">
-        <a href="#workbench" data-i18n="nav_directory">Directory</a>
+        <a id="navCategories" href="#workbench" data-i18n="nav_categories">Categories (8)</a>
+        <a id="navBrands" href="#workbench" data-i18n="nav_brands">Brands (25)</a>
         <a href="#compare" data-i18n="nav_compare">4× Compare</a>
-        <a href="https://github.com/Wangjian-damon/awesome-motion-md/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer" data-i18n="nav_spec">Spec v1.0</a>
+        <a href="https://github.com/Wangjian-damon/awesome-motion-md/blob/main/SPEC.md" target="_blank" rel="noopener noreferrer" data-i18n="nav_spec">Spec v1.1</a>
         <a href="https://github.com/Wangjian-damon/motion-kit" target="_blank" rel="noopener noreferrer" data-i18n="nav_engine">MotionKit</a>
         <a href="https://github.com/Wangjian-damon/awesome-motion-md" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span class="nav-divider" aria-hidden="true"></span>
@@ -53,7 +54,7 @@
             MOTION.md defines how it feels.
           </h1>
           <p class="intro-sub" data-i18n="hero_sub">
-            Curated timing ladders, 6-axis micro physics, 4-axis page/scroll/gesture contracts, and Do-NOT-Animate rules from 25 iconic websites &amp; apps. Feel each one live and copy in one click for Cursor, Claude, ChatGPT, v0, or Lovable.
+            8 functional motion categories (Data Viz charts, Forms, Showcase 3D &amp; Glass, AI streams) alongside 25 iconic websites &amp; apps. Test physics live and 1-click copy for Cursor, Claude, ChatGPT, v0, or Lovable.
           </p>
         </div>
 
@@ -74,50 +75,61 @@
       </div>
     </section>
 
-    <!-- Unified Master-Detail Workbench (Directory + Live Feel Stage + 1-Click Copy) -->
+    <!-- Unified Master-Detail Workbench (By Category 8 + By Brand 25 + Live Studios) -->
     <section class="workbench-section" id="workbench">
       <div class="container">
-        <!-- Single Quiet Filter Bar -->
-        <div class="filter-bar">
-          <label class="search-field" for="brandSearch">
-            <span class="sr-only" data-i18n="search_label">Search brands, apps, or primitives</span>
-            <svg class="search-svg" viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
-              <circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M12 12l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            <input id="brandSearch" class="search-input" type="search" placeholder="Filter 25 brands (Linear, ChatGPT, Framer, Duolingo, Apple, 抖音…)" />
-          </label>
-
-          <div id="groupFilters" class="group-tabs" role="group" aria-label="Filter by product type">
-            <button type="button" class="group-tab is-active" data-group="all" data-i18n="filter_all">All <span>25</span></button>
-            <button type="button" class="group-tab" data-group="apps" data-i18n="filter_apps">Apps <span>10</span></button>
-            <button type="button" class="group-tab" data-group="websites" data-i18n="filter_websites">Web <span>8</span></button>
-            <button type="button" class="group-tab" data-group="ai" data-i18n="filter_ai">AI <span>5</span></button>
-            <button type="button" class="group-tab" data-group="commerce" data-i18n="filter_commerce">Commerce <span>2</span></button>
+        <!-- Browse Mode Switch: By Category (8) vs By Brand (25) -->
+        <div class="workbench-mode-bar">
+          <div id="viewModeTabs" class="mode-tabs" role="tablist" aria-label="Browse mode">
+            <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-view-mode="category" data-i18n="mode_category">By Category <span>8</span></button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-view-mode="brand" data-i18n="mode_brand">By Brand <span>25</span></button>
           </div>
+          <p id="modeHint" class="mode-hint"></p>
         </div>
 
-        <!-- Scenario Discovery Strip (Spec v1.1) -->
-        <div class="scenario-strip">
-          <span class="scenario-label" data-i18n="scenario_label">Scenario:</span>
-          <div id="scenarioFilters" class="scenario-bar" role="group" aria-label="Filter by motion scenario">
-            <button type="button" class="scenario-link is-active" data-scenario="all" data-i18n="sc_all">All</button>
-            <button type="button" class="scenario-link" data-scenario="ai-product" data-i18n="sc_ai">AI &amp; Voice</button>
-            <button type="button" class="scenario-link" data-scenario="landing-scroll" data-i18n="sc_landing">Scroll Landing</button>
-            <button type="button" class="scenario-link" data-scenario="saas-dashboard" data-i18n="sc_saas">SaaS &amp; Tooling</button>
-            <button type="button" class="scenario-link" data-scenario="mobile-app" data-i18n="sc_mobile">Mobile &amp; Gestures</button>
-            <button type="button" class="scenario-link" data-scenario="ecommerce" data-i18n="sc_ecom">E-Commerce</button>
+        <div id="brandFiltersWrap" hidden>
+          <!-- Single Quiet Filter Bar -->
+          <div class="filter-bar">
+            <label class="search-field" for="brandSearch">
+              <span class="sr-only" data-i18n="search_label">Search brands, apps, or primitives</span>
+              <svg class="search-svg" viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M12 12l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <input id="brandSearch" class="search-input" type="search" placeholder="Filter 25 brands (Linear, ChatGPT, Framer, Duolingo, Apple, 抖音…)" />
+            </label>
+
+            <div id="groupFilters" class="group-tabs" role="group" aria-label="Filter by product type">
+              <button type="button" class="group-tab is-active" data-group="all" data-i18n="filter_all">All <span>25</span></button>
+              <button type="button" class="group-tab" data-group="apps" data-i18n="filter_apps">Apps <span>10</span></button>
+              <button type="button" class="group-tab" data-group="websites" data-i18n="filter_websites">Web <span>8</span></button>
+              <button type="button" class="group-tab" data-group="ai" data-i18n="filter_ai">AI <span>5</span></button>
+              <button type="button" class="group-tab" data-group="commerce" data-i18n="filter_commerce">Commerce <span>2</span></button>
+            </div>
+          </div>
+
+          <!-- Scenario Discovery Strip (Spec v1.1) -->
+          <div class="scenario-strip">
+            <span class="scenario-label" data-i18n="scenario_label">Scenario:</span>
+            <div id="scenarioFilters" class="scenario-bar" role="group" aria-label="Filter by motion scenario">
+              <button type="button" class="scenario-link is-active" data-scenario="all" data-i18n="sc_all">All</button>
+              <button type="button" class="scenario-link" data-scenario="ai-product" data-i18n="sc_ai">AI &amp; Voice</button>
+              <button type="button" class="scenario-link" data-scenario="landing-scroll" data-i18n="sc_landing">Scroll Landing</button>
+              <button type="button" class="scenario-link" data-scenario="saas-dashboard" data-i18n="sc_saas">SaaS &amp; Tooling</button>
+              <button type="button" class="scenario-link" data-scenario="mobile-app" data-i18n="sc_mobile">Mobile &amp; Gestures</button>
+              <button type="button" class="scenario-link" data-scenario="ecommerce" data-i18n="sc_ecom">E-Commerce</button>
+            </div>
           </div>
         </div>
 
         <div class="workbench-grid">
-          <!-- Left Rail: Clean Hairline Brand Directory -->
-          <aside class="directory-rail" aria-label="Brand motion directory">
+          <!-- Left Rail: Clean Hairline Directory (Categories or Brands) -->
+          <aside class="directory-rail" aria-label="Motion pattern and brand directory">
             <div class="rail-head">
-              <span data-i18n="rail_brand">Product</span>
-              <span data-i18n="rail_tempo">Max Tempo</span>
+              <span id="railColLeft" data-i18n="rail_category">Category</span>
+              <span id="railColRight" data-i18n="rail_tempo">Max Tempo</span>
             </div>
-            <div id="brandList" class="brand-list" role="listbox" aria-label="25 iconic websites, brands and apps"></div>
+            <div id="brandList" class="brand-list" role="listbox" aria-label="Motion categories and brands"></div>
           </aside>
 
           <!-- Right Main Column: Live Specimen & 1-Click Copy -->
@@ -222,6 +234,20 @@
 
               <!-- Stacked Toast Area -->
               <div id="demoToastStack" class="toast-stack" aria-live="polite" aria-label="Notification stack"></div>
+            </div>
+
+            <!-- Dedicated Category Studio Canvas (By Category mode — zero generic boilerplate) -->
+            <div id="categoryStage" class="preview-stage category-stage" data-surface="dark" data-raw="false" data-cat="data-viz" hidden>
+              <div class="stage-top-row">
+                <div class="stage-heading min-w-0">
+                  <div class="stage-label-row">
+                    <span id="catStageStatus" class="stage-status">Live studio</span>
+                    <span id="catTierPill" class="cat-tier-pill">Core</span>
+                  </div>
+                </div>
+                <div id="catRelatedBrands" class="cat-related-brands"></div>
+              </div>
+              <div id="categoryStudioBody" class="cat-studio-body"></div>
             </div>
 
             <!-- Quiet Underline Spec & Prompt Tabs -->

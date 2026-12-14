@@ -9,15 +9,20 @@
 
   const I18N = {
     en: {
-      nav_directory: 'Directory',
+      nav_categories: 'Categories (8)',
+      nav_brands: 'Brands (25)',
       nav_compare: '4× Compare',
       nav_spec: 'Spec v1.1',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md defines how it looks.</span><br />MOTION.md defines how it feels.',
-      hero_sub: 'Timing ladders, 6-axis micro physics, 4-axis page/scroll/gesture contracts, and Do-NOT-Animate rules from 25 iconic websites & apps. Feel each one live and copy in one click for Cursor, Claude, ChatGPT, v0, or Lovable.',
+      hero_sub: '8 functional motion categories (Data Viz charts, Forms, Showcase 3D & Glass, AI streams) alongside 25 iconic websites & apps. Test physics live and 1-click copy for Cursor, Claude, ChatGPT, v0, or Lovable.',
       triad_agents: 'How it works — code rules & tests',
       triad_design: 'How it looks — palette, type & surfaces',
       triad_motion: 'How it feels — timing, states & restraint',
+      mode_category: 'By Category <span>8</span>',
+      mode_brand: 'By Brand <span>25</span>',
+      mode_hint_category: 'Domain-specific motion specs across Data Viz, Forms, Controls, Layout, Scroll, Gestures, AI & Showcase 3D.',
+      mode_hint_brand: 'Compare 25 iconic websites & apps across 6 micro physics axes and 4 macro contracts.',
       search_label: 'Search brands, apps, or scenarios',
       search_placeholder: 'Filter 25 brands (Linear, ChatGPT, Framer, Duolingo, Apple, 抖音…)',
       filter_all: 'All <span>25</span>',
@@ -32,8 +37,11 @@
       sc_saas: 'SaaS & Tooling',
       sc_mobile: 'Mobile & Gestures',
       sc_ecom: 'E-Commerce',
+      rail_category: 'Motion Category',
       rail_brand: 'Product',
       rail_tempo: 'Max Tempo',
+      stage_studio: 'Live studio',
+      cat_related_label: 'Refs:',
       row_copy: 'Copy',
       empty_rail: 'No matching products found.',
       btn_copy_ai: 'Copy for AI',
@@ -90,15 +98,20 @@
       footer_audit: 'UI Auditor',
     },
     zh: {
-      nav_directory: '目录',
+      nav_categories: '按动效分类 (8)',
+      nav_brands: '按品牌风格 (25)',
       nav_compare: '4 格对比',
       nav_spec: '规范 v1.1',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md 决定长什么样，</span><br />MOTION.md 决定交互手感。',
-      hero_sub: '整理自 25 个知名网站与国民级 App 的 6 轴微交互物理、4 轴整页/滚动/手势契约与禁用清单。按产品场景筛选试手感，一键复制给 Cursor、Claude、ChatGPT、v0 或 Lovable。',
+      hero_sub: '按「8 大动效功能分类」（数据可视化图表、表单校验、Showcase 3D 与毛玻璃、AI 流式等）与「25 个标杆产品」双维检索。在线实操试手感，一键复制给 Cursor、Claude、ChatGPT、v0 或 Lovable。',
       triad_agents: '怎么写 — 工程规范与测试',
       triad_design: '长什么样 — 色板、字体与表面',
       triad_motion: '什么手感 — 时长、状态与克制边界',
+      mode_category: '按动效分类 <span>8</span>',
+      mode_brand: '按品牌风格 <span>25</span>',
+      mode_hint_category: '不再只看保存按钮与错态抖动——按图表生长、表单校验、手势物理、Showcase 3D 等专业功能域精准拿手感。',
+      mode_hint_brand: '横向对比 25 个知名网站与国民级 App 的 6 轴微交互物理 + 4 轴整页/滚动/手势契约。',
       search_label: '搜索品牌、App、场景或动效原语',
       search_placeholder: '筛选 25 个产品（Linear、ChatGPT、Framer、Cursor、飞书、抖音…）',
       filter_all: '全部 <span>25</span>',
@@ -113,8 +126,11 @@
       sc_saas: 'SaaS 与工具',
       sc_mobile: '移动手势 App',
       sc_ecom: '电商与转化',
+      rail_category: '动效功能分类',
       rail_brand: '产品',
       rail_tempo: '时长上限',
+      stage_studio: '专属交互实验室',
+      cat_related_label: '代表产品:',
       row_copy: '复制',
       empty_rail: '没有匹配的产品规范。',
       btn_copy_ai: '一键复制 AI 指令',
@@ -229,17 +245,38 @@
   };
 
   const params = new URLSearchParams(location.search);
+  const patterns = Array.isArray(CATALOG.patterns) ? CATALOG.patterns : [];
   const savedLang = (() => {
     try { return localStorage.getItem('amm_lang'); } catch { return null; }
   })();
   const initialLang = params.get('lang') === 'zh' || params.get('lang') === 'en'
     ? params.get('lang')
     : (savedLang || (navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en'));
-  const initialBrand = CATALOG.brands.find((b) => b.id === params.get('brand'))?.id || CATALOG.brands[0].id;
+  const urlView = params.get('view');
+  const urlCat = params.get('cat');
+  const urlBrand = params.get('brand');
+  const initialBrand = CATALOG.brands.find((b) => b.id === urlBrand)?.id || CATALOG.brands[0].id;
+  const initialCategory = patterns.find((p) => p.id === urlCat)?.id || patterns[0]?.id || 'data-viz';
+  const initialViewMode = urlView === 'brand' || (urlBrand && urlView !== 'category' && !urlCat)
+    ? 'brand'
+    : (patterns.length ? 'category' : 'brand');
 
   const state = {
     lang: initialLang,
+    viewMode: initialViewMode,
+    activeCategoryId: initialCategory,
     activeBrandId: initialBrand,
+    catTimers: [],
+    dvQuarter: 0,
+    dvLiveAuto: false,
+    fvPwd: 'motion-craft-2026',
+    fvErrOpen: false,
+    s3dFlipped: false,
+    s3dFlips: 1,
+    s3dGlassTile: 0,
+    cfPopStyle: 'snap-sharp',
+    ltStep: 0,
+    ltTab: 0,
     searchQuery: '',
     groupFilter: 'all',
     scenarioFilter: 'all',
@@ -310,6 +347,14 @@
 
   function getBrand(id = state.activeBrandId) {
     return CATALOG.brands.find((b) => b.id === id) || CATALOG.brands[0];
+  }
+
+  function getPattern(id = state.activeCategoryId) {
+    return patterns.find((p) => p.id === id) || patterns[0];
+  }
+
+  function getActiveItem() {
+    return state.viewMode === 'category' && patterns.length ? getPattern() : getBrand();
   }
 
   function parseCubicBezier(str) {
@@ -404,10 +449,13 @@
     return lines;
   }
 
-  function exportBrandCardPng(brand) {
+  function exportBrandCardPng(item) {
     const W = 1200;
     const H = 675;
     const isZh = state.lang === 'zh';
+    const isPattern = item.kind === 'pattern';
+    const displayName = isPattern && isZh ? (item.name_zh || item.name) : item.name;
+    const subTag = isPattern ? `${item.tier || 'core'} pattern` : (item.category || 'motion');
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
@@ -418,8 +466,8 @@
       ? '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif'
       : '-apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
     const monoFont = 'ui-monospace, SFMono-Regular, Menlo, monospace';
-    const accent = brand.accent_hint || '#0a0a0a';
-    const curveStr = getCurveForDisplay(brand);
+    const accent = item.accent_hint || '#0a0a0a';
+    const curveStr = getCurveForDisplay(item);
     const [x1, y1, x2, y2] = parseCubicBezier(curveStr);
 
     ctx.fillStyle = '#ffffff';
@@ -431,7 +479,7 @@
 
     ctx.fillStyle = '#71717a';
     ctx.font = `600 14px ${monoFont}`;
-    ctx.fillText(`MOTION.md v1.0  /  ${brand.category.toUpperCase()}  /  ${brand.tone.toUpperCase()}`, 72, 86);
+    ctx.fillText(`MOTION.md v1.1  /  ${subTag.toUpperCase()}  /  ${item.tone.toUpperCase()}`, 72, 86);
 
     ctx.fillStyle = accent;
     ctx.beginPath();
@@ -439,28 +487,28 @@
     ctx.fill();
 
     ctx.fillStyle = '#0a0a0a';
-    ctx.font = `700 48px ${sansFont}`;
-    ctx.fillText(`${brand.name}`, 108, 155);
+    ctx.font = `700 44px ${sansFont}`;
+    ctx.fillText(`${displayName}`, 108, 154);
 
     ctx.fillStyle = '#52525b';
     ctx.font = `400 19px ${sansFont}`;
-    const taglineText = isZh ? (brand.tagline_zh || brand.tagline) : brand.tagline;
+    const taglineText = isZh ? (item.tagline_zh || item.tagline) : item.tagline;
     wrapCanvasText(ctx, taglineText, 650, 2).forEach((line, idx) => ctx.fillText(line, 72, 198 + idx * 28));
 
     const tempoItems = isZh
       ? [
-          ['按压 PRESS', brand.tempo.press],
-          ['微交互 MICRO', brand.tempo.micro],
-          ['入场 ENTER', brand.tempo.enter],
-          ['面板 PANEL', brand.tempo.panel],
-          ['上限 MAX', brand.tempo.max],
+          ['按压 PRESS', item.tempo.press],
+          ['微交互 MICRO', item.tempo.micro],
+          ['入场 ENTER', item.tempo.enter],
+          ['面板 PANEL', item.tempo.panel],
+          ['上限 MAX', item.tempo.max],
         ]
       : [
-          ['PRESS', brand.tempo.press],
-          ['MICRO', brand.tempo.micro],
-          ['ENTER', brand.tempo.enter],
-          ['PANEL', brand.tempo.panel],
-          ['MAX', brand.tempo.max],
+          ['PRESS', item.tempo.press],
+          ['MICRO', item.tempo.micro],
+          ['ENTER', item.tempo.enter],
+          ['PANEL', item.tempo.panel],
+          ['MAX', item.tempo.max],
         ];
     tempoItems.forEach(([lbl, val], idx) => {
       const bx = 72 + idx * 130;
@@ -531,9 +579,9 @@
     ctx.font = `600 13px ${sansFont}`;
     ctx.fillText(isZh ? '核心招牌原语' : 'SIGNATURE PRIMITIVES', 72, 392);
 
-    const zhPrims = isZh && Array.isArray(brand.primitives_zh) && brand.primitives_zh.length
-      ? brand.primitives_zh.slice(0, 3).map((s) => s.split('：')[0])
-      : (brand.primitives || []).slice(0, 3).map((p) => `${p.title} (${p.id})`);
+    const zhPrims = isZh && Array.isArray(item.primitives_zh) && item.primitives_zh.length
+      ? item.primitives_zh.slice(0, 3).map((s) => s.split('：')[0])
+      : (item.primitives || []).slice(0, 3).map((p) => `${p.title} (${p.id})`);
 
     zhPrims.forEach((label, idx) => {
       const y = 432 + idx * 44;
@@ -552,9 +600,9 @@
 
     ctx.fillStyle = '#52525b';
     ctx.font = `400 14.5px ${sansFont}`;
-    const dontItems = isZh && Array.isArray(brand.do_not_zh) && brand.do_not_zh.length
-      ? brand.do_not_zh.slice(0, 3)
-      : (brand.doNotAnimate || []).slice(0, 3).map((d) => d.replace(/\*\*/g, ''));
+    const dontItems = isZh && Array.isArray(item.do_not_zh) && item.do_not_zh.length
+      ? item.do_not_zh.slice(0, 3)
+      : (item.doNotAnimate || []).slice(0, 3).map((d) => d.replace(/\*\*/g, ''));
 
     dontItems.forEach((d, idx) => {
       const clean = d.split('—')[0].trim();
@@ -580,19 +628,19 @@
 
     const a = document.createElement('a');
     a.href = canvas.toDataURL('image/png');
-    a.download = `${brand.id}-motion-md-${isZh ? 'zh' : 'en'}.png`;
+    a.download = `${item.id}-motion-md-${isZh ? 'zh' : 'en'}.png`;
     document.body.appendChild(a);
     a.click();
     a.remove();
 
-    pushToast(isZh ? `已导出 ${brand.name} PNG 标本图` : `Exported ${brand.name} specimen PNG`);
+    pushToast(isZh ? `已导出 ${displayName} PNG 标本图` : `Exported ${displayName} specimen PNG`);
   }
 
   function applyI18n() {
     document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
     document.title = state.lang === 'zh'
-      ? 'MOTION.md — 25 个知名网站与 App 交互物理手感库'
-      : 'MOTION.md — Motion Physics from 25 Iconic Websites, Brands & Apps';
+      ? 'MOTION.md — 8 大动效功能分类 × 25 个网站与 App 手感库'
+      : 'MOTION.md — 8 Motion Categories × 25 Iconic Websites & Apps';
     $('#langToggle').textContent = state.lang === 'zh' ? 'EN' : '中文';
 
     const counts = { all: CATALOG.brands.length, apps: 0, websites: 0, commerce: 0, ai: 0 };
@@ -607,6 +655,8 @@
       else if (key === 'filter_websites') val = val.replace(/\d+/, String(counts.websites));
       else if (key === 'filter_commerce') val = val.replace(/\d+/, String(counts.commerce));
       else if (key === 'filter_ai') val = val.replace(/\d+/, String(counts.ai));
+      else if (key === 'mode_category') val = val.replace(/\d+/, String(patterns.length));
+      else if (key === 'mode_brand') val = val.replace(/\d+/, String(counts.all));
       if (val.includes('<span>')) el.innerHTML = val;
       else el.textContent = val;
     }
@@ -617,19 +667,44 @@
 
     const searchEl = $('#brandSearch');
     if (searchEl) searchEl.placeholder = t('search_placeholder');
+    syncModeChrome();
+  }
+
+  function syncModeChrome() {
+    const isCat = state.viewMode === 'category';
+    for (const tab of $$('#viewModeTabs .mode-tab')) {
+      const on = tab.getAttribute('data-view-mode') === state.viewMode;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    const hintEl = $('#modeHint');
+    if (hintEl) hintEl.textContent = isCat ? t('mode_hint_category') : t('mode_hint_brand');
+    const filtersWrap = $('#brandFiltersWrap');
+    if (filtersWrap) filtersWrap.hidden = isCat;
+    const railLeft = $('#railColLeft');
+    if (railLeft) railLeft.textContent = isCat ? t('rail_category') : t('rail_brand');
   }
 
   function syncUrl() {
     const url = new URL(location.href);
-    url.searchParams.set('brand', state.activeBrandId);
+    if (state.viewMode === 'category') {
+      url.searchParams.set('view', 'category');
+      url.searchParams.set('cat', state.activeCategoryId);
+      url.searchParams.delete('brand');
+    } else {
+      url.searchParams.set('view', 'brand');
+      url.searchParams.set('brand', state.activeBrandId);
+      url.searchParams.delete('cat');
+    }
     url.searchParams.set('lang', state.lang);
     history.replaceState(null, '', url.toString());
   }
 
-  function applyBrandMotionVars(brand) {
+  function applyBrandMotionVars(item) {
     const mult = state.slowMo ? 4 : 1;
     const root = document.documentElement;
-    const ms = brand.tempo_ms;
+    const ms = item.tempo_ms;
+    const scale = item.scale || { press: 0.975, popover_enter: 0.96 };
     const exitMs = Math.max(80, Math.round(ms.enter * 0.75));
 
     root.style.setProperty('--feel-press', `${Math.round(ms.press * mult)}ms`);
@@ -637,17 +712,58 @@
     root.style.setProperty('--feel-enter', `${Math.round(ms.enter * mult)}ms`);
     root.style.setProperty('--feel-panel', `${Math.round(ms.panel * mult)}ms`);
     root.style.setProperty('--feel-exit', `${Math.round(exitMs * mult)}ms`);
-    root.style.setProperty('--feel-ease-enter', brand.easing.enter);
-    root.style.setProperty('--feel-ease-move', brand.easing.move);
-    root.style.setProperty('--feel-ease-exit', brand.easing.exit);
-    root.style.setProperty('--feel-ease-press', brand.easing.press);
-    root.style.setProperty('--feel-scale-press', String(brand.scale.press));
-    root.style.setProperty('--feel-scale-popover', String(brand.scale.popover_enter));
-    root.style.setProperty('--feel-accent', brand.accent_hint || '#0a0a0a');
+    root.style.setProperty('--feel-ease-enter', item.easing.enter);
+    root.style.setProperty('--feel-ease-move', item.easing.move);
+    root.style.setProperty('--feel-ease-exit', item.easing.exit);
+    root.style.setProperty('--feel-ease-press', item.easing.press);
+    root.style.setProperty('--feel-scale-press', String(scale.press));
+    root.style.setProperty('--feel-scale-popover', String(scale.popover_enter));
+    root.style.setProperty('--feel-accent', item.accent_hint || '#0a0a0a');
   }
 
   function renderDirectory() {
     const list = $('#brandList');
+    const isZh = state.lang === 'zh';
+
+    if (state.viewMode === 'category') {
+      list.innerHTML = patterns
+        .map((p) => {
+          const active = p.id === state.activeCategoryId;
+          const title = isZh ? (p.name_zh || p.name) : p.name;
+          const sub = isZh
+            ? `${p.name}${p.tier === 'showcase' ? ' · Showcase 限用' : ''}`
+            : (p.tier === 'showcase' ? 'Showcase only · Hero/Landing' : 'Core pattern');
+          return `
+            <div class="brand-row${active ? ' is-active' : ''}" data-cat-row="${escHtml(p.id)}">
+              <button
+                type="button"
+                class="brand-select-btn"
+                role="option"
+                aria-selected="${active ? 'true' : 'false'}"
+                data-select-cat="${escHtml(p.id)}"
+              >
+                <span class="br-left">
+                  <span class="br-dot" style="background:${escHtml(p.accent_hint)}" aria-hidden="true"></span>
+                  <span class="br-text">
+                    <span class="br-name truncate">${escHtml(title)}</span>
+                    <span class="br-sub truncate">${escHtml(sub)}</span>
+                  </span>
+                </span>
+                <span class="br-tempo">${escHtml(p.tempo.max)}</span>
+              </button>
+              <button
+                type="button"
+                class="br-quick-copy"
+                data-row-copy-cat="${escHtml(p.id)}"
+                aria-label="Copy ${escHtml(p.name)} AI prompt"
+              >${escHtml(t('row_copy'))}</button>
+            </div>
+          `;
+        })
+        .join('');
+      return;
+    }
+
     const q = state.searchQuery.trim().toLowerCase();
 
     const filtered = CATALOG.brands.filter((b) => {
@@ -900,73 +1016,131 @@
     state.comparePopOpen = false;
   }
 
-  function renderSpecimenHeaderAndTelemetry(brand) {
+  function renderSpecimenHeaderAndTelemetry(item) {
     const mult = state.slowMo ? 4 : 1;
-    $('#specDot').style.background = brand.accent_hint || '#0a0a0a';
-    $('#specName').textContent = brand.name;
-    $('#specCategory').textContent = brand.category;
-    $('#specTagline').textContent = state.lang === 'zh' ? brand.tagline_zh : brand.tagline;
+    const isPattern = item.kind === 'pattern';
+    const isZh = state.lang === 'zh';
+    $('#specDot').style.background = item.accent_hint || '#0a0a0a';
+    $('#specName').textContent = isPattern && isZh ? (item.name_zh || item.name) : item.name;
+    $('#specCategory').textContent = isPattern
+      ? (isZh ? (item.tier === 'showcase' ? 'Showcase 展示级动效分类' : 'Core 核心动效分类') : (item.tier === 'showcase' ? 'Showcase Domain Pattern' : 'Core Domain Pattern'))
+      : item.category;
+    $('#specTagline').textContent = isZh ? item.tagline_zh : item.tagline;
 
     const designLink = $('#pairDesignLink');
-    if (brand.pairs_with_design_md) {
-      designLink.href = brand.pairs_with_design_md;
+    if (!isPattern && item.pairs_with_design_md) {
+      designLink.href = item.pairs_with_design_md;
       designLink.style.display = 'inline-flex';
     } else {
       designLink.style.display = 'none';
     }
 
-    const curveFormula = getCurveForDisplay(brand);
+    const curveFormula = getCurveForDisplay(item);
     $('#specCurveCode').textContent = curveFormula;
-    $('#specCurveSvg').innerHTML = buildCurveSvgMarkup(curveFormula, brand.accent_hint || '#0a0a0a');
+    $('#specCurveSvg').innerHTML = buildCurveSvgMarkup(curveFormula, item.accent_hint || '#0a0a0a');
 
     const metrics = [
-      `press ${Math.round(brand.tempo_ms.press * mult)}ms`,
-      `enter ${Math.round(brand.tempo_ms.enter * mult)}ms`,
-      `max ${brand.tempo.max}`,
+      `press ${Math.round(item.tempo_ms.press * mult)}ms`,
+      `enter ${Math.round(item.tempo_ms.enter * mult)}ms`,
+      `max ${item.tempo.max}`,
     ];
     $('#telemetryMetrics').textContent = metrics.join(' · ');
 
-    const mech = brand.mechanics || {};
-    const fmtMech = (axis) => {
-      const val = mech[axis] || '';
-      if (state.lang === 'zh') return MECH_LABELS_ZH[axis]?.[val] || val;
-      return val;
-    };
-    const macro = brand.macro || {};
-    const dnaItems = state.lang === 'zh'
-      ? [
-          `弹窗: ${fmtMech('popover')}`,
-          `错态: ${fmtMech('error')}`,
-          `通知: ${fmtMech('toast')}`,
-          `滚动: ${MECH_LABELS_ZH.macro_scroll?.[macro.scroll] || macro.scroll || '原生'}`,
-          `手势: ${MECH_LABELS_ZH.macro_gesture?.[macro.gesture] || macro.gesture || '无'}`,
-        ]
-      : [
-          `popover: ${fmtMech('popover')}`,
-          `error: ${fmtMech('error')}`,
-          `toast: ${fmtMech('toast')}`,
-          `scroll: ${macro.scroll || 'none'}`,
-          `gesture: ${macro.gesture || 'none'}`,
-        ];
-    $('#mechanicsReadout').innerHTML = dnaItems.map((x) => `<span>${escHtml(x)}</span>`).join('');
+    const effectiveSurface = state.surface || item.surface_polarity || 'dark';
+    const brandStage = $('#previewStage');
+    const catStage = $('#categoryStage');
 
-    const statusEl = $('#stageStatusLabel');
-    statusEl.classList.toggle('is-raw', state.rawMode);
-    statusEl.textContent = state.rawMode
-      ? t('stage_raw')
-      : (state.slowMo ? `${t('stage_active')} · 0.25×` : t('stage_active'));
+    if (isPattern) {
+      brandStage.hidden = true;
+      catStage.hidden = false;
 
-    const effectiveSurface = state.surface || brand.surface_polarity || 'dark';
-    const stage = $('#previewStage');
-    stage.setAttribute('data-surface', effectiveSurface);
-    stage.setAttribute('data-raw', state.rawMode ? 'true' : 'false');
-    stage.setAttribute('data-brand', brand.id);
-    stage.setAttribute('data-press', mech.press || 'flat-detent');
-    stage.setAttribute('data-popover', mech.popover || 'snap-sharp');
-    stage.setAttribute('data-state-btn', mech.state_button || 'crisp-swap');
-    stage.setAttribute('data-error', mech.error || 'border-flash');
-    stage.setAttribute('data-toast', mech.toast || 'compact-bottom');
-    stage.setAttribute('data-accordion', mech.accordion || 'crisp-snap');
+      const specsCount = item.budget?.specs?.length || 0;
+      const tierText = item.tier === 'showcase'
+        ? (isZh ? 'Showcase 展示级（Hero/营销限用）' : 'Showcase Tier (Hero Only)')
+        : (isZh ? 'Core 核心级' : 'Core Tier');
+      const dnaItems = isZh
+        ? [
+            `适用级别: ${tierText}`,
+            `预算: ${specsCount} 个专用原语`,
+            `上限: ${item.tempo.max}`,
+            `代表产品: ${(item.related_brands || []).join(', ')}`,
+          ]
+        : [
+            `tier: ${tierText}`,
+            `budget: ${specsCount} primitives`,
+            `ceiling: ${item.tempo.max}`,
+            `refs: ${(item.related_brands || []).join(', ')}`,
+          ];
+      $('#mechanicsReadout').innerHTML = dnaItems.map((x) => `<span>${escHtml(x)}</span>`).join('');
+
+      const catStatus = $('#catStageStatus');
+      catStatus.classList.toggle('is-raw', state.rawMode);
+      catStatus.textContent = state.rawMode
+        ? t('stage_raw')
+        : (state.slowMo ? `${t('stage_studio')} · 0.25×` : t('stage_studio'));
+
+      const tierPill = $('#catTierPill');
+      tierPill.classList.toggle('is-showcase', item.tier === 'showcase');
+      tierPill.textContent = item.tier === 'showcase'
+        ? (isZh ? 'Showcase 限用' : 'Showcase Only')
+        : (isZh ? 'Core 核心' : 'Core');
+
+      const relWrap = $('#catRelatedBrands');
+      const refHtml = (item.related_brands || [])
+        .map((bId) => {
+          const b = getBrand(bId);
+          return `<button type="button" class="cat-brand-chip" data-jump-brand="${escHtml(b.id)}"><span class="br-dot" style="background:${escHtml(b.accent_hint)}" aria-hidden="true"></span><span>${escHtml(b.name)}</span></button>`;
+        })
+        .join('');
+      relWrap.innerHTML = `<span class="cat-related-label">${escHtml(t('cat_related_label'))}</span>${refHtml}`;
+
+      catStage.setAttribute('data-surface', effectiveSurface);
+      catStage.setAttribute('data-raw', state.rawMode ? 'true' : 'false');
+      catStage.setAttribute('data-cat', item.id);
+    } else {
+      catStage.hidden = true;
+      brandStage.hidden = false;
+
+      const mech = item.mechanics || {};
+      const fmtMech = (axis) => {
+        const val = mech[axis] || '';
+        if (isZh) return MECH_LABELS_ZH[axis]?.[val] || val;
+        return val;
+      };
+      const macro = item.macro || {};
+      const dnaItems = isZh
+        ? [
+            `弹窗: ${fmtMech('popover')}`,
+            `错态: ${fmtMech('error')}`,
+            `通知: ${fmtMech('toast')}`,
+            `滚动: ${MECH_LABELS_ZH.macro_scroll?.[macro.scroll] || macro.scroll || '原生'}`,
+            `手势: ${MECH_LABELS_ZH.macro_gesture?.[macro.gesture] || macro.gesture || '无'}`,
+          ]
+        : [
+            `popover: ${fmtMech('popover')}`,
+            `error: ${fmtMech('error')}`,
+            `toast: ${fmtMech('toast')}`,
+            `scroll: ${macro.scroll || 'none'}`,
+            `gesture: ${macro.gesture || 'none'}`,
+          ];
+      $('#mechanicsReadout').innerHTML = dnaItems.map((x) => `<span>${escHtml(x)}</span>`).join('');
+
+      const statusEl = $('#stageStatusLabel');
+      statusEl.classList.toggle('is-raw', state.rawMode);
+      statusEl.textContent = state.rawMode
+        ? t('stage_raw')
+        : (state.slowMo ? `${t('stage_active')} · 0.25×` : t('stage_active'));
+
+      brandStage.setAttribute('data-surface', effectiveSurface);
+      brandStage.setAttribute('data-raw', state.rawMode ? 'true' : 'false');
+      brandStage.setAttribute('data-brand', item.id);
+      brandStage.setAttribute('data-press', mech.press || 'flat-detent');
+      brandStage.setAttribute('data-popover', mech.popover || 'snap-sharp');
+      brandStage.setAttribute('data-state-btn', mech.state_button || 'crisp-swap');
+      brandStage.setAttribute('data-error', mech.error || 'border-flash');
+      brandStage.setAttribute('data-toast', mech.toast || 'compact-bottom');
+      brandStage.setAttribute('data-accordion', mech.accordion || 'crisp-snap');
+    }
 
     const surfaceBtn = $('#surfaceModeBtn');
     const surfaceLabel = $('#surfaceModeLabel');
@@ -2521,6 +2695,13 @@
     });
     document.addEventListener('click', (e) => {
       if (popMenu.classList.contains('is-open') && !e.target.closest('.popover-wrap')) setPopOpen(false);
+      const cfMenu = $('#cfPopMenu');
+      const cfBtn = $('#cfPopBtn');
+      if (cfMenu && cfMenu.classList.contains('is-open') && !e.target.closest('#cfPopWrap')) {
+        cfMenu.classList.remove('is-open');
+        cfMenu.setAttribute('aria-hidden', 'true');
+        cfBtn?.setAttribute('aria-expanded', 'false');
+      }
     });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -2550,6 +2731,30 @@
         shopOv.setAttribute('inert', '');
         $('#shopOpenDrawerBtn')?.focus();
       }
+      const cfMenu = $('#cfPopMenu');
+      if (cfMenu && cfMenu.classList.contains('is-open')) {
+        e.preventDefault();
+        cfMenu.classList.remove('is-open');
+        cfMenu.setAttribute('aria-hidden', 'true');
+        const cfBtn = $('#cfPopBtn');
+        cfBtn?.setAttribute('aria-expanded', 'false');
+        cfBtn?.focus();
+      }
+      const catPeekOv = $('#catPeekOverlay');
+      if (catPeekOv && catPeekOv.classList.contains('is-open')) {
+        e.preventDefault();
+        $('#catPeekCanvas')?.classList.remove('is-peeking');
+        catPeekOv.classList.remove('is-open');
+        catPeekOv.setAttribute('inert', '');
+        $('#catPeekBtn')?.focus();
+      }
+      const catSheetOv = $('#catSheetOverlay');
+      if (catSheetOv && catSheetOv.classList.contains('is-open')) {
+        e.preventDefault();
+        catSheetOv.classList.remove('is-open');
+        catSheetOv.setAttribute('inert', '');
+        $('#catSheetBtn')?.focus();
+      }
     });
 
     const accBtn = $('#demoAccBtn');
@@ -2563,12 +2768,1073 @@
     });
   }
 
+  /* ========================================================================
+     8 Dedicated Category Studios (Zero Boilerplate Controls)
+     ======================================================================== */
+
+  function clearCategoryTimers() {
+    while (state.catTimers.length) {
+      const id = state.catTimers.pop();
+      clearTimeout(id);
+      clearInterval(id);
+    }
+  }
+
+  function renderCategoryStudio(pattern) {
+    clearCategoryTimers();
+    const stageEl = $('#categoryStage');
+    if (stageEl) {
+      stageEl.removeAttribute('data-popover');
+      stageEl.removeAttribute('data-toast');
+    }
+    const host = $('#categoryStudioBody');
+    if (!host || !pattern) return;
+    host.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'cat-studio-root';
+    box.style.display = 'flex';
+    box.style.flexDirection = 'column';
+    box.style.gap = '12px';
+    host.appendChild(box);
+    const isZh = state.lang === 'zh';
+
+    // ---------------- 1. DATA VIZ & CHARTS ----------------
+    if (pattern.id === 'data-viz') {
+      const datasets = [
+        {
+          label: 'Q1',
+          bars: [0.42, 0.58, 0.52, 0.74, 0.68, 0.86],
+          vals: [42, 58, 52, 74, 68, 86],
+          kpi: 88.4,
+          rows: [
+            { m: isZh ? '月度经常性收入 (MRR)' : 'Monthly Recurring (MRR)', v: '$142,800', d: '+12.4%', up: true },
+            { m: isZh ? 'P99 接口响应耗时' : 'API P99 Latency', v: '38 ms', d: '-14.2%', up: true },
+            { m: isZh ? '核心漏斗转化率' : 'Checkout Conversion', v: '4.62%', d: '+0.38%', up: true },
+          ],
+        },
+        {
+          label: 'Q2',
+          bars: [0.55, 0.48, 0.72, 0.64, 0.90, 0.78],
+          vals: [55, 48, 72, 64, 90, 78],
+          kpi: 94.2,
+          rows: [
+            { m: isZh ? '月度经常性收入 (MRR)' : 'Monthly Recurring (MRR)', v: '$168,450', d: '+17.9%', up: true },
+            { m: isZh ? 'P99 接口响应耗时' : 'API P99 Latency', v: '41 ms', d: '+7.8%', up: false },
+            { m: isZh ? '核心漏斗转化率' : 'Checkout Conversion', v: '5.14%', d: '+0.52%', up: true },
+          ],
+        },
+        {
+          label: 'Q3',
+          bars: [0.66, 0.79, 0.84, 0.71, 0.95, 0.98],
+          vals: [66, 79, 84, 71, 95, 98],
+          kpi: 97.6,
+          rows: [
+            { m: isZh ? '月度经常性收入 (MRR)' : 'Monthly Recurring (MRR)', v: '$204,920', d: '+21.6%', up: true },
+            { m: isZh ? 'P99 接口响应耗时' : 'API P99 Latency', v: '31 ms', d: '-24.3%', up: true },
+            { m: isZh ? '核心漏斗转化率' : 'Checkout Conversion', v: '5.89%', d: '+0.75%', up: true },
+          ],
+        },
+      ];
+      const months = isZh ? ['1月', '2月', '3月', '4月', '5月', '6月'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+      const curDs = datasets[state.dvQuarter % datasets.length];
+      let liveRows = curDs.rows.map((r) => ({ ...r }));
+
+      const buildLineD = (vals) => {
+        const pts = vals.map((v, idx) => {
+          const x = 8 + idx * 40.8;
+          const y = 72 - (v / 100) * 60;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        });
+        return `M ${pts.join(' L ')}`;
+      };
+      const ringDashOffset = (pct) => (201.06 * (1 - pct / 100)).toFixed(2);
+
+      box.innerHTML = `
+        <div class="cat-toolbar">
+          <div class="seg-group" role="group" aria-label="Dataset quarter selector">
+            ${datasets.map((d, idx) => `<button type="button" class="seg-btn${idx === state.dvQuarter % datasets.length ? ' is-active' : ''}" data-dv-q="${idx}">${escHtml(d.label)}</button>`).join('')}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="dvReplayBtn" type="button" class="stage-btn">${isZh ? '重播图表生长 ↻' : 'Replay Chart Draw ↻'}</button>
+            <button id="dvTickBtn" type="button" class="stage-btn">${isZh ? '模拟实时行情 ⚡' : 'Pulse Live Tick ⚡'}</button>
+          </div>
+        </div>
+        <div class="cat-panel-grid">
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '底线生长柱状图 (bar-grow)' : 'Baseline ScaleY Bar Chart (bar-grow)'}</span>
+              <span class="cat-card-note">${isZh ? '仅动 scaleY · 交错 <=35ms' : 'scaleY only · <=35ms stagger'}</span>
+            </div>
+            <div id="dvBarsStage" class="dv-bars-stage">
+              ${curDs.bars.map((ratio, idx) => `
+                <div class="dv-bar-col">
+                  <span class="dv-bar-val">${curDs.vals[idx]}k</span>
+                  <div class="dv-bar-track">
+                    <div class="dv-bar-fill${state.rawMode ? '' : ' is-replaying'}" style="--bar-v:${ratio};--bar-delay:${idx * 35}ms"></div>
+                  </div>
+                  <span class="dv-bar-lbl">${escHtml(months[idx])}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '描边折线 + KPI 进度环' : 'Path Sparkline + KPI Ring'}</span>
+              <span class="cat-card-note">${isZh ? 'stroke-dashoffset 零重排' : 'stroke-dashoffset zero-reflow'}</span>
+            </div>
+            <div class="dv-line-kpi-row">
+              <div class="dv-svg-box">
+                <svg class="dv-line-svg" viewBox="0 0 220 80" role="img" aria-label="Trend sparkline chart">
+                  <line x1="8" y1="72" x2="212" y2="72" stroke="var(--st-border)" stroke-width="1" />
+                  <line x1="8" y1="42" x2="212" y2="42" stroke="var(--st-border)" stroke-dasharray="3 3" stroke-width="1" />
+                  <path id="dvLinePath" class="dv-line-path${state.rawMode ? '' : ' is-drawing'}" pathLength="280" d="${buildLineD(curDs.vals)}" style="--line-offset:0" />
+                </svg>
+                <span id="dvLineCaption" class="cat-card-note" style="font-family:var(--font-mono);font-size:10px">${escHtml(curDs.label)} · ${isZh ? '趋势曲线' : 'Trajectory'}</span>
+              </div>
+              <div class="dv-ring-wrap">
+                <svg class="dv-ring-svg" viewBox="0 0 84 84" role="img" aria-label="KPI target ring">
+                  <circle class="dv-ring-bg" cx="42" cy="42" r="32" />
+                  <circle id="dvRingFg" class="dv-ring-fg" cx="42" cy="42" r="32" style="--ring-offset:${ringDashOffset(curDs.kpi)}" />
+                </svg>
+                <div class="dv-ring-center">
+                  <span id="dvRingVal" class="dv-ring-val">${curDs.kpi}%</span>
+                  <span class="dv-ring-cap">SLA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cat-card cat-card-full">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '实时数据脉冲表 (cell-flash + tabular-nums)' : 'Live Telemetry Pulse Table (cell-flash + tabular-nums)'}</span>
+              <span class="cat-card-note">${isZh ? '更新闪烁 340ms 语义底色，列宽与小数点纹丝不动' : '340ms tint pulse with locked column widths'}</span>
+            </div>
+            <div id="dvTable" class="dv-table">
+              ${liveRows.map((r, rIdx) => `
+                <div class="dv-trow" data-dv-row="${rIdx}">
+                  <span class="dv-tmetric truncate min-w-0">${escHtml(r.m)}</span>
+                  <span class="dv-tnum" data-dv-num="${rIdx}">${escHtml(r.v)}</span>
+                  <span class="dv-tdelta ${r.up ? 'is-up' : 'is-down'}" data-dv-delta="${rIdx}">${escHtml(r.d)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const applyQuarter = (qIdx, replayAnim = false) => {
+        state.dvQuarter = qIdx;
+        const ds = datasets[qIdx];
+        liveRows = ds.rows.map((r) => ({ ...r }));
+        for (const b of box.querySelectorAll('[data-dv-q]')) {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-dv-q')) === qIdx);
+        }
+        const fills = box.querySelectorAll('.dv-bar-fill');
+        const valEls = box.querySelectorAll('.dv-bar-val');
+        fills.forEach((f, idx) => {
+          f.style.setProperty('--bar-v', String(ds.bars[idx]));
+          valEls[idx].textContent = `${ds.vals[idx]}k`;
+          if (replayAnim && !state.rawMode) {
+            f.classList.remove('is-replaying');
+            void f.offsetWidth;
+            f.classList.add('is-replaying');
+          }
+        });
+        const lp = $('#dvLinePath');
+        const lc = $('#dvLineCaption');
+        if (lc) lc.textContent = `${ds.label} · ${isZh ? '趋势曲线' : 'Trajectory'}`;
+        lp.setAttribute('d', buildLineD(ds.vals));
+        if (!state.rawMode) {
+          lp.classList.remove('is-drawing');
+          void lp.offsetWidth;
+          lp.classList.add('is-drawing');
+        }
+        const rf = $('#dvRingFg');
+        if (replayAnim && !state.rawMode) {
+          rf.style.setProperty('--ring-offset', '201.06');
+          void rf.getBoundingClientRect();
+        }
+        rf.style.setProperty('--ring-offset', ringDashOffset(ds.kpi));
+        $('#dvRingVal').textContent = `${ds.kpi}%`;
+
+        liveRows.forEach((r, idx) => {
+          const nEl = box.querySelector(`[data-dv-num="${idx}"]`);
+          const dEl = box.querySelector(`[data-dv-delta="${idx}"]`);
+          if (nEl) nEl.textContent = r.v;
+          if (dEl) {
+            dEl.textContent = r.d;
+            dEl.className = `dv-tdelta ${r.up ? 'is-up' : 'is-down'}`;
+          }
+        });
+      };
+
+      const pulseLiveTick = () => {
+        const upMove = Math.random() > 0.35;
+        const mrrDelta = upMove ? 1420 + Math.floor(Math.random() * 900) : -(640 + Math.floor(Math.random() * 500));
+        const baseMrr = Number(liveRows[0].v.replace(/[^0-9]/g, '')) + mrrDelta;
+        const lat = 28 + Math.floor(Math.random() * 19);
+        const conv = (4.8 + Math.random() * 1.4).toFixed(2);
+        const prev0 = liveRows[0].v;
+        const prev1 = liveRows[1].v;
+        const prev2 = liveRows[2].v;
+
+        liveRows[0] = { ...liveRows[0], v: `$${baseMrr.toLocaleString('en-US')}`, d: upMove ? '+18.4%' : '-2.1%', up: upMove };
+        liveRows[1] = { ...liveRows[1], v: `${lat} ms`, d: lat <= 36 ? '-12.0%' : '+9.4%', up: lat <= 36 };
+        liveRows[2] = { ...liveRows[2], v: `${conv}%`, d: Number(conv) >= 5.2 ? '+0.64%' : '-0.18%', up: Number(conv) >= 5.2 };
+
+        const prevs = [prev0, prev1, prev2];
+        liveRows.forEach((r, idx) => {
+          const nEl = box.querySelector(`[data-dv-num="${idx}"]`);
+          const dEl = box.querySelector(`[data-dv-delta="${idx}"]`);
+          renderNumberFlow(nEl, r.v, state.rawMode ? '' : prevs[idx]);
+          dEl.textContent = r.d;
+          dEl.className = `dv-tdelta ${r.up ? 'is-up' : 'is-down'}`;
+          if (!state.rawMode) {
+            dEl.classList.add(r.up ? 'is-flash-up' : 'is-flash-down');
+          }
+        });
+      };
+
+      box.addEventListener('click', (e) => {
+        const qBtn = e.target.closest('[data-dv-q]');
+        if (qBtn) {
+          applyQuarter(Number(qBtn.getAttribute('data-dv-q')), false);
+        }
+      });
+      $('#dvReplayBtn').addEventListener('click', () => applyQuarter(state.dvQuarter, true));
+      $('#dvTickBtn').addEventListener('click', pulseLiveTick);
+      return;
+    }
+
+    // ---------------- 2. FORMS & VALIDATION ----------------
+    if (pattern.id === 'forms-validation') {
+      const calcStrength = (pwd) => {
+        const s = String(pwd || '');
+        let score = 0;
+        if (s.length >= 6) score += 0.3;
+        if (s.length >= 12) score += 0.3;
+        if (/[0-9]/.test(s) && /[a-zA-Z]/.test(s)) score += 0.22;
+        if (/[^a-zA-Z0-9]/.test(s)) score += 0.18;
+        score = Math.min(1, Math.max(0.12, score));
+        if (score >= 0.78) return { score, color: '#16a34a', label: isZh ? '强 (Strong)' : 'Strong' };
+        if (score >= 0.48) return { score, color: '#d97706', label: isZh ? '中 (Fair)' : 'Fair' };
+        return { score, color: '#dc2626', label: isZh ? '弱 (Weak)' : 'Weak' };
+      };
+      const st = calcStrength(state.fvPwd);
+      box.innerHTML = `
+        <div class="cat-panel-grid">
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '6 位 OTP 验证码与阻尼横抖 (otp-entry-shake)' : '6-Digit OTP + iOS Passcode Shake'}</span>
+              <span class="cat-card-note">${isZh ? '±9px 阻尼横抖 380ms，不阻塞立刻修改' : '±9px damped shake · stays editable'}</span>
+            </div>
+            <div id="fvOtpRow" class="fv-otp-row" role="group" aria-label="Verification code">
+              ${[0, 1, 2, 3, 4, 5].map((i) => `<input id="catOtp${i}" name="cat-otp-${i}" class="fv-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit ${i + 1}" value="${i < 2 ? String(i + 1) : ''}" />`).join('')}
+            </div>
+            <div id="fvOtpErr" class="fv-err-grid" inert>
+              <div class="fv-err-inner">
+                <div class="fv-err-msg">${isZh ? '验证码 482910 已过期，请重新输入（行内展开无瞬间跳变）' : 'Code 482910 expired — check your inbox (smooth 0fr→1fr track)'}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button id="fvWrongOtpBtn" type="button" class="stage-btn">${isZh ? '模拟输错验证码' : 'Simulate Wrong Code'}</button>
+              <button id="fvValidOtpBtn" type="button" class="stage-btn">${isZh ? '填入正确码' : 'Fill Valid Code'}</button>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? 'scaleX 密码强度条 + 零跳变行内校验' : 'scaleX Strength Meter + Zero-Jump Error'}</span>
+              <span id="fvPwdBadge" class="cat-card-note" style="color:${st.color}">${escHtml(st.label)}</span>
+            </div>
+            <input id="catPwdInput" name="cat-pwd-demo" class="fv-field-input" type="text" value="${escHtml(state.fvPwd)}" aria-label="Password strength input" />
+            <div class="fv-meter-track">
+              <div id="fvPwdFill" class="fv-meter-fill" style="--pwd-s:${st.score};--pwd-color:${st.color}"></div>
+            </div>
+            <div id="fvFieldErr" class="fv-err-grid${state.fvErrOpen ? ' is-open' : ''}"${state.fvErrOpen ? '' : ' inert'}>
+              <div class="fv-err-inner">
+                <div class="fv-err-msg">${isZh ? '该错误通过 grid-template-rows: 0fr→1fr 平滑顺延，下方提交按钮绝不瞬间瞬移或改变宽度' : 'Revealed via grid-template-rows (0fr→1fr) — submit button below glides cleanly with 0px width jump'}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button id="fvToggleErrBtn" type="button" class="stage-btn">${isZh ? '切换行内校验报错' : 'Toggle Inline Error'}</button>
+              <button id="fvSubmitBtn" type="button" class="state-btn" data-state="idle">
+                <span class="sb-slot is-current" data-for="idle">${isZh ? '确认提交' : 'Verify & Save'}</span>
+                <span class="sb-slot" data-for="loading" aria-hidden="true"><span class="sb-spinner" aria-hidden="true"></span><span>${isZh ? '校验中…' : 'Checking…'}</span></span>
+                <span class="sb-slot" data-for="success" aria-hidden="true">${isZh ? '✓ 校验通过' : '✓ Verified'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const otpInputs = [...box.querySelectorAll('.fv-otp-box')];
+      const otpRow = $('#fvOtpRow');
+      const otpErr = $('#fvOtpErr');
+      otpInputs.forEach((inp, idx) => {
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.replace(/\D/g, '').slice(-1);
+          inp.classList.remove('is-invalid', 'is-valid');
+          if (inp.value && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !inp.value && idx > 0) otpInputs[idx - 1].focus();
+        });
+      });
+
+      $('#fvWrongOtpBtn').addEventListener('click', () => {
+        const wrong = '482910';
+        otpInputs.forEach((inp, idx) => {
+          inp.value = wrong[idx];
+          inp.classList.remove('is-valid');
+          inp.classList.add('is-invalid');
+        });
+        otpErr.classList.add('is-open');
+        otpErr.removeAttribute('inert');
+        otpRow.classList.remove('err-ios-passcode-shake');
+        void otpRow.offsetWidth;
+        if (!state.rawMode) otpRow.classList.add('err-ios-passcode-shake');
+      });
+
+      $('#fvValidOtpBtn').addEventListener('click', () => {
+        const right = '120488';
+        otpErr.classList.remove('is-open');
+        otpErr.setAttribute('inert', '');
+        otpRow.classList.remove('err-ios-passcode-shake');
+        otpInputs.forEach((inp, idx) => {
+          inp.value = right[idx];
+          inp.classList.remove('is-invalid');
+          const tid = setTimeout(() => inp.classList.add('is-valid'), state.rawMode ? 0 : idx * 32);
+          state.catTimers.push(tid);
+        });
+      });
+
+      $('#catPwdInput').addEventListener('input', (e) => {
+        state.fvPwd = e.target.value;
+        const next = calcStrength(state.fvPwd);
+        $('#fvPwdFill').style.setProperty('--pwd-s', String(next.score));
+        $('#fvPwdFill').style.setProperty('--pwd-color', next.color);
+        const badge = $('#fvPwdBadge');
+        badge.textContent = next.label;
+        badge.style.color = next.color;
+      });
+
+      $('#fvToggleErrBtn').addEventListener('click', () => {
+        state.fvErrOpen = !state.fvErrOpen;
+        const g = $('#fvFieldErr');
+        g.classList.toggle('is-open', state.fvErrOpen);
+        $('#catPwdInput').classList.toggle('is-error', state.fvErrOpen);
+        if (state.fvErrOpen) g.removeAttribute('inert');
+        else g.setAttribute('inert', '');
+      });
+
+      const subBtn = $('#fvSubmitBtn');
+      const setFvBtnState = (next) => {
+        const prev = subBtn.getAttribute('data-state');
+        subBtn.setAttribute('data-state', next);
+        subBtn.setAttribute('aria-busy', next === 'loading' ? 'true' : 'false');
+        subBtn.setAttribute('aria-disabled', next !== 'idle' ? 'true' : 'false');
+        for (const sl of subBtn.querySelectorAll('.sb-slot')) {
+          const forName = sl.getAttribute('data-for');
+          sl.classList.remove('is-leaving');
+          if (forName === next) { sl.classList.add('is-current'); sl.removeAttribute('aria-hidden'); }
+          else {
+            if (forName === prev) sl.classList.add('is-leaving');
+            sl.classList.remove('is-current'); sl.setAttribute('aria-hidden', 'true');
+          }
+        }
+      };
+      subBtn.addEventListener('click', () => {
+        if (subBtn.getAttribute('data-state') !== 'idle') return;
+        setFvBtnState('loading');
+        state.catTimers.push(setTimeout(() => {
+          setFvBtnState('success');
+          state.catTimers.push(setTimeout(() => setFvBtnState('idle'), 1400));
+        }, state.rawMode ? 80 : 420));
+      });
+      return;
+    }
+
+    // ---------------- 3. SPATIAL 3D & LIQUID GLASS (SHOWCASE TIER) ----------------
+    if (pattern.id === 'spatial-3d') {
+      const swatches = [
+        { cls: 't-amber', off: '-32cqw', label: isZh ? '琥珀金折射' : 'Amber Glass' },
+        { cls: 't-emerald', off: '-11cqw', label: isZh ? '祖母绿折射' : 'Emerald Glass' },
+        { cls: 't-sky', off: '11cqw', label: isZh ? '极光蓝折射' : 'Sky Glass' },
+        { cls: 't-rose', off: '32cqw', label: isZh ? '珊瑚红折射' : 'Rose Glass' },
+      ];
+      box.innerHTML = `
+        <div class="cat-showcase-notice">
+          <strong>${isZh ? '⚠ Showcase 级限用护栏' : '⚠ Showcase Tier Guardrail'}</strong>
+          <span>${isZh ? '仅用于 Hero 主视觉、会员权益卡与展示焦点；严禁放进日常表单或长列表，No Motion 模式下彻底展平为二维静态' : 'Hero/landing artifacts only — never dense forms/tables; freezes flat under reduced motion'}</span>
+        </div>
+        <div class="s3d-stage-grid">
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '3D 指针倾角 + 金属扫光 (±10deg)' : 'Pointer 3D Tilt + Sheen (±10deg)'}</span>
+              <span id="s3dReadout" class="cat-card-note" style="font-family:var(--font-mono)">${state.rawMode ? 'frozen (0°, 0°)' : '0°, 0°'}</span>
+            </div>
+            <div class="s3d-tilt-wrap">
+              <div id="s3dTiltCard" class="s3d-card">
+                <div class="s3d-sheen" aria-hidden="true"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.06em;color:rgba(248,250,252,0.72)">MOTION.md TITANIUM</span>
+                  <span style="font-family:var(--font-mono);font-size:11px;color:#fbbf24">v1.1 SHOWCASE</span>
+                </div>
+                <div>
+                  <strong style="font-size:16px;display:block;letter-spacing:-0.02em">${isZh ? '空间透视会员卡 · 限幅 ±10°' : 'Spatial Spec Card · ±10° Clamp'}</strong>
+                  <span style="font-size:11.5px;color:rgba(248,250,252,0.68)">${isZh ? '悬停滑过或点下方倾角预设试光学扫光' : 'Move pointer across card or tap presets below'}</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="stage-btn" data-s3d-preset="left">${isZh ? '左倾 -9°' : 'Tilt Left'}</button>
+              <button type="button" class="stage-btn" data-s3d-preset="center">${isZh ? '归中 0°' : 'Reset 0°'}</button>
+              <button type="button" class="stage-btn" data-s3d-preset="right">${isZh ? '右倾 +9°' : 'Tilt Right'}</button>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '双面 3D 机械翻转 (backface-visibility)' : 'Mechanical 3D Flip Card'}</span>
+              <span class="cat-card-note" style="font-family:var(--font-mono)">flip #<span id="s3dFlipCount">${state.s3dFlips}</span></span>
+            </div>
+            <button id="s3dFlipBtn" type="button" class="s3d-flip-btn${state.s3dFlipped ? ' is-flipped' : ''}" aria-pressed="${state.s3dFlipped ? 'true' : 'false'}">
+              <span class="s3d-flip-inner">
+                <span class="s3d-flip-face" ${state.s3dFlipped ? 'inert' : ''}>
+                  <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--st-muted)">FRONT FACE · ROTATE-Y 0°</span>
+                  <strong style="font-size:15px">${isZh ? '点击卡片执行 420ms 3D 机械翻转 ↻' : 'Click card for 420ms 3D flip ↻'}</strong>
+                  <span class="cat-card-note">${isZh ? 'Safari 防扁平：preserve-3d 与 overflow 分层' : 'backface-visibility: hidden · keyboard accessible'}</span>
+                </span>
+                <span class="s3d-flip-face s3d-flip-back" ${state.s3dFlipped ? '' : 'inert'}>
+                  <span style="font-family:var(--font-mono);font-size:10.5px;color:#f59e0b">BACK SPEC · ROTATE-Y 180°</span>
+                  <strong style="font-size:15px">${isZh ? 'reduced-motion 下瞬切不眩晕 ✓' : 'Flattens cleanly on reduced motion ✓'}</strong>
+                  <span class="cat-card-note">${isZh ? '再次点击翻回正面' : 'Click again to flip front'}</span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <div class="cat-card cat-card-full">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? 'Apple 级 Liquid Glass 毛玻璃实时光学折射' : 'Liquid Glass Optical Refraction Strip'}</span>
+              <span class="cat-card-note">${isZh ? '点任意彩色底块，看毛玻璃胶囊滑过实时折射变色' : 'Click chromatic tiles to slide frosted glass capsule over live color'}</span>
+            </div>
+            <div class="s3d-glass-strip">
+              <div class="s3d-swatch-row">
+                ${swatches.map((s, idx) => `<button type="button" class="s3d-swatch ${s.cls}" data-glass-idx="${idx}" aria-label="${escHtml(s.label)}"></button>`).join('')}
+              </div>
+              <div id="s3dGlassPill" class="s3d-glass-capsule" style="--gx-off:${swatches[state.s3dGlassTile].off}">
+                <span>blur(18px) saturate(190%) · ${escHtml(swatches[state.s3dGlassTile].label)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const tiltCard = $('#s3dTiltCard');
+      const readout = $('#s3dReadout');
+      const setTilt = (rx, ry, mx = '50%', my = '50%', isPreset = false) => {
+        if (state.rawMode) {
+          tiltCard.style.setProperty('--rx', '0deg');
+          tiltCard.style.setProperty('--ry', '0deg');
+          readout.textContent = isZh ? '已冻结 (2D 静态)' : 'frozen (2D)';
+          return;
+        }
+        tiltCard.style.setProperty('--rx', `${rx.toFixed(1)}deg`);
+        tiltCard.style.setProperty('--ry', `${ry.toFixed(1)}deg`);
+        tiltCard.style.setProperty('--mx', mx);
+        tiltCard.style.setProperty('--my', my);
+        tiltCard.classList.toggle('has-preset-tilt', isPreset);
+        readout.textContent = `${rx.toFixed(1)}°, ${ry.toFixed(1)}°`;
+      };
+
+      tiltCard.addEventListener('pointermove', (e) => {
+        if (state.rawMode) return;
+        const rect = tiltCard.getBoundingClientRect();
+        const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        tiltCard.classList.add('is-tilting');
+        setTilt((0.5 - py) * 18, (px - 0.5) * 18, `${(px * 100).toFixed(0)}%`, `${(py * 100).toFixed(0)}%`, false);
+      });
+      tiltCard.addEventListener('pointerleave', () => {
+        tiltCard.classList.remove('is-tilting');
+        setTilt(0, 0, '50%', '50%', false);
+      });
+
+      box.addEventListener('click', (e) => {
+        const pre = e.target.closest('[data-s3d-preset]');
+        if (pre) {
+          const kind = pre.getAttribute('data-s3d-preset');
+          if (kind === 'left') setTilt(5, -9, '22%', '30%', true);
+          else if (kind === 'right') setTilt(-5, 9, '78%', '70%', true);
+          else setTilt(0, 0, '50%', '50%', false);
+          return;
+        }
+        const gBtn = e.target.closest('[data-glass-idx]');
+        if (gBtn) {
+          state.s3dGlassTile = Number(gBtn.getAttribute('data-glass-idx'));
+          const sw = swatches[state.s3dGlassTile];
+          const gp = $('#s3dGlassPill');
+          gp.style.setProperty('--gx-off', sw.off);
+          gp.firstElementChild.textContent = `blur(18px) saturate(190%) · ${sw.label}`;
+        }
+      });
+
+      $('#s3dFlipBtn').addEventListener('click', (e) => {
+        state.s3dFlipped = !state.s3dFlipped;
+        state.s3dFlips += 1;
+        const btn = e.currentTarget;
+        btn.classList.toggle('is-flipped', state.s3dFlipped);
+        btn.setAttribute('aria-pressed', state.s3dFlipped ? 'true' : 'false');
+        const faces = btn.querySelectorAll('.s3d-flip-face');
+        if (state.s3dFlipped) { faces[0]?.setAttribute('inert', ''); faces[1]?.removeAttribute('inert'); }
+        else { faces[1]?.setAttribute('inert', ''); faces[0]?.removeAttribute('inert'); }
+        $('#s3dFlipCount').textContent = String(state.s3dFlips);
+      });
+      return;
+    }
+
+    // ---------------- 4. CONTROLS & FEEDBACK ----------------
+    if (pattern.id === 'controls-feedback') {
+      const catStageEl = $('#categoryStage');
+      catStageEl.setAttribute('data-popover', state.cfPopStyle);
+      catStageEl.setAttribute('data-toast', 'stacked-sonner');
+      const popModes = [
+        { id: 'snap-sharp', en: 'Snap Sharp', zh: '极速贴点' },
+        { id: 'perspective-fold', en: '3D Fold', zh: '3D 折页' },
+        { id: 'spring-glass', en: 'Spring Glass', zh: '毛玻璃弹簧' },
+      ];
+      const dockTools = [
+        { id: 'V', label: isZh ? '选择 (V)' : 'Select (V)' },
+        { id: 'R', label: isZh ? '矩形 (R)' : 'Rect (R)' },
+        { id: 'P', label: isZh ? '钢笔 (P)' : 'Pen (P)' },
+        { id: 'T', label: isZh ? '文字 (T)' : 'Text (T)' },
+      ];
+      box.innerHTML = `
+        <div class="cat-panel-grid">
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '三档触感按压光谱 (press)' : '3-Tier Tactile Press Spectrum'}</span>
+              <span id="cfPressVal" class="cat-card-note">${isZh ? '点击对比三种按压重量' : 'Tap to compare press weights'}</span>
+            </div>
+            <div class="cf-press-row">
+              <button type="button" class="cf-press-btn is-flat" data-cf-press="flat">Flat 0.985</button>
+              <button type="button" class="cf-press-btn is-key3d" data-cf-press="3d">3D Key 3px</button>
+              <button type="button" class="cf-press-btn is-squish" data-cf-press="squish">Squishy 0.93</button>
+            </div>
+            <div class="cat-card-head" style="margin-top:4px">
+              <span class="cat-card-title">${isZh ? '热身提示组 (400ms → 0ms)' : 'Warm-Up Tooltip Group'}</span>
+              <span id="cfWarmLabel" class="cat-card-note">${isZh ? '冷启动 400ms' : 'Cold 400ms delay'}</span>
+            </div>
+            <div class="figma-dock-stage" style="padding:8px 10px">
+              <div id="cfTip" class="figma-tip" role="tooltip" aria-hidden="true"></div>
+              <div id="cfDock" class="figma-dock" role="toolbar" aria-label="Warm-up tooltip toolbar">
+                ${dockTools.map((tl, idx) => `<button type="button" class="figma-tool" data-cf-tool="${idx}" aria-label="${escHtml(tl.label)}">${escHtml(tl.id)}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '锚定弹出菜单样式对比 & Sonner 堆叠' : 'Anchor Popover Modes & Sonner Stack'}</span>
+              <span class="cat-card-note">${isZh ? '严禁 scale(0)' : 'Never scale(0)'}</span>
+            </div>
+            <div class="seg-group" role="group" aria-label="Popover style switcher">
+              ${popModes.map((pm) => `<button type="button" class="seg-btn${state.cfPopStyle === pm.id ? ' is-active' : ''}" data-cf-popstyle="${pm.id}">${escHtml(isZh ? pm.zh : pm.en)}</button>`).join('')}
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <div id="cfPopWrap" class="popover-wrap">
+                <button id="cfPopBtn" type="button" class="stage-btn" aria-expanded="false" aria-controls="cfPopMenu">${isZh ? '弹出菜单 ▾' : 'Open Popover ▾'}</button>
+                <div id="cfPopMenu" class="stage-popover" role="menu" aria-hidden="true">
+                  <button type="button" class="popover-item" role="menuitem">${isZh ? '从触发角弹出 (top right)' : 'Anchored to trigger corner'}</button>
+                  <button type="button" class="popover-item" role="menuitem">${isZh ? 'Esc 返回原焦点' : 'Esc restores focus'}</button>
+                </div>
+              </div>
+              <button id="cfToastBtn" type="button" class="stage-btn">${isZh ? '+ 推送三层堆叠 Toast' : '+ Push Stacked Toast'}</button>
+            </div>
+            <div id="cfToastStack" class="toast-stack" aria-live="polite"></div>
+          </div>
+        </div>
+      `;
+      const popBtn = $('#cfPopBtn');
+      const popMenu = $('#cfPopMenu');
+      const setPop = (open, restore = false) => {
+        popBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        popMenu.classList.toggle('is-open', open);
+        popMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+        if (!open && restore) popBtn.focus();
+      };
+      popBtn.addEventListener('click', (e) => { e.stopPropagation(); setPop(!popMenu.classList.contains('is-open')); });
+      popMenu.addEventListener('click', () => setPop(false, true));
+      box.addEventListener('click', (e) => {
+        const psBtn = e.target.closest('[data-cf-popstyle]');
+        if (psBtn) {
+          e.stopPropagation();
+          state.cfPopStyle = psBtn.getAttribute('data-cf-popstyle');
+          catStageEl.setAttribute('data-popover', state.cfPopStyle);
+          for (const b of box.querySelectorAll('[data-cf-popstyle]')) b.classList.toggle('is-active', b === psBtn);
+          setPop(true);
+          return;
+        }
+        const pBtn = e.target.closest('[data-cf-press]');
+        if (pBtn) {
+          const kind = pBtn.getAttribute('data-cf-press');
+          const pv = $('#cfPressVal');
+          if (pv) pv.textContent = kind === 'flat' ? '70ms flat detent' : (kind === '3d' ? '3px physical sink' : '240ms spring rebound');
+        }
+      });
+
+      const dock = $('#cfDock');
+      const tip = $('#cfTip');
+      const warmLbl = $('#cfWarmLabel');
+      let tipWarm = false;
+      let tipTimer = null;
+      let coolTimer = null;
+      const showDockTip = (btn, idx) => {
+        clearTimeout(coolTimer);
+        clearTimeout(tipTimer);
+        const place = () => {
+          const stRect = dock.parentElement.getBoundingClientRect();
+          const bRect = btn.getBoundingClientRect();
+          tip.textContent = dockTools[idx].label;
+          tip.style.setProperty('--tip-x', `${Math.max(0, Math.round(bRect.left - stRect.left + bRect.width / 2 - 28))}px`);
+          tip.classList.add('is-visible');
+          tip.setAttribute('aria-hidden', 'false');
+        };
+        if (tipWarm || state.rawMode) {
+          place();
+          warmLbl.textContent = isZh ? '热身生效：0ms 秒切' : 'Warmed: 0ms instant';
+          return;
+        }
+        warmLbl.textContent = isZh ? '冷等 400ms…' : 'Wait 400ms…';
+        tipTimer = setTimeout(() => {
+          if (!warmLbl.isConnected) return;
+          tipWarm = true;
+          place();
+          warmLbl.textContent = isZh ? '热身生效：0ms 秒切' : 'Warmed: 0ms instant';
+        }, state.slowMo ? 800 : 400);
+        state.catTimers.push(tipTimer);
+      };
+      const hideDockTip = () => {
+        clearTimeout(tipTimer);
+        tip.classList.remove('is-visible');
+        tip.setAttribute('aria-hidden', 'true');
+        coolTimer = setTimeout(() => {
+          if (!warmLbl.isConnected) return;
+          tipWarm = false;
+          warmLbl.textContent = isZh ? '冷启动 400ms' : 'Cold 400ms delay';
+        }, 300);
+        state.catTimers.push(coolTimer);
+      };
+      dock.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-cf-tool]'); if (b) showDockTip(b, Number(b.getAttribute('data-cf-tool'))); });
+      dock.addEventListener('focusin', (e) => { const b = e.target.closest('[data-cf-tool]'); if (b) showDockTip(b, Number(b.getAttribute('data-cf-tool'))); });
+      dock.addEventListener('pointerleave', hideDockTip);
+      dock.addEventListener('focusout', (e) => { if (!dock.contains(e.relatedTarget)) hideDockTip(); });
+
+      $('#cfToastBtn').addEventListener('click', () => {
+        const st = $('#cfToastStack');
+        while (st.children.length >= 3) st.firstElementChild.remove();
+        const item = document.createElement('div');
+        item.className = 'toast-item';
+        item.innerHTML = `<span class="min-w-0 truncate">${isZh ? `三层堆叠通知 #${Math.floor(Math.random() * 90 + 10)}` : `Sonner card #${Math.floor(Math.random() * 90 + 10)}`}</span>`;
+        st.appendChild(item);
+      });
+      return;
+    }
+
+    // ---------------- 5. LAYOUT & TRANSITIONS ----------------
+    if (pattern.id === 'layout-transitions') {
+      const tabs = isZh ? ['概览', '校验规则', '变更日志'] : ['Overview', 'Rules', 'Changelog'];
+      const bodies = isZh
+        ? ['顶部药丸 200ms 滑动指示，下方正文 0ms 瞬切零拖影。', '所有折叠容器均走 CSS grid-template-rows: 0fr → 1fr。', '弹窗打开后自动给父画布设 inert，Esc 无条件返还原按钮。']
+        : ['Pill glides in 200ms; content body swaps cleanly at 0ms.', 'All expandable trays use grid-template-rows (zero height reflow).', 'Peek overlay isolates background via native inert & restores Esc focus.'];
+      const stepHeights = isZh
+        ? ['步骤 1 · 紧凑初始态（首帧自然高度呈现）', '步骤 2 · 展开风控明细行，外框通过 CSS Grid Tracks 平滑长高两倍，下方按钮顺滑下移不跳变。\n• 合成层校验通过\n• 焦距隔离就绪', '步骤 3 · ✓ 回缩完成']
+        : ['Step 1 · Natural compact height on initial paint.', 'Step 2 · Expanded summary rows morph container smoothly via grid-template-rows.\n• Zero height jank\n• Native inert applied', 'Step 3 · ✓ Settled'];
+      box.innerHTML = `
+        <div class="cat-panel-grid">
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? 'Peek 景深缩退 (scale 0.95) + Tab 滑块' : 'Peek Scale(0.95) + Sliding Pill Tabs'}</span>
+            </div>
+            <div id="catPeekCanvas" class="arc-canvas">
+              <div class="lt-tabs-shell" style="--lt-idx:${state.ltTab % 3}">
+                <div class="lt-pill-bg" aria-hidden="true"></div>
+                ${tabs.map((lbl, idx) => `<button type="button" class="lt-tab-btn${idx === state.ltTab % 3 ? ' is-active' : ''}" data-lt-tab="${idx}">${escHtml(lbl)}</button>`).join('')}
+              </div>
+              <button id="catPeekBtn" type="button" class="stage-btn">${isZh ? 'Peek 景深' : 'Open Peek'}</button>
+            </div>
+            <div id="catTabBody" class="tray-content" style="border:1px solid var(--st-border);border-radius:8px;background:var(--st-bg)">${escHtml(bodies[state.ltTab % 3])}</div>
+          </div>
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '流体高度托盘 (grid-template-rows)' : 'Fluid-Height Step Tray'}</span>
+              <span id="catStepNum" class="cat-card-note" style="font-family:var(--font-mono)">${(state.ltStep % 3) + 1} / 3</span>
+            </div>
+            <div class="tray-shell">
+              ${stepHeights.map((txt, idx) => `
+                <div class="tray-step-grid${idx === state.ltStep % 3 ? ' is-active' : ''}" data-cat-step="${idx}"${idx === state.ltStep % 3 ? '' : ' inert'}>
+                  <div class="tray-step-inner"><div class="tray-content">${escHtml(txt).replace(/\n/g, '<br />')}</div></div>
+                </div>
+              `).join('')}
+            </div>
+            <button id="catStepNextBtn" type="button" class="stage-btn">${isZh ? '切换高度阶段 →' : 'Cycle Tray Height →'}</button>
+          </div>
+        </div>
+        <div id="catPeekOverlay" class="arc-peek-overlay" inert>
+          <div class="arc-peek-card" role="dialog" aria-modal="true" aria-label="Peek modal preview">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong style="font-size:13.5px">${isZh ? 'Peek 空间浮层' : 'Spatial Peek Modal'}</strong>
+              <button id="catPeekCloseBtn" type="button" class="toast-close" aria-label="${isZh ? '关闭' : 'Close'}">×</button>
+            </div>
+            <p class="sig-hint" style="margin:0">${isZh ? '父画布已退至 scale(0.95) 并隔离焦点，按 Esc 返回原按钮。' : 'Parent canvas recessed to scale(0.95). Press Esc to restore focus.'}</p>
+          </div>
+        </div>
+      `;
+      const peekCanvas = $('#catPeekCanvas');
+      const peekOv = $('#catPeekOverlay');
+      const peekBtn = $('#catPeekBtn');
+      const setPeek = (open, restore = false) => {
+        peekCanvas.classList.toggle('is-peeking', open);
+        peekOv.classList.toggle('is-open', open);
+        if (open) { peekOv.removeAttribute('inert'); $('#catPeekCloseBtn').focus(); }
+        else { peekOv.setAttribute('inert', ''); if (restore) peekBtn.focus(); }
+      };
+      peekBtn.addEventListener('click', () => setPeek(true));
+      $('#catPeekCloseBtn').addEventListener('click', () => setPeek(false, true));
+      peekOv.addEventListener('click', (e) => { if (e.target === peekOv) setPeek(false, true); });
+
+      box.addEventListener('click', (e) => {
+        const tBtn = e.target.closest('[data-lt-tab]');
+        if (tBtn) {
+          state.ltTab = Number(tBtn.getAttribute('data-lt-tab'));
+          box.querySelector('.lt-tabs-shell').style.setProperty('--lt-idx', String(state.ltTab));
+          for (const b of box.querySelectorAll('[data-lt-tab]')) b.classList.toggle('is-active', b === tBtn);
+          $('#catTabBody').textContent = bodies[state.ltTab % 3];
+        }
+      });
+      $('#catStepNextBtn').addEventListener('click', () => {
+        state.ltStep = (state.ltStep + 1) % 3;
+        for (const p of box.querySelectorAll('[data-cat-step]')) {
+          const on = Number(p.getAttribute('data-cat-step')) === state.ltStep;
+          p.classList.toggle('is-active', on);
+          if (on) p.removeAttribute('inert');
+          else p.setAttribute('inert', '');
+        }
+        $('#catStepNum').textContent = `${state.ltStep + 1} / 3`;
+      });
+      return;
+    }
+
+    // ---------------- 6. SCROLL & EDITORIAL ----------------
+    if (pattern.id === 'scroll-editorial') {
+      box.innerHTML = `
+        <div class="cat-toolbar">
+          <span id="seTelemetry" class="cat-card-note" style="font-family:var(--font-mono)">scroll 0% · once-only active</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="seScrollDownBtn" type="button" class="stage-btn">${isZh ? '平滑滚到底部 ↓' : 'Scroll Chapters ↓'}</button>
+            <button id="seResetBtn" type="button" class="stage-btn">${isZh ? '重播章节揭示 ↻' : 'Replay Reveals ↻'}</button>
+          </div>
+        </div>
+        <div id="seViewport" class="se-viewport" tabindex="0" aria-label="Scroll editorial demo">
+          <div id="seHeader" class="se-sticky-header">
+            <span>${isZh ? 'Editorial · 吸顶发丝描边 + 1:1 阅读条' : 'Editorial · Sticky Header + 1:1 Scrub Bar'}</span>
+            <span id="sePct" style="font-family:var(--font-mono);font-size:11px;font-variant-numeric:tabular-nums">0%</span>
+          </div>
+          <div id="seBar" class="se-progress-bar"></div>
+          <div class="se-chapters">
+            <div class="se-chapter is-revealed" data-se-ch="0">
+              <strong>01 · ${isZh ? '首屏立现，绝不延迟阅读' : 'First Fold Immediate'}</strong>
+              <div class="cat-card-note">${isZh ? '往下滚动查看章节依次上浮（once=true，回滚不重复闪烁）' : 'Scroll down to trigger chapters once; scrolling up never re-hides.'}</div>
+            </div>
+            <div class="se-chapter" data-se-ch="1">
+              <strong>02 · ${isZh ? '交错上限 <= 45ms' : 'Capped <= 45ms Stagger'}</strong>
+              <div class="cat-card-note">${isZh ? '基于原生滚动进度 1:1 驱动顶部进度条，绝不劫持滚轮物理' : 'Native momentum 100% intact · progress bar uses transform: scaleX'}</div>
+            </div>
+            <div class="se-chapter" data-se-ch="2">
+              <strong>03 · ${isZh ? '底部收敛收尾' : 'Grounded Landing Finale'}</strong>
+              <div class="cat-card-note">${isZh ? '现在试试向上滚回顶部：已揭示的章节保持稳态不消失' : 'Scroll back up now — revealed chapters stay steadily visible'}</div>
+            </div>
+          </div>
+        </div>
+      `;
+      const vp = $('#seViewport');
+      const hdr = $('#seHeader');
+      const bar = $('#seBar');
+      const pctEl = $('#sePct');
+      const syncScroll = () => {
+        if (!vp.isConnected) return;
+        const max = Math.max(1, vp.scrollHeight - vp.clientHeight);
+        const p = Math.max(0, Math.min(1, vp.scrollTop / max));
+        bar.style.setProperty('--se-p', p.toFixed(3));
+        const pct = Math.round(p * 100);
+        pctEl.textContent = `${pct}%`;
+        hdr.classList.toggle('is-elevated', vp.scrollTop > 8);
+        for (const ch of vp.querySelectorAll('.se-chapter')) {
+          if (ch.offsetTop - vp.scrollTop < vp.clientHeight - 24) ch.classList.add('is-revealed');
+        }
+        const tEl = $('#seTelemetry');
+        if (tEl) tEl.textContent = `scroll ${pct}% · ${vp.scrollTop > 8 ? 'sticky border on' : 'top flush'}`;
+      };
+      vp.addEventListener('scroll', syncScroll, { passive: true });
+      $('#seScrollDownBtn').addEventListener('click', () => {
+        vp.scrollTo({ top: vp.scrollHeight, behavior: state.rawMode ? 'auto' : 'smooth' });
+      });
+      $('#seResetBtn').addEventListener('click', () => {
+        vp.scrollTop = 0;
+        const chs = vp.querySelectorAll('.se-chapter');
+        chs.forEach((c, idx) => c.classList.toggle('is-revealed', idx === 0));
+        syncScroll();
+      });
+      return;
+    }
+
+    // ---------------- 7. GESTURES & MOBILE ----------------
+    if (pattern.id === 'gestures-mobile') {
+      const RUBBER_C = 0.55;
+      const rubberBand = (x, dim) => (dim <= 0 || x === 0 ? 0 : (x < 0 ? -1 : 1) * ((Math.abs(x) * RUBBER_C * dim) / (dim + RUBBER_C * Math.abs(x))));
+      box.innerHTML = `
+        <div class="cat-panel-grid">
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '双曲橡胶阻尼越界 (c=0.55)' : 'Hyperbolic Rubber-Band (c=0.55)'}</span>
+              <span id="gmRubberReadout" class="cat-card-note" style="font-family:var(--font-mono)">raw 0px → damped 0px</span>
+            </div>
+            <div id="gmRubberVp" class="rubber-viewport" aria-label="Hyperbolic rubber-band rail">
+              <div id="gmRubberTrack" class="rubber-track">
+                <div class="rubber-tile"><strong>${isZh ? '向右/向左用力拉越界' : 'Drag past edge'}</strong><span>c = 0.55 · pointercancel safe</span></div>
+                <div class="rubber-tile"><strong>1:1 Tracking</strong><span>transition: none</span></div>
+                <div class="rubber-tile"><strong>Safe Rebound</strong><span>340ms spring</span></div>
+              </div>
+            </div>
+            <button id="gmSimRubberBtn" type="button" class="stage-btn">${isZh ? '一键演示越界橡胶回弹' : 'Simulate Edge Overscroll'}</button>
+          </div>
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '阻尼下拉刷新 + 安全区 ActionSheet' : 'Pull-to-Refresh + Safe-Area Sheet'}</span>
+            </div>
+            <div id="gmPtrHead" class="gm-ptr-head">${isZh ? '下拉刷新就绪（>= 400ms 最小驻留防闪烁）' : 'Pull-to-refresh ready (>= 400ms anti-flash)'}</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button id="gmPtrBtn" type="button" class="stage-btn">${isZh ? '触发阻尼下拉刷新 ↓' : 'Trigger Refresh ↓'}</button>
+              <button id="catSheetBtn" type="button" class="stage-btn">${isZh ? '安全区底部菜单 ↑' : 'Open ActionSheet ↑'}</button>
+            </div>
+          </div>
+        </div>
+        <div id="catSheetOverlay" class="wx-stage-overlay" inert>
+          <div class="wx-sheet" role="dialog" aria-modal="true" aria-label="Mobile ActionSheet">
+            <button type="button" class="wx-sheet-item" data-gm-act="pin">${isZh ? '置顶手势规范（含 safe-area-inset-bottom）' : 'Pin Gesture Contract (safe-area)'}</button>
+            <button id="catSheetCancelBtn" type="button" class="wx-sheet-item is-cancel">${isZh ? '取消' : 'Cancel'}</button>
+          </div>
+        </div>
+      `;
+      const vp = $('#gmRubberVp');
+      const tr = $('#gmRubberTrack');
+      const rOut = $('#gmRubberReadout');
+      let dragging = false; let startX = 0; let pos = 0; let startPos = 0;
+      const getBounds = () => ({ min: Math.min(0, vp.clientWidth - 20 - tr.scrollWidth), max: 0, dim: Math.max(180, vp.clientWidth) });
+      vp.addEventListener('pointerdown', (e) => { dragging = true; startX = e.clientX; startPos = pos; tr.classList.add('is-dragging'); if (vp.setPointerCapture) vp.setPointerCapture(e.pointerId); });
+      vp.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const { min, max, dim } = getBounds();
+        const raw = startPos + (e.clientX - startX);
+        let mapped = raw;
+        let over = 0;
+        if (raw < min) { over = raw - min; mapped = state.rawMode ? min : min - rubberBand(min - raw, dim); }
+        else if (raw > max) { over = raw - max; mapped = state.rawMode ? max : max + rubberBand(raw - max, dim); }
+        tr.style.setProperty('--rb-x', `${mapped.toFixed(1)}px`);
+        rOut.textContent = `raw ${Math.round(over)}px → damped ${Math.round(mapped - Math.max(min, Math.min(max, raw)))}px`;
+      });
+      const resetDrag = (cancelled) => {
+        if (!dragging) return;
+        dragging = false; tr.classList.remove('is-dragging');
+        const { min, max } = getBounds();
+        pos = cancelled ? startPos : Math.max(min, Math.min(max, pos));
+        tr.style.setProperty('--rb-x', `${pos}px`);
+        rOut.textContent = cancelled ? 'pointercancel → reset' : 'settled cleanly';
+      };
+      vp.addEventListener('pointerup', (e) => {
+        const { min, max } = getBounds();
+        pos = Math.max(min, Math.min(max, startPos + (e.clientX - startX)));
+        resetDrag(false);
+      });
+      vp.addEventListener('pointercancel', () => resetDrag(true));
+
+      $('#gmSimRubberBtn').addEventListener('click', () => {
+        const damped = rubberBand(140, vp.clientWidth || 260);
+        tr.style.setProperty('--rb-x', `${damped.toFixed(1)}px`);
+        rOut.textContent = `raw 140px → damped ${damped.toFixed(0)}px`;
+        state.catTimers.push(setTimeout(() => {
+          tr.style.setProperty('--rb-x', '0px');
+          rOut.textContent = 'rebounded (0px)';
+        }, state.slowMo ? 680 : 280));
+      });
+
+      $('#gmPtrBtn').addEventListener('click', () => {
+        const ptr = $('#gmPtrHead');
+        ptr.classList.add('is-refreshing');
+        ptr.textContent = isZh ? '正在阻尼刷新…（480ms 防闪烁驻留）' : 'Refreshing at detent…';
+        state.catTimers.push(setTimeout(() => {
+          ptr.classList.remove('is-refreshing');
+          ptr.textContent = isZh ? '✓ 刷新完成，平稳收拢回原位' : '✓ Updated cleanly';
+        }, state.rawMode ? 120 : 620));
+      });
+
+      const sheetOv = $('#catSheetOverlay');
+      const sheetBtn = $('#catSheetBtn');
+      const setSheet = (open, restore = false) => {
+        sheetOv.classList.toggle('is-open', open);
+        if (open) { sheetOv.removeAttribute('inert'); $('#catSheetCancelBtn').focus(); }
+        else { sheetOv.setAttribute('inert', ''); if (restore) sheetBtn.focus(); }
+      };
+      sheetBtn.addEventListener('click', () => setSheet(true));
+      $('#catSheetCancelBtn').addEventListener('click', () => setSheet(false, true));
+      sheetOv.addEventListener('click', (e) => {
+        if (e.target === sheetOv || e.target.closest('[data-gm-act]')) setSheet(false, true);
+      });
+      return;
+    }
+
+    // ---------------- 8. AI & MULTIMODAL ----------------
+    const orbModes = [
+      { id: 'listening', en: 'Listening', zh: '聆听中' },
+      { id: 'thinking', en: 'Thinking', zh: '思考中' },
+      { id: 'speaking', en: 'Speaking', zh: '朗读中' },
+    ];
+    box.innerHTML = `
+      <div class="cat-panel-grid">
+        <div class="cat-card">
+          <div class="cat-card-head">
+            <span class="cat-card-title">${isZh ? '三态合成层语音球 + Diff 微闪' : '3-State Voice Orb + Code Diff Flash'}</span>
+          </div>
+          <div class="gpt-orb-stage" style="padding:10px 12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div id="catOrbWrap" class="gpt-orb-wrap" data-mode="${escHtml(state.gptMode)}">
+                <span class="gpt-orb-ring" aria-hidden="true"></span>
+                <span class="gpt-orb" aria-hidden="true"></span>
+              </div>
+              <strong id="catOrbLabel" style="font-size:13px">${escHtml(isZh ? (orbModes.find((m) => m.id === state.gptMode)?.zh || '聆听中') : (orbModes.find((m) => m.id === state.gptMode)?.en || 'Listening'))}</strong>
+            </div>
+            <div class="seg-group" role="group" aria-label="Voice orb state">
+              ${orbModes.map((m) => `<button type="button" class="seg-btn${m.id === state.gptMode ? ' is-active' : ''}" data-cat-orb="${m.id}">${escHtml(isZh ? m.zh : m.en)}</button>`).join('')}
+            </div>
+          </div>
+          <div id="catDiffBox" class="cur-diff-box">
+            <span class="cur-line is-del">- overflow-anchor: none;</span>
+            <span class="cur-line is-add">+ smartScrollLock(tolerancePx = 36)</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="catDiffOkBtn" type="button" class="stage-btn">${isZh ? '⌘Y 采纳 Diff' : '⌘Y Accept'}</button>
+            <button id="catDiffNoBtn" type="button" class="stage-btn">${isZh ? '⌘N 拒绝' : '⌘N Reject'}</button>
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-card-head">
+            <span class="cat-card-title">${isZh ? '220ms 柔显流式 + 36px 不抢滚轮' : '220ms Ink Stream + 36px Scroll Lock'}</span>
+            <span id="catLockPill" class="lock-pill">${isZh ? '锁底：跟随中' : 'Following'}</span>
+          </div>
+          <div id="catStreamBox" class="claude-stream-box" tabindex="0" aria-label="Streaming AI response">${isZh ? '点击下方开始流式输出，中途往上滚立即释放控制权。' : 'Click Stream below; scroll upward mid-stream to unlock auto-follow.'}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="catStreamBtn" type="button" class="stage-btn">${isZh ? '开始流式输出' : 'Stream Tokens'}</button>
+            <button id="catJumpBtn" type="button" class="stage-btn" hidden>${isZh ? '↓ 回到底部' : '↓ Latest'}</button>
+            <button id="catEmergeBtn" type="button" class="stage-btn">${isZh ? '生成显影 ↻' : 'Emerge UI ↻'}</button>
+          </div>
+          <div id="catEmergeCard" class="v0-card" style="padding:9px 11px;font-size:12px">
+            ${isZh ? 'blur(8px) → 0 生成式 UI 显影画布已就绪（点击「生成显影」重播）。' : 'blur(8px) → 0 generative UI canvas ready (click Emerge UI).'}
+          </div>
+        </div>
+      </div>
+    `;
+
+    $('#catEmergeBtn').addEventListener('click', () => {
+      const card = $('#catEmergeCard');
+      card.classList.remove('is-materializing');
+      void card.offsetWidth;
+      if (!state.rawMode) card.classList.add('is-materializing');
+    });
+
+    box.addEventListener('click', (e) => {
+      const oBtn = e.target.closest('[data-cat-orb]');
+      if (oBtn) {
+        state.gptMode = oBtn.getAttribute('data-cat-orb');
+        $('#catOrbWrap').setAttribute('data-mode', state.gptMode);
+        const rec = orbModes.find((m) => m.id === state.gptMode);
+        $('#catOrbLabel').textContent = isZh ? rec.zh : rec.en;
+        for (const b of box.querySelectorAll('[data-cat-orb]')) b.classList.toggle('is-active', b === oBtn);
+      }
+    });
+    const flashCatDiff = (ok) => {
+      const db = $('#catDiffBox');
+      db.classList.remove('is-flash-ok', 'is-flash-no');
+      void db.offsetWidth;
+      if (!state.rawMode) db.classList.add(ok ? 'is-flash-ok' : 'is-flash-no');
+    };
+    $('#catDiffOkBtn').addEventListener('click', () => flashCatDiff(true));
+    $('#catDiffNoBtn').addEventListener('click', () => flashCatDiff(false));
+
+    const sb = $('#catStreamBox');
+    const lp = $('#catLockPill');
+    const jb = $('#catJumpBtn');
+    let locked = true;
+    const syncLock = () => {
+      lp.classList.toggle('is-unlocked', !locked);
+      lp.textContent = locked ? (isZh ? '锁底：跟随中' : 'Following') : (isZh ? '已脱锁（尊重上翻）' : 'Unlocked');
+      jb.hidden = locked;
+    };
+    sb.addEventListener('scroll', () => {
+      if (!sb.isConnected) return;
+      locked = sb.scrollHeight <= sb.clientHeight || (sb.scrollHeight - (sb.scrollTop + sb.clientHeight) <= 36);
+      syncLock();
+    }, { passive: true });
+    jb.addEventListener('click', () => { sb.scrollTop = sb.scrollHeight; locked = true; syncLock(); });
+    $('#catStreamBtn').addEventListener('click', () => {
+      clearCategoryTimers();
+      sb.innerHTML = '';
+      locked = true;
+      syncLock();
+      const chunks = isZh
+        ? ['流式输出的黄金铁律：', '220ms 柔显抹平网络抖动，', '不可变节点追加保留文本拖选，', '\n\n更重要的是 36px 智能锁底容差：', '只要读者往上翻超过 36px，', '立即放手绝不跟用户抢滚动条。']
+        : ['Rule #1 of AI streaming: ', '220ms ink softening smooths jitter ', 'while immutable spans keep selection intact.\n\n', 'Even more critical: 36px scroll-lock tolerance ', 'releases control the instant a reader scrolls upward.'];
+      let i = 0;
+      const tid = setInterval(() => {
+        if (i >= chunks.length) { clearInterval(tid); return; }
+        chunks[i++].split('\n').forEach((part, pIdx) => {
+          if (pIdx > 0) sb.appendChild(document.createElement('br'));
+          if (part) {
+            const sp = document.createElement('span');
+            sp.className = 'stream-chunk';
+            sp.textContent = part;
+            sb.appendChild(sp);
+          }
+        });
+        if (state.rawMode || locked) sb.scrollTop = sb.scrollHeight;
+      }, state.slowMo ? 480 : 180);
+      state.catTimers.push(tid);
+    });
+  }
+
+  function selectCategory(catId, { scrollTop = false } = {}) {
+    const pattern = getPattern(catId);
+    if (!pattern) return;
+    state.viewMode = 'category';
+    state.activeCategoryId = pattern.id;
+    state.surface = null;
+    clearSbTimers();
+    clearSignatureTimers();
+    clearCategoryTimers();
+    applyBrandMotionVars(pattern);
+    syncModeChrome();
+    renderDirectory();
+    renderSpecimenHeaderAndTelemetry(pattern);
+    renderDocs(pattern);
+    renderCategoryStudio(pattern);
+    syncUrl();
+    if (scrollTop) $('#workbench')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function selectBrand(brandId, { scrollTop = false } = {}) {
     const brand = getBrand(brandId);
+    state.viewMode = 'brand';
     state.activeBrandId = brand.id;
     state.surface = null;
     clearSbTimers();
     clearSignatureTimers();
+    clearCategoryTimers();
     setStateButton('idle');
     const toastStack = $('#demoToastStack');
     if (toastStack) toastStack.innerHTML = '';
@@ -2580,6 +3846,7 @@
       $('#demoPopoverBtn')?.setAttribute('aria-expanded', 'false');
     }
     applyBrandMotionVars(brand);
+    syncModeChrome();
     renderDirectory();
     renderSpecimenHeaderAndTelemetry(brand);
     if (popMenu) {
@@ -2592,18 +3859,49 @@
     if (scrollTop) $('#workbench')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function switchViewMode(mode, { brandId = null, catId = null, scrollTop = false } = {}) {
+    if (mode === 'category' && patterns.length) {
+      selectCategory(catId || state.activeCategoryId, { scrollTop });
+    } else {
+      selectBrand(brandId || state.activeBrandId, { scrollTop });
+    }
+  }
+
   function bindEvents() {
     $('#langToggle').addEventListener('click', () => {
       state.lang = state.lang === 'zh' ? 'en' : 'zh';
       try { localStorage.setItem('amm_lang', state.lang); } catch { /* ignore */ }
       applyI18n();
-      const b = getBrand();
-      renderDirectory();
       renderCompareArena();
-      renderSpecimenHeaderAndTelemetry(b);
-      renderDocs(b);
-      renderSignatureModule(b);
+      const item = getActiveItem();
+      renderDirectory();
+      renderSpecimenHeaderAndTelemetry(item);
+      renderDocs(item);
+      if (state.viewMode === 'category') renderCategoryStudio(item);
+      else renderSignatureModule(item);
       syncUrl();
+    });
+
+    $('#viewModeTabs')?.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-view-mode]');
+      if (!tab) return;
+      switchViewMode(tab.getAttribute('data-view-mode'));
+    });
+
+    $('#navCategories')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchViewMode('category', { scrollTop: true });
+    });
+
+    $('#navBrands')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchViewMode('brand', { scrollTop: true });
+    });
+
+    $('#catRelatedBrands')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-jump-brand]');
+      if (!btn) return;
+      switchViewMode('brand', { brandId: btn.getAttribute('data-jump-brand') });
     });
 
     $('#brandSearch').addEventListener('input', (e) => {
@@ -2628,6 +3926,17 @@
     });
 
     $('#brandList').addEventListener('click', (e) => {
+      const copyCatBtn = e.target.closest('[data-row-copy-cat]');
+      if (copyCatBtn) {
+        const p = getPattern(copyCatBtn.getAttribute('data-row-copy-cat'));
+        copyWithFeedback(state.lang === 'zh' ? p.instantPromptZh : p.instantPromptEn, copyCatBtn);
+        return;
+      }
+      const selCatBtn = e.target.closest('[data-select-cat]');
+      if (selCatBtn) {
+        selectCategory(selCatBtn.getAttribute('data-select-cat'));
+        return;
+      }
       const copyBtn = e.target.closest('[data-row-copy]');
       if (copyBtn) {
         const b = getBrand(copyBtn.getAttribute('data-row-copy'));
@@ -2671,34 +3980,37 @@
     });
 
     $('#primaryCopyBtn').addEventListener('click', (e) => {
-      const b = getBrand();
-      copyWithFeedback(state.lang === 'zh' ? b.instantPromptZh : b.instantPromptEn, e.currentTarget);
+      const item = getActiveItem();
+      copyWithFeedback(state.lang === 'zh' ? item.instantPromptZh : item.instantPromptEn, e.currentTarget);
     });
 
     $('#secondaryMdBtn').addEventListener('click', (e) => {
-      copyWithFeedback(getBrand().raw, e.currentTarget);
+      copyWithFeedback(getActiveItem().raw, e.currentTarget);
     });
 
-    $('#exportPngBtn').addEventListener('click', () => exportBrandCardPng(getBrand()));
+    $('#exportPngBtn').addEventListener('click', () => exportBrandCardPng(getActiveItem()));
 
     $('#slowMoBtn').addEventListener('click', (e) => {
       state.slowMo = !state.slowMo;
       e.currentTarget.setAttribute('aria-pressed', state.slowMo ? 'true' : 'false');
-      const b = getBrand();
-      applyBrandMotionVars(b);
-      renderSpecimenHeaderAndTelemetry(b);
+      const item = getActiveItem();
+      applyBrandMotionVars(item);
+      renderSpecimenHeaderAndTelemetry(item);
     });
 
     $('#rawModeBtn').addEventListener('click', (e) => {
       state.rawMode = !state.rawMode;
       e.currentTarget.setAttribute('aria-pressed', state.rawMode ? 'true' : 'false');
-      renderSpecimenHeaderAndTelemetry(getBrand());
+      const item = getActiveItem();
+      renderSpecimenHeaderAndTelemetry(item);
+      if (state.viewMode === 'category') renderCategoryStudio(item);
     });
 
     $('#surfaceModeBtn').addEventListener('click', () => {
-      const cur = state.surface || getBrand().surface_polarity || 'dark';
+      const item = getActiveItem();
+      const cur = state.surface || item.surface_polarity || 'dark';
       state.surface = cur === 'dark' ? 'light' : 'dark';
-      renderSpecimenHeaderAndTelemetry(getBrand());
+      renderSpecimenHeaderAndTelemetry(item);
     });
 
     for (const tab of $$('.doc-tab')) {
@@ -2717,18 +4029,18 @@
     }
 
     $('#copyPromptBtn').addEventListener('click', (e) => {
-      const b = getBrand();
-      copyWithFeedback(state.lang === 'zh' ? b.instantPromptZh : b.instantPromptEn, e.currentTarget);
+      const item = getActiveItem();
+      copyWithFeedback(state.lang === 'zh' ? item.instantPromptZh : item.instantPromptEn, e.currentTarget);
     });
 
-    $('#copyRawBtn').addEventListener('click', (e) => copyWithFeedback(getBrand().raw, e.currentTarget));
+    $('#copyRawBtn').addEventListener('click', (e) => copyWithFeedback(getActiveItem().raw, e.currentTarget));
     $('#shareLinkBtn').addEventListener('click', (e) => copyWithFeedback(location.href, e.currentTarget));
-    $('#copyCliAddBtn').addEventListener('click', (e) => copyWithFeedback(`npx github:Wangjian-damon/awesome-motion-md add ${state.activeBrandId}`, e.currentTarget));
+    $('#copyCliAddBtn').addEventListener('click', (e) => copyWithFeedback(`npx github:Wangjian-damon/awesome-motion-md add ${getActiveItem().id}`, e.currentTarget));
     $('#copyLintBtn').addEventListener('click', (e) => copyWithFeedback('npx github:Wangjian-damon/motion-kit lint ./src', e.currentTarget));
 
     $('#downloadRawBtn').addEventListener('click', () => {
-      const b = getBrand();
-      const blob = new Blob([b.raw], { type: 'text/markdown;charset=utf-8' });
+      const item = getActiveItem();
+      const blob = new Blob([item.raw], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -2744,5 +4056,6 @@
   renderCompareArena();
   initSharedWidgets();
   bindEvents();
-  selectBrand(state.activeBrandId);
+  if (state.viewMode === 'category' && patterns.length) selectCategory(state.activeCategoryId);
+  else selectBrand(state.activeBrandId);
 })();
