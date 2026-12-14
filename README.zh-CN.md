@@ -4,15 +4,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141311.svg)](./LICENSE)
 [![Spec v2.0](https://img.shields.io/badge/MOTION.md%20Spec-v2.0-c94718.svg)](./SPEC.md)
-[![Open Standard](https://img.shields.io/badge/%E9%80%9A%E7%94%A8%E5%9F%BA%E5%87%86%E6%A0%87%E5%87%86-66%20%E9%A1%B9%E7%BB%84%E4%BB%B6%E4%B8%8E%E6%B5%81%E7%A8%8B-111111.svg)](./standard/MOTION.md)
-[![8 大动效分类](https://img.shields.io/badge/8%20%E5%A4%A7%E5%8A%9F%E8%83%BD%E5%9F%9F-98%20%E9%A1%B9%E7%94%9F%E4%BA%A7%E7%BA%A7%E5%A5%91%E7%BA%A6-0f766e.svg)](#按动效功能分类8-大场景原语库)
+[![Open Standard](https://img.shields.io/badge/%E9%80%9A%E7%94%A8%E5%9F%BA%E5%87%86%E6%A0%87%E5%87%86-72%20%E9%A1%B9%E7%BB%84%E4%BB%B6%E4%B8%8E%E6%B5%81%E7%A8%8B-111111.svg)](./standard/MOTION.md)
+[![8 大动效分类](https://img.shields.io/badge/8%20%E5%A4%A7%E5%8A%9F%E8%83%BD%E5%9F%9F-104%20%E9%A1%B9%E7%94%9F%E4%BA%A7%E7%BA%A7%E5%A5%91%E7%BA%A6-0f766e.svg)](#按动效功能分类8-大场景原语库)
 [![25 Iconic Brands](https://img.shields.io/badge/25%20个标杆品牌-网站与国民%20App-15803d.svg)](#一键拷贝合集25-个知名网站消费品牌与国民级-app)
 [![Zero Install Paste](https://img.shields.io/badge/零安装直出-一键复制给任意%20AI-c94718.svg)](#站内一键复制零安装-ai-极速指令)
 [![Powered by MotionKit](https://img.shields.io/badge/底层引擎-MotionKit-5e6ad2.svg)](https://github.com/Wangjian-damon/motion-kit)
 
 > **`DESIGN.md` 决定长什么样，`MOTION.md` 决定高级手感与交互行为。**
 >
-> 重磅升级 **[`MOTION.md` v2.0 通用开放标准](./standard/MOTION.md)**：不再停留在保存按钮与错态抖动——完整枚举 **66 类通用组件与业务流转契约**（含 **21 项全链路表单与校验**：异步查重竞态中止、Tag 芯片双步退格、日期/级联选择器、多文件队列、条件联动展开、长表单错项自动定位、多步向导、脏数据保存条与移动端软键盘避让），覆盖 **8 大功能域（98 项细分契约）** × **25 个标杆品牌**，明确 **Web 桌面端 ⇄ 移动 H5 ⇄ iOS/Android ⇄ 微信小程序 WXS** 跨端对照。
+> 重磅升级 **[`MOTION.md` v2.0 通用开放标准](./standard/MOTION.md)**：完整枚举 **72 项通用组件与流转契约**（含 **27 项 Web + 移动端双轨表单与校验**：异步查重、Tag 双步退格、条件联动、脏数据保存条，以及 6 大标杆移动端原生表单模式——iOS 拉长开关、键盘顶置快捷栏与避让报错条、Stripe 折叠结账、美团展开步进器、三级半屏地区联动、Airbnb 聚焦卡片），覆盖 **8 大功能域（104 项细分契约）** × **25 个标杆品牌**。
 
 **[在线 Standard v2.0 交互实验室 & 导出 PNG](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[通用标准 `standard/MOTION.md`](./standard/MOTION.md)** · **[表单交互台](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=zh)** · **[4 格同屏对比](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare)** · **[`MOTION.md` v2.0 规范](./SPEC.md)** · **[`llms.txt`](./llms.txt)**
 
@@ -38,7 +38,7 @@
 | `DESIGN.md` | Design / UI Agent | 页面长什么样（**Looks**：色板、字体、间距、静态表面） |
 | **`MOTION.md`** | **UI / Motion Agent** | 页面怎么动与什么手感（**Feels**：时长上限、缓动物理、交互状态矩阵、封顶原语与 `Do NOT Animate` 克制清单） |
 
-本仓库每份 `MOTION.md` v2.0 都**与 `DESIGN.md` 严格正交**：绝不改动原有色板与字体，直接以 **[`standard/MOTION.md`](./standard/MOTION.md)** 为中立通用基线，补齐 **66 项全组件与流转契约** 及 **Web / 移动端 / 小程序 / 原生跨端物理规范**。
+本仓库每份 `MOTION.md` v2.0 都**与 `DESIGN.md` 严格正交**：绝不改动原有色板与字体，直接以 **[`standard/MOTION.md`](./standard/MOTION.md)** 为中立通用基线，补齐 **72 项全组件与流转契约** 及 **Web / 移动端 / 小程序 / 原生跨端物理规范**。
 
 ---
 
@@ -50,7 +50,7 @@
 | 动效功能分类 | 级别 | 时长上限 | 核心手感与原语 | 规范文档与交互台 |
 |---|---|---:|---|---|
 | **[数据可视化与图表 (Data Viz & Charts)](./patterns/data-viz/MOTION.md)** | `core` | `420ms` | 底线锚定的柱状生长、路径描边绘制、等宽数字连续滚动，以及零重排实时行情脉冲。 | [`MOTION.md`](./patterns/data-viz/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=data-viz&lang=zh) |
-| **[表单与校验交互 (Forms & Validation)](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | 21 项全链路表单与校验标准 — 覆盖异步查重、Tag 芯片、日期/级联选择器、多文件队列、条件联动、错项自动定位、多步向导、脏数据保存条与移动端软键盘避让。 | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=zh) |
+| **[表单与校验交互 (Forms & Validation)](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | 27 项 Web + 移动端双轨全链路表单标准 — 覆盖 21 项通用表单与流转 + 6 大标杆移动端原生表单模式（iOS 拉长开关、键盘顶置栏、Stripe 折叠结账、美团展开步进、三级半屏联动、Airbnb 聚焦卡片）与必做/必砍取舍。 | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=zh) |
 | **[基础控件与交互反馈 (Controls & Feedback)](./patterns/controls-feedback/MOTION.md)** | `core` | `360ms` | 三档按压触感光谱、触发角锚定弹出菜单、三层景深堆叠通知、400ms→0ms 热身提示组与分级错态反馈。 | [`MOTION.md`](./patterns/controls-feedback/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=controls-feedback&lang=zh) |
 | **[页面转场与空间布局 (Layout & Transitions)](./patterns/layout-transitions/MOTION.md)** | `core` | `400ms` | 背景景深缩退（Peek 视窗）、grid-template-rows 流体高度托盘、方向感 Tab 滑块与顶部 16vh 锚定指令面板。 | [`MOTION.md`](./patterns/layout-transitions/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=layout-transitions&lang=zh) |
 | **[滚动编排与官网叙事 (Scroll & Editorial)](./patterns/scroll-editorial/MOTION.md)** | `core` | `440ms` | 仅触发一次的章节揭示（交错 <=45ms 封顶）、1:1 跟手滚动进度与克制吸顶描边抬升，零滚动劫持。 | [`MOTION.md`](./patterns/scroll-editorial/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=scroll-editorial&lang=zh) |
@@ -135,7 +135,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：UIViewPropertyAnimator easeOut(0.16) / SwiftUI .snappy(duration: 0.16, extraBounce: 0)
   · Android (Jetpack Compose)：Compose tween(160, CubicBezierEasing(0.16f, 1f, 0.3f, 1f)), instant state swap
   · 小程序 (WXS / Skyline)：WXSS compositor transform/opacity <=160ms; 0ms tab & list triage; env(safe-area-inset-bottom)
@@ -189,7 +189,7 @@
   · 3D 与材质边界：仅限官网 Hero / 纪念卡片微倾角（±10° 封顶）；严禁进入表格与表单
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：SwiftUI .spring(response: 0.30, dampingFraction: 0.64) + UIImpactFeedbackGenerator(.medium)
   · Android (Jetpack Compose)：Compose spring(dampingRatio = 0.64f, stiffness = 380f) + HapticFeedbackType.TextHandleMove
   · 小程序 (WXS / Skyline)：WXSS 3D key bottom-lip transform + wx.vibrateShort({type:\"medium\"}) on milestones; 0 touchmove setData
@@ -243,7 +243,7 @@
   · 3D 与材质边界：透底彩色图层上的静态磨砂玻璃与顶部高光发丝描边（减弱动效自动冻结）
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：SwiftUI .spring(response: 0.35, dampingFraction: 0.78) + UIScrollView c=0.55 + UISheetPresentationController
   · Android (Jetpack Compose)：Compose spring(dampingRatio = 0.78f) + predictive back & ModalBottomSheet edge-to-edge insets
   · 小程序 (WXS / Skyline)：WXSS cubic-bezier(0.22,1,0.36,1) + WXS c=0.55 rubber-band worklet + safe-area-inset-bottom
@@ -297,7 +297,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：UIKit/SwiftUI smooth 220ms fade chunks + UIImpactFeedbackGenerator(.light) on voice orb transitions
   · Android (Jetpack Compose)：Compose tween(220, FastOutSlowIn) + IME WindowInsets smooth composer lift
   · 小程序 (WXS / Skyline)：WXSS immutable rich-text append + fixed bottom composer with env(safe-area-inset-bottom)
@@ -351,7 +351,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：SwiftUI .easeOut(duration: 0.22) ink opacity + inert thinking disclosure; never hijack scroll
   · Android (Jetpack Compose)：Compose AnimatedVisibility (expandVertically 240ms) + LazyColumn scroll lock >=36dp
   · 小程序 (WXS / Skyline)：WXSS pure opacity 220ms chunk reveal + scroll-view lower-threshold respect
@@ -405,7 +405,7 @@
   · 3D 与材质边界：限定落地页视觉焦点使用 3D 倾角/翻转，prefers-reduced-motion 下彻底展平
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：CADisplayLink / SwiftUI visualEffect scroll scrub + .spring(0.38, damping: 0.76)
   · Android (Jetpack Compose)：Compose graphicsLayer 1:1 scroll offset + once-only LaunchedEffect reveals
   · 小程序 (WXS / Skyline)：WXSS intersection-observer once-only reveal (<=45ms stagger) + disabled 3D tilt on low-end devices
@@ -459,7 +459,7 @@
   · 3D 与材质边界：仅限官网 Hero / 纪念卡片微倾角（±10° 封顶）；严禁进入表格与表单
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Stripe iOS PaymentSheet: cubic-bezier(0.22,1,0.36,1), 0px jump grid validation, tabular numbers
   · Android (Jetpack Compose)：PaymentSheet BottomSheet + Compose animateIntAsState tabular totals; crisp 220ms error reveal
   · 小程序 (WXS / Skyline)：WeChat Pay sheet restraint: 0ms card input, grid-template-rows errors, env(safe-area-inset-bottom)
@@ -513,7 +513,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：N/A (Desktop IDE focus) — iPad keyboard shortcut HUD follows 120ms ease-out snap
   · Android (Jetpack Compose)：N/A (Desktop IDE focus) — tablet parity follows 0ms diff/autocomplete visibility
   · 小程序 (WXS / Skyline)：Desktop/Web IDE pattern only: 0ms ghost code inline, 240ms semantic green/red line flash
@@ -567,7 +567,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：SwiftUI smooth 220ms citation card push + stage progress bar scaleX + interactive pop
   · Android (Jetpack Compose)：Compose HorizontalPager + 200ms source sheet reveal with instant focus management
   · 小程序 (WXS / Skyline)：WXSS stage checklist + instant citation pill drawer above env(safe-area-inset-bottom)
@@ -621,7 +621,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Mobile companion preview: blur-to-sharp fade + 0ms Code/Preview switch + Bottom ActionSheet
   · Android (Jetpack Compose)：Compose tween(260) generative preview crossfade + instant tab switch + safe edge insets
   · 小程序 (WXS / Skyline)：WebView component preview with 0ms code toggle + <=3 stacked Sonner toast limit
@@ -675,7 +675,7 @@
   · 3D 与材质边界：透底彩色图层上的静态磨砂玻璃与顶部高光发丝描边（减弱动效自动冻结）
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Arc Search Mobile: modal-scale-down scale(0.95) parent Peek + spring-glass pill + swipe-edge navigation
   · Android (Jetpack Compose)：Compose graphicsLayer scale(0.95) backdrop depth + predictive back gesture continuity
   · 小程序 (WXS / Skyline)：WXSS Peek card scale(0.95) parent depth wrapper + 0ms top-16vh space filter switcher
@@ -729,7 +729,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Family iOS benchmark: fluid-height UIViewPropertyAnimator tray + numeric blur roll + haptic micro-ticks
   · Android (Jetpack Compose)：Compose animateContentSize(spring(0.85f)) tray + zero-shift AnimatedContent state buttons
   · 小程序 (WXS / Skyline)：WXSS grid-template-rows fluid tray + stacked <=3 notification layer + safe-area bottom tray
@@ -783,7 +783,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：UIKit native navigation push (300ms critical-damp) + UIAlertController ActionSheet + edge swipe-back
   · Android (Jetpack Compose)：Jetpack Material bottom sheet (280ms FastOutSlowIn) + centered translucent Toast HUD
   · 小程序 (WXS / Skyline)：WeChat WXS / Skyline worklet (STRICT 0 setData inside touchmove) + padding-bottom: env(safe-area-inset-bottom)
@@ -837,7 +837,7 @@
   · 3D 与材质边界：仅限官网 Hero / 纪念卡片微倾角（±10° 封顶）；严禁进入表格与表单
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：iOS MatchedGeometryEffect masonry card -> detail zoom + Hero carousel + Bottom comment detent
   · Android (Jetpack Compose)：Compose SharedTransitionLayout image hero + NestedScroll comment bottom sheet
   · 小程序 (WXS / Skyline)：Skyline shared-element card hero + WXS optimistic double-tap heart burst (0ms lag)
@@ -891,7 +891,7 @@
   · 3D 与材质边界：仅限官网 Hero / 纪念卡片微倾角（±10° 封顶）；严禁进入表格与表单
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：iOS UIPageViewController / UIScrollView isPagingEnabled 1:1 vertical snap + rapid multi-tap heart overlay
   · Android (Jetpack Compose)：Compose VerticalPager 120Hz settle + hardware-accelerated heart burst particle fade
   · 小程序 (WXS / Skyline)：Skyline swiper vertical=true 1:1 snap + WXS double-tap optimistic count (zero setData per frame)
@@ -945,7 +945,7 @@
   · 3D 与材质边界：透底彩色图层上的静态磨砂玻璃与顶部高光发丝描边（减弱动效自动冻结）
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Telegram 120fps CADisplayLink message bubble upward spring launch + frosted spring-glass menus + c=0.55
   · Android (Jetpack Compose)：Compose spring(dampingRatio = 0.76f) bubble insert + 1:1 swipe-to-reply row threshold
   · 小程序 (WXS / Skyline)：WXSS cubic-bezier(0.34,1.24,0.64,1) bubble entry + touch-action: pan-y swipe row + safe-area composer
@@ -999,7 +999,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Native collaborative sheet push + instant Bitable view toggle + restrained 360ms remote update cell tint
   · Android (Jetpack Compose)：Compose fast tween(180) workspace drawer + crisp 2dp drop-line Kanban reorder
   · 小程序 (WXS / Skyline)：WXSS zero-shuffle table sort (0ms) + 2px Kanban insertion indicator + safe-area approval footer
@@ -1053,7 +1053,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：SwiftUI inline row unfold + Magic Plus draggable spring drop target + gentle checkbox tick pop
   · Android (Jetpack Compose)：Compose animateContentSize task expansion + haptic drag-and-drop list reorder
   · 小程序 (WXS / Skyline)：WXSS grid-template-rows task detail unfold + physical card elevation lift on long-press drag
@@ -1107,7 +1107,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Mobile dashboard web/PWA: crisp <=240ms hairline fades + 0ms tab/log stream switches
   · Android (Jetpack Compose)：Compose monochrome bottom sheet + 36dp smart scroll lock on build logs
   · 小程序 (WXS / Skyline)：WXSS crisp 160ms hairline state transitions + 0ms route/deployment status tab switches
@@ -1161,7 +1161,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Raycast iOS Companion: 0ms keyboard search list filter + top-anchored command drawer
   · Android (Jetpack Compose)：Tablet/Mobile quick launcher: 140ms directional panel push + 0ms key navigation
   · 小程序 (WXS / Skyline)：Desktop-first pattern: 16vh anchored launcher + 0ms arrow selection & query filtering
@@ -1215,7 +1215,7 @@
   · 3D 与材质边界：仅限官网 Hero / 纪念卡片微倾角（±10° 封顶）；严禁进入表格与表单
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Shared-element listing photo transition + spring-glass search filter sheet + optimistic wishlist pop
   · Android (Jetpack Compose)：Compose SharedElement card hero + ModalBottomSheet guest/date picker with safe insets
   · 小程序 (WXS / Skyline)：Skyline hero photo zoom + WXS horizontal gallery pager + env(safe-area-inset-bottom) booking bar
@@ -1269,7 +1269,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：UIKit 80ms play/like press detent + interactive swipe-up Now Playing mini-bar -> fullscreen sheet
   · Android (Jetpack Compose)：Compose BottomSheetScaffold mini-player expand + 60fps scaleY equalizer bars
   · 小程序 (WXS / Skyline)：WXSS compositor scaleY visualizer + 80ms touch-bar play detent + safe-area player bar
@@ -1323,7 +1323,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Native block keyboard toolbar + quiet ink-dissolve slash menu + smooth toggle disclosure
   · Android (Jetpack Compose)：Compose calm 150ms block handle reveal + 2dp horizontal insertion guide on drag
   · 小程序 (WXS / Skyline)：WXSS writing calm: zero ambient clutter + 0ms page nav + grid-template-rows toggles
@@ -1377,7 +1377,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Figma Mirror / iPad: 0ms tool select + touch-guarded toolbar popovers
   · Android (Jetpack Compose)：Figma Mobile prototype viewer: instant frame swap + c=0.55 boundary scroll pan
   · 小程序 (WXS / Skyline)：Instrument canvas parity: 400ms->0ms tooltip warmup group + 0ms marquee & tool swap
@@ -1431,7 +1431,7 @@
   · 3D 与材质边界：工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互
 - Web 桌面端、移动端与原生实现对照契约：
   · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键
-  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚
+  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚
   · iOS (SwiftUI / UIKit)：Shop App: crisp SKU tap swap (0ms block checkout) + slide cart sheet + tabular subtotal roll
   · Android (Jetpack Compose)：Compose slide-over cart drawer + tabular-nums price updates + inline checkout errors
   · 小程序 (WXS / Skyline)：WeChat Retail MiniProgram: 0ms SKU switch + safe-area cart footer + scaleX loading bars

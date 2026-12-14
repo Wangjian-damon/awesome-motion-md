@@ -16,15 +16,15 @@
       nav_spec: 'Spec v2.0',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md defines how it looks.</span><br />MOTION.md defines how it feels.',
-      hero_sub: 'Open MOTION.md v2.0 standard enumerating 66 component & flow contracts (21 in Forms & Form Flow, plus 98 across 8 domains) with Web ⇄ Mobile ⇄ Native parity and 25 iconic brands.',
+      hero_sub: 'Open MOTION.md v2.0 standard enumerating 72 component & flow contracts (27 Web + Mobile Form contracts, plus 104 across 8 domains) with 4-platform parity and 25 iconic brands.',
       triad_agents: 'How it works — code rules & tests',
       triad_design: 'How it looks — palette, type & surfaces',
       triad_motion: 'How it feels — timing, states & restraint',
       mode_standard: 'Open Standard <span>v2.0</span>',
       mode_category: 'By Category <span>8</span>',
       mode_brand: 'By Brand <span>25</span>',
-      mode_hint_standard: 'Neutral universal baseline enumerating 66 UI components & flows across Web Desktop, Mobile H5, iOS/Android Native & MiniProgram.',
-      mode_hint_category: '98 deep domain contracts across Forms (21), Controls (13), Data Viz (13), Layout (12), Scroll (10), Gestures (10), AI (10) & 3D (9).',
+      mode_hint_standard: 'Neutral universal baseline enumerating 72 UI components & flows (including 6 mobile-native form benchmarks) across Web, Mobile H5, iOS/Android & MiniProgram.',
+      mode_hint_category: '104 deep domain contracts across Forms (27 Web+Mobile), Controls (13), Data Viz (13), Layout (12), Scroll (10), Gestures (10), AI (10) & 3D (9).',
       mode_hint_brand: 'Compare 25 iconic websites & apps across 6 micro physics, Forms/Canvas contracts & Web/Mobile parity.',
       plat_web: 'Web Desktop',
       plat_mobile: 'Mobile Touch',
@@ -35,7 +35,7 @@
       lab_signature: 'Signature',
       std_email_label: 'Work email (0ms typing, 160ms float)',
       std_email_err: 'Valid domain required — revealed via 0fr → 1fr grid with 0px jump.',
-      std_switch_lbl: 'Reduced Motion',
+      std_switch_lbl: 'iOS Stretch Switch',
       std_check_lbl: 'Compositor-only',
       std_select_lbl: 'Target Surface (auto ActionSheet in Mobile Touch)',
       std_cond_lbl: 'Conditional fields (0fr → 1fr + inert)',
@@ -44,6 +44,10 @@
       std_dz_idle: 'Drop MOTION.md or click to test scaleX upload',
       std_submit: 'Validate & Save',
       std_toggle_err: 'Toggle Error',
+      std_top_err: 'Top-docked error — stays visible above soft keyboard',
+      std_kb_btn: 'Soft Keyboard',
+      std_kb_done: 'Done',
+      std_casc_title: '3-Level Region Cascader (Half-Screen)',
       std_dirty_msg: 'Unsaved changes detected — floating safe-area bar',
       std_discard: 'Discard',
       std_save_changes: 'Save',
@@ -146,15 +150,15 @@
       nav_spec: '规范 v2.0',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md 决定长什么样，</span><br />MOTION.md 决定交互手感。',
-      hero_sub: '开放 MOTION.md v2.0 通用交互标准——完整枚举 66 项通用组件与流转契约（含 21 项全链路表单与校验，8 大功能域共 98 项细分契约）及 Web ⇄ 移动 H5 ⇄ iOS/Android ⇄ 小程序跨端规范。',
+      hero_sub: '开放 MOTION.md v2.0 通用交互标准——完整枚举 72 项通用组件与流转契约（含 27 项 Web + 移动端双轨表单与校验，8 大功能域共 104 项细分契约）及 4 端跨平台规范。',
       triad_agents: '怎么写 — 工程规范与测试',
       triad_design: '长什么样 — 色板、字体与表面',
       triad_motion: '什么手感 — 时长、状态与克制边界',
       mode_standard: '通用标准 <span>v2.0</span>',
       mode_category: '按动效分类 <span>8</span>',
       mode_brand: '按品牌风格 <span>25</span>',
-      mode_hint_standard: '中立通用的 66 项全组件基准规范：覆盖表单控件与编排流、基础控件、图表画布及 Web/移动/小程序/原生 4 端契约。',
-      mode_hint_category: '8 大功能域共 98 项生产级契约：表单与校验 (21)、控件 (13)、图表 (13)、布局 (12)、滚动 (10)、手势 (10)、AI (10)、3D (9)。',
+      mode_hint_standard: '中立通用的 72 项全组件基准规范：覆盖 Web + 移动端双轨表单（含 6 大标杆移动端原生模式）、控件、图表与 4 端契约。',
+      mode_hint_category: '8 大功能域共 104 项生产级契约：表单与校验 (27·含移动端)、控件 (13)、图表 (13)、布局 (12)、滚动 (10)、手势 (10)、AI (10)、3D (9)。',
       mode_hint_brand: '横向对比 25 个知名网站与国民级 App 的基础物理、表单/画布行为及 Web/移动端跨端细节。',
       plat_web: 'Web 桌面端',
       plat_mobile: '移动端触控',
@@ -165,7 +169,7 @@
       lab_signature: '架构/签名',
       std_email_label: '工作邮箱（键入 0ms · 浮动标签 160ms）',
       std_email_err: '请输入有效域名邮箱 — grid-template-rows (0fr→1fr) 零跳变展开报错。',
-      std_switch_lbl: '减弱动效兜底',
+      std_switch_lbl: 'iOS 拉长开关',
       std_check_lbl: '仅合成层属性',
       std_select_lbl: '目标端选择（移动触控态自动切底部 ActionSheet）',
       std_cond_lbl: '条件联动字段块（0fr → 1fr + inert）',
@@ -174,6 +178,10 @@
       std_dz_idle: '点击测试文件上传进度（纯 transform: scaleX）',
       std_submit: '校验并提交',
       std_toggle_err: '触发行内错态',
+      std_top_err: '顶部避让红条 — 软键盘弹起时绝不遮挡报错',
+      std_kb_btn: '模拟软键盘',
+      std_kb_done: '完成',
+      std_casc_title: '省市区三级半屏联动（微信 / 淘宝模式）',
       std_dirty_msg: '检测到未保存修改 — 底部安全区悬浮挽留条',
       std_discard: '放弃',
       std_save_changes: '保存更改',
@@ -356,6 +364,21 @@
     compSearchQuery: '',
     stdRating: 4,
     stdDirty: false,
+    stdMorphQty: 0,
+    stdKbOpen: false,
+    stdCascLevel: 0,
+    stdCascPath: ['浙江', '杭州', '西湖'],
+    stdCascHideTimer: null,
+    fvStudioTrack: 'web',
+    mfPayMethod: 'card',
+    mfCardNum: '4242 4242',
+    mfAirbnbOpen: 0,
+    mfMorphQty: 0,
+    mfKbOpen: true,
+    mfTopErrOpen: false,
+    mfCascLevel: 0,
+    mfCascPath: ['浙江', '杭州', '西湖'],
+    mfStepQ: 0,
     fvTags: ['Web', 'iOS', 'MiniProgram'],
     fvTagArmed: false,
     fvCondOpen: false,
@@ -854,9 +877,9 @@
     const isZh = state.lang === 'zh';
 
     if (state.viewMode === 'standard' && standardSpec) {
-      const totalRows = standardSpec.componentMatrix?.rows?.length || 66;
+      const totalRows = standardSpec.componentMatrix?.rows?.length || 72;
       const stdRows = [
-        { key: 'forms', nameEn: 'Forms Suite', nameZh: '全套表单交互', subEn: 'Input, Switch, Select/Sheet, Rating, Dirty Bar', subZh: '输入 · 开关 · 联动 · 评分 · 保存条', badge: '21 contracts', color: '#0a0a0a' },
+        { key: 'forms', nameEn: 'Forms Suite', nameZh: '全套表单交互', subEn: 'Web + Mobile Keyboard, Cascader, Morph Stepper', subZh: 'Web+移动键盘 · 联动 · 步进 · 保存条', badge: '27 contracts', color: '#0a0a0a' },
         { key: 'controls', nameEn: 'Controls & Overlays', nameZh: '基础控件与浮层', subEn: 'Press, Popover, Accordion, Toast', subZh: '按压 · 弹层 · 折叠 · 堆叠通知', badge: '75–280ms', color: '#0f766e' },
         { key: 'data', nameEn: 'Data & Canvas DnD', nameZh: '图表与画布拖拽', subEn: '0ms sort, scaleY bars, 2px drop, HUD', subZh: '0ms 排序 · 底线图 · 拖拽与 HUD', badge: '0ms / 240ms', color: '#2563eb' },
         { key: 'mobile', nameEn: 'Mobile & Native Parity', nameZh: '移动端与原生对照', subEn: '44px touch, Safe Area, iOS/Compose/WXS', subZh: '热区 · 安全区 · iOS/安卓/小程序', badge: '4 targets', color: '#c94718' },
@@ -3436,6 +3459,142 @@
 
     $('#stdFormErrBtn')?.addEventListener('click', () => {
       setStdErrorOpen(!state.stdErrOpen);
+      if (state.stdErrOpen && (state.platform === 'mobile' || state.stdKbOpen)) {
+        const topErr = $('#stdTopErrBanner');
+        if (topErr) topErr.hidden = false;
+      } else if (!state.stdErrOpen) {
+        const topErr = $('#stdTopErrBanner');
+        if (topErr) topErr.hidden = true;
+      }
+    });
+
+    $('#stdTopErrCloseBtn')?.addEventListener('click', () => {
+      const topErr = $('#stdTopErrBanner');
+      if (topErr) topErr.hidden = true;
+    });
+
+    // Morphing Cart Stepper (+ -> - 1 +)
+    const syncStdMorph = (qty) => {
+      state.stdMorphQty = Math.max(0, Math.min(9, qty));
+      const el = $('#stdMorphStepper');
+      const valEl = $('#stdMorphVal');
+      if (el) el.setAttribute('data-qty', String(state.stdMorphQty));
+      if (valEl) valEl.textContent = String(state.stdMorphQty);
+    };
+    $('#stdMorphPlus')?.addEventListener('click', () => { syncStdMorph(state.stdMorphQty + 1); setStdDirty(true); });
+    $('#stdMorphMinus')?.addEventListener('click', () => { syncStdMorph(state.stdMorphQty - 1); setStdDirty(true); });
+
+    // Simulated Mobile Soft Keyboard + Keyboard-Docked Accessory Bar
+    const syncStdKb = (open) => {
+      state.stdKbOpen = open;
+      const kb = $('#stdVirtualKb');
+      const btn = $('#stdKbToggleBtn');
+      if (kb) kb.hidden = !open;
+      if (btn) btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    };
+    $('#stdKbToggleBtn')?.addEventListener('click', () => syncStdKb(!state.stdKbOpen));
+    $('#stdKbDoneBtn')?.addEventListener('click', () => syncStdKb(false));
+    $('#stdVirtualKb')?.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-kb-insert]');
+      if (!chip) return;
+      const inp = $('#stdEmailInput');
+      if (inp) {
+        inp.value = `${inp.value.replace(/@.*$/, '')}${chip.getAttribute('data-kb-insert')}`;
+        inp.focus();
+        setStdDirty(true);
+      }
+    });
+
+    // 3-Level Half-Screen Region Cascader (WeChat / Taobao pattern)
+    const REGION_DATA = {
+      '浙江': { '杭州': ['西湖区', '余杭区', '滨江区'], '宁波': ['鄞州区', '海曙区'] },
+      '北京': { '北京市': ['朝阳区', '海淀区', '东城区'] },
+      '广东': { '深圳': ['南山区', '福田区', '宝安区'], '广州': ['天河区', '越秀区'] },
+    };
+    const renderStdCascader = () => {
+      const crumbsEl = $('#stdCascCrumbs');
+      const listEl = $('#stdCascList');
+      if (!crumbsEl || !listEl) return;
+      const [prov, city, dist] = state.stdCascPath;
+      const labels = [
+        prov || (state.lang === 'zh' ? '请选择省' : 'Province'),
+        city || (state.lang === 'zh' ? '请选择市' : 'City'),
+        dist || (state.lang === 'zh' ? '请选择区' : 'District'),
+      ];
+      crumbsEl.innerHTML = labels
+        .slice(0, Math.min(3, state.stdCascLevel + 1))
+        .map((lbl, idx) => `<button type="button" class="casc-crumb-btn${idx === state.stdCascLevel ? ' is-active' : ''}" data-casc-lvl="${idx}">${escHtml(lbl)}</button>`)
+        .join('');
+      let opts = [];
+      if (state.stdCascLevel === 0) opts = Object.keys(REGION_DATA);
+      else if (state.stdCascLevel === 1) opts = Object.keys(REGION_DATA[prov] || REGION_DATA['浙江']);
+      else opts = (REGION_DATA[prov]?.[city]) || REGION_DATA['浙江']['杭州'];
+      listEl.innerHTML = opts
+        .map((opt) => `<button type="button" class="std-sheet-opt${opt === state.stdCascPath[state.stdCascLevel] ? ' is-selected' : ''}" data-casc-val="${escHtml(opt)}">${escHtml(opt)}</button>`)
+        .join('');
+    };
+    const openStdCascader = () => {
+      const scrim = $('#stdCascaderScrim');
+      if (!scrim) return;
+      state.stdCascLevel = 0;
+      renderStdCascader();
+      clearTimeout(state.stdCascHideTimer);
+      scrim.hidden = false;
+      scrim.removeAttribute('inert');
+      if (state.rawMode) scrim.classList.add('is-open');
+      else {
+        scrim.classList.remove('is-open');
+        requestAnimationFrame(() => { if (scrim.isConnected && !scrim.hidden) scrim.classList.add('is-open'); });
+      }
+    };
+    const closeStdCascader = (restoreFocus = false) => {
+      const scrim = $('#stdCascaderScrim');
+      if (!scrim || scrim.hidden) return;
+      scrim.classList.remove('is-open');
+      scrim.setAttribute('inert', '');
+      clearTimeout(state.stdCascHideTimer);
+      if (state.rawMode) scrim.hidden = true;
+      else state.stdCascHideTimer = setTimeout(() => { if (scrim.isConnected && !scrim.classList.contains('is-open')) scrim.hidden = true; }, 240);
+      if (restoreFocus) $('#stdCascaderBtn')?.focus();
+    };
+    $('#stdCascaderBtn')?.addEventListener('click', openStdCascader);
+    $('#stdCascaderScrim')?.addEventListener('click', (e) => {
+      const crumb = e.target.closest('[data-casc-lvl]');
+      if (crumb) {
+        state.stdCascLevel = Number(crumb.getAttribute('data-casc-lvl')) || 0;
+        renderStdCascader();
+        return;
+      }
+      const opt = e.target.closest('[data-casc-val]');
+      if (opt) {
+        const val = opt.getAttribute('data-casc-val');
+        if (state.stdCascLevel === 0) {
+          const firstCity = Object.keys(REGION_DATA[val])[0];
+          state.stdCascPath = [val, firstCity, REGION_DATA[val][firstCity][0]];
+          state.stdCascLevel = 1;
+          renderStdCascader();
+        } else if (state.stdCascLevel === 1) {
+          const prov = state.stdCascPath[0];
+          state.stdCascPath = [prov, val, REGION_DATA[prov][val][0]];
+          state.stdCascLevel = 2;
+          renderStdCascader();
+        } else {
+          state.stdCascPath[2] = val;
+          const lbl = $('#stdCascaderVal');
+          if (lbl) lbl.textContent = state.stdCascPath.join(' · ');
+          closeStdCascader(true);
+          setStdDirty(true);
+          pushToast(`Region → ${state.stdCascPath.join(' / ')}`);
+        }
+        return;
+      }
+      if (e.target.id === 'stdCascaderScrim' || e.target.closest('#stdCascCloseBtn')) closeStdCascader(true);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && $('#stdCascaderScrim') && !$('#stdCascaderScrim').hidden) {
+        e.preventDefault();
+        closeStdCascader(true);
+      }
     });
 
     $('#stdFormSubmitBtn')?.addEventListener('click', () => {
@@ -3782,6 +3941,341 @@
 
     // ---------------- 2. FORMS & VALIDATION ----------------
     if (pattern.id === 'forms-validation') {
+      const renderFormsTrackBar = () => `
+        <div class="fv-studio-bar">
+          <div id="fvStudioModeSwitch" class="platform-switch" role="tablist" aria-label="Forms platform track">
+            <button type="button" class="plat-btn${state.fvStudioTrack === 'web' ? ' is-active' : ''}" role="tab" aria-selected="${state.fvStudioTrack === 'web' ? 'true' : 'false'}" data-fv-track="web">${isZh ? 'Web & 通用全套 (6 卡片)' : 'Web & Core Forms (6 Cards)'}</button>
+            <button type="button" class="plat-btn${state.fvStudioTrack === 'mobile' ? ' is-active' : ''}" role="tab" aria-selected="${state.fvStudioTrack === 'mobile' ? 'true' : 'false'}" data-fv-track="mobile">${isZh ? '移动端原生标杆 (6 大模式 + 取舍)' : 'Mobile Native Benchmarks (6 + Trade-Offs)'}</button>
+          </div>
+          <span class="cat-card-note">${isZh ? '共 27 项 Web + 移动端双轨契约（下方“全组件枚举”可检索）' : '27 Web + Mobile Form contracts enumerated below'}</span>
+        </div>
+      `;
+
+      const bindFormsTrackSwitch = () => {
+        $('#fvStudioModeSwitch')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-fv-track]');
+          if (!btn) return;
+          const next = btn.getAttribute('data-fv-track');
+          if (next && next !== state.fvStudioTrack) {
+            state.fvStudioTrack = next;
+            renderCategoryStudio(pattern);
+          }
+        });
+      };
+
+      if (state.fvStudioTrack === 'mobile') {
+        const REGION_MOBILE = {
+          '浙江': { '杭州': ['西湖区', '余杭区', '滨江区'], '宁波': ['鄞州区', '海曙区'] },
+          '北京': { '北京市': ['朝阳区', '海淀区', '东城区'] },
+          '广东': { '深圳': ['南山区', '福田区'], '广州': ['天河区', '越秀区'] },
+        };
+        const detectBrand = (num) => {
+          const s = String(num || '').replace(/\s+/g, '');
+          if (s.startsWith('5')) return 'Mastercard';
+          if (s.startsWith('6')) return 'UnionPay';
+          return 'VISA';
+        };
+        const qList = isZh
+          ? [
+              { q: 'Q1/3 · 当前主要交付端是？', opts: ['微信小程序 / H5', 'iOS / Android 原生', 'Web + 移动双端'] },
+              { q: 'Q2/3 · 表单字段密度属于？', opts: ['1–3 字段登录/验证', '电商结账 / 地址录入', '企业级多步审批流'] },
+              { q: 'Q3/3 · 已完成！选完自动推进降低流失', opts: ['重新体验一轮 ↺'] },
+            ]
+          : [
+              { q: 'Q1/3 · Primary target runtime?', opts: ['WeChat MiniProgram / H5', 'iOS / Android Native', 'Web + Mobile Dual'] },
+              { q: 'Q2/3 · Form field density?', opts: ['1–3 fields Auth / OTP', 'Checkout / Address', 'Multi-Step Enterprise'] },
+              { q: 'Q3/3 · Complete! Auto-advance lowers drop-off', opts: ['Replay Flow ↺'] },
+            ];
+
+        box.innerHTML = `
+          ${renderFormsTrackBar()}
+          <div class="fv-tradeoff-strip">
+            <div class="fv-tradeoff-box is-do">
+              <strong>${isZh ? '✓ 移动端表单 4 项必做' : '✓ Mobile Forms: 4 Must-Do'}</strong>
+              <span>${isZh ? '1) 键盘协同（>=16px 防缩放、键盘顶置快捷栏、报错置顶防遮挡）；2) 底部半屏 Sheet / 三级联动 + 安全区；3) 拇指上方读数 + 按压即刻压感与 pointercancel；4) 6 位 OTP 填满自动校验。' : '1) Keyboard choreography (>=16px, accessory bar, top non-occluded errors); 2) Safe-area Bottom Sheets & 3-level cascaders; 3) Above-finger readouts & pointercancel rollback; 4) Auto-submit on 6-digit OTP fill.'}</span>
+            </div>
+            <div class="fv-tradeoff-box is-cut">
+              <strong>${isZh ? '✕ 移动端表单 4 项必砍' : '✕ Mobile Forms: 4 Must-Cut'}</strong>
+              <span>${isZh ? '1) 砍掉所有 :hover 与悬浮气泡；2) 375px 密集表单砍浮动标签花活（用顶置静态短标签）；3) >4 选项砍原地多级下拉（进半屏 Sheet）；4) 砍 3D 倾角、重模糊重绘与小程序 touchmove setData。' : '1) Cut all :hover & hover tooltips; 2) Cut crowded floating labels in dense 375px forms; 3) Cut inline multi-level dropdowns (>4 options use Bottom Sheet); 4) Cut 3D tilt, blur churn & touchmove setData.'}</span>
+            </div>
+          </div>
+
+          <div class="cat-panel-grid">
+            <!-- Mobile Benchmark 1: Apple / iOS Stretch Switch & Grouped Row -->
+            <div class="cat-card">
+              <div class="cat-card-head">
+                <span class="cat-card-title">${isZh ? '1. Apple iOS · 按压拉长 Switch & 分组行' : '1. Apple iOS · Stretch Switch & Grouped Rows'}</span>
+                <span class="cat-card-note">${isZh ? '按住不放看圆钮横向微拉长' : 'Press & hold thumb to feel stretch'}</span>
+              </div>
+              <div class="mf-group-list">
+                <div class="mf-group-row">
+                  <span>${isZh ? '面容 ID / 快捷生物验证' : 'Face ID / Biometric Auto-Fill'}</span>
+                  <button id="mfStretchSw1" type="button" class="std-switch" role="switch" aria-checked="true" aria-label="Toggle biometric autofill">
+                    <span class="std-switch-thumb" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div class="mf-group-row">
+                  <span>${isZh ? '开启键盘震动微反馈 (Haptics)' : 'Keyboard Haptic Detents'}</span>
+                  <button id="mfStretchSw2" type="button" class="std-switch" role="switch" aria-checked="false" aria-label="Toggle haptics">
+                    <span class="std-switch-thumb" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Benchmark 2: Stripe Adaptive Payment Accordion -->
+            <div class="cat-card">
+              <div class="cat-card-head">
+                <span class="cat-card-title">${isZh ? '2. Stripe · 自适应支付方式手风琴' : '2. Stripe · Adaptive Payment Accordion'}</span>
+                <span class="cat-card-note">${isZh ? '0fr→1fr 展开 + 卡组织识别微弹' : '0fr→1fr unfold + card brand pop'}</span>
+              </div>
+              <div id="mfStripeAccordion">
+                <div class="mf-pay-card${state.mfPayMethod === 'card' ? ' is-active' : ''}">
+                  <button type="button" class="mf-pay-head" data-mf-pay="card">
+                    <span>${isZh ? '银行卡 / 信用卡' : 'Credit / Debit Card'}</span>
+                    <span id="mfCardBrandBadge" class="mf-brand-pill">${detectBrand(state.mfCardNum)}</span>
+                  </button>
+                  <div class="fv-err-grid${state.mfPayMethod === 'card' ? ' is-open' : ''}"${state.mfPayMethod === 'card' ? '' : ' inert'}>
+                    <div class="fv-err-inner">
+                      <div class="mf-pay-body">
+                        <input id="mfCardInput" name="mf-card-number" class="fv-field-input" type="text" value="${escHtml(state.mfCardNum)}" placeholder="4xxx VISA / 5xxx MC / 6xxx UnionPay" aria-label="Card number prefix" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mf-pay-card${state.mfPayMethod === 'applepay' ? ' is-active' : ''}">
+                  <button type="button" class="mf-pay-head" data-mf-pay="applepay">
+                    <span>Apple Pay / Link</span>
+                    <span class="cat-card-note">${isZh ? '一键免输' : '1-Tap'}</span>
+                  </button>
+                  <div class="fv-err-grid${state.mfPayMethod === 'applepay' ? ' is-open' : ''}"${state.mfPayMethod === 'applepay' ? '' : ' inert'}>
+                    <div class="fv-err-inner">
+                      <div class="mf-pay-body"><span class="cat-card-note">${isZh ? '已折叠卡号块并挂 inert，点击立即调起生物认证支付。' : 'Card block folded with inert — ready for 1-tap biometric confirm.'}</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Benchmark 3: WeChat / MiniProgram Keyboard + Top Non-Occluded Error -->
+            <div class="cat-card">
+              <div class="cat-card-head">
+                <span class="cat-card-title">${isZh ? '3. 微信 / 小程序 · 键盘顶置栏 & 顶部避让红条' : '3. WeChat · Keyboard Dock & Top Error Bar'}</span>
+                <span class="cat-card-note">${isZh ? '错态置顶不被键盘遮挡' : 'Top error clears soft keyboard'}</span>
+              </div>
+              <div id="mfTopErrBar" class="std-top-err-banner"${state.mfTopErrOpen ? '' : ' hidden'}>
+                <span class="min-w-0 truncate">${isZh ? '手机号格式错误 — 置顶显示绝不被下方软键盘遮住' : 'Invalid phone — pinned at top above virtual keyboard'}</span>
+                <button id="mfTopErrClose" type="button" class="std-top-err-x" aria-label="Close mobile error">×</button>
+              </div>
+              <input id="mfPhoneInput" name="mf-phone" class="fv-field-input" type="tel" value="138 0013" placeholder="138 xxxx xxxx" aria-label="Mobile phone input" />
+              <div class="std-mini-btns">
+                <button id="mfTriggerTopErrBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '触发顶部避让报错' : 'Trigger Top Error'}</button>
+                <button id="mfToggleKbBtn" type="button" class="stage-btn std-btn-xs">${state.mfKbOpen ? (isZh ? '收起键盘' : 'Hide Keyboard') : (isZh ? '弹起键盘' : 'Show Keyboard')}</button>
+              </div>
+              <div id="mfMiniKb" class="std-virtual-kb"${state.mfKbOpen ? '' : ' hidden'}>
+                <div class="std-kb-accessory">
+                  <div class="std-kb-tags">
+                    <button type="button" class="std-kb-chip" data-mf-chip=" 8000">+8000</button>
+                    <button type="button" class="std-kb-chip" data-mf-chip="#收货地址">#收货地址</button>
+                  </div>
+                  <button id="mfKbDone" type="button" class="std-kb-done">${isZh ? '完成' : 'Done'}</button>
+                </div>
+                <div class="std-kb-keys" aria-hidden="true">
+                  <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Benchmark 4: Meituan Morphing Stepper & 3-Level Region Cascader -->
+            <div class="cat-card">
+              <div class="cat-card-head">
+                <span class="cat-card-title">${isZh ? '4. 美团 / 淘宝 · 展开步进器 & 三级联动' : '4. Meituan / Taobao · Morph Stepper & Cascader'}</span>
+                <span class="cat-card-note">${isZh ? '+ 展宽 - 1 + · 面包屑横推' : '+ -> - 1 + · 3-level drill-down'}</span>
+              </div>
+              <div class="mf-group-row" style="border:1px solid var(--st-border);border-radius:8px;background:var(--st-bg)">
+                <span>${isZh ? '点 + 体验原地展开步进' : 'Tap + to morph stepper'}</span>
+                <div id="mfMorphWrap" class="morph-stepper" data-qty="${state.mfMorphQty}">
+                  <button id="mfMorphMinus" type="button" class="morph-step-btn morph-minus" aria-label="Minus quantity">−</button>
+                  <span id="mfMorphVal" class="morph-step-val mono-num">${state.mfMorphQty}</span>
+                  <button id="mfMorphPlus" type="button" class="morph-step-btn morph-plus" aria-label="Plus quantity">+</button>
+                </div>
+              </div>
+              <div id="mfCascCrumbs" class="casc-crumbs"></div>
+              <div id="mfCascOpts" class="std-mini-btns" style="flex-wrap:wrap"></div>
+            </div>
+
+            <!-- Mobile Benchmark 5: Airbnb Collapsible Focus-Card Form (Where -> When -> Who) -->
+            <div class="cat-card">
+              <div class="cat-card-head">
+                <span class="cat-card-title">${isZh ? '5. Airbnb · 折叠式聚焦卡片表单' : '5. Airbnb · Collapsible Focus-Card Form'}</span>
+                <span class="cat-card-note">${isZh ? '一次只聚焦 1 段输入，其余收成摘要' : 'Expand 1 section, condense siblings'}</span>
+              </div>
+              <div id="mfAirbnbGroup">
+                ${[
+                  { idx: 0, title: isZh ? '去哪儿 (Where)' : 'Where', summary: isZh ? '杭州 · 西湖' : 'Hangzhou', body: isZh ? '输入目的地后点击下一张卡，本卡优雅折成单行摘要。' : 'Choose destination; collapses cleanly when next card opens.' },
+                  { idx: 1, title: isZh ? '何时入住 (When)' : 'When', summary: isZh ? '12月18日 – 20日' : 'Dec 18 – 20', body: isZh ? '移动端日期区间用底部半屏日历或惯性滚轮选择。' : 'Mobile date ranges open inside a calm bottom calendar sheet.' },
+                  { idx: 2, title: isZh ? '几人同行 (Who)' : 'Who', summary: isZh ? '2 位成人' : '2 Guests', body: isZh ? '使用 >=44px 步进热区与 tabular-nums 等宽计数。' : 'Uses >=44px stepper hit boxes and tabular-nums counters.' },
+                ].map((sec) => `
+                  <div class="mf-airbnb-card${state.mfAirbnbOpen === sec.idx ? ' is-active' : ''}">
+                    <button type="button" class="mf-airbnb-head" data-mf-abnb="${sec.idx}">
+                      <span>${escHtml(sec.title)}</span>
+                      <span class="cat-card-note">${escHtml(sec.summary)}</span>
+                    </button>
+                    <div class="fv-err-grid${state.mfAirbnbOpen === sec.idx ? ' is-open' : ''}"${state.mfAirbnbOpen === sec.idx ? '' : ' inert'}>
+                      <div class="fv-err-inner"><div class="mf-airbnb-body"><span class="cat-card-note">${escHtml(sec.body)}</span></div></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Mobile Benchmark 6: Typeform / Xiaohongshu 1-Tap Auto-Advance -->
+            <div class="cat-card">
+              <div class="cat-card-head">
+                <span class="cat-card-title">${isZh ? '6. Typeform · 一屏一题自动推进' : '6. Typeform · 1-Tap Auto-Advance'}</span>
+                <span class="cat-card-note">${isZh ? '选中轻高亮 200ms 自动切下一题' : '200ms confirm highlight -> next step'}</span>
+              </div>
+              <div class="fv-meter-track">
+                <div id="mfQProgress" class="fv-meter-fill" style="--pwd-s:${(state.mfStepQ + 1) / 3};--pwd-color:var(--feel-accent)"></div>
+              </div>
+              <div id="mfQTitle" class="std-sub-label" style="color:var(--st-fg)">${escHtml(qList[state.mfStepQ].q)}</div>
+              <div id="mfQChoices" class="mf-q-choices">
+                ${qList[state.mfStepQ].opts.map((opt, oi) => `<button type="button" class="mf-q-opt" data-mf-qopt="${oi}">${escHtml(opt)}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        bindFormsTrackSwitch();
+
+        // Bind Benchmark 1: Stretch Switch
+        for (const swId of ['#mfStretchSw1', '#mfStretchSw2']) {
+          $(swId)?.addEventListener('click', (e) => {
+            const on = e.currentTarget.getAttribute('aria-checked') === 'true';
+            e.currentTarget.setAttribute('aria-checked', on ? 'false' : 'true');
+          });
+        }
+
+        // Bind Benchmark 2: Stripe Accordion + Card Brand Pop
+        $('#mfStripeAccordion')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-mf-pay]');
+          if (!btn) return;
+          state.mfPayMethod = btn.getAttribute('data-mf-pay');
+          renderCategoryStudio(pattern);
+        });
+        $('#mfCardInput')?.addEventListener('input', (e) => {
+          state.mfCardNum = e.target.value;
+          const badge = $('#mfCardBrandBadge');
+          if (badge) {
+            const nextBrand = detectBrand(state.mfCardNum);
+            if (badge.textContent !== nextBrand) {
+              badge.textContent = nextBrand;
+              badge.style.animation = 'none';
+              void badge.offsetWidth;
+              badge.style.animation = '';
+            }
+          }
+        });
+
+        // Bind Benchmark 3: WeChat Keyboard + Top Error
+        $('#mfTriggerTopErrBtn')?.addEventListener('click', () => {
+          state.mfTopErrOpen = true;
+          const bar = $('#mfTopErrBar');
+          if (bar) bar.hidden = false;
+        });
+        $('#mfTopErrClose')?.addEventListener('click', () => {
+          state.mfTopErrOpen = false;
+          const bar = $('#mfTopErrBar');
+          if (bar) bar.hidden = true;
+        });
+        const setMfKb = (open) => {
+          state.mfKbOpen = open;
+          const kb = $('#mfMiniKb');
+          const btn = $('#mfToggleKbBtn');
+          if (kb) kb.hidden = !open;
+          if (btn) btn.textContent = open ? (isZh ? '收起键盘' : 'Hide Keyboard') : (isZh ? '弹起键盘' : 'Show Keyboard');
+        };
+        $('#mfToggleKbBtn')?.addEventListener('click', () => setMfKb(!state.mfKbOpen));
+        $('#mfKbDone')?.addEventListener('click', () => setMfKb(false));
+        $('#mfMiniKb')?.addEventListener('click', (e) => {
+          const chip = e.target.closest('[data-mf-chip]');
+          const inp = $('#mfPhoneInput');
+          if (chip && inp) inp.value += chip.getAttribute('data-mf-chip');
+        });
+
+        // Bind Benchmark 4: Morphing Stepper & 3-Level Region Cascader
+        const syncMfMorph = (q) => {
+          state.mfMorphQty = Math.max(0, Math.min(9, q));
+          $('#mfMorphWrap')?.setAttribute('data-qty', String(state.mfMorphQty));
+          const v = $('#mfMorphVal');
+          if (v) v.textContent = String(state.mfMorphQty);
+        };
+        $('#mfMorphPlus')?.addEventListener('click', () => syncMfMorph(state.mfMorphQty + 1));
+        $('#mfMorphMinus')?.addEventListener('click', () => syncMfMorph(state.mfMorphQty - 1));
+
+        const renderMfCasc = () => {
+          const crumbs = $('#mfCascCrumbs');
+          const optsEl = $('#mfCascOpts');
+          if (!crumbs || !optsEl) return;
+          const [p, c, d] = state.mfCascPath;
+          crumbs.innerHTML = [p, c, d]
+            .map((lbl, idx) => `<button type="button" class="casc-crumb-btn${idx === state.mfCascLevel ? ' is-active' : ''}" data-mfc-lvl="${idx}">${escHtml(lbl)}</button>`)
+            .join('');
+          const list = state.mfCascLevel === 0
+            ? Object.keys(REGION_MOBILE)
+            : (state.mfCascLevel === 1 ? Object.keys(REGION_MOBILE[p] || REGION_MOBILE['浙江']) : (REGION_MOBILE[p]?.[c] || REGION_MOBILE['浙江']['杭州']));
+          optsEl.innerHTML = list
+            .map((item) => `<button type="button" class="comp-filter-btn${item === state.mfCascPath[state.mfCascLevel] ? ' is-active' : ''}" data-mfc-val="${escHtml(item)}">${escHtml(item)}</button>`)
+            .join('');
+        };
+        renderMfCasc();
+        $('#mfCascCrumbs')?.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-mfc-lvl]');
+          if (!b) return;
+          state.mfCascLevel = Number(b.getAttribute('data-mfc-lvl')) || 0;
+          renderMfCasc();
+        });
+        $('#mfCascOpts')?.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-mfc-val]');
+          if (!b) return;
+          const v = b.getAttribute('data-mfc-val');
+          if (state.mfCascLevel === 0) {
+            const c0 = Object.keys(REGION_MOBILE[v])[0];
+            state.mfCascPath = [v, c0, REGION_MOBILE[v][c0][0]];
+            state.mfCascLevel = 1;
+          } else if (state.mfCascLevel === 1) {
+            const p0 = state.mfCascPath[0];
+            state.mfCascPath = [p0, v, REGION_MOBILE[p0][v][0]];
+            state.mfCascLevel = 2;
+          } else {
+            state.mfCascPath[2] = v;
+          }
+          renderMfCasc();
+        });
+
+        // Bind Benchmark 5: Airbnb Focus-Card Accordion
+        $('#mfAirbnbGroup')?.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-mf-abnb]');
+          if (!b) return;
+          state.mfAirbnbOpen = Number(b.getAttribute('data-mf-abnb')) || 0;
+          renderCategoryStudio(pattern);
+        });
+
+        // Bind Benchmark 6: Typeform 1-Tap Auto-Advance
+        $('#mfQChoices')?.addEventListener('click', (e) => {
+          const optBtn = e.target.closest('[data-mf-qopt]');
+          if (!optBtn) return;
+          optBtn.classList.add('is-picked');
+          const tid = setTimeout(() => {
+            if (!box.isConnected) return;
+            state.mfStepQ = state.mfStepQ >= 2 ? 0 : state.mfStepQ + 1;
+            renderCategoryStudio(pattern);
+          }, state.rawMode ? 20 : 210);
+          state.catTimers.push(tid);
+        });
+        return;
+      }
+
       const calcStrength = (pwd) => {
         const s = String(pwd || '');
         let score = 0;
@@ -3800,6 +4294,7 @@
         : ['1. Account Identity (email validation)', '2. Target Platforms (Web / Mobile / MiniProgram)', '3. Final Confirm (zero-jump submit)'];
 
       box.innerHTML = `
+        ${renderFormsTrackBar()}
         <div class="cat-panel-grid">
           <!-- Card 1: Async Field Validation w/ Race Abort -->
           <div class="cat-card">
@@ -3955,6 +4450,8 @@
           </div>
         </div>
       `;
+
+      bindFormsTrackSwitch();
 
       const markFvDirty = (on = true) => {
         state.fvDirty = on;

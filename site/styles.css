@@ -3884,6 +3884,14 @@ body {
   transform: translate3d(18px, 0, 0);
 }
 
+.std-switch:active .std-switch-thumb {
+  transform: translate3d(2px, 0, 0) scaleX(1.22);
+}
+
+.std-switch[aria-checked="true"]:active .std-switch-thumb {
+  transform: translate3d(15px, 0, 0) scaleX(1.22);
+}
+
 .std-control-caption,
 .std-check-label,
 .std-radio-label {
@@ -4708,6 +4716,351 @@ body {
   animation: fv-bar-enter 220ms var(--feel-ease-enter) both;
 }
 
+/* Mobile-Native Form Benchmarks: Top Error, Morphing Stepper, Virtual Keyboard, Cascader & Studio Switch */
+.std-top-err-banner {
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 560;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  animation: fv-top-err-in 180ms var(--feel-ease-enter) both;
+}
+
+@keyframes fv-top-err-in {
+  from { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.std-top-err-x {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  min-width: 24px;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.std-mobile-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+  border-top: 1px dashed var(--st-border);
+}
+
+/* Morphing Stepper (+ -> - 1 +) using pure compositor transform + opacity (zero width transition) */
+.morph-stepper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 92px;
+  min-height: 30px;
+}
+
+.morph-step-btn {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--st-border);
+  background: var(--st-bg);
+  color: var(--st-fg);
+  font-size: 14px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 180ms var(--feel-ease-enter), opacity 160ms var(--feel-ease-enter), background-color 140ms var(--ease-ui);
+}
+
+.morph-plus {
+  background: var(--feel-accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.morph-step-btn:active { transform: scale(0.92); }
+
+.morph-step-val {
+  min-width: 22px;
+  text-align: center;
+  transition: transform 180ms var(--feel-ease-enter), opacity 160ms var(--feel-ease-enter);
+}
+
+.morph-stepper[data-qty="0"] .morph-minus,
+.morph-stepper[data-qty="0"] .morph-step-val {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(18px, 0, 0) scale(0.84);
+}
+
+.morph-stepper:not([data-qty="0"]) .morph-minus,
+.morph-stepper:not([data-qty="0"]) .morph-step-val {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Virtual Keyboard + Keyboard-Docked Accessory Bar */
+.std-virtual-kb {
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--st-border);
+  background: var(--st-surface-2);
+  overflow: hidden;
+  animation: fv-bar-enter 200ms var(--feel-ease-enter) both;
+}
+
+.std-kb-accessory {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--st-border);
+  background: var(--st-surface);
+}
+
+.std-kb-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.std-kb-chip {
+  appearance: none;
+  border: 1px solid var(--st-border);
+  border-radius: 999px;
+  background: var(--st-bg);
+  color: var(--st-fg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  min-height: 26px;
+  cursor: pointer;
+}
+
+.std-kb-done {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--feel-accent);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.std-kb-keys {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+
+.std-kb-keys span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  border-radius: 6px;
+  background: var(--st-bg);
+  border: 1px solid var(--st-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--st-fg);
+}
+
+/* 3-Level Region Cascader Breadcrumbs */
+.casc-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--st-border);
+  padding-bottom: 6px;
+  overflow-x: auto;
+}
+
+.casc-crumb-btn {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--st-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 2px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.casc-crumb-btn.is-active {
+  color: var(--st-fg);
+  border-bottom-color: var(--feel-accent);
+}
+
+.casc-list {
+  animation: fv-wiz-in 200ms var(--feel-ease-enter) both;
+}
+
+/* Forms Category Studio Web <-> Mobile Switch + Trade-Off Strip + Mobile Benchmarks */
+.fv-studio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.fv-tradeoff-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fv-tradeoff-box {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--st-border);
+  background: var(--st-surface);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--st-muted);
+}
+
+.fv-tradeoff-box strong {
+  display: block;
+  font-size: 11.5px;
+  margin-bottom: 3px;
+  color: var(--st-fg);
+}
+
+.fv-tradeoff-box.is-do strong { color: #15803d; }
+.fv-tradeoff-box.is-cut strong { color: #b91c1c; }
+
+.mf-group-list {
+  border-radius: 10px;
+  border: 1px solid var(--st-border);
+  background: var(--st-bg);
+  overflow: hidden;
+}
+
+.mf-group-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--st-border);
+  font-size: 12.5px;
+}
+
+.mf-group-row:last-child { border-bottom: 0; }
+
+.mf-pay-card,
+.mf-airbnb-card {
+  border-radius: 9px;
+  border: 1px solid var(--st-border);
+  background: var(--st-bg);
+  overflow: hidden;
+}
+
+.mf-pay-card + .mf-pay-card,
+.mf-airbnb-card + .mf-airbnb-card {
+  margin-top: 7px;
+}
+
+.mf-pay-head,
+.mf-airbnb-head {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--st-fg);
+  padding: 9px 11px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 560;
+  cursor: pointer;
+  text-align: left;
+}
+
+.mf-pay-card.is-active,
+.mf-airbnb-card.is-active {
+  border-color: var(--feel-accent);
+}
+
+.mf-pay-body,
+.mf-airbnb-body {
+  padding: 0 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mf-brand-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--st-surface-2);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--st-fg);
+  animation: fv-chip-in 160ms var(--feel-ease-enter) both;
+}
+
+.mf-q-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mf-q-opt {
+  appearance: none;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--st-border);
+  background: var(--st-bg);
+  color: var(--st-fg);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-ui), background-color 140ms var(--ease-ui), transform 120ms var(--ease-ui);
+}
+
+.mf-q-opt:active { transform: scale(0.98); }
+
+.mf-q-opt.is-picked {
+  border-color: var(--feel-accent);
+  background: var(--st-surface-2);
+  font-weight: 600;
+}
+
 /* Doc Inspector Tables: Component Matrix & Web/Mobile/Native Contract */
 .comp-domain-filters {
   display: flex;
@@ -4867,6 +5220,7 @@ body {
   .std-data-grid,
   .std-mobile-grid,
   .std-sig-grid,
+  .fv-tradeoff-strip,
   .native-map-grid {
     grid-template-columns: minmax(0, 1fr);
   }

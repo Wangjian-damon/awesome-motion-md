@@ -4,15 +4,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141311.svg)](./LICENSE)
 [![Spec v2.0](https://img.shields.io/badge/MOTION.md%20Spec-v2.0-c94718.svg)](./SPEC.md)
-[![Open Standard](https://img.shields.io/badge/Universal%20Standard-66%20Components%20%26%20Flows-111111.svg)](./standard/MOTION.md)
-[![8 Motion Categories](https://img.shields.io/badge/8%20Domains-98%20Motion%20Contracts-0f766e.svg)](#browse-by-motion-category-8-functional-domains)
+[![Open Standard](https://img.shields.io/badge/Universal%20Standard-72%20Components%20%26%20Flows-111111.svg)](./standard/MOTION.md)
+[![8 Motion Categories](https://img.shields.io/badge/8%20Domains-104%20Motion%20Contracts-0f766e.svg)](#browse-by-motion-category-8-functional-domains)
 [![25 Iconic Brands](https://img.shields.io/badge/Curated%20Brands-25%20Websites%20%26%20Apps-15803d.svg)](#1-click-copy-collection-25-iconic-websites-brands--apps)
 [![Zero Install Paste](https://img.shields.io/badge/Zero%20Install-1--Click%20AI%20Copy-c94718.svg)](#instant-1-click-ai-prompts-zero-install)
 [![Powered by MotionKit](https://img.shields.io/badge/Engine-MotionKit-5e6ad2.svg)](https://github.com/Wangjian-damon/motion-kit)
 
 > **`DESIGN.md` defines how it looks. `MOTION.md` defines how it feels.**
 >
-> Introducing **[`MOTION.md` Open Standard v2.0](./standard/MOTION.md)** — a neutral, full-surface behavioral standard enumerating **66 UI components & flows** (including **21 Forms & Form Flow contracts**: async validation, tag chips, date/cascader pickers, conditional blocks, scroll-to-first-error, multi-step wizards, dirty unsaved bars & mobile keyboard avoidance) plus **98 domain contracts** across **8 Domains** & **25 Iconic Brands**, with explicit **Web Desktop ⇄ Mobile H5 ⇄ iOS/Android ⇄ MiniProgram** parity.
+> Introducing **[`MOTION.md` Open Standard v2.0](./standard/MOTION.md)** — a neutral, full-surface behavioral standard enumerating **72 UI components & flows** (including **27 Web + Mobile Form contracts**: async validation, tag chips, conditional blocks, dirty bars, plus 6 iconic mobile-native benchmarks: iOS stretch switch, keyboard-docked accessory & top error, Stripe adaptive accordion, morphing stepper, 3-level half-screen cascader & Airbnb focus cards) plus **104 domain contracts** across **8 Domains** & **25 Iconic Brands**.
 
 **[Live Standard v2.0 Lab & Export PNG](https://wangjian-damon.github.io/awesome-motion-md/)** · **[Universal `standard/MOTION.md`](./standard/MOTION.md)** · **[Forms Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=en)** · **[4× Compare Arena](https://wangjian-damon.github.io/awesome-motion-md/#compare)** · **[`MOTION.md` Spec v2.0](./SPEC.md)** · **[`llms.txt`](./llms.txt)**
 
@@ -38,7 +38,7 @@ Without a motion contract, AI agents still ship `transition: all`, `scale(0)` po
 | `DESIGN.md` | Design / UI agents | How the interface **looks** (palette, typography, spacing, static surfaces) |
 | **`MOTION.md`** | **UI & Motion agents** | How the interface **feels & moves** (tempo ceiling, easing physics, hover/loading states, capped primitives & `Do NOT Animate` restraint) |
 
-Every `MOTION.md` v2.0 spec is **strictly orthogonal to `DESIGN.md`**: it leaves your visual tokens untouched and explicitly contracts **66 UI components & flows** plus **Web Desktop ⇄ Mobile Web H5 ⇄ iOS/Android ⇄ MiniProgram** equivalents (including the neutral starter **[`standard/MOTION.md`](./standard/MOTION.md)**).
+Every `MOTION.md` v2.0 spec is **strictly orthogonal to `DESIGN.md`**: it leaves your visual tokens untouched and explicitly contracts **72 UI components & flows** plus **Web Desktop ⇄ Mobile Web H5 ⇄ iOS/Android ⇄ MiniProgram** equivalents (including the neutral starter **[`standard/MOTION.md`](./standard/MOTION.md)**).
 
 ---
 
@@ -50,7 +50,7 @@ Need domain-specific motion beyond generic buttons and error shakes — like ani
 | Category | Tier | Max Tempo | Signature Mechanics | Files & Interactive Studio |
 |---|---|---:|---|---|
 | **[Data Viz & Charts](./patterns/data-viz/MOTION.md)** | `core` | `420ms` | Baseline-anchored chart growth, stroke-dashoffset path drawing, tabular-nums continuity, and zero-reflow live metric pulses. | [`MOTION.md`](./patterns/data-viz/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=data-viz&lang=en) |
-| **[Forms & Validation](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | Complete 21-contract form standard — async validation, tag chips, date/cascader pickers, multi-file queues, conditional blocks, scroll-to-error, multi-step wizards, dirty bars & mobile keyboard avoidance. | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=en) |
+| **[Forms & Validation](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | Complete 27-contract Web + Mobile form standard — async validation, tag chips, conditional flows, dirty bars, plus 6 mobile-native benchmarks (iOS stretch switch, keyboard dock, Stripe accordion, morphing stepper, 3-level cascader, Airbnb focus cards). | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=en) |
 | **[Controls & Feedback](./patterns/controls-feedback/MOTION.md)** | `core` | `360ms` | Tactile press physics spectrum, trigger-anchored popovers, depth-stacked toasts, warm-up tooltip groups, and graded error cues. | [`MOTION.md`](./patterns/controls-feedback/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=controls-feedback&lang=en) |
 | **[Layout & Transitions](./patterns/layout-transitions/MOTION.md)** | `core` | `400ms` | Background Peek depth scaling, grid-template-rows fluid-height trays, directional tab pills, and top-anchored command palettes. | [`MOTION.md`](./patterns/layout-transitions/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=layout-transitions&lang=en) |
 | **[Scroll & Editorial](./patterns/scroll-editorial/MOTION.md)** | `core` | `440ms` | Once-only viewport chapter reveals with <=45ms stagger caps, 1:1 scrubbed reading progress, and calm sticky header elevation. | [`MOTION.md`](./patterns/scroll-editorial/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=scroll-editorial&lang=en) |
@@ -135,7 +135,7 @@ Upgrade this UI's motion physics and full component contract to match Linear (SP
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): UIViewPropertyAnimator easeOut(0.16) / SwiftUI .snappy(duration: 0.16, extraBounce: 0)
   * Android (Jetpack Compose): Compose tween(160, CubicBezierEasing(0.16f, 1f, 0.3f, 1f)), instant state swap
   * MiniProgram (WXS / Skyline): WXSS compositor transform/opacity <=160ms; 0ms tab & list triage; env(safe-area-inset-bottom)
@@ -189,7 +189,7 @@ Upgrade this UI's motion physics and full component contract to match Duolingo (
   * 3D & material boundary: Hero/Showcase artifacts ONLY (±10deg clamped); strictly OFF inside forms/tables
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): SwiftUI .spring(response: 0.30, dampingFraction: 0.64) + UIImpactFeedbackGenerator(.medium)
   * Android (Jetpack Compose): Compose spring(dampingRatio = 0.64f, stiffness = 380f) + HapticFeedbackType.TextHandleMove
   * MiniProgram (WXS / Skyline): WXSS 3D key bottom-lip transform + wx.vibrateShort({type:\"medium\"}) on milestones; 0 touchmove setData
@@ -243,7 +243,7 @@ Upgrade this UI's motion physics and full component contract to match Apple (SPE
   * 3D & material boundary: Frozen frosted translucent surfaces + specular hairlines over rich backdrops
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): SwiftUI .spring(response: 0.35, dampingFraction: 0.78) + UIScrollView c=0.55 + UISheetPresentationController
   * Android (Jetpack Compose): Compose spring(dampingRatio = 0.78f) + predictive back & ModalBottomSheet edge-to-edge insets
   * MiniProgram (WXS / Skyline): WXSS cubic-bezier(0.22,1,0.36,1) + WXS c=0.55 rubber-band worklet + safe-area-inset-bottom
@@ -297,7 +297,7 @@ Upgrade this UI's motion physics and full component contract to match ChatGPT (O
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): UIKit/SwiftUI smooth 220ms fade chunks + UIImpactFeedbackGenerator(.light) on voice orb transitions
   * Android (Jetpack Compose): Compose tween(220, FastOutSlowIn) + IME WindowInsets smooth composer lift
   * MiniProgram (WXS / Skyline): WXSS immutable rich-text append + fixed bottom composer with env(safe-area-inset-bottom)
@@ -351,7 +351,7 @@ Upgrade this UI's motion physics and full component contract to match Claude (SP
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): SwiftUI .easeOut(duration: 0.22) ink opacity + inert thinking disclosure; never hijack scroll
   * Android (Jetpack Compose): Compose AnimatedVisibility (expandVertically 240ms) + LazyColumn scroll lock >=36dp
   * MiniProgram (WXS / Skyline): WXSS pure opacity 220ms chunk reveal + scroll-view lower-threshold respect
@@ -405,7 +405,7 @@ Upgrade this UI's motion physics and full component contract to match Framer (SP
   * 3D & material boundary: Scoped showcase 3D tilt/flip for landing hero cards; freezes flat under reduced motion
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): CADisplayLink / SwiftUI visualEffect scroll scrub + .spring(0.38, damping: 0.76)
   * Android (Jetpack Compose): Compose graphicsLayer 1:1 scroll offset + once-only LaunchedEffect reveals
   * MiniProgram (WXS / Skyline): WXSS intersection-observer once-only reveal (<=45ms stagger) + disabled 3D tilt on low-end devices
@@ -459,7 +459,7 @@ Upgrade this UI's motion physics and full component contract to match Stripe (SP
   * 3D & material boundary: Hero/Showcase artifacts ONLY (±10deg clamped); strictly OFF inside forms/tables
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Stripe iOS PaymentSheet: cubic-bezier(0.22,1,0.36,1), 0px jump grid validation, tabular numbers
   * Android (Jetpack Compose): PaymentSheet BottomSheet + Compose animateIntAsState tabular totals; crisp 220ms error reveal
   * MiniProgram (WXS / Skyline): WeChat Pay sheet restraint: 0ms card input, grid-template-rows errors, env(safe-area-inset-bottom)
@@ -513,7 +513,7 @@ Upgrade this UI's motion physics and full component contract to match Cursor (SP
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): N/A (Desktop IDE focus) — iPad keyboard shortcut HUD follows 120ms ease-out snap
   * Android (Jetpack Compose): N/A (Desktop IDE focus) — tablet parity follows 0ms diff/autocomplete visibility
   * MiniProgram (WXS / Skyline): Desktop/Web IDE pattern only: 0ms ghost code inline, 240ms semantic green/red line flash
@@ -567,7 +567,7 @@ Upgrade this UI's motion physics and full component contract to match Perplexity
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): SwiftUI smooth 220ms citation card push + stage progress bar scaleX + interactive pop
   * Android (Jetpack Compose): Compose HorizontalPager + 200ms source sheet reveal with instant focus management
   * MiniProgram (WXS / Skyline): WXSS stage checklist + instant citation pill drawer above env(safe-area-inset-bottom)
@@ -621,7 +621,7 @@ Upgrade this UI's motion physics and full component contract to match v0 (Vercel
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Mobile companion preview: blur-to-sharp fade + 0ms Code/Preview switch + Bottom ActionSheet
   * Android (Jetpack Compose): Compose tween(260) generative preview crossfade + instant tab switch + safe edge insets
   * MiniProgram (WXS / Skyline): WebView component preview with 0ms code toggle + <=3 stacked Sonner toast limit
@@ -675,7 +675,7 @@ Upgrade this UI's motion physics and full component contract to match Arc Browse
   * 3D & material boundary: Frozen frosted translucent surfaces + specular hairlines over rich backdrops
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Arc Search Mobile: modal-scale-down scale(0.95) parent Peek + spring-glass pill + swipe-edge navigation
   * Android (Jetpack Compose): Compose graphicsLayer scale(0.95) backdrop depth + predictive back gesture continuity
   * MiniProgram (WXS / Skyline): WXSS Peek card scale(0.95) parent depth wrapper + 0ms top-16vh space filter switcher
@@ -729,7 +729,7 @@ Upgrade this UI's motion physics and full component contract to match Family App
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Family iOS benchmark: fluid-height UIViewPropertyAnimator tray + numeric blur roll + haptic micro-ticks
   * Android (Jetpack Compose): Compose animateContentSize(spring(0.85f)) tray + zero-shift AnimatedContent state buttons
   * MiniProgram (WXS / Skyline): WXSS grid-template-rows fluid tray + stacked <=3 notification layer + safe-area bottom tray
@@ -783,7 +783,7 @@ Upgrade this UI's motion physics and full component contract to match WeChat (�
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): UIKit native navigation push (300ms critical-damp) + UIAlertController ActionSheet + edge swipe-back
   * Android (Jetpack Compose): Jetpack Material bottom sheet (280ms FastOutSlowIn) + centered translucent Toast HUD
   * MiniProgram (WXS / Skyline): WeChat WXS / Skyline worklet (STRICT 0 setData inside touchmove) + padding-bottom: env(safe-area-inset-bottom)
@@ -837,7 +837,7 @@ Upgrade this UI's motion physics and full component contract to match Xiaohongsh
   * 3D & material boundary: Hero/Showcase artifacts ONLY (±10deg clamped); strictly OFF inside forms/tables
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): iOS MatchedGeometryEffect masonry card -> detail zoom + Hero carousel + Bottom comment detent
   * Android (Jetpack Compose): Compose SharedTransitionLayout image hero + NestedScroll comment bottom sheet
   * MiniProgram (WXS / Skyline): Skyline shared-element card hero + WXS optimistic double-tap heart burst (0ms lag)
@@ -891,7 +891,7 @@ Upgrade this UI's motion physics and full component contract to match TikTok (�
   * 3D & material boundary: Hero/Showcase artifacts ONLY (±10deg clamped); strictly OFF inside forms/tables
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): iOS UIPageViewController / UIScrollView isPagingEnabled 1:1 vertical snap + rapid multi-tap heart overlay
   * Android (Jetpack Compose): Compose VerticalPager 120Hz settle + hardware-accelerated heart burst particle fade
   * MiniProgram (WXS / Skyline): Skyline swiper vertical=true 1:1 snap + WXS double-tap optimistic count (zero setData per frame)
@@ -945,7 +945,7 @@ Upgrade this UI's motion physics and full component contract to match Telegram (
   * 3D & material boundary: Frozen frosted translucent surfaces + specular hairlines over rich backdrops
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Telegram 120fps CADisplayLink message bubble upward spring launch + frosted spring-glass menus + c=0.55
   * Android (Jetpack Compose): Compose spring(dampingRatio = 0.76f) bubble insert + 1:1 swipe-to-reply row threshold
   * MiniProgram (WXS / Skyline): WXSS cubic-bezier(0.34,1.24,0.64,1) bubble entry + touch-action: pan-y swipe row + safe-area composer
@@ -999,7 +999,7 @@ Upgrade this UI's motion physics and full component contract to match Lark (飞�
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Native collaborative sheet push + instant Bitable view toggle + restrained 360ms remote update cell tint
   * Android (Jetpack Compose): Compose fast tween(180) workspace drawer + crisp 2dp drop-line Kanban reorder
   * MiniProgram (WXS / Skyline): WXSS zero-shuffle table sort (0ms) + 2px Kanban insertion indicator + safe-area approval footer
@@ -1053,7 +1053,7 @@ Upgrade this UI's motion physics and full component contract to match Things 3 (
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): SwiftUI inline row unfold + Magic Plus draggable spring drop target + gentle checkbox tick pop
   * Android (Jetpack Compose): Compose animateContentSize task expansion + haptic drag-and-drop list reorder
   * MiniProgram (WXS / Skyline): WXSS grid-template-rows task detail unfold + physical card elevation lift on long-press drag
@@ -1107,7 +1107,7 @@ Upgrade this UI's motion physics and full component contract to match Vercel (SP
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Mobile dashboard web/PWA: crisp <=240ms hairline fades + 0ms tab/log stream switches
   * Android (Jetpack Compose): Compose monochrome bottom sheet + 36dp smart scroll lock on build logs
   * MiniProgram (WXS / Skyline): WXSS crisp 160ms hairline state transitions + 0ms route/deployment status tab switches
@@ -1161,7 +1161,7 @@ Upgrade this UI's motion physics and full component contract to match Raycast (S
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Raycast iOS Companion: 0ms keyboard search list filter + top-anchored command drawer
   * Android (Jetpack Compose): Tablet/Mobile quick launcher: 140ms directional panel push + 0ms key navigation
   * MiniProgram (WXS / Skyline): Desktop-first pattern: 16vh anchored launcher + 0ms arrow selection & query filtering
@@ -1215,7 +1215,7 @@ Upgrade this UI's motion physics and full component contract to match Airbnb (SP
   * 3D & material boundary: Hero/Showcase artifacts ONLY (±10deg clamped); strictly OFF inside forms/tables
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Shared-element listing photo transition + spring-glass search filter sheet + optimistic wishlist pop
   * Android (Jetpack Compose): Compose SharedElement card hero + ModalBottomSheet guest/date picker with safe insets
   * MiniProgram (WXS / Skyline): Skyline hero photo zoom + WXS horizontal gallery pager + env(safe-area-inset-bottom) booking bar
@@ -1269,7 +1269,7 @@ Upgrade this UI's motion physics and full component contract to match Spotify (S
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): UIKit 80ms play/like press detent + interactive swipe-up Now Playing mini-bar -> fullscreen sheet
   * Android (Jetpack Compose): Compose BottomSheetScaffold mini-player expand + 60fps scaleY equalizer bars
   * MiniProgram (WXS / Skyline): WXSS compositor scaleY visualizer + 80ms touch-bar play detent + safe-area player bar
@@ -1323,7 +1323,7 @@ Upgrade this UI's motion physics and full component contract to match Notion (SP
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Native block keyboard toolbar + quiet ink-dissolve slash menu + smooth toggle disclosure
   * Android (Jetpack Compose): Compose calm 150ms block handle reveal + 2dp horizontal insertion guide on drag
   * MiniProgram (WXS / Skyline): WXSS writing calm: zero ambient clutter + 0ms page nav + grid-template-rows toggles
@@ -1377,7 +1377,7 @@ Upgrade this UI's motion physics and full component contract to match Figma (SPE
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Figma Mirror / iPad: 0ms tool select + touch-guarded toolbar popovers
   * Android (Jetpack Compose): Figma Mobile prototype viewer: instant frame swap + c=0.55 boundary scroll pan
   * MiniProgram (WXS / Skyline): Instrument canvas parity: 400ms->0ms tooltip warmup group + 0ms marquee & tool swap
@@ -1431,7 +1431,7 @@ Upgrade this UI's motion physics and full component contract to match Shopify (S
   * 3D & material boundary: OFF in core workflow views (strictly 2D flat performance)
 - Web Desktop vs. Mobile & Native implementation contract:
   * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation
-  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup
+  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel
   * iOS (SwiftUI / UIKit): Shop App: crisp SKU tap swap (0ms block checkout) + slide cart sheet + tabular subtotal roll
   * Android (Jetpack Compose): Compose slide-over cart drawer + tabular-nums price updates + inline checkout errors
   * MiniProgram (WXS / Skyline): WeChat Retail MiniProgram: 0ms SKU switch + safe-area cart footer + scaleX loading bars

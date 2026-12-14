@@ -224,6 +224,12 @@
                   <span class="mobile-chrome-meta">44px+ hit · safe-area</span>
                 </div>
 
+                <!-- Top Non-Occluded Mobile Error Banner (never hidden behind virtual keyboard) -->
+                <div id="stdTopErrBanner" class="std-top-err-banner" role="alert" hidden>
+                  <span id="stdTopErrText" class="min-w-0 truncate" data-i18n="std_top_err">Top-docked error — stays visible above soft keyboard</span>
+                  <button id="stdTopErrCloseBtn" type="button" class="std-top-err-x" aria-label="Dismiss top error">×</button>
+                </div>
+
                 <!-- Panel 1: Full Forms Suite -->
                 <div class="lab-panel is-active" data-lab-panel="forms">
                   <div class="std-forms-grid">
@@ -352,6 +358,19 @@
                         </button>
                         <button id="stdFormErrBtn" type="button" class="stage-btn" data-i18n="std_toggle_err">Toggle Error</button>
                       </div>
+
+                      <!-- Mobile-Native Benchmarks Strip: Morphing Stepper + 3-Level Region Cascader + Soft Keyboard -->
+                      <div class="std-mobile-strip">
+                        <div id="stdMorphStepper" class="morph-stepper" data-qty="0" role="group" aria-label="Morphing cart stepper">
+                          <button id="stdMorphMinus" type="button" class="morph-step-btn morph-minus" aria-label="Decrease quantity">−</button>
+                          <span id="stdMorphVal" class="morph-step-val mono-num">0</span>
+                          <button id="stdMorphPlus" type="button" class="morph-step-btn morph-plus" aria-label="Add item">+</button>
+                        </div>
+                        <button id="stdCascaderBtn" type="button" class="stage-btn std-btn-xs">
+                          <span id="stdCascaderVal">浙江 · 杭州 · 西湖</span> ▾
+                        </button>
+                        <button id="stdKbToggleBtn" type="button" class="stage-btn std-btn-xs" aria-pressed="false" data-i18n="std_kb_btn">Soft Keyboard</button>
+                      </div>
                     </div>
                   </div>
 
@@ -361,6 +380,21 @@
                     <div class="std-mini-btns">
                       <button id="stdDirtyDiscardBtn" type="button" class="stage-btn std-btn-xs" data-i18n="std_discard">Discard</button>
                       <button id="stdDirtySaveBtn" type="button" class="btn-primary std-btn-xs" data-i18n="std_save_changes">Save</button>
+                    </div>
+                  </div>
+
+                  <!-- Simulated Mobile Soft Keyboard + Keyboard-Docked Accessory Bar -->
+                  <div id="stdVirtualKb" class="std-virtual-kb" hidden>
+                    <div class="std-kb-accessory">
+                      <div class="std-kb-tags">
+                        <button type="button" class="std-kb-chip" data-kb-insert="@company.io">@company.io</button>
+                        <button type="button" class="std-kb-chip" data-kb-insert="#MOTION">#MOTION</button>
+                      </div>
+                      <button id="stdKbDoneBtn" type="button" class="std-kb-done" data-i18n="std_kb_done">Done</button>
+                    </div>
+                    <div class="std-kb-keys" aria-hidden="true">
+                      <span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span>
+                      <span>A</span><span>S</span><span>D</span><span>F</span><span>G</span><span>H</span><span>J</span><span>K</span><span>L</span><span>⌫</span>
                     </div>
                   </div>
                 </div>
@@ -503,6 +537,19 @@
                       <button type="button" class="std-sheet-opt" data-val="WeChat MiniProgram">WeChat MiniProgram</button>
                       <button type="button" class="std-sheet-opt" data-val="AI Streaming Workspace">AI Streaming Workspace</button>
                     </div>
+                  </div>
+                </div>
+
+                <!-- Mobile 3-Level Half-Screen Region Cascader Sheet -->
+                <div id="stdCascaderScrim" class="std-sheet-scrim" hidden>
+                  <div id="stdCascaderSheet" class="std-action-sheet" role="dialog" aria-modal="true" aria-label="3-Level Region Cascader">
+                    <div class="std-sheet-handle" aria-hidden="true"></div>
+                    <div class="std-sheet-head">
+                      <span data-i18n="std_casc_title">3-Level Region Cascader (Half-Screen)</span>
+                      <button id="stdCascCloseBtn" type="button" class="std-step-btn" aria-label="Close region cascader">×</button>
+                    </div>
+                    <div id="stdCascCrumbs" class="casc-crumbs" role="tablist" aria-label="Region level"></div>
+                    <div id="stdCascList" class="std-sheet-list casc-list"></div>
                   </div>
                 </div>
 

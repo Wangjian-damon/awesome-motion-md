@@ -17,14 +17,14 @@
 
 ## MOTION.md v2.0 Open Standard (Universal Starter)
 
-- **MOTION.md Open Standard / MOTION.md 通用基准标准** (`standard` | max 380ms | web, desktop, ios, android, miniprogram): Neutral full-surface motion baseline — 66 component & flow contracts across Forms & Form Flow, Controls, Overlays, Data, Canvas, Scroll, Gestures, AI, 3D, and Web/Mobile/Native parity.
+- **MOTION.md Open Standard / MOTION.md 通用基准标准** (`standard` | max 380ms | web, desktop, ios, android, miniprogram): Neutral full-surface motion baseline — 72 component & flow contracts across Forms, Form Flow, Mobile Forms, Controls, Overlays, Data, Canvas, Scroll, Gestures, AI, 3D, and 4-platform parity.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/standard/MOTION.md
 
 ## Motion Pattern Categories (8)
 
 - **Data Viz & Charts / 数据可视化与图表** (`data-viz` | tier: core | max 420ms | refs: stripe, vercel, lark, perplexity): Baseline-anchored chart growth, stroke-dashoffset path drawing, tabular-nums continuity, and zero-reflow live metric pulses.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/data-viz/MOTION.md
-- **Forms & Validation / 表单与校验交互** (`forms-validation` | tier: core | max 380ms | refs: stripe, linear, apple, shopify): Complete 21-contract form standard — async validation, tag chips, date/cascader pickers, multi-file queues, conditional blocks, scroll-to-error, multi-step wizards, dirty bars & mobile keyboard avoidance.
+- **Forms & Validation / 表单与校验交互** (`forms-validation` | tier: core | max 380ms | refs: stripe, linear, apple, shopify): Complete 27-contract Web + Mobile form standard — async validation, tag chips, conditional flows, dirty bars, plus 6 mobile-native benchmarks (iOS stretch switch, keyboard dock, Stripe accordion, morphing stepper, 3-level cascader, Airbnb focus cards).
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/forms-validation/MOTION.md
 - **Controls & Feedback / 基础控件与交互反馈** (`controls-feedback` | tier: core | max 360ms | refs: linear, duolingo, apple, stripe, figma): Tactile press physics spectrum, trigger-anchored popovers, depth-stacked toasts, warm-up tooltip groups, and graded error cues.
   - Raw MOTION.md: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/controls-feedback/MOTION.md
