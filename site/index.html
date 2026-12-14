@@ -282,9 +282,25 @@
                           </div>
                         </div>
                       </div>
+
+                      <!-- Conditional Fields Block (grid-template-rows 0fr->1fr + inert) -->
+                      <div class="std-cond-wrap">
+                        <label class="std-check-label" for="stdCondCheck">
+                          <input id="stdCondCheck" name="std_need_invoice" type="checkbox" class="std-native-check" />
+                          <span class="std-check-box" aria-hidden="true"></span>
+                          <span data-i18n="std_cond_lbl">Conditional fields (0fr → 1fr + inert)</span>
+                        </label>
+                        <div id="stdCondGrid" class="fv-err-grid" inert>
+                          <div class="fv-err-inner">
+                            <div class="std-cond-body">
+                              <input id="stdTaxInput" name="std_tax_id" type="text" class="fv-field-input" placeholder="Tax ID / VAT (un-inert on expand)" aria-label="Company Tax ID" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
 
-                    <!-- Slider + Stepper + scaleX File Dropzone + Form Actions -->
+                    <!-- Slider + Stepper + Rating + scaleX File Dropzone + Form Actions -->
                     <div class="std-form-card">
                       <div class="std-slider-row">
                         <div class="std-slider-head">
@@ -298,6 +314,18 @@
                             <span id="stdStepVal" class="std-step-val mono-num">3</span>
                             <button id="stdStepPlus" type="button" class="std-step-btn" aria-label="Increase step">+</button>
                           </div>
+                        </div>
+                      </div>
+
+                      <!-- Star Rating with bounded overshoot pop -->
+                      <div class="std-rating-row">
+                        <span class="std-sub-label" data-i18n="std_rating_lbl">Rating (0.88→1.12→1 tap pop)</span>
+                        <div id="stdRatingGroup" class="std-stars" role="radiogroup" aria-label="Motion feel rating">
+                          <button type="button" class="std-star-btn is-on" data-star="1" aria-label="1 star">★</button>
+                          <button type="button" class="std-star-btn is-on" data-star="2" aria-label="2 stars">★</button>
+                          <button type="button" class="std-star-btn is-on" data-star="3" aria-label="3 stars">★</button>
+                          <button type="button" class="std-star-btn is-on" data-star="4" aria-label="4 stars">★</button>
+                          <button type="button" class="std-star-btn" data-star="5" aria-label="5 stars">★</button>
                         </div>
                       </div>
 
@@ -324,6 +352,15 @@
                         </button>
                         <button id="stdFormErrBtn" type="button" class="stage-btn" data-i18n="std_toggle_err">Toggle Error</button>
                       </div>
+                    </div>
+                  </div>
+
+                  <!-- Dirty State Floating Bar (Unsaved Changes) -->
+                  <div id="stdDirtyBar" class="std-dirty-bar" hidden>
+                    <span class="min-w-0 truncate" data-i18n="std_dirty_msg">Unsaved changes detected — floating safe-area bar</span>
+                    <div class="std-mini-btns">
+                      <button id="stdDirtyDiscardBtn" type="button" class="stage-btn std-btn-xs" data-i18n="std_discard">Discard</button>
+                      <button id="stdDirtySaveBtn" type="button" class="btn-primary std-btn-xs" data-i18n="std_save_changes">Save</button>
                     </div>
                   </div>
                 </div>
@@ -522,7 +559,10 @@
               <div class="doc-panel" data-insp-panel="components">
                 <div class="panel-caption-row">
                   <p class="panel-caption" id="compMatrixCaption" data-i18n="insp_comp_sub">Enumerated component behavior contract compiled directly from Section 4 of the active MOTION.md v2.0 spec.</p>
-                  <div id="compDomainFilters" class="comp-domain-filters" role="group" aria-label="Filter component domains"></div>
+                  <div class="comp-matrix-toolbar">
+                    <input id="compMatrixSearch" name="comp_matrix_search" type="search" class="comp-matrix-search" placeholder="Filter matrix at 0ms (async, keyboard, cascader, tooltip…)" aria-label="Filter component matrix" />
+                    <div id="compDomainFilters" class="comp-domain-filters" role="group" aria-label="Filter component domains"></div>
+                  </div>
                 </div>
                 <div class="spec-table-wrap">
                   <table id="compMatrixTable" class="spec-table"></table>

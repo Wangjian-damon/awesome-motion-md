@@ -16,15 +16,15 @@
       nav_spec: 'Spec v2.0',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md defines how it looks.</span><br />MOTION.md defines how it feels.',
-      hero_sub: 'Open MOTION.md v2.0 standard covering 30+ components (Forms, Controls, Charts, Canvas DnD, 3D) with Web ⇄ Mobile ⇄ Native parity, plus 8 functional domains and 25 iconic brands. Test live and 1-click copy to any AI.',
+      hero_sub: 'Open MOTION.md v2.0 standard enumerating 66 component & flow contracts (21 in Forms & Form Flow, plus 98 across 8 domains) with Web ⇄ Mobile ⇄ Native parity and 25 iconic brands.',
       triad_agents: 'How it works — code rules & tests',
       triad_design: 'How it looks — palette, type & surfaces',
       triad_motion: 'How it feels — timing, states & restraint',
       mode_standard: 'Open Standard <span>v2.0</span>',
       mode_category: 'By Category <span>8</span>',
       mode_brand: 'By Brand <span>25</span>',
-      mode_hint_standard: 'Neutral universal baseline enumerating 30+ UI components across Web Desktop, Mobile H5, iOS/Android Native & MiniProgram.',
-      mode_hint_category: 'Domain-specific motion specs across Data Viz, Forms, Controls, Layout, Scroll, Gestures, AI & Showcase 3D.',
+      mode_hint_standard: 'Neutral universal baseline enumerating 66 UI components & flows across Web Desktop, Mobile H5, iOS/Android Native & MiniProgram.',
+      mode_hint_category: '98 deep domain contracts across Forms (21), Controls (13), Data Viz (13), Layout (12), Scroll (10), Gestures (10), AI (10) & 3D (9).',
       mode_hint_brand: 'Compare 25 iconic websites & apps across 6 micro physics, Forms/Canvas contracts & Web/Mobile parity.',
       plat_web: 'Web Desktop',
       plat_mobile: 'Mobile Touch',
@@ -38,10 +38,16 @@
       std_switch_lbl: 'Reduced Motion',
       std_check_lbl: 'Compositor-only',
       std_select_lbl: 'Target Surface (auto ActionSheet in Mobile Touch)',
+      std_cond_lbl: 'Conditional fields (0fr → 1fr + inert)',
       std_slider_lbl: 'Spring Stiffness & Stepper',
+      std_rating_lbl: 'Rating (0.88→1.12→1 tap pop)',
       std_dz_idle: 'Drop MOTION.md or click to test scaleX upload',
       std_submit: 'Validate & Save',
       std_toggle_err: 'Toggle Error',
+      std_dirty_msg: 'Unsaved changes detected — floating safe-area bar',
+      std_discard: 'Discard',
+      std_save_changes: 'Save',
+      comp_search_placeholder: 'Filter matrix at 0ms (async, keyboard, cascader, tooltip…)',
       std_chart_title: 'Baseline Chart & 0ms Table Sort',
       std_sort_btn: 'Sort 0ms',
       std_replay_btn: 'Replay',
@@ -140,15 +146,15 @@
       nav_spec: '规范 v2.0',
       nav_engine: 'MotionKit',
       hero_title: '<span class="h1-muted">DESIGN.md 决定长什么样，</span><br />MOTION.md 决定交互手感。',
-      hero_sub: '开放 MOTION.md v2.0 通用交互标准——枚举 30+ 类组件（全套表单、控件、图表、画布拖拽、3D）及 Web ⇄ 移动 H5 ⇄ iOS/Android ⇄ 小程序跨端契约，并收录 8 大分类与 25 个标杆产品。',
+      hero_sub: '开放 MOTION.md v2.0 通用交互标准——完整枚举 66 项通用组件与流转契约（含 21 项全链路表单与校验，8 大功能域共 98 项细分契约）及 Web ⇄ 移动 H5 ⇄ iOS/Android ⇄ 小程序跨端规范。',
       triad_agents: '怎么写 — 工程规范与测试',
       triad_design: '长什么样 — 色板、字体与表面',
       triad_motion: '什么手感 — 时长、状态与克制边界',
       mode_standard: '通用标准 <span>v2.0</span>',
       mode_category: '按动效分类 <span>8</span>',
       mode_brand: '按品牌风格 <span>25</span>',
-      mode_hint_standard: '中立通用的全组件基准规范：覆盖表单全套件、控件、图表画布及 Web / 移动端 / 小程序 / 原生跨端一致契约。',
-      mode_hint_category: '不再只看保存按钮与错态抖动——按图表生长、表单校验、手势物理、Showcase 3D 等专业功能域精准拿手感。',
+      mode_hint_standard: '中立通用的 66 项全组件基准规范：覆盖表单控件与编排流、基础控件、图表画布及 Web/移动/小程序/原生 4 端契约。',
+      mode_hint_category: '8 大功能域共 98 项生产级契约：表单与校验 (21)、控件 (13)、图表 (13)、布局 (12)、滚动 (10)、手势 (10)、AI (10)、3D (9)。',
       mode_hint_brand: '横向对比 25 个知名网站与国民级 App 的基础物理、表单/画布行为及 Web/移动端跨端细节。',
       plat_web: 'Web 桌面端',
       plat_mobile: '移动端触控',
@@ -162,10 +168,16 @@
       std_switch_lbl: '减弱动效兜底',
       std_check_lbl: '仅合成层属性',
       std_select_lbl: '目标端选择（移动触控态自动切底部 ActionSheet）',
+      std_cond_lbl: '条件联动字段块（0fr → 1fr + inert）',
       std_slider_lbl: '弹簧节奏阈值 & 步进器',
+      std_rating_lbl: '评分星级（0.88→1.12→1 轻过冲）',
       std_dz_idle: '点击测试文件上传进度（纯 transform: scaleX）',
       std_submit: '校验并提交',
       std_toggle_err: '触发行内错态',
+      std_dirty_msg: '检测到未保存修改 — 底部安全区悬浮挽留条',
+      std_discard: '放弃',
+      std_save_changes: '保存更改',
+      comp_search_placeholder: '0ms 即时检索组件矩阵（如 异步 / keyboard / cascader / wizard / 拖拽…）',
       std_chart_title: '底线柱状图生长 & 0ms 表格瞬时排序',
       std_sort_btn: '0ms 排序',
       std_replay_btn: '重播绘制',
@@ -341,6 +353,18 @@
     labTab: initialViewMode === 'brand' ? 'signature' : 'forms',
     stdRailKey: 'forms',
     compDomainFilter: 'all',
+    compSearchQuery: '',
+    stdRating: 4,
+    stdDirty: false,
+    fvTags: ['Web', 'iOS', 'MiniProgram'],
+    fvTagArmed: false,
+    fvCondOpen: false,
+    fvApprovers: ['alex@acme.io'],
+    fvLastRemoved: null,
+    fvWizStep: 0,
+    fvWizDir: 1,
+    fvDirty: false,
+    fvPwdHidden: false,
     stdSelectedSurface: 'Web SaaS Dashboard',
     stdStepCount: 3,
     stdErrOpen: false,
@@ -756,6 +780,8 @@
 
     const searchEl = $('#brandSearch');
     if (searchEl) searchEl.placeholder = t('search_placeholder');
+    const compSearchEl = $('#compMatrixSearch');
+    if (compSearchEl) compSearchEl.placeholder = t('comp_search_placeholder');
     syncModeChrome();
   }
 
@@ -828,13 +854,14 @@
     const isZh = state.lang === 'zh';
 
     if (state.viewMode === 'standard' && standardSpec) {
+      const totalRows = standardSpec.componentMatrix?.rows?.length || 66;
       const stdRows = [
-        { key: 'forms', nameEn: 'Forms Suite', nameZh: '全套表单交互', subEn: 'Input, Switch, Select/Sheet, Upload', subZh: '输入 · 开关 · 下拉/Sheet · 上传', badge: '6 components', color: '#0a0a0a' },
+        { key: 'forms', nameEn: 'Forms Suite', nameZh: '全套表单交互', subEn: 'Input, Switch, Select/Sheet, Rating, Dirty Bar', subZh: '输入 · 开关 · 联动 · 评分 · 保存条', badge: '21 contracts', color: '#0a0a0a' },
         { key: 'controls', nameEn: 'Controls & Overlays', nameZh: '基础控件与浮层', subEn: 'Press, Popover, Accordion, Toast', subZh: '按压 · 弹层 · 折叠 · 堆叠通知', badge: '75–280ms', color: '#0f766e' },
         { key: 'data', nameEn: 'Data & Canvas DnD', nameZh: '图表与画布拖拽', subEn: '0ms sort, scaleY bars, 2px drop, HUD', subZh: '0ms 排序 · 底线图 · 拖拽与 HUD', badge: '0ms / 240ms', color: '#2563eb' },
         { key: 'mobile', nameEn: 'Mobile & Native Parity', nameZh: '移动端与原生对照', subEn: '44px touch, Safe Area, iOS/Compose/WXS', subZh: '热区 · 安全区 · iOS/安卓/小程序', badge: '4 targets', color: '#c94718' },
         { key: 'signature', nameEn: '8-Section Blueprint', nameZh: 'v2.0 八段标准全览', subEn: 'Philosophy, Tempo, Rules & Fallbacks', subZh: '设计哲学 · 时长 · 护栏与降级', badge: 'v2.0', color: '#52525b' },
-        { key: 'doc:components', nameEn: '31-Component Matrix ↓', nameZh: '31 类全组件枚举表 ↓', subEn: 'Inspect enumerated table below', subZh: '跳转下方第 4 节全组件矩阵', badge: `${standardSpec.componentMatrix?.rows?.length || 31} rows`, color: '#15803d' },
+        { key: 'doc:components', nameEn: `${totalRows}-Component Matrix ↓`, nameZh: `${totalRows} 项全组件枚举表 ↓`, subEn: 'Inspect & 0ms-search full table below', subZh: '跳转下方第 4 节全组件矩阵', badge: `${totalRows} rows`, color: '#15803d' },
         { key: 'doc:platforms', nameEn: 'Web / Mobile / Native ↓', nameZh: 'Web/移动/小程序契约 ↓', subEn: 'Inspect platform & native API table', subZh: '跳转下方跨端对比与原生映射', badge: '4 platforms', color: '#7c3aed' },
       ];
       list.innerHTML = stdRows
@@ -1172,7 +1199,7 @@
     $('#specDot').style.background = item.accent_hint || '#0a0a0a';
     $('#specName').textContent = (isPattern || isStandard) && isZh ? (item.name_zh || item.name) : item.name;
     $('#specCategory').textContent = isStandard
-      ? (isZh ? '通用基准规范 · 30+ 组件与 Web/移动/原生契约' : 'Universal Open Standard · 30+ Components & Cross-Platform Parity')
+      ? (isZh ? `通用基准规范 · ${item.componentMatrix?.rows?.length || 66} 项组件与流转契约` : `Universal Open Standard · ${item.componentMatrix?.rows?.length || 66} Components & Flows`)
       : (isPattern
           ? (isZh ? (item.tier === 'showcase' ? 'Showcase 展示级动效分类' : 'Core 核心动效分类') : (item.tier === 'showcase' ? 'Showcase Domain Pattern' : 'Core Domain Pattern'))
           : item.category);
@@ -1482,14 +1509,19 @@
       ...domains.map((dom) => `<button type="button" class="comp-filter-btn${state.compDomainFilter === dom ? ' is-active' : ''}" data-comp-domain="${escHtml(dom)}">${escHtml(dom)}</button>`),
     ].join('');
 
-    const visibleRows = state.compDomainFilter === 'all'
-      ? matrix.rows
-      : matrix.rows.filter((r) => String(r[0] || '').trim() === state.compDomainFilter);
+    const q = state.compSearchQuery.trim().toLowerCase();
+    const visibleRows = matrix.rows.filter((r) => {
+      if (state.compDomainFilter !== 'all' && String(r[0] || '').trim() !== state.compDomainFilter) return false;
+      if (!q) return true;
+      return r.join(' ').toLowerCase().includes(q);
+    });
 
     const thead = `<thead><tr>${matrix.headers.map((h) => `<th>${escHtml(h)}</th>`).join('')}</tr></thead>`;
-    const tbody = `<tbody>${visibleRows
-      .map((row) => `<tr>${row.map((cell, i) => (i === 0 ? `<td><span class="spec-domain-badge">${escHtml(cell)}</span></td>` : `<td>${formatSpecCell(cell)}</td>`)).join('')}</tr>`)
-      .join('')}</tbody>`;
+    const tbody = visibleRows.length
+      ? `<tbody>${visibleRows
+          .map((row) => `<tr>${row.map((cell, i) => (i === 0 ? `<td><span class="spec-domain-badge">${escHtml(cell)}</span></td>` : `<td>${formatSpecCell(cell)}</td>`)).join('')}</tr>`)
+          .join('')}</tbody>`
+      : `<tbody><tr><td colspan="${matrix.headers.length}">${escHtml(isZh ? '没有匹配的组件契约。' : 'No matching component contracts.')}</td></tr></tbody>`;
     tableEl.innerHTML = thead + tbody;
   }
 
@@ -1608,7 +1640,7 @@
             { title: '1. 动效哲学 & 与 DESIGN.md 正交', desc: '绝不覆盖原有色板、字体与圆角；只定义操作确认、空间锚定与异步吸收，其余 0ms 直切。' },
             { title: '2. 速率阶梯 & 纯合成层底线', desc: '按压 75ms · 微交互 140ms · 浮层 200ms · 面板 <=380ms；严禁 transition: all 或 width/height 过渡。' },
             { title: '3. Web / 移动 / 小程序 / 原生 4 端映射', desc: 'Web hover 锁 @media(hover:hover)；移动自动切换 ActionSheet + 安全区；小程序 touchmove 禁调用 setData。' },
-            { title: `4. ${brand.componentMatrix?.rows?.length || 31} 类全组件动作枚举`, desc: '完整涵盖按钮/Switch/输入框/浮动标签/Select/滑块/上传/校验/表格/图表/Canvas 拖拽/⌘K HUD/手势/AI/3D。' },
+            { title: `4. ${brand.componentMatrix?.rows?.length || 66} 项全组件与流转枚举`, desc: '完整涵盖 21 项全链路表单（含异步查重/Tag 芯片/条件联动/错项定位/脏数据条）、控件、图表、Canvas、手势、AI 与 3D。' },
             { title: '5. 全套表单零跳变规范', desc: '输入回显 0ms，grid-template-rows (0fr→1fr) 报错不顶动表单，提交按钮 grid-area: 1/1 零宽跳。' },
             { title: '6. 数据与画布效率约束', desc: '排序/过滤/分页强制 0ms，数字锁定 tabular-nums，Canvas DnD 用 2px 插入线替代半透拖影乱飞。' },
           ]
@@ -1616,7 +1648,7 @@
             { title: '1. Orthogonal to DESIGN.md', desc: 'Never touches colors, typography, or surfaces; strictly governs immediate feedback, spatial continuity, and restraint.' },
             { title: '2. Tempo Ladder & Compositor Lock', desc: '75ms press · 140ms micro · 200ms overlay · max 380ms; never transition layout properties or use scale(0).' },
             { title: '3. Web / Mobile / Native / MiniProgram', desc: 'Scoped @media (hover: hover) on Web, safe-area Bottom ActionSheets on Mobile, WXS Worklet on MiniProgram touchmove.' },
-            { title: `4. ${brand.componentMatrix?.rows?.length || 31}-Component Enumeration`, desc: 'Explicit contracts across Controls, full Forms Suite, Overlays, Data Charts, Canvas DnD, ⌘K HUD, Gestures, AI, and 3D.' },
+            { title: `4. ${brand.componentMatrix?.rows?.length || 66}-Component & Flow Matrix`, desc: 'Explicit contracts across 21 Forms/Form Flows, Controls, Overlays, Data Charts, Canvas DnD, ⌘K HUD, Gestures, AI & 3D.' },
             { title: '5. Zero-Reflow Forms Suite', desc: '0ms keystroke echo, 0fr→1fr inline error reveals with inert gating, scaleX upload fills, and zero-width-jump submit.' },
             { title: '6. Data & Canvas Discipline', desc: '0ms table sorts/filters, tabular-nums continuity, 2px DnD drop-lines, and Hero-only <= ±10deg Showcase 3D guardrails.' },
           ];
@@ -3351,9 +3383,56 @@
       state.stdUploadTimer = setTimeout(tick, state.rawMode ? 20 : 120);
     });
 
+    const setStdDirty = (dirty) => {
+      state.stdDirty = dirty;
+      const bar = $('#stdDirtyBar');
+      if (bar) bar.hidden = !dirty;
+    };
+
+    $('#stdCondCheck')?.addEventListener('change', (e) => {
+      const open = Boolean(e.target.checked);
+      const grid = $('#stdCondGrid');
+      if (grid) {
+        grid.classList.toggle('is-open', open);
+        if (open) grid.removeAttribute('inert');
+        else grid.setAttribute('inert', '');
+      }
+      setStdDirty(true);
+    });
+
+    $('#stdRatingGroup')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-star]');
+      if (!btn) return;
+      const val = Number(btn.getAttribute('data-star')) || 4;
+      state.stdRating = val;
+      for (const s of $$('#stdRatingGroup .std-star-btn')) {
+        const n = Number(s.getAttribute('data-star'));
+        s.classList.toggle('is-on', n <= val);
+        s.classList.remove('is-pop');
+      }
+      if (!state.rawMode) {
+        void btn.offsetWidth;
+        btn.classList.add('is-pop');
+      }
+      setStdDirty(true);
+    });
+
+    $('#stdDirtyDiscardBtn')?.addEventListener('click', () => {
+      setStdDirty(false);
+      pushToast(state.lang === 'zh' ? '已放弃未保存更改' : 'Discarded unsaved changes');
+    });
+
+    $('#stdDirtySaveBtn')?.addEventListener('click', () => {
+      setStdDirty(false);
+      pushToast(state.lang === 'zh' ? '✓ 已保存表单配置（底部挽留条收起）' : '✓ Saved changes (dirty bar dismissed)');
+    });
+
     $('#stdEmailInput')?.addEventListener('input', (e) => {
       if (state.stdErrOpen && e.target.value.includes('@')) setStdErrorOpen(false);
+      setStdDirty(true);
     });
+    $('#stdSlider')?.addEventListener('change', () => setStdDirty(true));
+    $('#stdCheckInput')?.addEventListener('change', () => setStdDirty(true));
 
     $('#stdFormErrBtn')?.addEventListener('click', () => {
       setStdErrorOpen(!state.stdErrOpen);
@@ -3716,12 +3795,80 @@
         return { score, color: '#dc2626', label: isZh ? '弱 (Weak)' : 'Weak' };
       };
       const st = calcStrength(state.fvPwd);
+      const wizTitles = isZh
+        ? ['1. 账号信息（校验邮箱格式）', '2. 跨端交付目标（Web / 移动 / 小程序）', '3. 确认发布（零宽跳最终校验）']
+        : ['1. Account Identity (email validation)', '2. Target Platforms (Web / Mobile / MiniProgram)', '3. Final Confirm (zero-jump submit)'];
+
       box.innerHTML = `
         <div class="cat-panel-grid">
+          <!-- Card 1: Async Field Validation w/ Race Abort -->
           <div class="cat-card">
             <div class="cat-card-head">
-              <span class="cat-card-title">${isZh ? '6 位 OTP 验证码与阻尼横抖 (otp-entry-shake)' : '6-Digit OTP + iOS Passcode Shake'}</span>
-              <span class="cat-card-note">${isZh ? '±9px 阻尼横抖 380ms，不阻塞立刻修改' : '±9px damped shake · stays editable'}</span>
+              <span class="cat-card-title">${isZh ? '1. 异步查重与竞态中止 (async-validation)' : '1. Async Field Validation (Race-Safe)'}</span>
+              <span id="fvAsyncStatus" class="cat-card-note">${isZh ? '输入 taken 或 admin 测试占用' : 'Type "taken" or "admin" to test'}</span>
+            </div>
+            <div class="fv-async-wrap">
+              <input id="catAsyncInput" name="cat-async-handle" class="fv-field-input" type="text" value="motion-team" aria-label="Workspace handle async check" />
+              <span id="fvAsyncSlot" class="fv-async-slot is-ok" aria-live="polite">✓</span>
+            </div>
+            <div id="fvAsyncErr" class="fv-err-grid" inert>
+              <div class="fv-err-inner">
+                <div class="fv-err-msg">${isZh ? '该域名已被占用 — 继续打字会 0ms 立即中止旧异步请求，绝不回写旧错态' : 'Handle already taken — typing cancels in-flight checks at 0ms'}</div>
+              </div>
+            </div>
+            <div class="std-mini-btns">
+              <button id="fvTryTakenBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '试输 taken' : 'Try "taken"'}</button>
+              <button id="fvTryFreeBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '试输 acme-ui' : 'Try "acme-ui"'}</button>
+            </div>
+          </div>
+
+          <!-- Card 2: Multi-Select Tag Chips & Double-Backspace -->
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '2. Tag 芯片多选 & 双步退格防误删' : '2. Tag Chips & Armed Backspace'}</span>
+              <span class="cat-card-note">${isZh ? '回车添加 · 空输入首按 Backspace 先高亮' : 'Enter to add · Backspace arms last chip'}</span>
+            </div>
+            <div id="fvTagsShell" class="fv-tags-shell">
+              <div id="fvTagsList" style="display:contents"></div>
+              <input id="catTagInput" name="cat-tag-input" class="fv-tag-input" type="text" placeholder="${isZh ? '输入标签回车…' : 'Add tag + Enter…'}" aria-label="Add target tag" />
+            </div>
+            <div class="std-mini-btns">
+              <button type="button" class="stage-btn std-btn-xs" data-add-tag="Android">+ Android</button>
+              <button type="button" class="stage-btn std-btn-xs" data-add-tag="HarmonyOS">+ HarmonyOS</button>
+              <button type="button" class="stage-btn std-btn-xs" data-add-tag="Desktop">+ Desktop</button>
+            </div>
+          </div>
+
+          <!-- Card 3: Conditional Fields Block + Dynamic Form Array -->
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '3. 条件联动展开 & 动态增减行' : '3. Conditional Block & Dynamic Array'}</span>
+              <span class="cat-card-note">${isZh ? '0fr→1fr + inert · 删除可撤回' : '0fr→1fr + inert · Undo delete'}</span>
+            </div>
+            <label class="std-check-label" for="catCondCheck">
+              <input id="catCondCheck" name="cat-cond-invoice" type="checkbox" class="std-native-check"${state.fvCondOpen ? ' checked' : ''} />
+              <span class="std-check-box" aria-hidden="true"></span>
+              <span>${isZh ? '需要企业增值税发票（动态展开税号块）' : 'Need company invoice (expand tax block)'}</span>
+            </label>
+            <div id="catCondGrid" class="fv-err-grid${state.fvCondOpen ? ' is-open' : ''}"${state.fvCondOpen ? '' : ' inert'}>
+              <div class="fv-err-inner">
+                <div class="std-cond-body">
+                  <input id="catInvoiceTax" name="cat-invoice-tax" class="fv-field-input" type="text" placeholder="${isZh ? '统一社会信用代码 / 税号' : 'Company Tax / VAT ID'}" aria-label="Invoice Tax ID" />
+                </div>
+              </div>
+            </div>
+            <div id="fvArrayList" class="fv-array-list"></div>
+            <div class="std-mini-btns">
+              <button id="catAddApproverBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '+ 添加审批人' : '+ Add Approver'}</button>
+              <button id="catUndoApproverBtn" type="button" class="stage-btn std-btn-xs" hidden>${isZh ? '撤回删除' : 'Undo Remove'}</button>
+            </div>
+          </div>
+
+          <!-- Card 4: 6-Digit OTP + iOS Passcode Shake -->
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '4. 6 位 OTP 验证码与阻尼横抖' : '4. 6-Digit OTP + iOS Passcode Shake'}</span>
+              <span class="cat-card-note">${isZh ? '±9px 阻尼横抖 380ms，不阻塞修改' : '±9px damped shake · stays editable'}</span>
             </div>
             <div id="fvOtpRow" class="fv-otp-row" role="group" aria-label="Verification code">
               ${[0, 1, 2, 3, 4, 5].map((i) => `<input id="catOtp${i}" name="cat-otp-${i}" class="fv-otp-box" type="text" inputmode="numeric" maxlength="1" aria-label="Digit ${i + 1}" value="${i < 2 ? String(i + 1) : ''}" />`).join('')}
@@ -3731,27 +3878,35 @@
                 <div class="fv-err-msg">${isZh ? '验证码 482910 已过期，请重新输入（行内展开无瞬间跳变）' : 'Code 482910 expired — check your inbox (smooth 0fr→1fr track)'}</div>
               </div>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button id="fvWrongOtpBtn" type="button" class="stage-btn">${isZh ? '模拟输错验证码' : 'Simulate Wrong Code'}</button>
-              <button id="fvValidOtpBtn" type="button" class="stage-btn">${isZh ? '填入正确码' : 'Fill Valid Code'}</button>
+            <div class="std-mini-btns">
+              <button id="fvWrongOtpBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '模拟输错验证码' : 'Simulate Wrong Code'}</button>
+              <button id="fvValidOtpBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '填入正确码' : 'Fill Valid Code'}</button>
             </div>
           </div>
+
+          <!-- Card 5: Password Strength + Peek/Clear + Zero-Jump Submit -->
           <div class="cat-card">
             <div class="cat-card-head">
-              <span class="cat-card-title">${isZh ? 'scaleX 密码强度条 + 零跳变行内校验' : 'scaleX Strength Meter + Zero-Jump Error'}</span>
+              <span class="cat-card-title">${isZh ? '5. 密码显隐/清空 + scaleX 强度 & 零跳提交' : '5. Password Peek/Clear + scaleX Meter'}</span>
               <span id="fvPwdBadge" class="cat-card-note" style="color:${st.color}">${escHtml(st.label)}</span>
             </div>
-            <input id="catPwdInput" name="cat-pwd-demo" class="fv-field-input" type="text" value="${escHtml(state.fvPwd)}" aria-label="Password strength input" />
+            <div class="fv-pwd-wrap">
+              <input id="catPwdInput" name="cat-pwd-demo" class="fv-field-input" type="${state.fvPwdHidden ? 'password' : 'text'}" value="${escHtml(state.fvPwd)}" aria-label="Password strength input" />
+              <div class="fv-pwd-tools">
+                <button id="catPwdClearBtn" type="button" class="fv-icon-mini" aria-label="Clear password">×</button>
+                <button id="catPwdPeekBtn" type="button" class="fv-icon-mini" aria-pressed="${state.fvPwdHidden ? 'true' : 'false'}" aria-label="Toggle password visibility">${state.fvPwdHidden ? (isZh ? '显' : 'Show') : (isZh ? '隐' : 'Hide')}</button>
+              </div>
+            </div>
             <div class="fv-meter-track">
               <div id="fvPwdFill" class="fv-meter-fill" style="--pwd-s:${st.score};--pwd-color:${st.color}"></div>
             </div>
             <div id="fvFieldErr" class="fv-err-grid${state.fvErrOpen ? ' is-open' : ''}"${state.fvErrOpen ? '' : ' inert'}>
               <div class="fv-err-inner">
-                <div class="fv-err-msg">${isZh ? '该错误通过 grid-template-rows: 0fr→1fr 平滑顺延，下方提交按钮绝不瞬间瞬移或改变宽度' : 'Revealed via grid-template-rows (0fr→1fr) — submit button below glides cleanly with 0px width jump'}</div>
+                <div class="fv-err-msg">${isZh ? '通过 grid-template-rows: 0fr→1fr 平滑顺延，提交按钮 0px 宽跳' : 'Revealed via 0fr→1fr grid — submit button glides with 0px width jump'}</div>
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              <button id="fvToggleErrBtn" type="button" class="stage-btn">${isZh ? '切换行内校验报错' : 'Toggle Inline Error'}</button>
+              <button id="fvToggleErrBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '切换报错' : 'Toggle Error'}</button>
               <button id="fvSubmitBtn" type="button" class="state-btn" data-state="idle">
                 <span class="sb-slot is-current" data-for="idle">${isZh ? '确认提交' : 'Verify & Save'}</span>
                 <span class="sb-slot" data-for="loading" aria-hidden="true"><span class="sb-spinner" aria-hidden="true"></span><span>${isZh ? '校验中…' : 'Checking…'}</span></span>
@@ -3759,9 +3914,213 @@
               </button>
             </div>
           </div>
+
+          <!-- Card 6: Scroll-to-First-Error & Multi-Step Wizard -->
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <span class="cat-card-title">${isZh ? '6. 长表单滚至错项 & 多步向导' : '6. Scroll-to-First-Error & Step Wizard'}</span>
+              <span class="cat-card-note">${isZh ? '避开吸顶头 + 方向感切步' : 'Sticky-safe scroll + directional step'}</span>
+            </div>
+            <div id="catLongScroll" class="fv-scroll-box">
+              <div class="fv-scroll-head">${isZh ? '吸顶导航栏（scroll-margin-top: 40px 避让）' : 'Sticky Header (scroll-margin-top: 40px offset)'}</div>
+              <div class="fv-scroll-body">
+                <div id="catLongField1" class="fv-scroll-field">
+                  <label for="catReqName" class="std-sub-label">${isZh ? '必填项：团队名称 *' : 'Required: Team Name *'}</label>
+                  <input id="catReqName" name="cat-req-name" class="fv-field-input" type="text" placeholder="${isZh ? '留空后下滑点击底部提交测试定位' : 'Leave empty & scroll down to test'}" />
+                </div>
+                <div class="fv-scroll-field">
+                  <label for="catOptDesc" class="std-sub-label">${isZh ? '选填说明' : 'Optional Description'}</label>
+                  <input id="catOptDesc" name="cat-opt-desc" class="fv-field-input" type="text" value="Motion standard rollout" />
+                </div>
+                <button id="catLongSubmitBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '提交长表单（自动滚回顶部错项）' : 'Submit Form (Scroll to Top Error)'}</button>
+              </div>
+            </div>
+            <div class="fv-meter-track">
+              <div id="fvWizProgress" class="fv-meter-fill" style="--pwd-s:${(state.fvWizStep + 1) / 3};--pwd-color:var(--feel-accent)"></div>
+            </div>
+            <div id="fvWizBody" class="fv-wiz-step">${escHtml(wizTitles[state.fvWizStep])}</div>
+            <div class="std-mini-btns">
+              <button id="fvWizPrevBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '← 上一步' : '← Back'}</button>
+              <button id="fvWizNextBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '下一步 →' : 'Next →'}</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Dirty State Bar (Unsaved Changes) -->
+        <div id="catDirtyBar" class="fv-dirty-bar"${state.fvDirty ? '' : ' hidden'}>
+          <span class="min-w-0 truncate">${isZh ? '检测到表单未保存修改（Unsaved Changes 底部安全区悬浮条）' : 'Unsaved form changes — bottom safe-area dirty bar'}</span>
+          <div class="std-mini-btns">
+            <button id="catDirtyDiscardBtn" type="button" class="stage-btn std-btn-xs">${isZh ? '放弃' : 'Discard'}</button>
+            <button id="catDirtySaveBtn" type="button" class="btn-primary std-btn-xs">${isZh ? '保存更改' : 'Save'}</button>
+          </div>
         </div>
       `;
 
+      const markFvDirty = (on = true) => {
+        state.fvDirty = on;
+        const bar = $('#catDirtyBar');
+        if (bar) bar.hidden = !on;
+      };
+      $('#catDirtyDiscardBtn')?.addEventListener('click', () => markFvDirty(false));
+      $('#catDirtySaveBtn')?.addEventListener('click', () => markFvDirty(false));
+
+      // 1. Async validation with sequence-token race abort
+      let asyncSeq = 0;
+      let asyncTimer = null;
+      const runAsyncCheck = (rawVal) => {
+        const val = String(rawVal || '').trim().toLowerCase();
+        const slot = $('#fvAsyncSlot');
+        const status = $('#fvAsyncStatus');
+        const errGrid = $('#fvAsyncErr');
+        const inp = $('#catAsyncInput');
+        if (!slot || !status || !errGrid || !inp) return;
+        const mySeq = ++asyncSeq;
+        clearTimeout(asyncTimer);
+        errGrid.classList.remove('is-open');
+        errGrid.setAttribute('inert', '');
+        inp.classList.remove('is-error');
+        slot.className = 'fv-async-slot';
+        slot.innerHTML = '<span class="sb-spinner" aria-hidden="true"></span>';
+        status.textContent = isZh ? '防抖校验中…' : 'Checking…';
+        asyncTimer = setTimeout(() => {
+          if (mySeq !== asyncSeq || !slot.isConnected) return;
+          const isTaken = !val || val === 'taken' || val === 'admin';
+          if (isTaken) {
+            slot.className = 'fv-async-slot is-err';
+            slot.textContent = '✗';
+            status.textContent = isZh ? '已被占用' : 'Already taken';
+            inp.classList.add('is-error');
+            errGrid.classList.add('is-open');
+            errGrid.removeAttribute('inert');
+          } else {
+            slot.className = 'fv-async-slot is-ok';
+            slot.textContent = '✓';
+            status.textContent = isZh ? '域名可用' : 'Available';
+          }
+        }, state.rawMode ? 40 : 320);
+        state.catTimers.push(asyncTimer);
+      };
+      $('#catAsyncInput')?.addEventListener('input', (e) => {
+        markFvDirty(true);
+        runAsyncCheck(e.target.value);
+      });
+      $('#fvTryTakenBtn')?.addEventListener('click', () => {
+        const inp = $('#catAsyncInput');
+        if (inp) { inp.value = 'taken'; markFvDirty(true); runAsyncCheck('taken'); }
+      });
+      $('#fvTryFreeBtn')?.addEventListener('click', () => {
+        const inp = $('#catAsyncInput');
+        if (inp) { inp.value = 'acme-ui'; markFvDirty(true); runAsyncCheck('acme-ui'); }
+      });
+
+      // 2. Multi-Select Tag Chips + Double-Backspace Armed Delete
+      const renderTagChips = () => {
+        const host = $('#fvTagsList');
+        if (!host) return;
+        host.innerHTML = state.fvTags
+          .map((tag, idx) => {
+            const armed = state.fvTagArmed && idx === state.fvTags.length - 1;
+            return `<span class="fv-tag-chip${armed ? ' is-armed' : ''}"><span>${escHtml(tag)}</span><button type="button" class="fv-tag-x" data-rm-tag="${idx}" aria-label="Remove ${escHtml(tag)}">×</button></span>`;
+          })
+          .join('');
+      };
+      renderTagChips();
+      $('#fvTagsShell')?.addEventListener('click', (e) => {
+        const rm = e.target.closest('[data-rm-tag]');
+        if (!rm) return;
+        const idx = Number(rm.getAttribute('data-rm-tag'));
+        state.fvTags.splice(idx, 1);
+        state.fvTagArmed = false;
+        renderTagChips();
+        markFvDirty(true);
+      });
+      $('#catTagInput')?.addEventListener('keydown', (e) => {
+        const inp = e.currentTarget;
+        if (e.key === 'Enter' && inp.value.trim()) {
+          e.preventDefault();
+          const v = inp.value.trim().slice(0, 18);
+          if (!state.fvTags.includes(v)) state.fvTags.push(v);
+          inp.value = '';
+          state.fvTagArmed = false;
+          renderTagChips();
+          markFvDirty(true);
+        } else if (e.key === 'Backspace' && !inp.value && state.fvTags.length) {
+          if (state.fvTagArmed) {
+            state.fvTags.pop();
+            state.fvTagArmed = false;
+          } else {
+            state.fvTagArmed = true;
+          }
+          renderTagChips();
+          markFvDirty(true);
+        } else if (state.fvTagArmed) {
+          state.fvTagArmed = false;
+          renderTagChips();
+        }
+      });
+      for (const addBtn of box.querySelectorAll('[data-add-tag]')) {
+        addBtn.addEventListener('click', () => {
+          const val = addBtn.getAttribute('data-add-tag');
+          if (val && !state.fvTags.includes(val)) {
+            state.fvTags.push(val);
+            state.fvTagArmed = false;
+            renderTagChips();
+            markFvDirty(true);
+          }
+        });
+      }
+
+      // 3. Conditional Fields + Dynamic Form Array w/ Undo
+      $('#catCondCheck')?.addEventListener('change', (e) => {
+        state.fvCondOpen = Boolean(e.target.checked);
+        const grid = $('#catCondGrid');
+        if (grid) {
+          grid.classList.toggle('is-open', state.fvCondOpen);
+          if (state.fvCondOpen) grid.removeAttribute('inert');
+          else grid.setAttribute('inert', '');
+        }
+        markFvDirty(true);
+      });
+      const renderApproverRows = () => {
+        const listEl = $('#fvArrayList');
+        const undoBtn = $('#catUndoApproverBtn');
+        if (!listEl) return;
+        listEl.innerHTML = state.fvApprovers
+          .map((email, idx) => `
+            <div class="fv-array-row">
+              <input id="catApprover${idx}" name="cat-approver-${idx}" class="fv-field-input" type="email" value="${escHtml(email)}" aria-label="Approver ${idx + 1}" />
+              <button type="button" class="std-step-btn" data-del-approver="${idx}" aria-label="Remove approver ${idx + 1}">×</button>
+            </div>
+          `)
+          .join('');
+        if (undoBtn) undoBtn.hidden = !state.fvLastRemoved;
+      };
+      renderApproverRows();
+      $('#fvArrayList')?.addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del-approver]');
+        if (!del || state.fvApprovers.length <= 1) return;
+        const idx = Number(del.getAttribute('data-del-approver'));
+        state.fvLastRemoved = state.fvApprovers.splice(idx, 1)[0];
+        renderApproverRows();
+        markFvDirty(true);
+      });
+      $('#catAddApproverBtn')?.addEventListener('click', () => {
+        if (state.fvApprovers.length >= 4) return;
+        state.fvApprovers.push(`reviewer-${state.fvApprovers.length + 1}@acme.io`);
+        renderApproverRows();
+        markFvDirty(true);
+        const last = $(`#catApprover${state.fvApprovers.length - 1}`);
+        last?.focus();
+      });
+      $('#catUndoApproverBtn')?.addEventListener('click', () => {
+        if (!state.fvLastRemoved) return;
+        state.fvApprovers.push(state.fvLastRemoved);
+        state.fvLastRemoved = null;
+        renderApproverRows();
+        markFvDirty(true);
+      });
+
+      // 4. OTP Shake
       const otpInputs = [...box.querySelectorAll('.fv-otp-box')];
       const otpRow = $('#fvOtpRow');
       const otpErr = $('#fvOtpErr');
@@ -3770,6 +4129,7 @@
           inp.value = inp.value.replace(/\D/g, '').slice(-1);
           inp.classList.remove('is-invalid', 'is-valid');
           if (inp.value && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+          markFvDirty(true);
         });
         inp.addEventListener('keydown', (e) => {
           if (e.key === 'Backspace' && !inp.value && idx > 0) otpInputs[idx - 1].focus();
@@ -3798,19 +4158,31 @@
         otpInputs.forEach((inp, idx) => {
           inp.value = right[idx];
           inp.classList.remove('is-invalid');
-          const tid = setTimeout(() => inp.classList.add('is-valid'), state.rawMode ? 0 : idx * 32);
+          const tid = setTimeout(() => { if (inp.isConnected) inp.classList.add('is-valid'); }, state.rawMode ? 0 : idx * 32);
           state.catTimers.push(tid);
         });
       });
 
-      $('#catPwdInput').addEventListener('input', (e) => {
-        state.fvPwd = e.target.value;
+      // 5. Password Peek/Clear + Strength Meter + Zero-Jump Submit
+      const syncPwdUi = (val) => {
+        state.fvPwd = val;
         const next = calcStrength(state.fvPwd);
-        $('#fvPwdFill').style.setProperty('--pwd-s', String(next.score));
-        $('#fvPwdFill').style.setProperty('--pwd-color', next.color);
+        $('#fvPwdFill')?.style.setProperty('--pwd-s', String(next.score));
+        $('#fvPwdFill')?.style.setProperty('--pwd-color', next.color);
         const badge = $('#fvPwdBadge');
-        badge.textContent = next.label;
-        badge.style.color = next.color;
+        if (badge) { badge.textContent = next.label; badge.style.color = next.color; }
+      };
+      $('#catPwdInput')?.addEventListener('input', (e) => { syncPwdUi(e.target.value); markFvDirty(true); });
+      $('#catPwdClearBtn')?.addEventListener('click', () => {
+        const inp = $('#catPwdInput');
+        if (inp) { inp.value = ''; syncPwdUi(''); inp.focus(); markFvDirty(true); }
+      });
+      $('#catPwdPeekBtn')?.addEventListener('click', (e) => {
+        state.fvPwdHidden = !state.fvPwdHidden;
+        const inp = $('#catPwdInput');
+        if (inp) inp.type = state.fvPwdHidden ? 'password' : 'text';
+        e.currentTarget.setAttribute('aria-pressed', state.fvPwdHidden ? 'true' : 'false');
+        e.currentTarget.textContent = state.fvPwdHidden ? (isZh ? '显' : 'Show') : (isZh ? '隐' : 'Hide');
       });
 
       $('#fvToggleErrBtn').addEventListener('click', () => {
@@ -3825,27 +4197,51 @@
       const subBtn = $('#fvSubmitBtn');
       const setFvBtnState = (next) => {
         const prev = subBtn.getAttribute('data-state');
-        subBtn.setAttribute('data-state', next);
-        subBtn.setAttribute('aria-busy', next === 'loading' ? 'true' : 'false');
-        subBtn.setAttribute('aria-disabled', next !== 'idle' ? 'true' : 'false');
-        for (const sl of subBtn.querySelectorAll('.sb-slot')) {
-          const forName = sl.getAttribute('data-for');
-          sl.classList.remove('is-leaving');
-          if (forName === next) { sl.classList.add('is-current'); sl.removeAttribute('aria-hidden'); }
-          else {
-            if (forName === prev) sl.classList.add('is-leaving');
-            sl.classList.remove('is-current'); sl.setAttribute('aria-hidden', 'true');
-          }
-        }
+        applySlotButtonState(subBtn, prev, next);
       };
       subBtn.addEventListener('click', () => {
         if (subBtn.getAttribute('data-state') !== 'idle') return;
         setFvBtnState('loading');
         state.catTimers.push(setTimeout(() => {
+          if (!subBtn.isConnected) return;
           setFvBtnState('success');
-          state.catTimers.push(setTimeout(() => setFvBtnState('idle'), 1400));
+          markFvDirty(false);
+          state.catTimers.push(setTimeout(() => { if (subBtn.isConnected) setFvBtnState('idle'); }, 1400));
         }, state.rawMode ? 80 : 420));
       });
+
+      // 6. Scroll-to-First-Error & Multi-Step Wizard
+      $('#catLongSubmitBtn')?.addEventListener('click', () => {
+        const req = $('#catReqName');
+        const field = $('#catLongField1');
+        if (!req || !field) return;
+        if (!req.value.trim()) {
+          field.scrollIntoView({ behavior: state.rawMode ? 'instant' : 'smooth', block: 'start' });
+          field.classList.remove('is-focus-pulse');
+          void field.offsetWidth;
+          field.classList.add('is-focus-pulse');
+          req.focus({ preventScroll: true });
+        } else {
+          field.classList.remove('is-focus-pulse');
+          markFvDirty(false);
+        }
+      });
+
+      const moveWiz = (delta) => {
+        const next = Math.max(0, Math.min(2, state.fvWizStep + delta));
+        if (next === state.fvWizStep) return;
+        state.fvWizDir = delta;
+        state.fvWizStep = next;
+        $('#fvWizProgress')?.style.setProperty('--pwd-s', String((next + 1) / 3));
+        const wb = $('#fvWizBody');
+        if (wb) {
+          wb.className = `fv-wiz-step${delta < 0 ? ' is-back' : ''}`;
+          wb.textContent = wizTitles[next];
+          void wb.offsetWidth;
+        }
+      };
+      $('#fvWizPrevBtn')?.addEventListener('click', () => moveWiz(-1));
+      $('#fvWizNextBtn')?.addEventListener('click', () => moveWiz(1));
       return;
     }
 
@@ -4773,6 +5169,11 @@
       const cur = state.surface || item.surface_polarity || 'dark';
       state.surface = cur === 'dark' ? 'light' : 'dark';
       renderSpecimenHeaderAndTelemetry(item);
+    });
+
+    $('#compMatrixSearch')?.addEventListener('input', (e) => {
+      state.compSearchQuery = e.target.value;
+      renderCompMatrixTable(getActiveItem());
     });
 
     $('#compDomainFilters')?.addEventListener('click', (e) => {

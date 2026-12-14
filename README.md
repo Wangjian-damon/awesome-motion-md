@@ -4,15 +4,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141311.svg)](./LICENSE)
 [![Spec v2.0](https://img.shields.io/badge/MOTION.md%20Spec-v2.0-c94718.svg)](./SPEC.md)
-[![Open Standard](https://img.shields.io/badge/Universal%20Standard-30%2B%20Components-111111.svg)](./standard/MOTION.md)
-[![8 Motion Categories](https://img.shields.io/badge/8%20Motion%20Categories-Forms%20%C2%B7%20Data%20Viz%20%C2%B7%203D-0f766e.svg)](#browse-by-motion-category-8-functional-domains)
+[![Open Standard](https://img.shields.io/badge/Universal%20Standard-66%20Components%20%26%20Flows-111111.svg)](./standard/MOTION.md)
+[![8 Motion Categories](https://img.shields.io/badge/8%20Domains-98%20Motion%20Contracts-0f766e.svg)](#browse-by-motion-category-8-functional-domains)
 [![25 Iconic Brands](https://img.shields.io/badge/Curated%20Brands-25%20Websites%20%26%20Apps-15803d.svg)](#1-click-copy-collection-25-iconic-websites-brands--apps)
 [![Zero Install Paste](https://img.shields.io/badge/Zero%20Install-1--Click%20AI%20Copy-c94718.svg)](#instant-1-click-ai-prompts-zero-install)
 [![Powered by MotionKit](https://img.shields.io/badge/Engine-MotionKit-5e6ad2.svg)](https://github.com/Wangjian-damon/motion-kit)
 
 > **`DESIGN.md` defines how it looks. `MOTION.md` defines how it feels.**
 >
-> Introducing **[`MOTION.md` Open Standard v2.0](./standard/MOTION.md)** — a neutral, full-surface behavioral standard enumerating **30+ UI components** (full Forms suite, Controls, Overlays, Data Charts, Canvas DnD, Mobile Gestures, AI Streams, Showcase 3D) with explicit **Web Desktop ⇄ Mobile H5 ⇄ iOS/Android ⇄ MiniProgram** parity, plus **8 Functional Domains** & **25 Iconic Brands**. Test desktop vs mobile feel live and **1-click copy** straight into **Cursor, Claude, ChatGPT, v0, Lovable, or Bolt**.
+> Introducing **[`MOTION.md` Open Standard v2.0](./standard/MOTION.md)** — a neutral, full-surface behavioral standard enumerating **66 UI components & flows** (including **21 Forms & Form Flow contracts**: async validation, tag chips, date/cascader pickers, conditional blocks, scroll-to-first-error, multi-step wizards, dirty unsaved bars & mobile keyboard avoidance) plus **98 domain contracts** across **8 Domains** & **25 Iconic Brands**, with explicit **Web Desktop ⇄ Mobile H5 ⇄ iOS/Android ⇄ MiniProgram** parity.
 
 **[Live Standard v2.0 Lab & Export PNG](https://wangjian-damon.github.io/awesome-motion-md/)** · **[Universal `standard/MOTION.md`](./standard/MOTION.md)** · **[Forms Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=en)** · **[4× Compare Arena](https://wangjian-damon.github.io/awesome-motion-md/#compare)** · **[`MOTION.md` Spec v2.0](./SPEC.md)** · **[`llms.txt`](./llms.txt)**
 
@@ -38,7 +38,7 @@ Without a motion contract, AI agents still ship `transition: all`, `scale(0)` po
 | `DESIGN.md` | Design / UI agents | How the interface **looks** (palette, typography, spacing, static surfaces) |
 | **`MOTION.md`** | **UI & Motion agents** | How the interface **feels & moves** (tempo ceiling, easing physics, hover/loading states, capped primitives & `Do NOT Animate` restraint) |
 
-Every `MOTION.md` v2.0 spec is **strictly orthogonal to `DESIGN.md`**: it leaves your visual tokens untouched and explicitly contracts **30+ UI components** plus **Web Desktop ⇄ Mobile Web H5 ⇄ iOS/Android ⇄ MiniProgram** equivalents (including the neutral starter **[`standard/MOTION.md`](./standard/MOTION.md)**).
+Every `MOTION.md` v2.0 spec is **strictly orthogonal to `DESIGN.md`**: it leaves your visual tokens untouched and explicitly contracts **66 UI components & flows** plus **Web Desktop ⇄ Mobile Web H5 ⇄ iOS/Android ⇄ MiniProgram** equivalents (including the neutral starter **[`standard/MOTION.md`](./standard/MOTION.md)**).
 
 ---
 
@@ -50,7 +50,7 @@ Need domain-specific motion beyond generic buttons and error shakes — like ani
 | Category | Tier | Max Tempo | Signature Mechanics | Files & Interactive Studio |
 |---|---|---:|---|---|
 | **[Data Viz & Charts](./patterns/data-viz/MOTION.md)** | `core` | `420ms` | Baseline-anchored chart growth, stroke-dashoffset path drawing, tabular-nums continuity, and zero-reflow live metric pulses. | [`MOTION.md`](./patterns/data-viz/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=data-viz&lang=en) |
-| **[Forms & Validation](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | Zero-jump grid-template-rows inline errors, iOS damped passcode shakes, OTP entry rhythm, and scaleX strength meters. | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=en) |
+| **[Forms & Validation](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | Complete 21-contract form standard — async validation, tag chips, date/cascader pickers, multi-file queues, conditional blocks, scroll-to-error, multi-step wizards, dirty bars & mobile keyboard avoidance. | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=en) |
 | **[Controls & Feedback](./patterns/controls-feedback/MOTION.md)** | `core` | `360ms` | Tactile press physics spectrum, trigger-anchored popovers, depth-stacked toasts, warm-up tooltip groups, and graded error cues. | [`MOTION.md`](./patterns/controls-feedback/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=controls-feedback&lang=en) |
 | **[Layout & Transitions](./patterns/layout-transitions/MOTION.md)** | `core` | `400ms` | Background Peek depth scaling, grid-template-rows fluid-height trays, directional tab pills, and top-anchored command palettes. | [`MOTION.md`](./patterns/layout-transitions/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=layout-transitions&lang=en) |
 | **[Scroll & Editorial](./patterns/scroll-editorial/MOTION.md)** | `core` | `440ms` | Once-only viewport chapter reveals with <=45ms stagger caps, 1:1 scrubbed reading progress, and calm sticky header elevation. | [`MOTION.md`](./patterns/scroll-editorial/MOTION.md) · [Live Studio](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=scroll-editorial&lang=en) |
@@ -139,6 +139,7 @@ Upgrade this UI's motion physics and full component contract to match Linear (SP
   * iOS (SwiftUI / UIKit): UIViewPropertyAnimator easeOut(0.16) / SwiftUI .snappy(duration: 0.16, extraBounce: 0)
   * Android (Jetpack Compose): Compose tween(160, CubicBezierEasing(0.16f, 1f, 0.3f, 1f)), instant state swap
   * MiniProgram (WXS / Skyline): WXSS compositor transform/opacity <=160ms; 0ms tab & list triage; env(safe-area-inset-bottom)
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Command Palette (command-palette): Anchor vertically at `padding-top: min(16vh, 120px)` instead of dead center so filtering items never makes the search bar bounce vertically.
   2. Zero-Shift Crisp Action Button (state-button): Place `idle`, `loading`, `success`, and `error` labels in the same CSS Grid cell (`grid-area: 1 / 1`) so button width stays pixel-identical across states.
@@ -192,6 +193,7 @@ Upgrade this UI's motion physics and full component contract to match Duolingo (
   * iOS (SwiftUI / UIKit): SwiftUI .spring(response: 0.30, dampingFraction: 0.64) + UIImpactFeedbackGenerator(.medium)
   * Android (Jetpack Compose): Compose spring(dampingRatio = 0.64f, stiffness = 380f) + HapticFeedbackType.TextHandleMove
   * MiniProgram (WXS / Skyline): WXSS 3D key bottom-lip transform + wx.vibrateShort({type:\"medium\"}) on milestones; 0 touchmove setData
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. 3D Tactile Key-Press Button (tactile-key-button): Pair a solid `4px` bottom lip shadow with `transform: translateY(3px)` on `:active` (`75ms`) so the button physically clicks into the surface rather than merely dimming.
   2. Elastic Streak & XP Pop (streak-number-pop): On increment, roll only changed digits vertically with `tabular-nums` and pulse the badge scale `1 -> 1.12 -> 1` in `240ms cubic-bezier(0.34, 1.42, 0.64, 1)` without displacing adjacent HUD counters.
@@ -245,6 +247,7 @@ Upgrade this UI's motion physics and full component contract to match Apple (SPE
   * iOS (SwiftUI / UIKit): SwiftUI .spring(response: 0.35, dampingFraction: 0.78) + UIScrollView c=0.55 + UISheetPresentationController
   * Android (Jetpack Compose): Compose spring(dampingRatio = 0.78f) + predictive back & ModalBottomSheet edge-to-edge insets
   * MiniProgram (WXS / Skyline): WXSS cubic-bezier(0.22,1,0.36,1) + WXS c=0.55 rubber-band worklet + safe-area-inset-bottom
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Hyperbolic Rubber-Band Overscroll (rubber-band): Inside scroll/drag bounds, track pointer `1:1` with `transition: none`.
   2. Multi-Detent Interactive Sheet (snap-sheet): Support explicit detent stops (e.g., `collapsed`, `half`, `full`) and project release destination using velocity (`projected = pos + velocity * 140ms`) so a quick flick snaps cleanly even before crossing the geometric midpoint.
@@ -298,6 +301,7 @@ Upgrade this UI's motion physics and full component contract to match ChatGPT (O
   * iOS (SwiftUI / UIKit): UIKit/SwiftUI smooth 220ms fade chunks + UIImpactFeedbackGenerator(.light) on voice orb transitions
   * Android (Jetpack Compose): Compose tween(220, FastOutSlowIn) + IME WindowInsets smooth composer lift
   * MiniProgram (WXS / Skyline): WXSS immutable rich-text append + fixed bottom composer with env(safe-area-inset-bottom)
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Multi-State Voice Orb (voice-wave): Transition seamlessly between `Listening` (calm `1.0 -> 1.06` concentric ring breath), `Thinking` (tight `0.94 -> 1.03` cadence), and `Speaking` (expressive rhythmic cadence) via CSS custom properties + `transform` / `opacity` only.
   2. Scroll-Respecting AI Stream (ai-stream): Append chunks without rewriting preceding DOM nodes; honor `isNearBottom(scrollTop, scrollHeight, clientHeight, 36)` so upward user scroll unlocks following instantaneously.
@@ -351,6 +355,7 @@ Upgrade this UI's motion physics and full component contract to match Claude (SP
   * iOS (SwiftUI / UIKit): SwiftUI .easeOut(duration: 0.22) ink opacity + inert thinking disclosure; never hijack scroll
   * Android (Jetpack Compose): Compose AnimatedVisibility (expandVertically 240ms) + LazyColumn scroll lock >=36dp
   * MiniProgram (WXS / Skyline): WXSS pure opacity 220ms chunk reveal + scroll-view lower-threshold respect
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Ink-Soft Token Stream & Smart Scroll Lock (ai-stream): Append each incoming text chunk as an immutable inline `<span>` animating `opacity: 0 -> 1` + `filter: blur(2px) -> none` over `220ms cubic-bezier(0.22, 1, 0.36, 1)` — smoothing uneven network bursts while keeping prior text selectable.
   2. Quiet Thinking & Tool Disclosure (accordion): Render Extended Thinking or tool-call traces in a lower-contrast surface using `display: grid; grid-template-rows: 0fr -> 1fr` (`220ms cubic-bezier(0.22, 1, 0.36, 1)`), with `inert` applied when collapsed.
@@ -404,6 +409,7 @@ Upgrade this UI's motion physics and full component contract to match Framer (SP
   * iOS (SwiftUI / UIKit): CADisplayLink / SwiftUI visualEffect scroll scrub + .spring(0.38, damping: 0.76)
   * Android (Jetpack Compose): Compose graphicsLayer 1:1 scroll offset + once-only LaunchedEffect reveals
   * MiniProgram (WXS / Skyline): WXSS intersection-observer once-only reveal (<=45ms stagger) + disabled 3D tilt on low-end devices
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Once-Only Editorial Scroll Reveal (scroll-fade): Trigger via `IntersectionObserver` (`threshold: 0.15`, unobserve immediately after firing) translating cleanly from `translate3d(0, 18px, 0)` + `opacity: 0` over `280–340ms` with `<= 45ms` sibling stagger cap (`<= 180ms` total delay budget).
   2. 1:1 Scroll-Scrubbed Progress & Depth (fluid-height): Map container scroll ratio `[0, 1]` directly to `--sc-p` driving `scaleX(var(--sc-p))` track progress and bounded `translate3d` depth layers (`transition: none` during active scroll scrub).
@@ -457,6 +463,7 @@ Upgrade this UI's motion physics and full component contract to match Stripe (SP
   * iOS (SwiftUI / UIKit): Stripe iOS PaymentSheet: cubic-bezier(0.22,1,0.36,1), 0px jump grid validation, tabular numbers
   * Android (Jetpack Compose): PaymentSheet BottomSheet + Compose animateIntAsState tabular totals; crisp 220ms error reveal
   * MiniProgram (WXS / Skyline): WeChat Pay sheet restraint: 0ms card input, grid-template-rows errors, env(safe-area-inset-bottom)
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Tabular Numeric Continuity (number-flow): When switching Monthly/Annual billing or updating live volume metrics, split numeric tokens from the right (ones place leftward) so only digits that actually changed roll vertically (`280–300ms cubic-bezier(0.22, 1, 0.36, 1)`).
   2. Zero-Jump Payment / Save Button (state-button): Stack `idle`, `loading`, `success`, and `error` labels inside `display: inline-grid` (`grid-area: 1 / 1`) to guarantee `0px` horizontal shift across checkout or settings submission.
@@ -510,6 +517,7 @@ Upgrade this UI's motion physics and full component contract to match Cursor (SP
   * iOS (SwiftUI / UIKit): N/A (Desktop IDE focus) — iPad keyboard shortcut HUD follows 120ms ease-out snap
   * Android (Jetpack Compose): N/A (Desktop IDE focus) — tablet parity follows 0ms diff/autocomplete visibility
   * MiniProgram (WXS / Skyline): Desktop/Web IDE pattern only: 0ms ghost code inline, 240ms semantic green/red line flash
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Semantic Diff Flash (state-button): When a code hunk is accepted (`⌘Y`) or rejected (`⌘N`), flash a crisp `190ms` background tint along the settled block without shaking or bouncing lines vertically, and swap hunk controls cleanly in place (`flat-replace`).
   2. Instant `@` Context & Slash Popover (anchor-popover): Anchor `@Files` / `@Docs` dropdowns at the caret (`140ms`, `scale(0.98)`), filtering prefix matches at `0ms` as the developer types.
@@ -563,6 +571,7 @@ Upgrade this UI's motion physics and full component contract to match Perplexity
   * iOS (SwiftUI / UIKit): SwiftUI smooth 220ms citation card push + stage progress bar scaleX + interactive pop
   * Android (Jetpack Compose): Compose HorizontalPager + 200ms source sheet reveal with instant focus management
   * MiniProgram (WXS / Skyline): WXSS stage checklist + instant citation pill drawer above env(safe-area-inset-bottom)
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Progressive Research Pipeline Pill (dynamic-pill): Advance discrete stages (`Searching -> Reading sources -> Synthesizing`) with clean crossfade (`170ms`) and `scaleX(...)` progress track (`240ms`), auto-collapsing finished step details smoothly once the answer stabilizes.
   2. Trigger-Anchored Citation Card (anchor-popover): Reveal the source preview card from `scale(0.97) translateY(-3px)` anchored directly to the hovered or clicked `[n]` citation badge (`170ms`), restoring focus to the pill on `Escape`.
@@ -616,6 +625,7 @@ Upgrade this UI's motion physics and full component contract to match v0 (Vercel
   * iOS (SwiftUI / UIKit): Mobile companion preview: blur-to-sharp fade + 0ms Code/Preview switch + Bottom ActionSheet
   * Android (Jetpack Compose): Compose tween(260) generative preview crossfade + instant tab switch + safe edge insets
   * MiniProgram (WXS / Skyline): WebView component preview with 0ms code toggle + <=3 stacked Sonner toast limit
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Generative Blur-to-Sharp Reveal (ai-stream): Transition freshly generated preview containers from `opacity: 0; filter: blur(8px); transform: scale(0.985)` to crisp focus in `220ms` so streamed AST updates feel cohesive.
   2. Zero-Latency Preview / Code Swap (tabs-direction): Glide active indicator cleanly (`180ms`) while flipping between rendered Preview and source Code panels at `0ms`.
@@ -669,6 +679,7 @@ Upgrade this UI's motion physics and full component contract to match Arc Browse
   * iOS (SwiftUI / UIKit): Arc Search Mobile: modal-scale-down scale(0.95) parent Peek + spring-glass pill + swipe-edge navigation
   * Android (Jetpack Compose): Compose graphicsLayer scale(0.95) backdrop depth + predictive back gesture continuity
   * MiniProgram (WXS / Skyline): WXSS Peek card scale(0.95) parent depth wrapper + 0ms top-16vh space filter switcher
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Framed Peek Depth Modal (shared-element): Transition parent container to `transform: scale(0.95); opacity: 0.72` while foreground Peek card enters from `scale(0.94) translate3d(0, 16px, 0)` over `320ms cubic-bezier(0.32, 0.72, 0, 1)` with `inert` on background controls.
   2. Spring-Glass Space Overlay (anchor-popover): Launch site/command popovers from `scale(0.90)` with static `backdrop-filter: blur(20px) saturate(185%)` and subtle spring overshoot (`240ms`).
@@ -722,6 +733,7 @@ Upgrade this UI's motion physics and full component contract to match Family App
   * iOS (SwiftUI / UIKit): Family iOS benchmark: fluid-height UIViewPropertyAnimator tray + numeric blur roll + haptic micro-ticks
   * Android (Jetpack Compose): Compose animateContentSize(spring(0.85f)) tray + zero-shift AnimatedContent state buttons
   * MiniProgram (WXS / Skyline): WXSS grid-template-rows fluid tray + stacked <=3 notification layer + safe-area bottom tray
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Fluid-Height Multi-Step Tray (fluid-height): Measure an inner content wrapper via `ResizeObserver` and transition outer container smoothly over `300–320ms cubic-bezier(0.32, 0.72, 0, 1)` as users step between views (e.g., Review -> Confirm -> Receipt).
   2. Zero-Width-Jump State Button (state-button): Stack all 4 states inside `display: inline-grid` (`grid-area: 1 / 1`); outgoing label translates `-0.7em` + `blur(2px)` in `160ms`, incoming label enters from `+0.7em` in `240ms`.
@@ -775,6 +787,7 @@ Upgrade this UI's motion physics and full component contract to match WeChat (�
   * iOS (SwiftUI / UIKit): UIKit native navigation push (300ms critical-damp) + UIAlertController ActionSheet + edge swipe-back
   * Android (Jetpack Compose): Jetpack Material bottom sheet (280ms FastOutSlowIn) + centered translucent Toast HUD
   * MiniProgram (WXS / Skyline): WeChat WXS / Skyline worklet (STRICT 0 setData inside touchmove) + padding-bottom: env(safe-area-inset-bottom)
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. 1:1 Edge-Back Gesture (edge-back): Activate from left `24px` screen edge; track horizontal drag `1:1` (`transition: none`) while revealing underlying page at `0.3×` parallax offset.
   2. Safe-Area Bottom ActionSheet (bottom-sheet): Slide sheet up from `translate3d(0, 100%, 0)` in `300ms cubic-bezier(0.32, 0.72, 0, 1)` with `200ms` backdrop fade (`0 -> 0.5`).
@@ -828,6 +841,7 @@ Upgrade this UI's motion physics and full component contract to match Xiaohongsh
   * iOS (SwiftUI / UIKit): iOS MatchedGeometryEffect masonry card -> detail zoom + Hero carousel + Bottom comment detent
   * Android (Jetpack Compose): Compose SharedTransitionLayout image hero + NestedScroll comment bottom sheet
   * MiniProgram (WXS / Skyline): Skyline shared-element card hero + WXS optimistic double-tap heart burst (0ms lag)
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Waterfall-to-Detail Continuity (shared-element): Pair the feed card cover and detail media frame via native View Transitions (`view-transition-name` handed off cleanly without duplicate names alive simultaneously) or FLIP `scale`/`translate` over `300–320ms`.
   2. Crisp Heart & Collect Micro-Pop (heart-burst-tap): On click or double-tap on media, animate heart icon scale (`0.85 -> 1.2 -> 1`, `220ms`) and immediately increment the adjacent `tabular-nums` counter (`0ms` optimistic UI—never wait for network round-trip).
@@ -881,6 +895,7 @@ Upgrade this UI's motion physics and full component contract to match TikTok (�
   * iOS (SwiftUI / UIKit): iOS UIPageViewController / UIScrollView isPagingEnabled 1:1 vertical snap + rapid multi-tap heart overlay
   * Android (Jetpack Compose): Compose VerticalPager 120Hz settle + hardware-accelerated heart burst particle fade
   * MiniProgram (WXS / Skyline): Skyline swiper vertical=true 1:1 snap + WXS double-tap optimistic count (zero setData per frame)
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Vertical Velocity-Snap Paging (snap-sheet): Track swipe distance `1:1` and commit next/prev slide via `transform: translate3d(0, calc(var(--idx) * -100%), 0)` (`320ms`) once threshold (`>22%` or velocity flick) passes; handle `pointercancel` cleanly.
   2. Multi-Tap Optimistic Heart Burst (heart-burst-tap): Fire `0ms` optimistic crimson fill + `scale(0.85 -> 1.24 -> 1)` bounce (`200ms`) and immediately increment adjacent `tabular-nums` counter.
@@ -934,6 +949,7 @@ Upgrade this UI's motion physics and full component contract to match Telegram (
   * iOS (SwiftUI / UIKit): Telegram 120fps CADisplayLink message bubble upward spring launch + frosted spring-glass menus + c=0.55
   * Android (Jetpack Compose): Compose spring(dampingRatio = 0.76f) bubble insert + 1:1 swipe-to-reply row threshold
   * MiniProgram (WXS / Skyline): WXSS cubic-bezier(0.34,1.24,0.64,1) bubble entry + touch-action: pan-y swipe row + safe-area composer
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Optimistic Bubble Launch (toast-stack): Insert newly sent messages at `0ms` animating smoothly from `translate3d(0, 14px, 0) scale(0.92)` -> `1` over `220ms cubic-bezier(0.34, 1.22, 0.64, 1)` while auto-scrolling cleanly only if near bottom.
   2. 1:1 Swipe-to-Reply Row (swipe-action): Track horizontal bubble drag `1:1` (`touch-action: pan-y`), latch reply badge past `56px` drag, and rebound cleanly in `240ms` on release.
@@ -987,6 +1003,7 @@ Upgrade this UI's motion physics and full component contract to match Lark (飞�
   * iOS (SwiftUI / UIKit): Native collaborative sheet push + instant Bitable view toggle + restrained 360ms remote update cell tint
   * Android (Jetpack Compose): Compose fast tween(180) workspace drawer + crisp 2dp drop-line Kanban reorder
   * MiniProgram (WXS / Skyline): WXSS zero-shuffle table sort (0ms) + 2px Kanban insertion indicator + safe-area approval footer
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Multiplayer Live-Update Cell Flash (state-button): When a task advances status or remote sync mutates a field, pulse a calm `320ms` soft blue highlight tint (`rgba(51, 112, 255, 0.16) -> transparent`) with `0px` reflow instead of jittering numbers or popping confetti.
   2. Crisp Kanban & Row Drag-Reorder (drag-reorder): Render an immediate `2px` accent drop indicator between target rows/columns (`0ms` snap) and settle moved cards cleanly within `220ms`.
@@ -1040,6 +1057,7 @@ Upgrade this UI's motion physics and full component contract to match Things 3 (
   * iOS (SwiftUI / UIKit): SwiftUI inline row unfold + Magic Plus draggable spring drop target + gentle checkbox tick pop
   * Android (Jetpack Compose): Compose animateContentSize task expansion + haptic drag-and-drop list reorder
   * MiniProgram (WXS / Skyline): WXSS grid-template-rows task detail unfold + physical card elevation lift on long-press drag
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Inline Card Unfold Morph (accordion): Smoothly open clicked row metadata via `grid-template-rows: 0fr -> 1fr` (`280ms cubic-bezier(0.32, 0.72, 0, 1)`) while elevating the active card with clean resting border contrast, toggling `inert` cleanly when closed.
   2. Tactile Checkbox Pop (tap-feedback): On toggle, pop checkmark box `scale(0.86 -> 1.14 -> 1)` in `180ms` with instant color state change (`0ms` optimistic response).
@@ -1093,6 +1111,7 @@ Upgrade this UI's motion physics and full component contract to match Vercel (SP
   * iOS (SwiftUI / UIKit): Mobile dashboard web/PWA: crisp <=240ms hairline fades + 0ms tab/log stream switches
   * Android (Jetpack Compose): Compose monochrome bottom sheet + 36dp smart scroll lock on build logs
   * MiniProgram (WXS / Skyline): WXSS crisp 160ms hairline state transitions + 0ms route/deployment status tab switches
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Zero-Jump Deploy & Copy Button (state-button): Stack `idle / loading / success / error` inside one CSS Grid cell (`grid-area: 1 / 1`) with `140ms` exit / `180ms` enter and `>= 400ms` min loading guard.
   2. Directional Hover & Active Tab Pill (tabs-direction): Glide a subtle neutral pill or hairline underline between adjacent project tabs (`Overview / Deployments / Logs / Settings`) using `transform` (`180ms cubic-bezier(0.22, 1, 0.36, 1)`), while swapping tab content immediately (`0ms`).
@@ -1146,6 +1165,7 @@ Upgrade this UI's motion physics and full component contract to match Raycast (S
   * iOS (SwiftUI / UIKit): Raycast iOS Companion: 0ms keyboard search list filter + top-anchored command drawer
   * Android (Jetpack Compose): Tablet/Mobile quick launcher: 140ms directional panel push + 0ms key navigation
   * MiniProgram (WXS / Skyline): Desktop-first pattern: 16vh anchored launcher + 0ms arrow selection & query filtering
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Ultra-Fast Command HUD (command-palette): Pin top anchor at `min(16vh, 110px)` so filtering down to 1 item never shifts the search input vertically.
   2. Bottom-Right `⌘K` Action Popover (anchor-popover): Anchor `transform-origin: bottom right` right above the Actions footer button, entering from `scale(0.97) translateY(6px)` in `150ms`.
@@ -1199,6 +1219,7 @@ Upgrade this UI's motion physics and full component contract to match Airbnb (SP
   * iOS (SwiftUI / UIKit): Shared-element listing photo transition + spring-glass search filter sheet + optimistic wishlist pop
   * Android (Jetpack Compose): Compose SharedElement card hero + ModalBottomSheet guest/date picker with safe insets
   * MiniProgram (WXS / Skyline): Skyline hero photo zoom + WXS horizontal gallery pager + env(safe-area-inset-bottom) booking bar
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Listing & Search Pill Continuity (shared-element): Transition compact top search pill into expanded Who/When/Where bar cleanly (`280–320ms`), keeping focus cleanly inside the chosen field.
   2. Map & Listing Detent Sheet (snap-sheet): Glide the listing drawer smoothly across map peek (`18%`), half (`55%`), and full (`92%`) stops with `1:1` drag tracking (`transition: none`) and velocity projection on release (`340ms` settle).
@@ -1252,6 +1273,7 @@ Upgrade this UI's motion physics and full component contract to match Spotify (S
   * iOS (SwiftUI / UIKit): UIKit 80ms play/like press detent + interactive swipe-up Now Playing mini-bar -> fullscreen sheet
   * Android (Jetpack Compose): Compose BottomSheetScaffold mini-player expand + 60fps scaleY equalizer bars
   * MiniProgram (WXS / Skyline): WXSS compositor scaleY visualizer + 80ms touch-bar play detent + safe-area player bar
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Tactile Play Button Reveal & Detent (play-button-detent): On album card hover (`@media (hover: hover)`), reveal the floating Play circle from `translate3d(0, 6px, 0)` + `opacity: 0` in `150ms ease-out`; scale cleanly to `1.04` on hover and `0.95` on press (`80ms`).
   2. Mini-Player to Now Playing Continuity (shared-element): Expand docked player into full artwork sheet in `320ms cubic-bezier(0.32, 0.72, 0, 1)` with interruptible drag-down dismissal on mobile.
@@ -1305,6 +1327,7 @@ Upgrade this UI's motion physics and full component contract to match Notion (SP
   * iOS (SwiftUI / UIKit): Native block keyboard toolbar + quiet ink-dissolve slash menu + smooth toggle disclosure
   * Android (Jetpack Compose): Compose calm 150ms block handle reveal + 2dp horizontal insertion guide on drag
   * MiniProgram (WXS / Skyline): WXSS writing calm: zero ambient clutter + 0ms page nav + grid-template-rows toggles
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Toggle List & Callout Disclosure (accordion): Rotate triangle indicator `0deg -> 90deg` (`160ms ease-out`) and expand nested blocks via `grid-template-rows: 0fr -> 1fr` (`200ms`) with `inert` applied when collapsed.
   2. Ink-Dissolve Caret & Slash Popover (anchor-popover): Open `/` command menus and action dropdowns using Notion's zero-scale editorial ink dissolve (`opacity: 0 -> 1`, `translateY(-3px) -> 0`, `filter: blur(4px -> 0)` over `180–200ms`, `scale: 1`) anchored to the trigger or caret, flipping upward cleanly near the viewport bottom without playful bounce.
@@ -1358,6 +1381,7 @@ Upgrade this UI's motion physics and full component contract to match Figma (SPE
   * iOS (SwiftUI / UIKit): Figma Mirror / iPad: 0ms tool select + touch-guarded toolbar popovers
   * Android (Jetpack Compose): Figma Mobile prototype viewer: instant frame swap + c=0.55 boundary scroll pan
   * MiniProgram (WXS / Skyline): Instrument canvas parity: 400ms->0ms tooltip warmup group + 0ms marquee & tool swap
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Warm-Up Toolbar Tooltip Group (tooltip-group): Wait `400ms` before showing the first icon tooltip (e.g., `Frame F`), then keep a `300ms` warm-up window so sliding across sibling tools (`Text T`, `Comment C`) swaps labels instantaneously at `0ms` with shortcut hints intact.
   2. Trigger-Anchored Inspector Popover (anchor-popover): Anchor floating fill/stroke/variable pickers directly next to their swatch (`transform-origin` aligned to trigger edge), entering from `scale(0.96)` + `opacity: 0` in `170ms` and flipping cleanly away from viewport edges.
@@ -1411,6 +1435,7 @@ Upgrade this UI's motion physics and full component contract to match Shopify (S
   * iOS (SwiftUI / UIKit): Shop App: crisp SKU tap swap (0ms block checkout) + slide cart sheet + tabular subtotal roll
   * Android (Jetpack Compose): Compose slide-over cart drawer + tabular-nums price updates + inline checkout errors
   * MiniProgram (WXS / Skyline): WeChat Retail MiniProgram: 0ms SKU switch + safe-area cart footer + scaleX loading bars
+- Enumerated component & flow coverage (26 contracts): Primary / Secondary Button · Icon Button + Tooltip · Zero-Jump State Button · Text Input / Textarea · Floating / Inset Label · Switch / Checkbox / Radio · Select / Combobox / Datepicker · Slider / Stepper / Rating · File Upload / Dropzone · OTP / Passcode Entry · Inline Validation Message · Popover / Dropdown Menu (+14 more in Section 4 of MOTION.md)
 - Signature primitives:
   1. Zero-Jump Add-to-Cart Button (state-button): Stack `Add to Cart / Adding… / ✓ Added / Sold Out` inside `display: inline-grid` (`grid-area: 1 / 1`) so sticky buy bars never jump horizontally; enforce `400ms` minimum loading guard.
   2. Slide-Over Cart Drawer & Mobile SKU Sheet (bottom-sheet): Desktop cart slides in from `translate3d(100%, 0, 0) -> 0` (`300ms`); mobile SKU selector slides up from `translate3d(0, 100%, 0) -> 0` (`300ms`) with `env(safe-area-inset-bottom)` clearance and clean backdrop fade (`200ms`).

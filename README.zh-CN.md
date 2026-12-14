@@ -4,15 +4,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-141311.svg)](./LICENSE)
 [![Spec v2.0](https://img.shields.io/badge/MOTION.md%20Spec-v2.0-c94718.svg)](./SPEC.md)
-[![Open Standard](https://img.shields.io/badge/%E9%80%9A%E7%94%A8%E5%9F%BA%E5%87%86%E6%A0%87%E5%87%86-30%2B%20%E7%B1%BB%E7%BB%84%E4%BB%B6-111111.svg)](./standard/MOTION.md)
-[![8 大动效分类](https://img.shields.io/badge/8%20大动效分类-表单%20%C2%B7%20图表%20%C2%B7%203D%20材质-0f766e.svg)](#按动效功能分类8-大场景原语库)
+[![Open Standard](https://img.shields.io/badge/%E9%80%9A%E7%94%A8%E5%9F%BA%E5%87%86%E6%A0%87%E5%87%86-66%20%E9%A1%B9%E7%BB%84%E4%BB%B6%E4%B8%8E%E6%B5%81%E7%A8%8B-111111.svg)](./standard/MOTION.md)
+[![8 大动效分类](https://img.shields.io/badge/8%20%E5%A4%A7%E5%8A%9F%E8%83%BD%E5%9F%9F-98%20%E9%A1%B9%E7%94%9F%E4%BA%A7%E7%BA%A7%E5%A5%91%E7%BA%A6-0f766e.svg)](#按动效功能分类8-大场景原语库)
 [![25 Iconic Brands](https://img.shields.io/badge/25%20个标杆品牌-网站与国民%20App-15803d.svg)](#一键拷贝合集25-个知名网站消费品牌与国民级-app)
 [![Zero Install Paste](https://img.shields.io/badge/零安装直出-一键复制给任意%20AI-c94718.svg)](#站内一键复制零安装-ai-极速指令)
 [![Powered by MotionKit](https://img.shields.io/badge/底层引擎-MotionKit-5e6ad2.svg)](https://github.com/Wangjian-damon/motion-kit)
 
 > **`DESIGN.md` 决定长什么样，`MOTION.md` 决定高级手感与交互行为。**
 >
-> 重磅升级 **[`MOTION.md` v2.0 通用开放标准](./standard/MOTION.md)**：不再只讲保存按钮与错态抖动——完整枚举 **30+ 类组件全矩阵**（全套表单输入/开关/下拉/滑块/上传/OTP 校验、基础控件、图表与画布拖拽、手势物理、AI 流式与 Showcase 3D），并明确给出 **Web 桌面端 ⇄ 移动端 H5 ⇄ iOS/Android 原生 ⇄ 微信小程序 WXS** 跨端对照契约；同时提供 **8 大功能分类** × **25 个标杆品牌**，在线实测桌面/移动端触感并 **一键拷贝**给 Cursor、Claude、ChatGPT、v0、Lovable 或 Bolt。
+> 重磅升级 **[`MOTION.md` v2.0 通用开放标准](./standard/MOTION.md)**：不再停留在保存按钮与错态抖动——完整枚举 **66 类通用组件与业务流转契约**（含 **21 项全链路表单与校验**：异步查重竞态中止、Tag 芯片双步退格、日期/级联选择器、多文件队列、条件联动展开、长表单错项自动定位、多步向导、脏数据保存条与移动端软键盘避让），覆盖 **8 大功能域（98 项细分契约）** × **25 个标杆品牌**，明确 **Web 桌面端 ⇄ 移动 H5 ⇄ iOS/Android ⇄ 微信小程序 WXS** 跨端对照。
 
 **[在线 Standard v2.0 交互实验室 & 导出 PNG](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[通用标准 `standard/MOTION.md`](./standard/MOTION.md)** · **[表单交互台](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=zh)** · **[4 格同屏对比](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare)** · **[`MOTION.md` v2.0 规范](./SPEC.md)** · **[`llms.txt`](./llms.txt)**
 
@@ -38,7 +38,7 @@
 | `DESIGN.md` | Design / UI Agent | 页面长什么样（**Looks**：色板、字体、间距、静态表面） |
 | **`MOTION.md`** | **UI / Motion Agent** | 页面怎么动与什么手感（**Feels**：时长上限、缓动物理、交互状态矩阵、封顶原语与 `Do NOT Animate` 克制清单） |
 
-本仓库每份 `MOTION.md` v2.0 都**与 `DESIGN.md` 严格正交**：绝不改动原有色板与字体，直接以 **[`standard/MOTION.md`](./standard/MOTION.md)** 为中立通用基线，补齐 **30+ 组件完整动作矩阵** 与 **Web / 移动端 / 小程序 / 原生跨端物理契约**。
+本仓库每份 `MOTION.md` v2.0 都**与 `DESIGN.md` 严格正交**：绝不改动原有色板与字体，直接以 **[`standard/MOTION.md`](./standard/MOTION.md)** 为中立通用基线，补齐 **66 项全组件与流转契约** 及 **Web / 移动端 / 小程序 / 原生跨端物理规范**。
 
 ---
 
@@ -50,7 +50,7 @@
 | 动效功能分类 | 级别 | 时长上限 | 核心手感与原语 | 规范文档与交互台 |
 |---|---|---:|---|---|
 | **[数据可视化与图表 (Data Viz & Charts)](./patterns/data-viz/MOTION.md)** | `core` | `420ms` | 底线锚定的柱状生长、路径描边绘制、等宽数字连续滚动，以及零重排实时行情脉冲。 | [`MOTION.md`](./patterns/data-viz/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=data-viz&lang=zh) |
-| **[表单与校验交互 (Forms & Validation)](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | 基于 grid-template-rows 的零跳变行内报错、iOS 阻尼验证码横抖、等宽密码强度条与零宽跳提交按钮。 | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=zh) |
+| **[表单与校验交互 (Forms & Validation)](./patterns/forms-validation/MOTION.md)** | `core` | `380ms` | 21 项全链路表单与校验标准 — 覆盖异步查重、Tag 芯片、日期/级联选择器、多文件队列、条件联动、错项自动定位、多步向导、脏数据保存条与移动端软键盘避让。 | [`MOTION.md`](./patterns/forms-validation/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=forms-validation&lang=zh) |
 | **[基础控件与交互反馈 (Controls & Feedback)](./patterns/controls-feedback/MOTION.md)** | `core` | `360ms` | 三档按压触感光谱、触发角锚定弹出菜单、三层景深堆叠通知、400ms→0ms 热身提示组与分级错态反馈。 | [`MOTION.md`](./patterns/controls-feedback/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=controls-feedback&lang=zh) |
 | **[页面转场与空间布局 (Layout & Transitions)](./patterns/layout-transitions/MOTION.md)** | `core` | `400ms` | 背景景深缩退（Peek 视窗）、grid-template-rows 流体高度托盘、方向感 Tab 滑块与顶部 16vh 锚定指令面板。 | [`MOTION.md`](./patterns/layout-transitions/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=layout-transitions&lang=zh) |
 | **[滚动编排与官网叙事 (Scroll & Editorial)](./patterns/scroll-editorial/MOTION.md)** | `core` | `440ms` | 仅触发一次的章节揭示（交错 <=45ms 封顶）、1:1 跟手滚动进度与克制吸顶描边抬升，零滚动劫持。 | [`MOTION.md`](./patterns/scroll-editorial/MOTION.md) · [在线试手感](https://wangjian-damon.github.io/awesome-motion-md/?view=category&cat=scroll-editorial&lang=zh) |
@@ -139,6 +139,7 @@
   · iOS (SwiftUI / UIKit)：UIViewPropertyAnimator easeOut(0.16) / SwiftUI .snappy(duration: 0.16, extraBounce: 0)
   · Android (Jetpack Compose)：Compose tween(160, CubicBezierEasing(0.16f, 1f, 0.3f, 1f)), instant state swap
   · 小程序 (WXS / Skyline)：WXSS compositor transform/opacity <=160ms; 0ms tab & list triage; env(safe-area-inset-bottom)
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 指令面板（command-palette）：顶部 16vh 锚定防止过滤时输入框上下跳动，前缀筛选与 ↑↓ 焦点 0ms 瞬切
   2. 零宽跳态变按钮（state-button）：同格 Grid 叠放四态文案，120ms 原地透明直换，报错仅闪红边不摇晃
@@ -192,6 +193,7 @@
   · iOS (SwiftUI / UIKit)：SwiftUI .spring(response: 0.30, dampingFraction: 0.64) + UIImpactFeedbackGenerator(.medium)
   · Android (Jetpack Compose)：Compose spring(dampingRatio = 0.64f, stiffness = 380f) + HapticFeedbackType.TextHandleMove
   · 小程序 (WXS / Skyline)：WXSS 3D key bottom-lip transform + wx.vibrateShort({type:\"medium\"}) on milestones; 0 touchmove setData
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 3D 实体按键（tactile-key-button）：搭配底部 4px 立体阴影与 :active 75ms translateY(3px) 下沉，真正像实体键帽按进界面
   2. 弹性连击与进度条（progress-spring-bar）：仅通过 transform: scaleX() + tabular-nums 驱动弹性过冲（340ms），零重排不阻塞连点
@@ -245,6 +247,7 @@
   · iOS (SwiftUI / UIKit)：SwiftUI .spring(response: 0.35, dampingFraction: 0.78) + UIScrollView c=0.55 + UISheetPresentationController
   · Android (Jetpack Compose)：Compose spring(dampingRatio = 0.78f) + predictive back & ModalBottomSheet edge-to-edge insets
   · 小程序 (WXS / Skyline)：WXSS cubic-bezier(0.22,1,0.36,1) + WXS c=0.55 rubber-band worklet + safe-area-inset-bottom
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 双曲橡胶阻尼越界（rubber-band）：边界内 1:1 零过渡跟手拖拽，越界套用 iOS 公式 (x*0.55*dim)/(dim+0.55*|x|) 并阻尼回弹
   2. 多停靠速度投影抽屉（snap-sheet）与 Liquid Glass：松手按速度投影落点，悬浮玻璃胶囊实时折射背后彩色图层
@@ -298,6 +301,7 @@
   · iOS (SwiftUI / UIKit)：UIKit/SwiftUI smooth 220ms fade chunks + UIImpactFeedbackGenerator(.light) on voice orb transitions
   · Android (Jetpack Compose)：Compose tween(220, FastOutSlowIn) + IME WindowInsets smooth composer lift
   · 小程序 (WXS / Skyline)：WXSS immutable rich-text append + fixed bottom composer with env(safe-area-inset-bottom)
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 语音球体三态呼吸（voice-orb）：仅通过 transform scale 与 opacity 在聆听/思考/说话间平滑过渡，绝不触碰宽高重排
   2. Canvas 分屏与编辑器滑入（shared-element）：280ms 水平分屏压缩对话栏，保持光标位置与上下文连续
@@ -351,6 +355,7 @@
   · iOS (SwiftUI / UIKit)：SwiftUI .easeOut(duration: 0.22) ink opacity + inert thinking disclosure; never hijack scroll
   · Android (Jetpack Compose)：Compose AnimatedVisibility (expandVertically 240ms) + LazyColumn scroll lock >=36dp
   · 小程序 (WXS / Skyline)：WXSS pure opacity 220ms chunk reveal + scroll-view lower-threshold respect
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 墨水柔显流式与 36px 智能锁底（ai-stream）：仅新到达文本块做 220ms 柔显，用户一旦上翻 >36px 立即脱锁绝不抢滚动条
   2. 安静思考块与自动收纳（accordion）：基于 grid-template-rows: 0fr→1fr（220ms）展开思考过程，开始作答时自动轻柔收起
@@ -404,6 +409,7 @@
   · iOS (SwiftUI / UIKit)：CADisplayLink / SwiftUI visualEffect scroll scrub + .spring(0.38, damping: 0.76)
   · Android (Jetpack Compose)：Compose graphicsLayer 1:1 scroll offset + once-only LaunchedEffect reveals
   · 小程序 (WXS / Skyline)：WXSS intersection-observer once-only reveal (<=45ms stagger) + disabled 3D tilt on low-end devices
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 滚动叙事仅揭示一次（scroll-narrative）：区块入场 translateY(18px)→0 + opacity（<=45ms 交错封顶），回滚绝不反复重放闪烁
   2. 1:1 跟手视差与进度轨道（scroll-scrub）：仅驱动 compositor transform / scaleX()，零 scroll-top/height 重排
@@ -457,6 +463,7 @@
   · iOS (SwiftUI / UIKit)：Stripe iOS PaymentSheet: cubic-bezier(0.22,1,0.36,1), 0px jump grid validation, tabular numbers
   · Android (Jetpack Compose)：PaymentSheet BottomSheet + Compose animateIntAsState tabular totals; crisp 220ms error reveal
   · 小程序 (WXS / Skyline)：WeChat Pay sheet restraint: 0ms card input, grid-template-rows errors, env(safe-area-inset-bottom)
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 等宽数字连续滚动（number-flow）：切换按月/按年或账单金额时，仅变化数位 300ms 垂直滚动，小数点与列宽纹丝不动
   2. 3D 透视折页弹窗（anchor-popover）：下拉卡片以 perspective(700px) rotateX(-9deg) 220ms 稳重展开
@@ -510,6 +517,7 @@
   · iOS (SwiftUI / UIKit)：N/A (Desktop IDE focus) — iPad keyboard shortcut HUD follows 120ms ease-out snap
   · Android (Jetpack Compose)：N/A (Desktop IDE focus) — tablet parity follows 0ms diff/autocomplete visibility
   · 小程序 (WXS / Skyline)：Desktop/Web IDE pattern only: 0ms ghost code inline, 240ms semantic green/red line flash
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. Tab 幽灵补全与 0ms 代码安定（diff-highlight）：内联补全零位移直接就位，按 Tab 即刻实体化，绝不挤动行号与滚动位置
   2. 行内 Diff 采纳/拒绝微闪（state-button）：⌘Y 采纳闪一瞬克制绿晕、⌘N 拒绝利落退场（180ms 淡出），报错仅红边提示绝不晃代码框
@@ -563,6 +571,7 @@
   · iOS (SwiftUI / UIKit)：SwiftUI smooth 220ms citation card push + stage progress bar scaleX + interactive pop
   · Android (Jetpack Compose)：Compose HorizontalPager + 200ms source sheet reveal with instant focus management
   · 小程序 (WXS / Skyline)：WXSS stage checklist + instant citation pill drawer above env(safe-area-inset-bottom)
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 多阶段检索管线胶囊（dynamic-pill）：从检索→精读来源→综合中顺滑推进阶段文案，最少停留 >=400ms 避免闪烁
   2. 行内引用角标与悬停源卡（anchor-popover）：点击/聚焦 [1][2] 即刻在触发旁 170ms 贴点展开来源摘要，绝不抖动正文
@@ -616,6 +625,7 @@
   · iOS (SwiftUI / UIKit)：Mobile companion preview: blur-to-sharp fade + 0ms Code/Preview switch + Bottom ActionSheet
   · Android (Jetpack Compose)：Compose tween(260) generative preview crossfade + instant tab switch + safe edge insets
   · 小程序 (WXS / Skyline)：WebView component preview with 0ms code toggle + <=3 stacked Sonner toast limit
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 生成画布去模糊揭幕（blur-to-sharp）：AI 组件就绪瞬间由 blur(8px) scale(0.985) 在 240ms 凝实清晰，绝不从 scale(0) 炸出
   2. Preview / Code 双视图 0ms 秒切（tabs-direction）：顶部胶囊 180ms 滑移，右侧画布与源码面板 0ms 瞬切零白屏
@@ -669,6 +679,7 @@
   · iOS (SwiftUI / UIKit)：Arc Search Mobile: modal-scale-down scale(0.95) parent Peek + spring-glass pill + swipe-edge navigation
   · Android (Jetpack Compose)：Compose graphicsLayer scale(0.95) backdrop depth + predictive back gesture continuity
   · 小程序 (WXS / Skyline)：WXSS Peek card scale(0.95) parent depth wrapper + 0ms top-16vh space filter switcher
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 空间 Peek 景深预览（shared-element）：弹出框升起同时，底层主画布丝滑后退至 scale(0.95) 营造清晰前后景深（320ms）
   2. 毛玻璃春意指令与右键菜单（anchor-popover）：static backdrop-filter(20px) + scale(0.90) 弹簧弹出，不每帧改模糊半径
@@ -722,6 +733,7 @@
   · iOS (SwiftUI / UIKit)：Family iOS benchmark: fluid-height UIViewPropertyAnimator tray + numeric blur roll + haptic micro-ticks
   · Android (Jetpack Compose)：Compose animateContentSize(spring(0.85f)) tray + zero-shift AnimatedContent state buttons
   · 小程序 (WXS / Skyline)：WXSS grid-template-rows fluid tray + stacked <=3 notification layer + safe-area bottom tray
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 流体高度多步托盘（fluid-height）：首帧静默零展开，多步切换时外层容器沿 cubic-bezier(0.32, 0.72, 0, 1)（320ms）平滑自适应高度
   2. 垂直微糊滚字态变按钮（state-button）：退场 ±0.7em 160ms + 模糊 2px，入场 240ms，四态叠放同一 Grid 零宽跳
@@ -775,6 +787,7 @@
   · iOS (SwiftUI / UIKit)：UIKit native navigation push (300ms critical-damp) + UIAlertController ActionSheet + edge swipe-back
   · Android (Jetpack Compose)：Jetpack Material bottom sheet (280ms FastOutSlowIn) + centered translucent Toast HUD
   · 小程序 (WXS / Skyline)：WeChat WXS / Skyline worklet (STRICT 0 setData inside touchmove) + padding-bottom: env(safe-area-inset-bottom)
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 安全区底部 ActionSheet（bottom-sheet）：沿 translate3d(0,100%,0) 300ms 临界阻尼滑出，强制预留 env(safe-area-inset-bottom)
   2. 列表左滑快捷操作与 1:1 边缘右滑返回（swipe-action）：touch-action: pan-y 锁纵滑，松手按速度与 28% 阈值干脆落定
@@ -828,6 +841,7 @@
   · iOS (SwiftUI / UIKit)：iOS MatchedGeometryEffect masonry card -> detail zoom + Hero carousel + Bottom comment detent
   · Android (Jetpack Compose)：Compose SharedTransitionLayout image hero + NestedScroll comment bottom sheet
   · 小程序 (WXS / Skyline)：Skyline shared-element card hero + WXS optimistic double-tap heart burst (0ms lag)
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 瀑布流卡片到详情无缝转场（shared-element）：封面通过 View Transition 或 FLIP（320ms）连续放大，支持下拉手势缩回原卡片
   2. 0ms 乐观点赞微爆（heart-burst-tap）：点赞即刻 0.85→1.24→1（220ms）干脆微爆并同步更新等宽数字计数，绝不等接口返回
@@ -881,6 +895,7 @@
   · iOS (SwiftUI / UIKit)：iOS UIPageViewController / UIScrollView isPagingEnabled 1:1 vertical snap + rapid multi-tap heart overlay
   · Android (Jetpack Compose)：Compose VerticalPager 120Hz settle + hardware-accelerated heart burst particle fade
   · 小程序 (WXS / Skyline)：Skyline swiper vertical=true 1:1 snap + WXS double-tap optimistic count (zero setData per frame)
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 全屏纵滑吸附翻页（snap-paging）：拖拽阶段 transition: none 1:1 跟手，松手按速度与阈值干净落页（320ms cubic-bezier(0.22,1,0.36,1)）
   2. 0ms 连击爆裂红心（heart-burst-tap）：每次点按/双击即刻原地弹出轻偏角度微爆红心并实时刷新 tabular-nums 计数
@@ -934,6 +949,7 @@
   · iOS (SwiftUI / UIKit)：Telegram 120fps CADisplayLink message bubble upward spring launch + frosted spring-glass menus + c=0.55
   · Android (Jetpack Compose)：Compose spring(dampingRatio = 0.76f) bubble insert + 1:1 swipe-to-reply row threshold
   · 小程序 (WXS / Skyline)：WXSS cubic-bezier(0.34,1.24,0.64,1) bubble entry + touch-action: pan-y swipe row + safe-area composer
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 消息气泡弹性发送轨迹（message-launch）：发出瞬间沿 translateY(14px) scale(0.92)→1 在 220ms 轻弹入列，0ms 上屏绝不卡输入框
   2. 表情 Reaction 微爆与计数滚动（heart-burst-tap）：点击表情回应 0.85→1.2→1 干脆弹出，等宽数字即时更新
@@ -987,6 +1003,7 @@
   · iOS (SwiftUI / UIKit)：Native collaborative sheet push + instant Bitable view toggle + restrained 360ms remote update cell tint
   · Android (Jetpack Compose)：Compose fast tween(180) workspace drawer + crisp 2dp drop-line Kanban reorder
   · 小程序 (WXS / Skyline)：WXSS zero-shuffle table sort (0ms) + 2px Kanban insertion indicator + safe-area approval footer
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 多维视图与看板秒切（tabs-direction）：列表/看板/甘特图切换内容 0ms 瞬达，只移动轻微顶部指示条（140ms）
   2. 实时协同单元格微闪（live-flash）：他人更新记录或跨列流转任务后，触发 320ms 淡蓝浅晕提醒且零布局跳变
@@ -1040,6 +1057,7 @@
   · iOS (SwiftUI / UIKit)：SwiftUI inline row unfold + Magic Plus draggable spring drop target + gentle checkbox tick pop
   · Android (Jetpack Compose)：Compose animateContentSize task expansion + haptic drag-and-drop list reorder
   · 小程序 (WXS / Skyline)：WXSS grid-template-rows task detail unfold + physical card elevation lift on long-press drag
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 待办卡片行内无缝展开（accordion）：点击条目后通过 grid-template-rows + 轻微纸张阴影抬起（280ms），绝不跳页割裂上下文
   2. 清脆复选框完成微爆（tactile-checkbox）：勾选瞬间 scale(0.86→1.14→1) 弹性打勾，延迟温和归档不打断连续勾选
@@ -1093,6 +1111,7 @@
   · iOS (SwiftUI / UIKit)：Mobile dashboard web/PWA: crisp <=240ms hairline fades + 0ms tab/log stream switches
   · Android (Jetpack Compose)：Compose monochrome bottom sheet + 36dp smart scroll lock on build logs
   · 小程序 (WXS / Skyline)：WXSS crisp 160ms hairline state transitions + 0ms route/deployment status tab switches
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 零弹跳极简 Tab 指示器（tabs-direction）：指示胶囊 180ms 水平滑移，而面板内容坚持 0ms 瞬切零拖沓
   2. 三层景深 Sonner 堆叠提示（toast-stack）：前端主通知清晰在前、后两张缩微 0.95/0.90 潜伏，悬停平滑散开
@@ -1146,6 +1165,7 @@
   · iOS (SwiftUI / UIKit)：Raycast iOS Companion: 0ms keyboard search list filter + top-anchored command drawer
   · Android (Jetpack Compose)：Tablet/Mobile quick launcher: 140ms directional panel push + 0ms key navigation
   · 小程序 (WXS / Skyline)：Desktop-first pattern: 16vh anchored launcher + 0ms arrow selection & query filtering
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 亚 160ms 命令 HUD 与顶部 16vh 锚定（command-palette）：前缀优先 0ms 过滤结果，↑↓ 键选中状态零动画直接跳焦
   2. 右下角 ⌘K 触发角贴点菜单（anchor-popover）：从 scale(0.97) translateY(6px) 150ms 利落弹出，Esc 无条件还原焦点
@@ -1199,6 +1219,7 @@
   · iOS (SwiftUI / UIKit)：Shared-element listing photo transition + spring-glass search filter sheet + optimistic wishlist pop
   · Android (Jetpack Compose)：Compose SharedElement card hero + ModalBottomSheet guest/date picker with safe insets
   · 小程序 (WXS / Skyline)：Skyline hero photo zoom + WXS horizontal gallery pager + env(safe-area-inset-bottom) booking bar
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 房源搜索栏与详情无缝延展（shared-element）：顶部紧凑搜索胶囊 280–320ms 平滑展开为日期/人数面板并精准交接焦点
   2. 地图/房源多停靠抽屉（snap-sheet）：支持 18%/55%/92% 三档停靠，拖拽阶段 1:1 零过渡跟手，松手按速度投影落定（340ms）
@@ -1252,6 +1273,7 @@
   · iOS (SwiftUI / UIKit)：UIKit 80ms play/like press detent + interactive swipe-up Now Playing mini-bar -> fullscreen sheet
   · Android (Jetpack Compose)：Compose BottomSheetScaffold mini-player expand + 60fps scaleY equalizer bars
   · 小程序 (WXS / Skyline)：WXSS compositor scaleY visualizer + 80ms touch-bar play detent + safe-area player bar
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 触感播放棘轮按键（play-button-detent）：悬停 album 卡 150ms 抬起绿色播放圆钮，点击 80ms 按压到 scale(0.95) 回弹
   2. 零重排 scaleY 频谱（voice-wave）：仅通过 transform: scaleY()（transform-origin: bottom）驱动四根音柱，离屏或暂停自动静止
@@ -1305,6 +1327,7 @@
   · iOS (SwiftUI / UIKit)：Native block keyboard toolbar + quiet ink-dissolve slash menu + smooth toggle disclosure
   · Android (Jetpack Compose)：Compose calm 150ms block handle reveal + 2dp horizontal insertion guide on drag
   · 小程序 (WXS / Skyline)：WXSS writing calm: zero ambient clutter + 0ms page nav + grid-template-rows toggles
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 折叠大纲与标注展开（accordion）：三角标 160ms 旋转 0deg→90deg，通过 grid-template-rows 0fr→1fr 无重排展开并附加 inert
   2. 零缩放墨水溶解弹层（anchor-popover）：从 translateY(-3px) + filter: blur(4px)→0 在 200ms 安静溶现，绝不弹跳缩放
@@ -1358,6 +1381,7 @@
   · iOS (SwiftUI / UIKit)：Figma Mirror / iPad: 0ms tool select + touch-guarded toolbar popovers
   · Android (Jetpack Compose)：Figma Mobile prototype viewer: instant frame swap + c=0.55 boundary scroll pan
   · 小程序 (WXS / Skyline)：Instrument canvas parity: 400ms->0ms tooltip warmup group + 0ms marquee & tool swap
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 工具栏热身 Tooltip 组（tooltip-group）：首个悬停静等 400ms 再出现（防扫过闪烁），热身期 300ms 内划过相邻工具 0ms 秒切
   2. 0ms 工具秒切与贴边检查器弹层（anchor-popover）：工具激活态 0ms 锁定，色彩/样式面板在触发旁 170ms 贴点弹出
@@ -1411,6 +1435,7 @@
   · iOS (SwiftUI / UIKit)：Shop App: crisp SKU tap swap (0ms block checkout) + slide cart sheet + tabular subtotal roll
   · Android (Jetpack Compose)：Compose slide-over cart drawer + tabular-nums price updates + inline checkout errors
   · 小程序 (WXS / Skyline)：WeChat Retail MiniProgram: 0ms SKU switch + safe-area cart footer + scaleX loading bars
+- 全组件与业务流覆盖（共 26 项契约）：Primary / Secondary Button、Icon Button + Tooltip、Zero-Jump State Button、Text Input / Textarea、Floating / Inset Label、Switch / Checkbox / Radio、Select / Combobox / Datepicker、Slider / Stepper / Rating、File Upload / Dropzone、OTP / Passcode Entry、Inline Validation Message、Popover / Dropdown Menu 等 26 项（完整表格见对应 MOTION.md 第 4 节）
 - 重点招牌原语：
   1. 零宽跳加购态变按钮（state-button）：同格 Grid 叠放加购/处理中/已加购/售罄四态，220ms 干净滑换，最少锁定 400ms
   2. 3D 透视折展浮层与侧滑购物车抽屉（bottom-sheet）：规格菜单从 perspective(640px) rotateX(-16deg) 折展，购物车抽屉沿 translate3d(100%,0,0) 300ms 滑出
