@@ -1,5 +1,5 @@
 ---
-version: "1.1"
+version: "2.0"
 kind: pattern
 id: scroll-editorial
 name: Scroll & Editorial
@@ -30,6 +30,10 @@ easing:
   move: cubic-bezier(0.16, 1, 0.3, 1)
   exit: cubic-bezier(0.4, 0, 1, 1)
   press: cubic-bezier(0.2, 0, 0, 1)
+native_mapping:
+  ios: "UIScrollView passive delegate progress + ScrollTransition vertical opacity/offset"
+  android: "Compose LazyColumn scroll state 1:1 graphicsLayer progress + once-only reveal"
+  miniprogram: "WXSS IntersectionObserver once-only reveals (<=45ms stagger) + native momentum scroll"
 budget:
   max_specs: 4
   specs:
@@ -77,7 +81,14 @@ All typographic hierarchy, column gutters, and brand colors come strictly from `
 - **Hard `<= 45ms` stagger cap**: Adjacent cards in a bento or feature grid may stagger at most `45ms` per item (capped at `<= 220ms` total delay across a group).
 - **Zero scroll hijacking**: Never override wheel deltas or trap native momentum scrolling inside standard web pages.
 
-## 3. Interaction State Matrix
+## 3. Web, Mobile & Native Platform Contract
+
+| Platform Target | Hover & Pointer Rules | Overlay / Container Strategy | Touch & Safe Area Guardrails | Runtime & Native Equivalence |
+|---|---|---|---|---|
+| **Web Desktop** | Strict `@media (hover: hover)`; keyboard focus parity | Corner-anchored overlays / instant tables | Precision mouse & keyboard shortcut flow | Passive scroll + compositor transforms `<=440ms` |
+| **Mobile Web / H5** | Zero sticky `:hover`; clean `:active` tap highlight | Bottom ActionSheet for multi-select drawers | `>=44×44px` hit targets + `env(safe-area-inset-bottom)` | Bind BOTH `pointerup` & `pointercancel` cleanly |
+| **Native (`ios` / `android`)** | Spring velocity handoff & hardware haptics | Platform native sheets & shared transitions | Velocity-projected detents & edge-back swipe | UIScrollView passive delegate progress + ScrollTransition vertical opacity/offset; Compose LazyColumn scroll state 1:1 graphicsLayer progress + once-only reveal |
+| **Mini Program** | `.hover-class` active tap only | Fixed bottom drawer + mask `catchtouchmove` | Mandatory `env(safe-area-inset-bottom)` clearance | **WXSS IntersectionObserver once-only reveals (<=45ms stagger) + native momentum scroll** |
 
 - **Hover**: Showcase cards elevate shadow opacity or shift hairline borders gently (`<= 180ms`) inside `@media (hover: hover)` without altering vertical flow.
 - **Active / Press**: Hero CTAs compress cleanly (`scale(0.97)` in `80ms`) with crisp `:focus-visible` outlines.
@@ -85,28 +96,37 @@ All typographic hierarchy, column gutters, and brand colors come strictly from `
 - **Loading / Media Fallbacks**: Reserve explicit `aspect-ratio` containers on showcase media frames so progressive image decoding never causes vertical page jump (`CLS = 0`).
 - **Break-UI Resilience**: Wide headlines use fluid `clamp()` sizing with `min-w-0` container protection; horizontal showcase strips apply `scroll-fade` CSS edge masks without cutting off focus outlines.
 
-## 4. Signature Motion Primitives
+## 4. Full Component Motion Matrix
 
-### 4.1 1:1 Scroll Progress & Scrub (`scroll-progress-bar`)
+| Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
+|---|---|---|---|---|---|
+| Scroll | Reading Progress Bar | Page Scroll Offset | 1:1 `transform: scaleX(progress)` (`transform-origin: left`) | `0ms` scrubbed | Passive listener only — NEVER override native wheel physics |
+| Scroll | Editorial Section Chapter | First Viewport Enter | `translateY(16px)->0` + `opacity` with **`once: true`** (`<=45ms` stagger) | `260–340ms` | Never re-hide chapters on scroll-up; immediate above-the-fold reveal |
+| Scroll | Sticky Header & Scroll Fade | Scroll > 8px / Overflow | `160ms` hairline border tint; dynamic CSS `mask-image` edge fade | `160ms` | Zero sticky header height jumps; collapses mask cleanly at scroll boundaries |
+| Scroll | Hero Headline Phrases | Initial First Paint | Stagger `<=3` phrase chunks (`<=45ms` step) settling `<=440ms` | `<=440ms` total | Under `prefers-reduced-motion: reduce`, render instantly at `opacity: 1` |
+
+## 5. Signature Motion Primitives
+
+### 5.1 1:1 Scroll Progress & Scrub (`scroll-progress-bar`)
 - Bind top reading bars (`transform: scaleX(var(--progress))`, `transform-origin: left center`) and subtle hero parallax offsets directly inside passive scroll listeners or CSS scroll-driven timelines with zero eased lag on discrete scrub steps.
 
-### 4.2 Once-Only Chapter Reveal (`once-only-reveal`)
+### 5.2 Once-Only Chapter Reveal (`once-only-reveal`)
 - Transition entering chapters softly via `translateY(16px) -> 0` + `opacity: 0 -> 1` over `280ms cubic-bezier(0.16, 1, 0.3, 1)` with `<= 45ms` sibling stagger; disconnect observer after first trigger so scrolling back never replays.
 
-### 4.3 Sticky Header Elevation & Edge Fade (`sticky-header-elevation`)
+### 5.3 Sticky Header Elevation & Edge Fade (`sticky-header-elevation`)
 - Fade sticky header bottom hairlines cleanly past `8px` scroll offset (`160ms`), and mask overflowing horizontal carousels at edges so items dissolve cleanly into margins.
 
-### 4.4 Restrained Hero Choreography (`hero-word-choreography`)
+### 5.4 Restrained Hero Choreography (`hero-word-choreography`)
 - Stagger Hero headline chunks (`<= 3` phrase steps, `<= 45ms` stagger) on mount so first-fold copy reads crisply inside `<= 440ms` without letter-by-letter waiting.
 
-## 5. Do NOT Animate
+## 6. Do NOT Animate
 
 - **Intercepting wheel / touch scroll velocity (scroll hijacking)** on editorial pages.
 - **Re-hiding chapters on scroll-up (`once: false`)** — feels erratic when readers revisit an earlier section.
 - **Long stagger chains (`> 45ms` per item or `> 300ms` total wait)** across grids or pricing tiers.
 - **Decorative scroll reveals inside SaaS productivity dashboards or forms** — keep workspace apps instant.
 
-## 6. Reduced Motion & Platform Pitfalls
+## 7. Reduced Motion & Platform Pitfalls
 
 - **`prefers-reduced-motion: reduce`**:
   - `core`: Render all chapters visible immediately at `opacity: 1; transform: none`, keep the scroll progress `scaleX` bar functional without bounce, and disable parallax translations.
@@ -114,7 +134,7 @@ All typographic hierarchy, column gutters, and brand colors come strictly from `
   - `material`: Freeze blurred sticky backdrops to crisp solid surfaces.
 - **Invisible Page on Script Error / Deep Anchor Link**: Never leave below-the-fold sections stuck at `opacity: 0` if JS fails or a user lands mid-page via `#anchor`; initialize visible above/above-viewport sections immediately on observer check.
 
-## 7. Known Gaps & Verification Gate
+## 8. Known Gaps & Verification Gate
 
 ### Known Gaps
 - CSS `animation-timeline: scroll()` has varying Safari/browser support; keep JS `IntersectionObserver` + passive `requestAnimationFrame` scroll listeners as the rock-solid baseline.

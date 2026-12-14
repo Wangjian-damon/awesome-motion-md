@@ -26,15 +26,18 @@ async function test(name, fn) {
 console.log('\nawesome-motion-md · Test Suite\n');
 
 const {
+  SPEC_VERSION,
   parseMotionMd,
   validateMotionMd,
+  validateStandardMd,
   validatePatternMd,
+  loadStandard,
   parseDurationMs,
   buildInstantPrompt,
   buildRepoSetupPrompt,
   buildPatternInstantPrompt,
   getBrandGroup,
-  REQUIRED_SECTIONS,
+  REQUIRED_SECTIONS_V2,
 } = await import('../src/schema.mjs');
 
 const EXPECTED_PATTERNS = [
@@ -83,10 +86,10 @@ await test('parseDurationMs parses ms and s strings cleanly', () => {
   assert.equal(parseDurationMs('invalid'), null);
 });
 
-await test('parseMotionMd parses nested YAML frontmatter, lists, numbers, sections, and Do-NOT bullets', () => {
+await test('parseMotionMd parses nested YAML frontmatter, v2.0 blocks, matrices, sections, and Do-NOT bullets', () => {
   const raw = fs.readFileSync(path.join(ROOT, 'motion-md/linear/MOTION.md'), 'utf8');
   const parsed = parseMotionMd(raw);
-  assert.equal(parsed.meta.version, '1.1');
+  assert.equal(parsed.meta.version, SPEC_VERSION);
   assert.equal(parsed.meta.id, 'linear');
   assert.equal(parsed.meta.name, 'Linear');
   assert.equal(parsed.meta.tone, 'restrained');
@@ -98,7 +101,14 @@ await test('parseMotionMd parses nested YAML frontmatter, lists, numbers, sectio
   assert.equal(parsed.meta.mechanics.error, 'border-flash');
   assert.equal(parsed.meta.budget.max_specs, 5);
   assert.ok(parsed.meta.budget.specs.includes('command-palette'));
-  assert.equal(parsed.sections.length, REQUIRED_SECTIONS.length);
+  assert.ok(parsed.meta.forms?.validation);
+  assert.ok(parsed.meta.canvas?.dnd);
+  assert.ok(parsed.meta.native_mapping?.ios);
+  assert.ok(parsed.meta.native_mapping?.android);
+  assert.ok(parsed.meta.native_mapping?.miniprogram);
+  assert.equal(parsed.sections.length, REQUIRED_SECTIONS_V2.length);
+  assert.ok(parsed.platformMatrix?.rows?.length >= 4);
+  assert.ok(parsed.componentMatrix?.rows?.length >= 25);
   assert.ok(parsed.doNotAnimate.length >= 4);
   assert.ok(parsed.primitives.length >= 4);
 });
@@ -124,14 +134,32 @@ await test('validateMotionMd rejects scale(0) popups and tempo ceiling > 450ms',
 
 await test('validateMotionMd rejects mismatched folder id and missing required sections', () => {
   const raw = fs.readFileSync(path.join(ROOT, 'motion-md/claude/MOTION.md'), 'utf8');
-  const broken = raw.replace('## 5. Do NOT Animate', '## 5. Random Notes');
+  const broken = raw.replace('## 6. Do NOT Animate', '## 6. Random Notes');
   const result = validateMotionMd(parseMotionMd(broken), { expectedId: 'wrong-id', raw: broken });
   assert.equal(result.ok, false);
   assert.ok(result.errors.some((e) => /folder id/i.test(e)));
   assert.ok(result.errors.some((e) => /Do NOT Animate/i.test(e)));
 });
 
-await test(`all ${EXPECTED_BRANDS.length} shipped brand MOTION.md files pass strict v1.0 validation`, () => {
+await test('standard/MOTION.md passes strict v2.0 validation and enumerates 30+ components × 4 platforms', () => {
+  const std = loadStandard(ROOT);
+  assert.ok(std, 'Missing standard/MOTION.md');
+  assert.equal(std.validation.ok, true, `standard/MOTION.md failed validation: ${std.validation.errors.join('; ')}`);
+  assert.equal(std.parsed.meta.version, SPEC_VERSION);
+  assert.equal(std.parsed.meta.kind, 'standard');
+  assert.equal(std.parsed.platformMatrix?.rows?.length, 4);
+  assert.ok((std.parsed.componentMatrix?.rows?.length || 0) >= 30, 'Expected >= 30 enumerated components in standard/MOTION.md');
+  const resDirect = validateStandardMd(std.parsed, { raw: std.raw });
+  assert.equal(resDirect.ok, true);
+  const en = buildInstantPrompt(std.parsed, { lang: 'en' });
+  const zh = buildInstantPrompt(std.parsed, { lang: 'zh' });
+  assert.doesNotMatch(en, /\bnpx\b/);
+  assert.doesNotMatch(zh, /\bnpx\b/);
+  assert.match(en, /Open Standard/i);
+  assert.match(zh, /通用基准标准/);
+});
+
+await test(`all ${EXPECTED_BRANDS.length} shipped brand MOTION.md files pass strict v2.0 validation`, () => {
   for (const id of EXPECTED_BRANDS) {
     const filePath = path.join(ROOT, 'motion-md', id, 'MOTION.md');
     assert.ok(fs.existsSync(filePath), `Missing ${filePath}`);
@@ -139,7 +167,10 @@ await test(`all ${EXPECTED_BRANDS.length} shipped brand MOTION.md files pass str
     const parsed = parseMotionMd(raw);
     const res = validateMotionMd(parsed, { expectedId: id, raw });
     assert.equal(res.ok, true, `${id} failed validation: ${res.errors.join('; ')}`);
+    assert.equal(parsed.meta.version, SPEC_VERSION, `${id} expected version ${SPEC_VERSION}`);
     assert.equal(parsed.meta.id, id);
+    assert.equal(parsed.platformMatrix?.rows?.length, 4, `${id} expected 4 platform contract rows`);
+    assert.ok((parsed.componentMatrix?.rows?.length || 0) >= 25, `${id} expected >= 25 component matrix rows`);
   }
 });
 
@@ -203,7 +234,11 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.ok(fs.existsSync(llmsPath), 'llms.txt missing');
 
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-  assert.equal(catalog.specVersion, '1.1');
+  assert.equal(catalog.specVersion, SPEC_VERSION);
+  assert.equal(catalog.standardCount, 1);
+  assert.equal(catalog.standard?.id, 'standard');
+  assert.ok((catalog.standard?.componentMatrix?.rows?.length || 0) >= 30);
+  assert.equal(catalog.standard?.platformMatrix?.rows?.length, 4);
   assert.equal(catalog.count, EXPECTED_BRANDS.length);
   assert.equal(catalog.patternCount, EXPECTED_PATTERNS.length);
   assert.ok(Array.isArray(catalog.patterns), 'Missing patterns array in catalog');
@@ -235,12 +270,24 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   const scrolls = new Set();
   const dataFbs = new Set();
   const gestures = new Set();
+  const formFocus = new Set();
+  const formToggle = new Set();
+  const formValidations = new Set();
+  const canvasDnd = new Set();
+  const spatial3d = new Set();
   for (const b of catalog.brands) {
     assert.ok(b.instantPromptEn && b.instantPromptZh, `Missing instant prompts on ${b.id}`);
     assert.ok(Array.isArray(b.scenarios) && b.scenarios.length >= 1, `Missing scenarios on ${b.id}`);
     assert.ok(b.macro?.page_transition && b.macro?.scroll && b.macro?.data_feedback && b.macro?.gesture, `Missing 4-axis macro on ${b.id}`);
+    assert.ok(b.forms?.input_focus && b.forms?.toggle && b.forms?.validation, `Missing v2.0 forms contract on ${b.id}`);
+    assert.ok(b.canvas?.dnd && b.canvas?.selection && b.canvas?.shortcuts, `Missing v2.0 canvas contract on ${b.id}`);
+    assert.ok(b.native_mapping?.ios && b.native_mapping?.android && b.native_mapping?.miniprogram, `Missing native_mapping on ${b.id}`);
+    assert.equal(b.platformMatrix?.rows?.length, 4, `Expected 4 platform rows on ${b.id}`);
+    assert.ok((b.componentMatrix?.rows?.length || 0) >= 25, `Expected >=25 component rows on ${b.id}`);
     assert.match(b.instantPromptEn, /Macro & full-page motion contract/i, `Missing macro in EN prompt on ${b.id}`);
     assert.match(b.instantPromptZh, /整页与场景级动态契约/, `Missing macro in ZH prompt on ${b.id}`);
+    assert.match(b.instantPromptZh, /表单全组件动效契约/, `Missing forms contract in ZH prompt on ${b.id}`);
+    assert.match(b.instantPromptZh, /Web 桌面端、移动端与原生实现对照契约/, `Missing cross-platform contract in ZH prompt on ${b.id}`);
     assert.ok(Array.isArray(b.primitives_zh) && b.primitives_zh.length >= 3, `Missing >=3 primitives_zh on ${b.id}`);
     assert.ok(Array.isArray(b.do_not_zh) && b.do_not_zh.length >= 3, `Missing >=3 do_not_zh on ${b.id}`);
     assert.ok(b.group, `Missing group on ${b.id}`);
@@ -265,6 +312,11 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
     scrolls.add(b.macro.scroll);
     dataFbs.add(b.macro.data_feedback);
     gestures.add(b.macro.gesture);
+    formFocus.add(b.forms.input_focus);
+    formToggle.add(b.forms.toggle);
+    formValidations.add(b.forms.validation);
+    canvasDnd.add(b.canvas.dnd);
+    if (b.spatial_3d) spatial3d.add(b.spatial_3d);
   }
   assert.ok(popovers.size >= 6, `Expected >=6 distinct popover mechanics across brands, got ${popovers.size}`);
   assert.ok(errors.size >= 5, `Expected >=5 distinct error mechanics across brands, got ${errors.size}`);
@@ -274,6 +326,11 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.ok(scrolls.size >= 4, `Expected >=4 distinct macro.scroll across brands, got ${scrolls.size}`);
   assert.ok(dataFbs.size >= 4, `Expected >=4 distinct macro.data_feedback across brands, got ${dataFbs.size}`);
   assert.ok(gestures.size >= 4, `Expected >=4 distinct macro.gesture across brands, got ${gestures.size}`);
+  assert.ok(formFocus.size >= 3, `Expected >=3 distinct forms.input_focus across brands, got ${formFocus.size}`);
+  assert.ok(formToggle.size >= 3, `Expected >=3 distinct forms.toggle across brands, got ${formToggle.size}`);
+  assert.ok(formValidations.size >= 3, `Expected >=3 distinct forms.validation across brands, got ${formValidations.size}`);
+  assert.ok(canvasDnd.size >= 3, `Expected >=3 distinct canvas.dnd across brands, got ${canvasDnd.size}`);
+  assert.ok(spatial3d.size >= 2, `Expected >=2 distinct spatial_3d policies across brands, got ${spatial3d.size}`);
 
   const readmeEn = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const readmeZh = fs.readFileSync(path.join(ROOT, 'README.zh-CN.md'), 'utf8');
@@ -293,6 +350,13 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.match(siteHtml, /id="compareGrid"/, 'site/index.html missing #compareGrid');
   assert.match(siteHtml, /id="cmpAutoBtn"/, 'site/index.html missing #cmpAutoBtn');
   assert.match(siteHtml, /id="viewModeTabs"/, 'site/index.html missing #viewModeTabs');
+  assert.match(siteHtml, /id="navStandard"/, 'site/index.html missing #navStandard');
+  assert.match(siteHtml, /id="stagePlatformSwitch"/, 'site/index.html missing #stagePlatformSwitch');
+  assert.match(siteHtml, /id="stageLabTabs"/, 'site/index.html missing #stageLabTabs');
+  assert.match(siteHtml, /id="stageViewportFrame"/, 'site/index.html missing #stageViewportFrame');
+  assert.match(siteHtml, /id="stdActionSheet"/, 'site/index.html missing #stdActionSheet');
+  assert.match(siteHtml, /id="compMatrixTable"/, 'site/index.html missing #compMatrixTable');
+  assert.match(siteHtml, /id="platMatrixTable"/, 'site/index.html missing #platMatrixTable');
   assert.match(siteHtml, /id="categoryStage"/, 'site/index.html missing #categoryStage');
   assert.match(siteHtml, /id="categoryStudioBody"/, 'site/index.html missing #categoryStudioBody');
   assert.match(readmeEn, /\?view=category&cat=data-viz&lang=en/, 'README.md missing data-viz category link');
@@ -307,6 +371,7 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.ok(gifStat.size > 20_000 && gifStat.size < 3_000_000, `assets/compare-demo.gif size unexpected: ${gifStat.size}`);
 
   const llms = fs.readFileSync(llmsPath, 'utf8');
+  assert.ok(llms.includes('standard/MOTION.md'), 'llms.txt missing standard/MOTION.md');
   for (const id of ids) {
     assert.ok(llms.includes(`motion-md/${id}/MOTION.md`), `llms.txt missing ${id}`);
   }
@@ -322,6 +387,7 @@ await test('CLI list, show, prompt (instant & setup), validate, and add work end
   const cli = path.join(ROOT, 'bin/cli.mjs');
 
   const listOut = execFileSync(process.execPath, [cli, 'list'], { encoding: 'utf8' });
+  assert.match(listOut, /standard/i);
   assert.match(listOut, /data-viz/i);
   assert.match(listOut, /forms-validation/i);
   assert.match(listOut, /spatial-3d/i);
@@ -329,10 +395,16 @@ await test('CLI list, show, prompt (instant & setup), validate, and add work end
   assert.match(listOut, /wechat/i);
   assert.match(listOut, /xiaohongshu/i);
 
+  const showStdOut = execFileSync(process.execPath, [cli, 'show', 'standard'], { encoding: 'utf8' });
+  assert.match(showStdOut, /# MOTION\.md Open Standard — v2\.0/);
   const showOut = execFileSync(process.execPath, [cli, 'show', 'duolingo'], { encoding: 'utf8' });
   assert.match(showOut, /# Duolingo — MOTION\.md/);
   const showPatOut = execFileSync(process.execPath, [cli, 'show', 'data-viz'], { encoding: 'utf8' });
   assert.match(showPatOut, /# Data Viz & Charts — MOTION\.md/);
+
+  const stdPromptOut = execFileSync(process.execPath, [cli, 'prompt', 'standard', '--lang', 'zh'], { encoding: 'utf8' });
+  assert.match(stdPromptOut, /通用基准标准/);
+  assert.doesNotMatch(stdPromptOut, /\bnpx\b/);
 
   const instantOut = execFileSync(process.execPath, [cli, 'prompt', 'wechat', '--lang', 'zh'], { encoding: 'utf8' });
   assert.match(instantOut, /WeChat/);
@@ -348,6 +420,7 @@ await test('CLI list, show, prompt (instant & setup), validate, and add work end
   assert.match(setupPatOut, /npx github:Wangjian-damon\/awesome-motion-md add spatial-3d/);
 
   const valOut = execFileSync(process.execPath, [cli, 'validate'], { encoding: 'utf8' });
+  assert.match(valOut, /1\/1 standard/);
   assert.match(valOut, /25\/25/);
   assert.match(valOut, /8\/8/);
 
@@ -364,6 +437,10 @@ await test('CLI list, show, prompt (instant & setup), validate, and add work end
       threw = true;
     }
     assert.equal(threw, true, 'add without --force should refuse overwriting existing MOTION.md');
+
+    execFileSync(process.execPath, [cli, 'add', 'standard', '--force'], { cwd: tmpDir, encoding: 'utf8' });
+    const stdWritten = fs.readFileSync(path.join(tmpDir, 'MOTION.md'), 'utf8');
+    assert.match(stdWritten, /# MOTION\.md Open Standard — v2\.0/);
 
     execFileSync(process.execPath, [cli, 'add', 'data-viz', '--force'], { cwd: tmpDir, encoding: 'utf8' });
     const patWritten = fs.readFileSync(path.join(tmpDir, 'MOTION.md'), 'utf8');

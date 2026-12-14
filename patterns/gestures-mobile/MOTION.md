@@ -1,5 +1,5 @@
 ---
-version: "1.1"
+version: "2.0"
 kind: pattern
 id: gestures-mobile
 name: Gestures & Mobile
@@ -33,6 +33,10 @@ easing:
   move: cubic-bezier(0.34, 1.22, 0.64, 1)
   exit: cubic-bezier(0.4, 0, 1, 1)
   press: cubic-bezier(0.2, 0, 0, 1)
+native_mapping:
+  ios: "UIScrollView rubber-band c=0.55 + UISheetPresentationController velocity projection"
+  android: "Compose AnchoredDraggable + ModalBottomSheet + NestedScroll edge overscroll"
+  miniprogram: "WXS / Skyline worklet 1:1 drag (0 touchmove setData) + env(safe-area-inset-bottom)"
 budget:
   max_specs: 5
   specs:
@@ -82,7 +86,14 @@ All visual colors, radii, elevation shadows, and typography inherit directly fro
 - **Hyperbolic asymptote**: Never overshoot screen dimensions linearly beyond boundary limits; always converge smoothly with iOS `c = 0.55`.
 - **No mid-drag transitions**: Setting a CSS `transition` while `pointermove` updates `translate3d` adds visible rubber-lag behind the user's finger. Always clear transitions on `pointerdown` and re-enable on release.
 
-## 3. Interaction State Matrix
+## 3. Web, Mobile & Native Platform Contract
+
+| Platform Target | Hover & Pointer Rules | Overlay / Container Strategy | Touch & Safe Area Guardrails | Runtime & Native Equivalence |
+|---|---|---|---|---|
+| **Web Desktop** | Strict `@media (hover: hover)`; keyboard focus parity | Corner-anchored overlays / instant tables | Precision mouse & keyboard shortcut flow | Passive scroll + compositor transforms `<=420ms` |
+| **Mobile Web / H5** | Zero sticky `:hover`; clean `:active` tap highlight | Bottom ActionSheet for multi-select drawers | `>=44×44px` hit targets + `env(safe-area-inset-bottom)` | Bind BOTH `pointerup` & `pointercancel` cleanly |
+| **Native (`ios` / `android`)** | Spring velocity handoff & hardware haptics | Platform native sheets & shared transitions | Velocity-projected detents & edge-back swipe | UIScrollView rubber-band c=0.55 + UISheetPresentationController velocity projection; Compose AnchoredDraggable + ModalBottomSheet + NestedScroll edge overscroll |
+| **Mini Program** | `.hover-class` active tap only | Fixed bottom drawer + mask `catchtouchmove` | Mandatory `env(safe-area-inset-bottom)` clearance | **WXS / Skyline worklet 1:1 drag (0 touchmove setData) + env(safe-area-inset-bottom)** |
 
 - **Hover**: Strictly guard ALL `:hover` rules inside `@media (hover: hover)` so fingers never leave stuck hover highlights after tapping.
 - **Active / Pointer Drag**: Capture pointer (`setPointerCapture`), disable CSS transitions during drag, and handle BOTH `pointerup` AND `pointercancel` identically to reset or snap cleanly.
@@ -91,31 +102,40 @@ All visual colors, radii, elevation shadows, and typography inherit directly fro
 - **Modal / Sheet Focus**: Apply `inert` to obscured background views while an action sheet is open and return focus to the invoking trigger on close/`Escape`.
 - **Break-UI Resilience**: Swipeable list rows and sheet headers MUST pair `min-w-0` + `truncate` so long mobile strings never leak off-screen alongside trailing actions.
 
-## 4. Signature Motion Primitives
+## 4. Full Component Motion Matrix
 
-### 4.1 Hyperbolic Rubber-Band (`rubber-band-c055`)
+| Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
+|---|---|---|---|---|---|
+| Gestures | Rubber-Band Overscroll | Drag Past Bounds | 1:1 inside bounds (`transition: none`); iOS `c=0.55` curve beyond edges | `0ms` drag / `340ms` | Mandatory `pointercancel` rollback alongside `pointerup` |
+| Gestures | Swipe-to-Reveal / Edge Back | Horizontal Drag | `touch-action: pan-y` locks vertical axis; commits `>28%` or flick | `0ms` drag / `260ms` | Automatically close previously opened sibling swipe row |
+| Gestures | Damped Pull-to-Refresh | Vertical Pull Past Top | Damped extension (`max ~76px`) locks at refresh detent `>=400ms` | `0ms` drag / `280ms` | Spinner remains visible long enough to eliminate async flash |
+| Gestures | Snap Bottom ActionSheet | Open / Drag / Flick | Velocity projection (`pos + v*140ms`) to peek/half/close detents | `280–360ms` | Always pad bottom footer with `env(safe-area-inset-bottom)` + `inert` scrim |
+
+## 5. Signature Motion Primitives
+
+### 5.1 Hyperbolic Rubber-Band (`rubber-band-c055`)
 - Track pointer `1:1` inside valid drag bounds; past edges, attenuate displacement `x` over dimension `dim` via `offset = (x * 0.55 * dim) / (dim + 0.55 * Math.abs(x))` and spring back smoothly on release or `pointercancel`.
 
-### 4.2 Swipe-to-Reveal / Delete Row (`swipe-row-action`)
+### 5.2 Swipe-to-Reveal / Delete Row (`swipe-row-action`)
 - Apply `touch-action: pan-y` on horizontal swipe rows so vertical list scrolling never locks up; commit reveal past `28%` drag distance or high horizontal flick velocity (`>= 0.45px/ms`).
 
-### 4.3 Damped Pull-to-Refresh (`pull-to-refresh-damp`)
+### 5.3 Damped Pull-to-Refresh (`pull-to-refresh-damp`)
 - Grow pull progress along a damped curve (`max ~76px`) rotating indicator cleanly with drag progress (`0 -> 1`), locking cleanly at trigger detent (`~48px`) during async refresh before easing back to `0`.
 
-### 4.4 Velocity-Projected Snap Sheet (`snap-bottom-sheet`)
+### 5.4 Velocity-Projected Snap Sheet (`snap-bottom-sheet`)
 - Project release position (`projected = pos + velocity * 140ms`) across detent stops (`peek`, `half`, `dismiss`) so quick flicks close or expand effortlessly before crossing midpoint lines; guard bottom inset with `env(safe-area-inset-bottom)`.
 
-### 4.5 Safe Area & MiniProgram Discipline (`safe-area-discipline`)
+### 5.5 Safe Area & MiniProgram Discipline (`safe-area-discipline`)
 - Drive frame-by-frame drag coordinates via CSS custom properties (`el.style.setProperty('--drag-x', ...)`), WXS, or Skyline worklets — committing application state ONLY once on `pointerup`/`touchend`/`pointercancel`.
 
-## 5. Do NOT Animate
+## 6. Do NOT Animate
 
 - **Missing `pointercancel` rollback handlers** — interrupted touches (incoming calls, system swipes) strand elements mid-drag.
 - **`setData` / `setState` inside `touchmove` / `pointermove`** — triggers React/MiniProgram bridge congestion and dropped frames.
 - **Linear or unbounded overscroll (`x * 0.5`)** — lacks tactile boundary tension and snaps awkwardly at limits.
 - **Sub-44px hit boxes or unguarded `:hover` highlights** on mobile web/hybrid views.
 
-## 6. Reduced Motion & Platform Pitfalls
+## 7. Reduced Motion & Platform Pitfalls
 
 - **`prefers-reduced-motion: reduce`**:
   - `core`: Maintain `1:1` direct drag tracking during active touch interaction (users expect their finger to move content) while replacing bouncy spring rebounds and sheet slides with instant (`1ms`) opacity/detent settles.
@@ -123,7 +143,7 @@ All visual colors, radii, elevation shadows, and typography inherit directly fro
   - `material`: Freeze blurred sheet backdrops to high-contrast opaque cards.
 - **Passive Listener Scroll Warning**: Attach non-preventing touch listeners cleanly or declare explicit `touch-action: pan-y` / `pan-x` CSS properties so browsers keep compositor scrolling silky smooth at 60/120fps.
 
-## 7. Known Gaps & Verification Gate
+## 8. Known Gaps & Verification Gate
 
 ### Known Gaps
 - Browser WebViews cannot trigger native CoreHaptics / UIImpactFeedbackGenerator impulses directly; simulate crisp micro-detents visually (`85ms` crisp snap) on web while pairing native `wx.vibrateShort({ type: 'light' })` or Haptics in native shells.

@@ -1,5 +1,5 @@
 ---
-version: "1.1"
+version: "2.0"
 kind: pattern
 id: data-viz
 name: Data Viz & Charts
@@ -32,6 +32,10 @@ easing:
   move: cubic-bezier(0.22, 1, 0.36, 1)
   exit: cubic-bezier(0.4, 0, 1, 1)
   press: cubic-bezier(0.2, 0, 0, 1)
+native_mapping:
+  ios: "Swift Charts animated .interpolationMethod / strokeEnd (<=380ms) + .numericText() tabular transitions"
+  android: "Compose Canvas drawPath / animateFloatAsState(<=360ms) + monospace tabular Style"
+  miniprogram: "Canvas 2D / ECharts compositor scaleY bars + 0ms sort/filter + crisp color tint updates"
 budget:
   max_specs: 5
   specs:
@@ -81,7 +85,14 @@ Always inherit colors, hairlines, dark/light polarity, and font scales from `./D
 - **Compositor-only discipline**: Never transition bar `height`, `width`, or flex sizes. Scale bars from the baseline (`transform-origin: center bottom; transform: scaleY(var(--value))`).
 - **Tabular invariance**: Lock all metric cells, axes, and KPI readouts with `font-variant-numeric: tabular-nums` so numbers can roll without jiggling decimals or units.
 
-## 3. Interaction State Matrix
+## 3. Web, Mobile & Native Platform Contract
+
+| Platform Target | Hover & Pointer Rules | Overlay / Container Strategy | Touch & Safe Area Guardrails | Runtime & Native Equivalence |
+|---|---|---|---|---|
+| **Web Desktop** | Strict `@media (hover: hover)`; keyboard focus parity | Corner-anchored overlays / instant tables | Precision mouse & keyboard shortcut flow | Passive scroll + compositor transforms `<=420ms` |
+| **Mobile Web / H5** | Zero sticky `:hover`; clean `:active` tap highlight | Bottom ActionSheet for multi-select drawers | `>=44×44px` hit targets + `env(safe-area-inset-bottom)` | Bind BOTH `pointerup` & `pointercancel` cleanly |
+| **Native (`ios` / `android`)** | Spring velocity handoff & hardware haptics | Platform native sheets & shared transitions | Velocity-projected detents & edge-back swipe | Swift Charts animated .interpolationMethod / strokeEnd (<=380ms) + .numericText() tabular transitions; Compose Canvas drawPath / animateFloatAsState(<=360ms) + monospace tabular Style |
+| **Mini Program** | `.hover-class` active tap only | Fixed bottom drawer + mask `catchtouchmove` | Mandatory `env(safe-area-inset-bottom)` clearance | **Canvas 2D / ECharts compositor scaleY bars + 0ms sort/filter + crisp color tint updates** |
 
 - **Hover / Focus Crosshair**: Wrap bar/point hover highlights inside `@media (hover: hover)` and mirror full value inspection via keyboard focus (`:focus-visible`). Crosshair snap stays `<= 40ms` so scrubbing feels instant.
 - **Active / Dataset Switch**: Switching timeframes (`7D`, `Q1 -> Q2 -> Q3`) morphs existing series geometry directly over `240–320ms` rather than wiping to empty and re-mounting from zero.
@@ -89,35 +100,46 @@ Always inherit colors, hairlines, dark/light polarity, and font scales from `./D
 - **Error / Empty States**: Render clear zero-line baselines and inline retry prompts (`0ms` layout jump). Never wobble data tables on fetch failures.
 - **Break-UI Resilience**: Chart titles, legend labels, and metric names inside flex/grid cards MUST pair `min-w-0` with `truncate` alongside generous clickable series pills (`>= 36px` desktop / `44px` touch).
 
-## 4. Signature Motion Primitives
+## 4. Full Component Motion Matrix
 
-### 4.1 Baseline-Anchored Bar Growth (`bar-grow`)
+| Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
+|---|---|---|---|---|---|
+| Data | Bar Chart (Vertical/Horizontal) | Mount / Dataset Switch | `transform: scaleY()` from bottom baseline (`<=35ms` stagger) | `320ms` `enter` | Never animate CSS `height`; preserve zero-value hairline |
+| Data | Sparkline / Area Trendline | Mount / Period Toggle | SVG `stroke-dashoffset` sweep along `pathLength` | `380ms–420ms` `enter` | Pad top/right `viewBox` by `>=6px` to prevent stroke clip |
+| Data | KPI Progress Ring / Gauge | Metric Update | Circular arc `stroke-dashoffset` + `tabular-nums` center readout | `360ms` `move` | Avoid continuous idle spinner loops on resting KPIs |
+| Data | Live Ticker / Table Cell | Realtime Value Delta | Single-digit vertical roll + `320ms` green/crimson tint flash | `240ms–320ms` | Strict `font-variant-numeric: tabular-nums` so decimals stay locked |
+| Data | Dense Data Table Sort/Filter | Column Click / Search | **`0ms` instant row settle** (zero FLIP row shuffling) | `0ms` | Keeps comparison accuracy unbroken during rapid sorting |
+| Data | Crosshair & Tooltip | Pointer Move / Keyboard Focus | `0ms–40ms` instant snap along chart axes | `<=40ms` | Hover rules scoped inside `@media (hover: hover)`; accessible on focus |
+
+## 5. Signature Motion Primitives
+
+### 5.1 Baseline-Anchored Bar Growth (`bar-grow`)
 - Anchor bars at `transform-origin: center bottom` and drive elevation exclusively with `transform: scaleY(var(--bar-ratio))` over `320ms cubic-bezier(0.16, 1, 0.3, 1)` — never animating CSS `height`.
 - Cap stagger across adjacent bars at `<= 35ms` per bar (total stagger span `<= 180ms`) and remove stagger delays immediately on subsequent hover interactions.
 
-### 4.2 Sparkline & Area Path Draw (`sparkline-draw`)
+### 5.2 Sparkline & Area Path Draw (`sparkline-draw`)
 - Animate SVG trendlines via `stroke-dasharray` + `stroke-dashoffset` over `420ms cubic-bezier(0.16, 1, 0.3, 1)` on initial reveal, fading companion area fills in cleanly over `240ms`.
 - When switching datasets, interpolate point coordinates or path segments smoothly without tearing down the axes.
 
-### 4.3 KPI Progress Ring (`progress-ring`)
+### 5.3 KPI Progress Ring (`progress-ring`)
 - Sweep circular gauge arcs using `stroke-dashoffset` over `360ms cubic-bezier(0.22, 1, 0.36, 1)` while ticking the centered `tabular-nums` metric in lockstep.
 - Keep ring stroke caps rounded (`stroke-linecap="round"`) and static once settled.
 
-### 4.4 Semantic Live Cell Flash (`cell-flash`)
+### 5.4 Semantic Live Cell Flash (`cell-flash`)
 - Highlight live ticker or collaborative table updates with a restrained `320ms` semantic tint wash (`emerald` positive / `crimson` negative tint fading to transparent) while keeping row height and cell width fixed.
 - Separate tick cadence (`>= 500ms` or user-driven updates) from ambient visual noise so numbers stay legible.
 
-### 4.5 Tabular Number Flow (`number-flow`)
+### 5.5 Tabular Number Flow (`number-flow`)
 - Roll only changed digits vertically inside fixed-width cells (`240ms cubic-bezier(0.22, 1, 0.36, 1)`) while currency symbols, decimals, and trailing units stay locked in place.
 
-## 5. Do NOT Animate
+## 6. Do NOT Animate
 
 - **Table sorting, filtering, or pagination** — rows MUST snap into their updated order at `0ms`; multi-row FLIP shuffling disorients analysts comparing adjacent values.
 - **Continuous idle pulsing or bobbing on settled charts** — telemetry surfaces remain completely still until real data or user input arrives.
 - **Hover tooltip trailing latency** — data inspection tooltips MUST track the pointer or focused bar without >60ms spring lag or `scale(0)` zooms.
 - **CSS `height` / `width` layout transitions on bars or sparkline wrappers** — strictly forbidden due to frame drops across dashboards.
 
-## 6. Reduced Motion & Platform Pitfalls
+## 7. Reduced Motion & Platform Pitfalls
 
 - **`prefers-reduced-motion: reduce`**:
   - `core`: Render bars (`scaleY(var(--v))`), sparklines (`stroke-dashoffset: 0`), progress rings, and final numbers immediately (`1ms`), preserving semantic `cell-flash` color indicators and full hover/focus tooltips.
@@ -126,7 +148,7 @@ Always inherit colors, hairlines, dark/light polarity, and font scales from `./D
 - **Canvas / SVG Clipping Pitfall**: Leave `4–8px` internal SVG viewBox padding above `100%` data peaks so rounded caps and peak nodes are never clipped against the frame border.
 - **Zero-Data Collapse Pitfall**: Enforce a minimum `scaleY(0.02)` visible hairline for non-zero series slots rather than disappearing cleanly so empty categories remain inspectable.
 
-## 7. Known Gaps & Verification Gate
+## 8. Known Gaps & Verification Gate
 
 ### Known Gaps
 - WebGL / Canvas heatmaps with >10,000 points require GPU instanced buffers rather than DOM SVG nodes; keep the same duration ceiling (`<= 420ms`) and instant sort rules.

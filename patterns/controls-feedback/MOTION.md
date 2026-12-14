@@ -1,5 +1,5 @@
 ---
-version: "1.1"
+version: "2.0"
 kind: pattern
 id: controls-feedback
 name: Controls & Feedback
@@ -33,6 +33,10 @@ easing:
   move: cubic-bezier(0.22, 1, 0.36, 1)
   exit: cubic-bezier(0.4, 0, 1, 1)
   press: cubic-bezier(0.2, 0, 0, 1)
+native_mapping:
+  ios: "UIKit button scale(0.95) detent + SwiftUI Menu corner spring + Top toast pill"
+  android: "Compose indication scale/ripple + DropdownMenu corner expand + Snackbar host"
+  miniprogram: "WXSS :active button feedback + centered translucent Toast HUD + zero sticky hover"
 budget:
   max_specs: 5
   specs:
@@ -82,7 +86,14 @@ All colors, shadows, fonts, and borders are inherited untouched from `./DESIGN.m
 - **Exit faster than enter**: Dismissing a popover or tooltip should complete in `~70%` of its entrance duration using `ease-out` / clean exit deceleration.
 - **No `scale(0)`**: Popovers and menus ALWAYS start from `0.88–0.98` paired with trigger-aligned `transform-origin`.
 
-## 3. Interaction State Matrix
+## 3. Web, Mobile & Native Platform Contract
+
+| Platform Target | Hover & Pointer Rules | Overlay / Container Strategy | Touch & Safe Area Guardrails | Runtime & Native Equivalence |
+|---|---|---|---|---|
+| **Web Desktop** | Strict `@media (hover: hover)`; keyboard focus parity | Corner-anchored overlays / instant tables | Precision mouse & keyboard shortcut flow | Passive scroll + compositor transforms `<=360ms` |
+| **Mobile Web / H5** | Zero sticky `:hover`; clean `:active` tap highlight | Bottom ActionSheet for multi-select drawers | `>=44×44px` hit targets + `env(safe-area-inset-bottom)` | Bind BOTH `pointerup` & `pointercancel` cleanly |
+| **Native (`ios` / `android`)** | Spring velocity handoff & hardware haptics | Platform native sheets & shared transitions | Velocity-projected detents & edge-back swipe | UIKit button scale(0.95) detent + SwiftUI Menu corner spring + Top toast pill; Compose indication scale/ripple + DropdownMenu corner expand + Snackbar host |
+| **Mini Program** | `.hover-class` active tap only | Fixed bottom drawer + mask `catchtouchmove` | Mandatory `env(safe-area-inset-bottom)` clearance | **WXSS :active button feedback + centered translucent Toast HUD + zero sticky hover** |
 
 - **Hover**: Wrap EVERY `:hover` rule inside `@media (hover: hover)` so touch taps never stick highlights. Keep hover shifts subtle and compositor-clean.
 - **Active / Press**: Choose deliberately across the product's tone: crisp flat micro-detent (`scale(0.985)`), physical 3D key sink (`translateY(3px)`), or weighted squeeze (`scale(0.95)`).
@@ -91,32 +102,42 @@ All colors, shadows, fonts, and borders are inherited untouched from `./DESIGN.m
 - **Toast & Error States**: Cap simultaneous stacked toasts at 3; calibrate errors (`border-flash`, `micro-nudge`, `playful-tilt-shake`) to the product's register.
 - **Break-UI Resilience**: Toast messages and menu labels MUST use `min-w-0` + `truncate`; icon-only close/action buttons MUST provide explicit `aria-label`.
 
-## 4. Signature Motion Primitives
+## 4. Full Component Motion Matrix
 
-### 4.1 Tactile Press Spectrum (`tactile-press-spectrum`)
+| Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
+|---|---|---|---|---|---|
+| Controls | Primary / Secondary Button | Hover / `:active` | `flat-detent` (`0.985`), `3d-key-sink` (`3px`), or `squishy-spring` | `65–90ms` | Scope `:hover` in `@media (hover: hover)`; keep `>=44px` hit box on mobile |
+| Controls | Zero-Jump State Button | Async `loading -> ok/err` | 4 slots stacked inside `grid-area: 1/1`; `>=400ms` anti-flash | `160ms` | Zero width bounce across states; focus stays anchored via `aria-disabled` |
+| Controls | Popover / Context Menu | Trigger / Dismiss | `transform-origin` locked to trigger corner (`scale 0.88–0.98 -> 1`) | `150–200ms` | Never use `scale(0)`; `Esc` restores exact trigger focus |
+| Controls | Toolbar Tooltip Group | Cold -> Warm Sibling Hover | `400ms` initial hover delay -> **`0ms`** instant swap across `300ms` window | `400ms -> 0ms` | Clear timers on `pointerleave` and `blur` |
+| Controls | Stacked Toast (Sonner) | Push / Hover / Swipe | Cap `<=3` layers (`scale 1 / 0.95 / 0.90`); hover fans smoothly | `200–240ms` | Must include `aria-label` close trigger & swipe-velocity dismiss |
+
+## 5. Signature Motion Primitives
+
+### 5.1 Tactile Press Spectrum (`tactile-press-spectrum`)
 - Calibrate `:active` physics to product personality: `flat-detent` (`70ms`, productivity), `3d-key-sink` (`75ms` collapsing `4px` bottom lip, consumer/gamified), or `squishy-spring` (`90ms`, expressive native).
 
-### 4.2 Trigger-Anchored Popover (`anchor-popover`)
+### 5.2 Trigger-Anchored Popover (`anchor-popover`)
 - Pin `transform-origin` directly to the invoking corner (`top right`, `bottom left`, etc.) and scale from `0.88–0.98` + subtle `2–4px` Y offset (`150–200ms`).
 - Reset transitions cleanly across dynamic re-open triggers so menus never fly in from stale coordinates.
 
-### 4.3 3-Layer Stacked Toasts (`toast-stack`)
+### 5.3 3-Layer Stacked Toasts (`toast-stack`)
 - Stack up to 3 notifications with decreasing scale (`1.0`, `0.95`, `0.90`) and `8px` vertical offset; smoothly fan out on `@media (hover: hover)` pointer entry.
 
-### 4.4 Warm-Up Tooltip Group (`tooltip-warmup-group`)
+### 5.4 Warm-Up Tooltip Group (`tooltip-warmup-group`)
 - Guard toolbar tooltips behind an initial `400ms` dwell timer so fast pointer passes stay clutter-free; once warm, keep a `300ms` cooldown window where sibling buttons show tooltips at `0ms` lag.
 
-### 4.5 Error Feedback Gradient (`error-gradient`)
+### 5.5 Error Feedback Gradient (`error-gradient`)
 - Match error expression strictly to user context: silent `border-flash` (`180ms`) for high-focus enterprise dashboards, `micro-nudge` (`±3px`) for balanced SaaS, and `playful-tilt-shake` (`±7px`) only for forgiving consumer flows.
 
-## 5. Do NOT Animate
+## 6. Do NOT Animate
 
 - **`scale(0)` or centered popups** that detach a dropdown menu from its button.
 - **Unscoped `:hover` transitions** outside `@media (hover: hover)`.
 - **`transition: all`** or width/height animations on stateful buttons.
 - **Stacked toast flooding (> 3 cards)** that obscures primary workspace actions.
 
-## 6. Reduced Motion & Platform Pitfalls
+## 7. Reduced Motion & Platform Pitfalls
 
 - **`prefers-reduced-motion: reduce`**:
   - `core`: Replace spatial scales/translates with `1ms` crisp opacity state changes, preserving focus rings, aria states, and toast dismiss controls.
@@ -124,7 +145,7 @@ All colors, shadows, fonts, and borders are inherited untouched from `./DESIGN.m
   - `material`: Freeze translucent glass dropdown backdrops to solid high-contrast panels.
 - **Sticky Tooltip Overlap Pitfall**: Always clear pending open timers on `pointerleave` and `blur` so two tooltips never overlap when a user scrubs rapidly across an icon dock.
 
-## 7. Known Gaps & Verification Gate
+## 8. Known Gaps & Verification Gate
 
 ### Known Gaps
 - Browser `<dialog>` top-layer `::backdrop` transitions require `@starting-style` in modern Chromium/Safari or graceful opacity fallbacks on older engines.

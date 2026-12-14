@@ -1,5 +1,5 @@
 ---
-version: "1.1"
+version: "2.0"
 kind: pattern
 id: spatial-3d
 name: 3D Spatial & Glass
@@ -31,6 +31,10 @@ easing:
   move: cubic-bezier(0.16, 1, 0.3, 1)
   exit: cubic-bezier(0.4, 0, 1, 1)
   press: cubic-bezier(0.2, 0, 0, 1)
+native_mapping:
+  ios: "SwiftUI .rotation3DEffect (<=10deg) + .glassEffect() Material (Hero Showcase only)"
+  android: "Compose graphicsLayer(cameraDistance, rotationX/Y <=10f) + RenderEffect blur"
+  miniprogram: "Low-overhead frosted glass card; auto-disable 3D tilt on low-tier WebViews"
 budget:
   max_specs: 4
   specs:
@@ -77,7 +81,14 @@ All surface base tokens, brand accents, and typography come strictly from `./DES
 - **Tilt angle clamp (`<= ±10deg`)**: Never allow steep perspective angles that distort typography or trigger aliasing.
 - **No purple-blue AI slop**: Use restrained brushed titanium, amber (`#f59e0b`), emerald (`#10b981`), or sky highlights synced with `./DESIGN.md` rather than generic neon gradients.
 
-## 3. Interaction State Matrix
+## 3. Web, Mobile & Native Platform Contract
+
+| Platform Target | Hover & Pointer Rules | Overlay / Container Strategy | Touch & Safe Area Guardrails | Runtime & Native Equivalence |
+|---|---|---|---|---|
+| **Web Desktop** | Strict `@media (hover: hover)`; keyboard focus parity | Corner-anchored overlays / instant tables | Precision mouse & keyboard shortcut flow | Passive scroll + compositor transforms `<=440ms` |
+| **Mobile Web / H5** | Zero sticky `:hover`; clean `:active` tap highlight | Bottom ActionSheet for multi-select drawers | `>=44×44px` hit targets + `env(safe-area-inset-bottom)` | Bind BOTH `pointerup` & `pointercancel` cleanly |
+| **Native (`ios` / `android`)** | Spring velocity handoff & hardware haptics | Platform native sheets & shared transitions | Velocity-projected detents & edge-back swipe | SwiftUI .rotation3DEffect (<=10deg) + .glassEffect() Material (Hero Showcase only); Compose graphicsLayer(cameraDistance, rotationX/Y <=10f) + RenderEffect blur |
+| **Mini Program** | `.hover-class` active tap only | Fixed bottom drawer + mask `catchtouchmove` | Mandatory `env(safe-area-inset-bottom)` clearance | **Low-overhead frosted glass card; auto-disable 3D tilt on low-tier WebViews** |
 
 - **Hover / Pointer Move**: Guard metallic sheen reveals inside `@media (hover: hover)` so touch taps never freeze an awkward glare corner on screen. Provide accessible preset/toggle controls for keyboard and mobile testing.
 - **Active / Flip Trigger**: Use a real `<button type="button">` for card flip interactions; toggle `aria-pressed` and hide/mark back faces with `inert` when inactive so screen readers and Tab focus stay on the visible side.
@@ -85,28 +96,37 @@ All surface base tokens, brand accents, and typography come strictly from `./DES
 - **Backdrop Contrast**: Whenever rendering `backdrop-filter: blur(18px) saturate(180%)` Liquid Glass capsules, guarantee readable contrast (`>= 4.5:1`) with layered translucent fill and a subtle `1px` specular top border.
 - **Break-UI Resilience**: 3D card typography and specular badges use `min-w-0` + `truncate`; fixed `perspective` parents never collapse vertical siblings during flip.
 
-## 4. Signature Motion Primitives
+## 4. Full Component Motion Matrix
 
-### 4.1 Damped 3D Pointer Tilt Card (`pointer-3d-tilt-card`)
+| Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
+|---|---|---|---|---|---|
+| Showcase 3D | Pointer 3D Tilt Card | Pointer Move / Leave | `perspective(900px) rotateX/Y` clamped strictly `[-10deg, +10deg]` | `70ms` track / `280ms` | Hero/promo ONLY; add preset buttons for touch; freezes flat in reduced motion |
+| Showcase 3D | Metallic Specular Sheen | Pointer Track Inside Hero | Warm titanium radial gradient tracking `--mx/--my` at `<=0.22` opacity | `200ms` fade | Guard inside `@media (hover: hover)`; zero purple-blue neon gradients |
+| Showcase 3D | Mechanical 3D Card Flip | Click Flip Button | `preserve-3d` + `backface-visibility: hidden` `rotateY(180deg)` flip | `380–420ms` | Toggle `inert` on hidden face; WebKit clip inside each face child |
+| Showcase 3D | Liquid Glass Refraction | Overlay on Rich Tiles | `backdrop-filter: blur(18px) saturate(190%)` + `1px` specular top border | `280ms` glide | Freeze glass overlays to crisp static layers under `prefers-reduced-motion` |
+
+## 5. Signature Motion Primitives
+
+### 5.1 Damped 3D Pointer Tilt Card (`pointer-3d-tilt-card`)
 - Apply `transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))` clamped strictly to `[-10deg, +10deg]` on desktop pointer hover; smoothly ease back to `0deg` over `320ms` on `pointerleave`.
 
-### 4.2 Pointer-Coupled Metallic Sheen (`holo-sheen-layer`)
+### 5.2 Pointer-Coupled Metallic Sheen (`holo-sheen-layer`)
 - Update CSS variables `--mx` and `--my` (`0%–100%`) to position a crisp low-opacity (`<= 0.22`) specular sheen overlay inside `@media (hover: hover)`, using warm neutral/titanium/gold highlights rather than neon rainbow clutter.
 
-### 4.3 Mechanical Double-Sided Card Flip (`mechanical-flip-card`)
+### 5.3 Mechanical Double-Sided Card Flip (`mechanical-flip-card`)
 - Pair `transform-style: preserve-3d` with `backface-visibility: hidden` on front and back planes rotating `0deg -> 180deg` over `420ms cubic-bezier(0.22, 1, 0.36, 1)`, managing interactive accessibility via `inert` on the hidden face.
 
-### 4.4 Liquid Glass Optical Refraction (`liquid-glass-refraction`)
+### 5.4 Liquid Glass Optical Refraction (`liquid-glass-refraction`)
 - Combine translucent fill, `backdrop-filter: blur(18px) saturate(180%)`, subtle inset specular top edge (`rgba(255,255,255,0.45)`), and saturated background swatch tiles underneath so refraction depth reads cleanly across both light and dark polarity.
 
-## 5. Do NOT Animate
+## 6. Do NOT Animate
 
 - **Applying 3D tilt or frosted blur across repetitive table rows, form fields, or scrollable news feeds** — strictly Showcase artifacts only.
 - **Unclamped perspective angles (`> ±12deg`)** or continuous idle 3D spinning when user pointer is idle.
 - **Leaving 3D transforms active under `prefers-reduced-motion: reduce`** — all 3D perspective MUST flatten immediately (`transform: none`) for motion-sensitive users.
 - **Cliché `#6366f1 -> #3b82f6` gradients or `blur-3xl` glow blobs** masquerading as optical depth.
 
-## 6. Reduced Motion & Platform Pitfalls
+## 7. Reduced Motion & Platform Pitfalls
 
 - **`prefers-reduced-motion: reduce`**:
   - `core`: Flatten 3D tilt immediately (`transform: none !important`), cross-fade or swap card back faces cleanly (`1ms`) without 3D rotation, and remove pointer sheen drift.
@@ -115,7 +135,7 @@ All surface base tokens, brand accents, and typography come strictly from `./DES
 - **Safari `overflow: hidden` + `preserve-3d` Pitfall**: Do not set `overflow: hidden` on the same element carrying `transform-style: preserve-3d`, which flattens 3D children in WebKit; clip inside each `.face` child with `backface-visibility: hidden` instead.
 - **Mobile Touch Battery & Missing Hover**: Never attach `DeviceOrientation` prompts or `gyro` clutter unexpectedly; expose clean tap presets or click-to-flip triggers on touch screens.
 
-## 7. Known Gaps & Verification Gate
+## 8. Known Gaps & Verification Gate
 
 ### Known Gaps
 - Firefox/Chromium compositing of nested `backdrop-filter` elements inside `transform-style: preserve-3d` can disable blur selectively; keep Liquid Glass capsules outside transformed `preserve-3d` parents.

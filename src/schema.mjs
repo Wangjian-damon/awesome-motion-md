@@ -5,8 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const SPEC_VERSION = '1.1';
-export const SUPPORTED_VERSIONS = new Set(['1.0', '1.1']);
+export const SPEC_VERSION = '2.0';
+export const SUPPORTED_VERSIONS = new Set(['1.0', '1.1', '2.0']);
 
 export const ALLOWED_TONES = new Set(['restrained', 'balanced', 'showcase']);
 export const ALLOWED_TIERS = new Set(['core', 'showcase']);
@@ -283,6 +283,86 @@ export const MECHANIC_COPY = {
   },
 };
 
+export const FORM_ENUMS = {
+  input_focus: new Set(['instant-ring', 'border-tint', 'float-label', 'tonal-fill']),
+  toggle: new Set(['crisp-snap', 'spring-thumb', 'squish-pop', 'flat-slide']),
+  select: new Set(['snap-list', 'fold-menu', 'spring-glass', 'native-sheet']),
+  slider_stepper: new Set(['tabular-detent', 'spring-thumb', 'crisp-step']),
+  upload: new Set(['scaleX-progress', 'dropzone-glow', 'optimistic-card']),
+  validation: new Set(['inline-grid-0fr', 'border-flash-only', 'otp-passcode-shake', 'playful-nudge', 'hud-toast']),
+};
+
+export const FORM_COPY = {
+  input_focus: {
+    'instant-ring': { en: '0ms keystroke echo + instant 2px focus ring', zh: '0ms 打字直出 + 瞬亮 2px 焦点描边' },
+    'border-tint': { en: '0ms keystroke echo + 140ms smooth focus ring tint', zh: '0ms 打字直出 + 140ms 焦点边色平顺过渡' },
+    'float-label': { en: '0ms typing + compact floating/lifting label transform (translateY + scale)', zh: '0ms 输入 + 合成层浮动标签平滑上移微缩' },
+    'tonal-fill': { en: '0ms typing + soft surface fill tint & crisp hairline focus', zh: '0ms 输入 + 柔和底色高亮与底部细线聚焦' },
+  },
+  toggle: {
+    'crisp-snap': { en: 'Switch/Checkbox/Radio: crisp <=140ms thumb/tick snap', zh: '开关/复选/单选：<=140ms 极速零过冲贴位' },
+    'spring-thumb': { en: 'Switch/Checkbox/Radio: tactile spring thumb glide + stroke tick', zh: '开关/复选/单选：弹簧阻尼滑块 + 勾号描边弹入' },
+    'squish-pop': { en: 'Switch/Checkbox/Radio: chunky 3D detent + elastic pop feedback', zh: '开关/复选/单选：实体按压下沉 + Q 弹过冲确认' },
+    'flat-slide': { en: 'Switch/Checkbox/Radio: critically damped mechanical slide, zero wobble', zh: '开关/复选/单选：临界阻尼平滑滑切，零过冲晃动' },
+  },
+  select: {
+    'snap-list': { en: 'Select/Datepicker: trigger-anchored razor list on Desktop; Bottom Sheet on Mobile', zh: '下拉/日期选择：桌面端触发角极速弹出，移动端转底部安全区抽屉' },
+    'fold-menu': { en: 'Select/Datepicker: subtle 3D fold list on Desktop; ActionSheet on Mobile', zh: '下拉/日期选择：桌面端轻折页展开，移动端转底部 ActionSheet' },
+    'spring-glass': { en: 'Select/Datepicker: frosted spring-glass menu on Desktop; detent sheet on Mobile', zh: '下拉/日期选择：桌面端毛玻璃弹簧菜单，移动端转多停靠抽屉' },
+    'native-sheet': { en: 'Select/Datepicker: flat vertical dropdown on Desktop; native Bottom Sheet on Mobile', zh: '下拉/日期选择：桌面端零缩放垂直展开，移动端原生底部菜单' },
+  },
+  slider_stepper: {
+    'tabular-detent': { en: 'Slider/Stepper: 1:1 scrubbed thumb (0ms), tabular-nums stepped readout', zh: '滑块/步进器：1:1 跟手零延迟拖柄 + 等宽数字即时刷新' },
+    'spring-thumb': { en: 'Slider/Stepper: 1:1 drag + weighted thumb detent & release settle', zh: '滑块/步进器：1:1 跟手拖拽 + 刻度磁吸微回弹落位' },
+    'crisp-step': { en: 'Slider/Stepper: 0ms track scrub + crisp button press detent', zh: '滑块/步进器：0ms 轨道跟手 + 干脆步进按键棘轮反馈' },
+  },
+  upload: {
+    'scaleX-progress': { en: 'File Upload: compositor scaleX progress bar (no width reflow)', zh: '文件上传：纯合成层 scaleX 进度推进（严禁 width 过渡重排）' },
+    'dropzone-glow': { en: 'File Upload: subtle dragover border highlight + scaleX progress fill', zh: '文件上传：拖入描边微亮 + 合成层 scaleX 平滑推进' },
+    'optimistic-card': { en: 'File Upload: 0ms optimistic attachment preview + scaleX transfer indicator', zh: '文件上传：0ms 乐观预展示附件卡片 + 合成层传输进度条' },
+  },
+  validation: {
+    'inline-grid-0fr': { en: 'Validation: smooth grid-template-rows (0fr -> 1fr) inline error (zero button jump)', zh: '表单校验：grid-template-rows (0fr→1fr) 零跳变行内报错，下方按钮零抖动' },
+    'border-flash-only': { en: 'Validation: instant semantic red ring flash + zero-jump inline message (never wobble)', zh: '表单校验：瞬时红框脉冲 + 行内提示，表单与按钮绝不左右摇晃' },
+    'otp-passcode-shake': { en: 'Validation: smooth inline Grid errors on text fields; 3-cycle damped shake only on wrong OTP/PIN', zh: '表单校验：普通字段平滑展开报错，仅 OTP/密码错码触发三段高频横抖' },
+    'playful-nudge': { en: 'Validation: localized gentle nudge (±3–7px) that never blocks immediate re-edit', zh: '表单校验：轻量局部提示微震且不锁输入框，允许立刻修改重试' },
+    'hud-toast': { en: 'Validation: centered dark HUD alert + inline focus scroll (zero widget shake)', zh: '表单校验：居中暗色 HUD 轻提示 + 焦点直达出错项，控件本身不抖' },
+  },
+};
+
+export const CANVAS_ENUMS = {
+  dnd: new Set(['none', 'drop-line-2px', 'lifted-card-spring']),
+  selection: new Set(['none', 'instant-marquee', 'stealth-handles']),
+  shortcuts: new Set(['none', 'top-16vh-hud', 'inline-kbd-hint']),
+};
+
+export const CANVAS_COPY = {
+  dnd: {
+    none: { en: 'No drag-reorder canvas layer', zh: '无自由画布拖拽排序交互' },
+    'drop-line-2px': { en: 'DnD Reorder: slight lifted shadow + 0ms crisp 2px insertion drop-line', zh: '拖拽排序：卡片轻抬阴 + 0ms 精准 2px 目标插槽线（禁止逐帧重排相邻行）' },
+    'lifted-card-spring': { en: 'DnD Reorder: tactile scale(1.03) lift + soft elevation + damped slot settle', zh: '拖拽排序：物理拎起微放大 (1.03) + 软着陆回落归槽' },
+  },
+  selection: {
+    none: { en: 'Standard native text/pointer selection', zh: '保留原生文本与标准点击选择，不额外拦截' },
+    'instant-marquee': { en: 'Canvas Selection: 0ms marquee box & crisp selection bounds', zh: '画布框选：0ms 零延迟框选线框与即选即中锚点' },
+    'stealth-handles': { en: 'Block Selection: quiet 150ms stealth handles revealed strictly on row hover/focus', zh: '块级编辑：静默写作优先，仅聚焦/悬停当前块时 150ms 柔显拖柄' },
+  },
+  shortcuts: {
+    none: { en: 'Inline keyboard hints only', zh: '仅常规焦点与键盘支持，不设全局热键悬浮层' },
+    'top-16vh-hud': { en: 'Shortcut HUD: Cmd+K anchored at top ~16vh so filtering never hops', zh: '快捷键 HUD：Cmd+K 顶部 16vh 锚定不上下跳动，结果列表 0ms 瞬筛' },
+    'inline-kbd-hint': { en: 'Shortcut HUD: lightweight kbd badges with 0ms mode switching', zh: '快捷键提示：轻量化键帽标识配 0ms 模式瞬切' },
+  },
+};
+
+export const SPATIAL_3D_ENUMS = new Set(['off', 'hero-only', 'liquid-glass', 'showcase-3d']);
+
+export const SPATIAL_3D_COPY = {
+  off: { en: 'OFF in core workflow views (strictly 2D flat performance)', zh: '工作流界面禁用 3D 与炫光效果，坚持轻量高效二维交互' },
+  'hero-only': { en: 'Hero/Showcase artifacts ONLY (±10deg clamped); strictly OFF inside forms/tables', zh: '仅限官网 Hero / 纪念卡片微倾角（±10° 封顶）；严禁进入表格与表单' },
+  'liquid-glass': { en: 'Frozen frosted translucent surfaces + specular hairlines over rich backdrops', zh: '透底彩色图层上的静态磨砂玻璃与顶部高光发丝描边（减弱动效自动冻结）' },
+  'showcase-3d': { en: 'Scoped showcase 3D tilt/flip for landing hero cards; freezes flat under reduced motion', zh: '限定落地页视觉焦点使用 3D 倾角/翻转，prefers-reduced-motion 下彻底展平' },
+};
+
 export const REQUIRED_SECTIONS = [
   '1. Motion Philosophy',
   '2. Tempo, Easing & Scale Contract',
@@ -291,6 +371,17 @@ export const REQUIRED_SECTIONS = [
   '5. Do NOT Animate',
   '6. Reduced Motion & Platform Pitfalls',
   '7. Known Gaps & Verification Gate',
+];
+
+export const REQUIRED_SECTIONS_V2 = [
+  '1. Motion Philosophy',
+  '2. Tempo, Easing & Scale Contract',
+  '3. Web, Mobile & Native Platform Contract',
+  '4. Full Component Motion Matrix',
+  '5. Signature Motion Primitives',
+  '6. Do NOT Animate',
+  '7. Reduced Motion & Platform Pitfalls',
+  '8. Known Gaps & Verification Gate',
 ];
 
 const PRIVATE_LEAK_RE = /(?:\.mk-[a-z0-9_-]+|\bv-mk-[a-z0-9_-]+|--mk-[a-z0-9_-]+)/gi;
@@ -448,6 +539,38 @@ function extractBullets(sectionBody) {
   return bullets;
 }
 
+export function parseMarkdownTable(sectionBody) {
+  const lines = String(sectionBody || '').split('\n');
+  let headers = [];
+  const rows = [];
+  let inTable = false;
+
+  const splitRow = (line) =>
+    line
+      .trim()
+      .replace(/^\|/, '')
+      .replace(/\|$/, '')
+      .split('|')
+      .map((cell) => cell.trim());
+
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+    if (!inTable) {
+      if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|\s*:?-{2,}/.test(lines[i + 1].trim())) {
+        headers = splitRow(trimmed);
+        inTable = true;
+        i++; // skip separator line
+      }
+      continue;
+    }
+    if (!trimmed.startsWith('|')) break;
+    const cells = splitRow(trimmed);
+    if (cells.length > 0) rows.push(cells);
+  }
+
+  return { headers, rows };
+}
+
 function extractPrimitives(sectionBody) {
   const primitives = [];
   const blocks = String(sectionBody || '').split(/^###\s+/m).slice(1);
@@ -485,10 +608,13 @@ export function parseMotionMd(rawText) {
   }
 
   const secByPrefix = (prefix) => sections.find((s) => s.heading.startsWith(prefix))?.content || '';
+  const isV2 = String(meta.version || '') === '2.0';
   const philosophy = secByPrefix('1.');
-  const primitives = extractPrimitives(secByPrefix('4.'));
-  const doNotAnimate = extractBullets(secByPrefix('5.'));
-  const knownGapsSection = secByPrefix('7.');
+  const platformMatrix = isV2 ? parseMarkdownTable(secByPrefix('3.')) : { headers: [], rows: [] };
+  const componentMatrix = isV2 ? parseMarkdownTable(secByPrefix('4.')) : { headers: [], rows: [] };
+  const primitives = extractPrimitives(secByPrefix(isV2 ? '5.' : '4.'));
+  const doNotAnimate = extractBullets(secByPrefix(isV2 ? '6.' : '5.'));
+  const knownGapsSection = secByPrefix(isV2 ? '8.' : '7.');
   const gapsMatch = knownGapsSection.match(/###\s+Known Gaps([\s\S]*?)(?:###|$)/i);
   const knownGaps = gapsMatch ? extractBullets(gapsMatch[1]) : [];
 
@@ -498,6 +624,8 @@ export function parseMotionMd(rawText) {
     body,
     sections,
     philosophy,
+    platformMatrix,
+    componentMatrix,
     primitives,
     doNotAnimate,
     knownGaps,
@@ -513,7 +641,7 @@ function validateCoreMetaAndSections(parsed, { expectedId = null, raw = '', requ
   if (!parsed?.hasFrontmatter) errors.push('Missing YAML frontmatter delimited by ---');
   const verStr = String(meta.version || '');
   if (!SUPPORTED_VERSIONS.has(verStr)) {
-    errors.push(`version must be "1.0" or "1.1", got "${meta.version ?? ''}"`);
+    errors.push(`version must be "1.0", "1.1", or "2.0", got "${meta.version ?? ''}"`);
   }
 
   for (const key of requiredStrings) {
@@ -582,16 +710,18 @@ function validateCoreMetaAndSections(parsed, { expectedId = null, raw = '', requ
     if (!rm[k]) errors.push(`Missing reduced_motion.${k}`);
   }
 
+  const isV2 = verStr === '2.0';
+  const reqSections = isV2 ? REQUIRED_SECTIONS_V2 : REQUIRED_SECTIONS;
   const actualHeadings = (parsed?.sections || []).map((s) => s.heading);
-  for (let i = 0; i < REQUIRED_SECTIONS.length; i++) {
-    const req = REQUIRED_SECTIONS[i];
+  for (let i = 0; i < reqSections.length; i++) {
+    const req = reqSections[i];
     if (actualHeadings[i] !== req) {
       errors.push(`Section #${i + 1} must be "## ${req}", got "${actualHeadings[i] ? `## ${actualHeadings[i]}` : '(missing)'}"`);
     }
   }
 
   if ((parsed?.doNotAnimate || []).length < 3) {
-    errors.push('Section 5 (Do NOT Animate) must list at least 3 explicit exclusions');
+    errors.push(`Section ${isV2 ? '6' : '5'} (Do NOT Animate) must list at least 3 explicit exclusions`);
   }
 
   const sourceToScan = raw || parsed?.body || '';
@@ -599,6 +729,40 @@ function validateCoreMetaAndSections(parsed, { expectedId = null, raw = '', requ
   if (leaks.length > 0) errors.push(`Detected private library leak identifiers: ${leaks.join(', ')}`);
 
   return errors;
+}
+
+function validateV2SurfaceContracts(meta, parsed, errors, { requireFormsCanvas = true, minComponentRows = 20 } = {}) {
+  if (requireFormsCanvas) {
+    const forms = meta.forms || {};
+    for (const [axis, allowed] of Object.entries(FORM_ENUMS)) {
+      if (!forms[axis] || !allowed.has(forms[axis])) {
+        errors.push(`Invalid or missing forms.${axis}: "${forms[axis] ?? ''}" (allowed: ${[...allowed].join(', ')})`);
+      }
+    }
+    const canvas = meta.canvas || {};
+    for (const [axis, allowed] of Object.entries(CANVAS_ENUMS)) {
+      if (!canvas[axis] || !allowed.has(canvas[axis])) {
+        errors.push(`Invalid or missing canvas.${axis}: "${canvas[axis] ?? ''}" (allowed: ${[...allowed].join(', ')})`);
+      }
+    }
+    if (!meta.spatial_3d || !SPATIAL_3D_ENUMS.has(meta.spatial_3d)) {
+      errors.push(`Invalid or missing spatial_3d: "${meta.spatial_3d ?? ''}" (allowed: ${[...SPATIAL_3D_ENUMS].join(', ')})`);
+    }
+  }
+
+  const nm = meta.native_mapping || {};
+  for (const plat of ['ios', 'android', 'miniprogram']) {
+    if (!nm[plat] || typeof nm[plat] !== 'string' || !nm[plat].trim()) {
+      errors.push(`Missing native_mapping.${plat}`);
+    }
+  }
+
+  if ((parsed?.platformMatrix?.rows || []).length < 4) {
+    errors.push('Section 3 (Web, Mobile & Native Platform Contract) must include at least 4 platform rows (Web, Mobile H5, iOS/Android, MiniProgram)');
+  }
+  if ((parsed?.componentMatrix?.rows || []).length < minComponentRows) {
+    errors.push(`Section 4 (Full Component Motion Matrix) must enumerate at least ${minComponentRows} components, got ${(parsed?.componentMatrix?.rows || []).length}`);
+  }
 }
 
 export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
@@ -629,8 +793,8 @@ export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
     }
   }
 
-  // v1.1 Macro motion matrix & scenario tags
-  if (verStr === '1.1' || meta.macro || meta.scenarios) {
+  // v1.1+ Macro motion matrix & scenario tags
+  if (verStr === '1.1' || verStr === '2.0' || meta.macro || meta.scenarios) {
     const macro = meta.macro || {};
     for (const [axis, allowed] of Object.entries(MACRO_ENUMS)) {
       if (!macro[axis] || !allowed.has(macro[axis])) {
@@ -638,7 +802,7 @@ export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
       }
     }
     if (!Array.isArray(meta.scenarios) || meta.scenarios.length === 0) {
-      errors.push('scenarios must be a non-empty array for SPEC v1.1');
+      errors.push(`scenarios must be a non-empty array for SPEC v${verStr || '1.1'}`);
     } else {
       for (const sc of meta.scenarios) {
         if (!ALLOWED_SCENARIOS.has(sc)) {
@@ -648,19 +812,50 @@ export function validateMotionMd(parsed, { expectedId = null, raw = '' } = {}) {
     }
   }
 
+  if (verStr === '2.0') {
+    validateV2SurfaceContracts(meta, parsed, errors, { requireFormsCanvas: true, minComponentRows: 20 });
+  }
+
+  return { ok: errors.length === 0, errors };
+}
+
+export function validateStandardMd(parsed, { raw = '' } = {}) {
+  const meta = parsed?.meta || {};
+  const errors = validateMotionMd(parsed, { expectedId: 'standard', raw }).errors;
+
+  if (String(meta.version || '') !== '2.0') {
+    errors.push(`Universal base standard version must be "2.0", got "${meta.version ?? ''}"`);
+  }
+  if (meta.kind !== 'standard') {
+    errors.push(`Universal base standard kind must be "standard", got "${meta.kind ?? ''}"`);
+  }
+  if (!meta.name_zh || typeof meta.name_zh !== 'string') {
+    errors.push('Missing required frontmatter string: name_zh');
+  }
+  if ((parsed?.componentMatrix?.rows || []).length < 25) {
+    errors.push(`standard/MOTION.md Section 4 must enumerate at least 25 components, got ${(parsed?.componentMatrix?.rows || []).length}`);
+  }
+  if (!Array.isArray(meta.primitives_zh) || meta.primitives_zh.length < 3) {
+    errors.push('standard/MOTION.md primitives_zh must contain at least 3 localized Chinese primitives');
+  }
+  if (!Array.isArray(meta.do_not_zh) || meta.do_not_zh.length < 3) {
+    errors.push('standard/MOTION.md do_not_zh must contain at least 3 localized Chinese exclusions');
+  }
+
   return { ok: errors.length === 0, errors };
 }
 
 export function validatePatternMd(parsed, { expectedId = null, raw = '', knownBrandIds = null } = {}) {
   const meta = parsed?.meta || {};
+  const verStr = String(meta.version || '');
   const errors = validateCoreMetaAndSections(parsed, {
     expectedId,
     raw,
     requiredStrings: ['id', 'name', 'name_zh', 'tagline', 'tagline_zh', 'tier', 'tone', 'inherits', 'analysis_basis'],
   });
 
-  if (String(meta.version || '') !== '1.1') {
-    errors.push(`Pattern category version must be "1.1", got "${meta.version ?? ''}"`);
+  if (verStr !== '1.1' && verStr !== '2.0') {
+    errors.push(`Pattern category version must be "1.1" or "2.0", got "${meta.version ?? ''}"`);
   }
   if (meta.kind !== 'pattern') {
     errors.push(`Pattern category kind must be "pattern", got "${meta.kind ?? ''}"`);
@@ -686,6 +881,10 @@ export function validatePatternMd(parsed, { expectedId = null, raw = '', knownBr
     errors.push('do_not_zh must contain at least 3 localized Chinese exclusions');
   }
 
+  if (verStr === '2.0') {
+    validateV2SurfaceContracts(meta, parsed, errors, { requireFormsCanvas: false, minComponentRows: 4 });
+  }
+
   return { ok: errors.length === 0, errors };
 }
 
@@ -705,15 +904,37 @@ function describeMacro(axis, value, lang) {
   return lang === 'zh' ? rec.zh : rec.en;
 }
 
+function describeForm(axis, value, lang) {
+  const rec = FORM_COPY[axis]?.[value];
+  if (!rec) return value || '';
+  return lang === 'zh' ? rec.zh : rec.en;
+}
+
+function describeCanvas(axis, value, lang) {
+  const rec = CANVAS_COPY[axis]?.[value];
+  if (!rec) return value || '';
+  return lang === 'zh' ? rec.zh : rec.en;
+}
+
+function describeSpatial3d(value, lang) {
+  const rec = SPATIAL_3D_COPY[value];
+  if (!rec) return value || '';
+  return lang === 'zh' ? rec.zh : rec.en;
+}
+
 export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
   const meta = parsedOrBrand?.meta || parsedOrBrand || {};
   const primitives = (parsedOrBrand?.primitives || []).slice(0, 3);
   const donts = (parsedOrBrand?.doNotAnimate || []).slice(0, 3).map(cleanMdInline);
   const name = meta.name || meta.id;
+  const isStandard = meta.kind === 'standard' || meta.id === 'standard';
   const tempo = meta.tempo || {};
   const easing = meta.easing || {};
   const mech = meta.mechanics || {};
   const macro = meta.macro || null;
+  const forms = meta.forms || null;
+  const canvas = meta.canvas || null;
+  const nm = meta.native_mapping || null;
   const useZh = String(lang).toLowerCase() === 'zh';
 
   const springLine = meta.spring
@@ -740,13 +961,46 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
           `  · 手势与物理拖拽：${describeMacro('gesture', macro.gesture, 'zh')}`,
         ]
       : [];
+    const formLines = forms
+      ? [
+          '- 表单全组件动效契约（覆盖输入、开关、选择器、滑块、上传与校验）：',
+          `  · 输入框聚焦与浮动标签：${describeForm('input_focus', forms.input_focus, 'zh')}`,
+          `  · 开关 / 复选 / 单选：${describeForm('toggle', forms.toggle, 'zh')}`,
+          `  · 下拉 / 日期选择：${describeForm('select', forms.select, 'zh')}`,
+          `  · 滑块 / 步进器：${describeForm('slider_stepper', forms.slider_stepper, 'zh')}`,
+          `  · 文件上传 / 拖拽区：${describeForm('upload', forms.upload, 'zh')}`,
+          `  · 校验错误与提交反馈：${describeForm('validation', forms.validation, 'zh')}`,
+        ]
+      : [];
+    const canvasLines = canvas
+      ? [
+          '- 画布拖拽、框选、快捷键与 Showcase 3D 边界：',
+          `  · 列表/看板拖拽排序：${describeCanvas('dnd', canvas.dnd, 'zh')}`,
+          `  · 框选与块级手柄：${describeCanvas('selection', canvas.selection, 'zh')}`,
+          `  · 快捷键 HUD：${describeCanvas('shortcuts', canvas.shortcuts, 'zh')}`,
+          ...(meta.spatial_3d ? [`  · 3D 与材质边界：${describeSpatial3d(meta.spatial_3d, 'zh')}`] : []),
+        ]
+      : [];
+    const platformLines = nm
+      ? [
+          '- Web 桌面端、移动端与原生实现对照契约：',
+          '  · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键',
+          '  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚',
+          `  · iOS (SwiftUI / UIKit)：${nm.ios}`,
+          `  · Android (Jetpack Compose)：${nm.android}`,
+          `  · 小程序 (WXS / Skyline)：${nm.miniprogram}`,
+        ]
+      : [];
+    const intro = isStandard
+      ? `请严格遵循《${meta.name_zh || name}（MOTION.md v2.0 开放标准）》来设计或升级当前全套交互动效（与 DESIGN.md 正交，绝不改动原有视觉色板与字体）：`
+      : `请按「${name}」MOTION.md v2.0 物理动效标准升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：`;
     return [
-      `请按「${name}」专属的物理动效机制来升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：`,
+      intro,
       '',
-      `- 品牌动态气质：${meta.tagline_zh || meta.tagline}`,
+      `- 动态定位：${meta.tagline_zh || meta.tagline}`,
       `- 时长阶梯：按压 ${tempo.press} ｜ 微交互 ${tempo.micro} ｜ 浮层入场 ${tempo.enter} ｜ 面板 ${tempo.panel} ｜ 硬上限 ${tempo.max}`,
       `- 缓动曲线：入场 ${easing.enter} ｜ 形变位移 ${easing.move} ｜ 退场 ${easing.exit}${springLine}`,
-      '- 专属物理行为机制（区别于其他品牌的核心特征）：',
+      '- 基础控件与浮层机制：',
       `  · 按压反馈：${describeMechanic('press', mech.press, 'zh')}`,
       `  · 浮层/菜单弹出：${describeMechanic('popover', mech.popover, 'zh')}`,
       `  · 按钮态变：${describeMechanic('state_button', mech.state_button, 'zh')}`,
@@ -754,11 +1008,14 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
       `  · 通知/Toast：${describeMechanic('toast', mech.toast, 'zh')}`,
       `  · 折叠展开：${describeMechanic('accordion', mech.accordion, 'zh')}`,
       ...macroLines,
+      ...formLines,
+      ...canvasLines,
+      ...platformLines,
       ...(sigLines.length ? ['- 重点招牌原语：', ...sigLines] : []),
       ...(dontLines.length ? ['- 明确不要加动效（Do NOT Animate）：', ...dontLines] : []),
-      '- 工程底线：仅动 transform / opacity（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。',
+      '- 工程底线：仅动 transform / opacity / grid-template-rows / stroke-dashoffset（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。',
       '',
-      `来源：awesome-motion-md · ${name} MOTION.md（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）`,
+      `来源：awesome-motion-md · ${isStandard ? 'Open Standard v2.0' : `${name} MOTION.md`}（零安装，直接粘贴至 Cursor / Claude / v0 / Lovable / ChatGPT）`,
     ].join('\n');
   }
 
@@ -773,13 +1030,46 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
         `  * Gesture physics: ${describeMacro('gesture', macro.gesture, 'en')}`,
       ]
     : [];
+  const formLines = forms
+    ? [
+        '- Full form component contract (inputs, toggles, selects, sliders, uploads, validation):',
+        `  * Input & Label: ${describeForm('input_focus', forms.input_focus, 'en')}`,
+        `  * Toggles: ${describeForm('toggle', forms.toggle, 'en')}`,
+        `  * Select / Datepicker: ${describeForm('select', forms.select, 'en')}`,
+        `  * Slider / Stepper: ${describeForm('slider_stepper', forms.slider_stepper, 'en')}`,
+        `  * Upload / Dropzone: ${describeForm('upload', forms.upload, 'en')}`,
+        `  * Validation / Inline Error: ${describeForm('validation', forms.validation, 'en')}`,
+      ]
+    : [];
+  const canvasLines = canvas
+    ? [
+        '- Canvas DnD, selection, shortcuts & Showcase 3D scope:',
+        `  * DnD reorder: ${describeCanvas('dnd', canvas.dnd, 'en')}`,
+        `  * Selection: ${describeCanvas('selection', canvas.selection, 'en')}`,
+        `  * Shortcut HUD: ${describeCanvas('shortcuts', canvas.shortcuts, 'en')}`,
+        ...(meta.spatial_3d ? [`  * 3D & material boundary: ${describeSpatial3d(meta.spatial_3d, 'en')}`] : []),
+      ]
+    : [];
+  const platformLines = nm
+    ? [
+        '- Web Desktop vs. Mobile & Native implementation contract:',
+        '  * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation',
+        '  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup',
+        `  * iOS (SwiftUI / UIKit): ${nm.ios}`,
+        `  * Android (Jetpack Compose): ${nm.android}`,
+        `  * MiniProgram (WXS / Skyline): ${nm.miniprogram}`,
+      ]
+    : [];
+  const introEn = isStandard
+    ? `Adopt the ${name} v2.0 specification to govern full-surface UI motion across Web, Mobile, and Native (preserve my existing colors, fonts, and DESIGN.md untouched):`
+    : `Upgrade this UI's motion physics and full component contract to match ${name} (${meta.version === '2.0' ? 'SPEC v2.0' : 'SPEC v1.1'} — preserve my existing DESIGN.md colors and fonts):`;
   return [
-    `Upgrade this UI's motion physics and interaction mechanics to match ${name} specifically (preserve my existing colors, fonts, and DESIGN.md — do NOT apply generic one-size-fits-all animations):`,
+    introEn,
     '',
-    `- Brand kinetic feel: ${meta.tagline}`,
+    `- Kinetic character: ${meta.tagline}`,
     `- Tempo ladder: press ${tempo.press} | micro ${tempo.micro} | enter ${tempo.enter} | panel ${tempo.panel} | hard max ${tempo.max}`,
     `- Curves: enter ${easing.enter} | move ${easing.move} | exit ${easing.exit}${springLine}`,
-    '- Brand-specific interaction mechanics (what makes this product feel unmistakably different):',
+    '- Core controls & overlay mechanics:',
     `  * Press: ${describeMechanic('press', mech.press, 'en')}`,
     `  * Popover / menu: ${describeMechanic('popover', mech.popover, 'en')}`,
     `  * State button: ${describeMechanic('state_button', mech.state_button, 'en')}`,
@@ -787,42 +1077,54 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
     `  * Toast / alert: ${describeMechanic('toast', mech.toast, 'en')}`,
     `  * Accordion: ${describeMechanic('accordion', mech.accordion, 'en')}`,
     ...macroLines,
+    ...formLines,
+    ...canvasLines,
+    ...platformLines,
     ...(sigLines.length ? ['- Signature primitives:', ...sigLines] : []),
     ...(dontLines.length ? ['- Do NOT animate:', ...dontLines] : []),
-    '- Engineering floor: compositor-only (transform & opacity, NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; min-w-0 + truncate on flex/grid text; tabular-nums on numbers.',
+    '- Engineering floor: compositor-only (transform / opacity / grid-template-rows / stroke-dashoffset; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; min-w-0 + truncate on flex/grid text; tabular-nums on numbers.',
     '',
-    `Source: awesome-motion-md · ${name} MOTION.md (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)`,
+    `Source: awesome-motion-md · ${isStandard ? 'Universal Base Standard v2.0' : `${name} MOTION.md`} (zero deps — paste into Cursor, Claude, ChatGPT, v0, or Lovable)`,
   ].join('\n');
 }
 
-export function buildRepoSetupPrompt(brand, { lang = 'en' } = {}) {
-  const id = brand.id;
-  const name = brand.name || id;
-  const rawUrl = `https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/motion-md/${id}/MOTION.md`;
-  const tempoMax = brand.tempo?.max || '360ms';
+function rawPathForMeta(meta) {
+  if (meta.kind === 'standard' || meta.id === 'standard') return 'standard/MOTION.md';
+  if (meta.kind === 'pattern') return `patterns/${meta.id}/MOTION.md`;
+  return `motion-md/${meta.id}/MOTION.md`;
+}
+
+export function buildRepoSetupPrompt(item, { lang = 'en' } = {}) {
+  const id = item.id;
+  const name = item.kind === 'pattern' && String(lang).toLowerCase() === 'zh'
+    ? `${item.name_zh || item.name} (${item.name})`
+    : (item.name || id);
+  const rawUrl = `https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/${rawPathForMeta(item)}`;
+  const tempoMax = item.tempo?.max || '380ms';
 
   if (String(lang).toLowerCase() === 'zh') {
     return [
-      `请为当前仓库持久化接入 ${name} 风格的 MOTION.md 规范（与 DESIGN.md 互补）：`,
+      `请为当前仓库持久化接入「${name}」MOTION.md v2.0 规范（与 DESIGN.md 互补）：`,
       '',
-      `1. 运行 \`npx github:Wangjian-damon/awesome-motion-md add ${id}\`（或下载 ${rawUrl}）保存为项目根目录 \`./MOTION.md\`。`,
-      `2. 在 \`AGENTS.md\` / \`CLAUDE.md\`（或 Cursor 规则）追加两行：「构建或修改 UI 前，先读 \`./DESIGN.md\` 继承视觉 Token，再读 \`./MOTION.md\` 严格遵守动态节奏、交互状态与 Do NOT Animate 克制清单。」`,
+      `1. 运行 \`npx github:Wangjian-damon/awesome-motion-md add ${id}\`（或下载 ${rawUrl}）保存规范文档至 \`./MOTION.md\`。`,
+      `2. 在 \`AGENTS.md\` / \`CLAUDE.md\`（或 Cursor 规则）追加两行：「构建或修改 UI 前，先读 \`./DESIGN.md\` 继承视觉 Token，再读 \`./MOTION.md\` 严格遵守 Web/移动端契约、全组件动作矩阵与 Do NOT Animate 克制清单。」`,
       `3. 严禁覆盖 \`./DESIGN.md\` 配色与字体；常规过渡 <= ${tempoMax}，所有 :hover 包在 \`@media (hover: hover)\`，完整实现 \`prefers-reduced-motion: reduce\`。`,
       `4. 交付前运行 \`npx github:Wangjian-damon/motion-kit lint ./src\` 做静态体检。`,
     ].join('\n');
   }
 
   return [
-    `Persist the ${name} MOTION.md specification into this repository (the dynamic companion to DESIGN.md):`,
+    `Persist the ${name} MOTION.md v2.0 specification into this repository (the dynamic companion to DESIGN.md):`,
     '',
     `1. Run \`npx github:Wangjian-damon/awesome-motion-md add ${id}\` (or fetch ${rawUrl}) to save \`./MOTION.md\` at project root.`,
-    `2. Add two lines to \`AGENTS.md\` / \`CLAUDE.md\` (or Cursor rules): "Before building or editing UI, read \`./DESIGN.md\` for visual tokens and \`./MOTION.md\` for motion tempo, interaction states, and Do-NOT-Animate rules."`,
+    `2. Add two lines to \`AGENTS.md\` / \`CLAUDE.md\` (or Cursor rules): "Before building or editing UI, read \`./DESIGN.md\` for visual tokens and \`./MOTION.md\` for the Web/Mobile contract, component motion matrix, and Do-NOT-Animate rules."`,
     `3. Preserve all brand tokens from \`./DESIGN.md\`; keep routine transitions <= ${tempoMax}, scope :hover inside \`@media (hover: hover)\`, and honor \`prefers-reduced-motion: reduce\`.`,
     `4. Before shipping UI changes, run \`npx github:Wangjian-damon/motion-kit lint ./src\`.`,
   ].join('\n');
 }
 
 export const buildAgentPrompt = buildRepoSetupPrompt;
+export const buildPatternRepoSetupPrompt = buildRepoSetupPrompt;
 
 export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {}) {
   const meta = parsedOrPattern?.meta || parsedOrPattern || {};
@@ -833,6 +1135,7 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
   const tempo = meta.tempo || {};
   const easing = meta.easing || {};
   const related = Array.isArray(meta.related_brands) ? meta.related_brands : [];
+  const nm = meta.native_mapping || null;
   const isShowcase = meta.tier === 'showcase';
   const useZh = String(lang).toLowerCase() === 'zh';
 
@@ -848,6 +1151,15 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
     const tierNote = isShowcase
       ? 'Showcase 展示级（仅限 Hero 主视觉 / 会员卡片 / 落地页焦点，严禁用于高频表单、表格或日常工作流）'
       : 'Core 核心级（适用于高频业务与日常交互主界面）';
+    const platLines = nm
+      ? [
+          '- 跨平台对照（Web / 移动端 / 原生）：',
+          '  · Web 与移动端差异：桌面端严格使用 @media (hover: hover) 与触发角锚定；移动端切换安全区 Bottom Sheet、>=44px 热区与 pointercancel 必回滚',
+          `  · iOS 原生实现：${nm.ios}`,
+          `  · Android Compose：${nm.android}`,
+          `  · 小程序 WXS / Skyline：${nm.miniprogram}`,
+        ]
+      : [];
 
     return [
       `请按「${nameZh}（${nameEn}）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：`,
@@ -857,6 +1169,7 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
       `- 时长阶梯：按压 ${tempo.press} ｜ 微交互 ${tempo.micro} ｜ 入场 ${tempo.enter} ｜ 面板 ${tempo.panel} ｜ 硬上限 ${tempo.max}`,
       `- 缓动曲线：入场 ${easing.enter} ｜ 形变位移 ${easing.move} ｜ 退场 ${easing.exit}`,
       ...(related.length ? [`- 代表参考产品：${related.join(', ')}`] : []),
+      ...platLines,
       ...(sigLines.length ? ['- 核心原语规范：', ...sigLines] : []),
       ...(dontLines.length ? ['- 明确不要加动效（Do NOT Animate）：', ...dontLines] : []),
       '- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。',
@@ -870,6 +1183,15 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
   const tierNote = isShowcase
     ? 'Showcase tier (strictly for Hero cards, promo artifacts & landing focal moments — NEVER apply to dense tables, forms, or daily CRUD flows)'
     : 'Core tier (safe for daily production workflows and high-frequency UI)';
+  const platLines = nm
+    ? [
+        '- Web vs. Mobile & Native parity:',
+        '  * Web vs. Mobile: wrap :hover in @media (hover: hover); convert menus/selects to safe-area Bottom Sheets on mobile with >=44px hit targets & pointercancel safety',
+        `  * iOS: ${nm.ios}`,
+        `  * Android: ${nm.android}`,
+        `  * MiniProgram: ${nm.miniprogram}`,
+      ]
+    : [];
 
   return [
     `Upgrade this component's motion architecture using the "${nameEn}" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):`,
@@ -879,6 +1201,7 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
     `- Tempo ladder: press ${tempo.press} | micro ${tempo.micro} | enter ${tempo.enter} | panel ${tempo.panel} | hard max ${tempo.max}`,
     `- Curves: enter ${easing.enter} | move ${easing.move} | exit ${easing.exit}`,
     ...(related.length ? [`- Reference products: ${related.join(', ')}`] : []),
+    ...platLines,
     ...(sigLines.length ? ['- Domain primitives:', ...sigLines] : []),
     ...(dontLines.length ? ['- Do NOT animate:', ...dontLines] : []),
     '- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.',
@@ -887,32 +1210,13 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
   ].join('\n');
 }
 
-export function buildPatternRepoSetupPrompt(pattern, { lang = 'en' } = {}) {
-  const id = pattern.id;
-  const name = pattern.name || id;
-  const nameZh = pattern.name_zh || name;
-  const rawUrl = `https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/patterns/${id}/MOTION.md`;
-  const tempoMax = pattern.tempo?.max || '420ms';
-
-  if (String(lang).toLowerCase() === 'zh') {
-    return [
-      `请为当前仓库持久化接入「${nameZh} (${name})」场景动效规范（与 DESIGN.md 互补）：`,
-      '',
-      `1. 运行 \`npx github:Wangjian-damon/awesome-motion-md add ${id}\`（或下载 ${rawUrl}）保存规范文档。`,
-      `2. 在 \`AGENTS.md\` / \`CLAUDE.md\` 声明该模块的动效必须遵守此场景的节奏阶梯、核心原语与 Do NOT Animate 克制边界。`,
-      `3. 严禁覆盖 \`./DESIGN.md\` 视觉 Token；常规过渡 <= ${tempoMax}，所有 :hover 包在 \`@media (hover: hover)\`，完整实现 \`prefers-reduced-motion: reduce\`。`,
-      `4. 交付前运行 \`npx github:Wangjian-damon/motion-kit lint ./src\` 做静态体检。`,
-    ].join('\n');
-  }
-
-  return [
-    `Persist the ${name} domain MOTION.md specification into this repository (complementary to DESIGN.md):`,
-    '',
-    `1. Run \`npx github:Wangjian-damon/awesome-motion-md add ${id}\` (or fetch ${rawUrl}) to save \`./MOTION.md\`.`,
-    `2. Reference it in \`AGENTS.md\` / \`CLAUDE.md\` so components in this domain honor its tempo ladder, primitives, and Do-NOT-Animate rules.`,
-    `3. Preserve all brand tokens from \`./DESIGN.md\`; keep routine transitions <= ${tempoMax}, scope :hover inside \`@media (hover: hover)\`, and honor \`prefers-reduced-motion: reduce\`.`,
-    `4. Before shipping UI changes, run \`npx github:Wangjian-damon/motion-kit lint ./src\`.`,
-  ].join('\n');
+export function loadStandard(rootDir) {
+  const filePath = path.join(rootDir, 'standard', 'MOTION.md');
+  if (!fs.existsSync(filePath)) return null;
+  const raw = fs.readFileSync(filePath, 'utf8');
+  const parsed = parseMotionMd(raw);
+  const validation = validateStandardMd(parsed, { raw });
+  return { dirId: 'standard', kind: 'standard', relPath: 'standard/MOTION.md', raw, parsed, validation };
 }
 
 export function loadAllBrands(rootDir) {

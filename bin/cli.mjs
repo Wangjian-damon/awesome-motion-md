@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   SPEC_VERSION,
+  loadStandard,
   loadAllBrands,
   loadAllPatterns,
   buildInstantPrompt,
@@ -47,39 +48,50 @@ const cmd = positional[0] || 'help';
 
 function printHelp() {
   console.log(`
-awesome-motion-md · Curated MOTION.md specs for 8 motion categories & 25 iconic websites/apps (Spec v${SPEC_VERSION})
+awesome-motion-md · MOTION.md v${SPEC_VERSION} Open Standard + 8 motion categories & 25 iconic websites/apps
 
 Usage:
   npx github:Wangjian-damon/awesome-motion-md list
-  npx github:Wangjian-damon/awesome-motion-md prompt <brand-or-category> [--mode instant|setup] [--lang en|zh]
-  npx github:Wangjian-damon/awesome-motion-md add <brand-or-category> [--out MOTION.md] [--force]
-  npx github:Wangjian-damon/awesome-motion-md show <brand-or-category>
+  npx github:Wangjian-damon/awesome-motion-md prompt <standard|brand|category> [--mode instant|setup] [--lang en|zh]
+  npx github:Wangjian-damon/awesome-motion-md add <standard|brand|category> [--out MOTION.md] [--force]
+  npx github:Wangjian-damon/awesome-motion-md show <standard|brand|category>
   npx github:Wangjian-damon/awesome-motion-md validate
 
 Examples:
-  npx github:Wangjian-damon/awesome-motion-md prompt data-viz --lang zh    # Category AI prompt (Data Viz & Charts)
-  npx github:Wangjian-damon/awesome-motion-md prompt duolingo             # Brand AI prompt
-  npx github:Wangjian-damon/awesome-motion-md add forms-validation        # Write ./MOTION.md to repo root
+  npx github:Wangjian-damon/awesome-motion-md prompt standard --lang zh   # Universal Open Standard prompt
+  npx github:Wangjian-damon/awesome-motion-md add standard               # Write neutral standard ./MOTION.md
+  npx github:Wangjian-damon/awesome-motion-md prompt data-viz --lang zh  # Category AI prompt (Data Viz & Charts)
+  npx github:Wangjian-damon/awesome-motion-md prompt linear             # Brand AI prompt
 
 Verify compliance in any repo with MotionKit's zero-dep static auditor:
   npx github:Wangjian-damon/motion-kit lint ./src
 `.trim());
 }
 
-function findTarget(brands, patterns, rawId) {
+function findTarget(standard, brands, patterns, rawId) {
   const id = String(rawId || '').trim().toLowerCase();
+  if (standard && (id === 'standard' || id === 'std' || id === 'base')) return standard;
   const pat = patterns.find((p) => p.dirId === id || p.parsed.meta.id === id);
   if (pat) return pat;
   return brands.find((b) => b.dirId === id || b.parsed.meta.id === id) || null;
 }
 
+const standard = loadStandard(ROOT);
 const brands = loadAllBrands(ROOT);
 const patterns = loadAllPatterns(ROOT, { knownBrandIds: new Set(brands.map((b) => b.dirId)) });
 
 if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
   printHelp();
 } else if (cmd === 'list') {
-  console.log(`\nawesome-motion-md · ${patterns.length} motion categories × ${brands.length} iconic brand specs (Spec v${SPEC_VERSION})\n`);
+  console.log(`\nawesome-motion-md · Open Standard v${SPEC_VERSION} + ${patterns.length} motion categories × ${brands.length} iconic brand specs\n`);
+  if (standard) {
+    const sm = standard.parsed.meta;
+    console.log('Universal Open Standard (1):');
+    console.log(
+      `  ${sm.id.padEnd(20)} ${'standard'.padEnd(9)} max ${(sm.tempo?.max || '').padEnd(6)} ${sm.name} (${sm.name_zh})`,
+    );
+    console.log('');
+  }
   console.log(`Motion Pattern Categories (${patterns.length}):`);
   for (const p of patterns) {
     const m = p.parsed.meta;
@@ -94,19 +106,19 @@ if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
       `  ${m.id.padEnd(13)} ${m.name.padEnd(18)} max ${(m.tempo?.max || '').padEnd(6)} [${m.tone.padEnd(10)}] ${m.tagline}`,
     );
   }
-  console.log('\nZero-setup AI prompt: npx github:Wangjian-damon/awesome-motion-md prompt <brand-or-category>');
-  console.log('Write to repo root:   npx github:Wangjian-damon/awesome-motion-md add <brand-or-category>\n');
+  console.log('\nZero-setup AI prompt: npx github:Wangjian-damon/awesome-motion-md prompt <standard|brand|category>');
+  console.log('Write to repo root:   npx github:Wangjian-damon/awesome-motion-md add <standard|brand|category>\n');
 } else if (cmd === 'show') {
-  const target = findTarget(brands, patterns, positional[1]);
+  const target = findTarget(standard, brands, patterns, positional[1]);
   if (!target) {
-    console.error(`Error: Unknown brand or pattern category "${positional[1] || ''}". Run "list" to inspect available MOTION.md specs.`);
+    console.error(`Error: Unknown spec "${positional[1] || ''}". Try "standard" or run "list" to inspect available MOTION.md specs.`);
     process.exit(1);
   }
   process.stdout.write(target.raw);
 } else if (cmd === 'prompt') {
-  const target = findTarget(brands, patterns, positional[1]);
+  const target = findTarget(standard, brands, patterns, positional[1]);
   if (!target) {
-    console.error(`Error: Unknown brand or pattern category "${positional[1] || ''}". Run "list" to inspect available MOTION.md specs.`);
+    console.error(`Error: Unknown spec "${positional[1] || ''}". Try "standard" or run "list" to inspect available MOTION.md specs.`);
     process.exit(1);
   }
   const lang = flagValues['--lang'] || 'en';
@@ -118,9 +130,9 @@ if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
     console.log(isPattern ? buildPatternInstantPrompt(target.parsed, { lang }) : buildInstantPrompt(target.parsed, { lang }));
   }
 } else if (cmd === 'add') {
-  const target = findTarget(brands, patterns, positional[1]);
+  const target = findTarget(standard, brands, patterns, positional[1]);
   if (!target) {
-    console.error(`Error: Unknown brand or pattern category "${positional[1] || ''}". Run "list" to inspect available MOTION.md specs.`);
+    console.error(`Error: Unknown spec "${positional[1] || ''}". Try "standard" or run "list" to inspect available MOTION.md specs.`);
     process.exit(1);
   }
   const outRel = flagValues['--out'] || 'MOTION.md';
@@ -144,9 +156,21 @@ if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
   console.log('  3. Audit your code before shipping:');
   console.log('     npx github:Wangjian-damon/motion-kit lint ./src');
 } else if (cmd === 'validate') {
+  let stdOk = 0;
   let brandOk = 0;
   let patOk = 0;
   let failCount = 0;
+  if (!standard) {
+    failCount++;
+    console.error('  ✗ standard/MOTION.md missing');
+  } else if (standard.validation.ok) {
+    stdOk = 1;
+    console.log(`  ✓ ${standard.relPath} (${standard.parsed.lineCount} lines, max ${standard.parsed.meta.tempo.max}, ${standard.parsed.meta.budget.specs.length} specs)`);
+  } else {
+    failCount++;
+    console.error(`  ✗ ${standard.relPath}`);
+    for (const e of standard.validation.errors) console.error(`      - ${e}`);
+  }
   for (const b of brands) {
     if (b.validation.ok) {
       brandOk++;
@@ -167,7 +191,7 @@ if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
       for (const e of p.validation.errors) console.error(`      - ${e}`);
     }
   }
-  console.log(`\nValidated ${brandOk}/${brands.length} brands and ${patOk}/${patterns.length} pattern categories against SPEC.md v${SPEC_VERSION}.`);
+  console.log(`\nValidated ${stdOk}/1 standard, ${brandOk}/${brands.length} brands, and ${patOk}/${patterns.length} pattern categories against SPEC.md v${SPEC_VERSION}.`);
   if (failCount > 0) process.exit(1);
 } else {
   console.error(`Unknown command: ${cmd}`);

@@ -1,5 +1,5 @@
 ---
-version: "1.1"
+version: "2.0"
 kind: pattern
 id: ai-multimodal
 name: AI & Multimodal
@@ -33,6 +33,10 @@ easing:
   move: cubic-bezier(0.25, 1, 0.5, 1)
   exit: cubic-bezier(0.4, 0, 1, 1)
   press: cubic-bezier(0.2, 0, 0, 1)
+native_mapping:
+  ios: "SwiftUI smooth chunk opacity + ScrollViewReader respect user upward drag >36pt"
+  android: "Compose LazyColumn userScrollEnabled smart follow + animated Voice Orb scale"
+  miniprogram: "WXSS 220ms appended span fade + scroll-view smart lock + bottom composer safe-area"
 budget:
   max_specs: 5
   specs:
@@ -82,7 +86,14 @@ All palette tokens, bubble surfaces, monochrome/syntax typography, and brand acc
 - **Compositor-only Voice Orb**: Animate voice states (`Listening / Thinking / Speaking`) with crisp `transform: scale()` and `opacity` layers — NEVER `box-shadow` blur spreads or CPU-heavy multi-layer `blur-3xl` glow blobs.
 - **Scroll-respect invariant**: Never fight `scrollTop` once the user is `> 36px` away from bottom. Offer a quiet floating `↓ Jump to latest` pill instead.
 
-## 3. Interaction State Matrix
+## 3. Web, Mobile & Native Platform Contract
+
+| Platform Target | Hover & Pointer Rules | Overlay / Container Strategy | Touch & Safe Area Guardrails | Runtime & Native Equivalence |
+|---|---|---|---|---|
+| **Web Desktop** | Strict `@media (hover: hover)`; keyboard focus parity | Corner-anchored overlays / instant tables | Precision mouse & keyboard shortcut flow | Passive scroll + compositor transforms `<=380ms` |
+| **Mobile Web / H5** | Zero sticky `:hover`; clean `:active` tap highlight | Bottom ActionSheet for multi-select drawers | `>=44×44px` hit targets + `env(safe-area-inset-bottom)` | Bind BOTH `pointerup` & `pointercancel` cleanly |
+| **Native (`ios` / `android`)** | Spring velocity handoff & hardware haptics | Platform native sheets & shared transitions | Velocity-projected detents & edge-back swipe | SwiftUI smooth chunk opacity + ScrollViewReader respect user upward drag >36pt; Compose LazyColumn userScrollEnabled smart follow + animated Voice Orb scale |
+| **Mini Program** | `.hover-class` active tap only | Fixed bottom drawer + mask `catchtouchmove` | Mandatory `env(safe-area-inset-bottom)` clearance | **WXSS 220ms appended span fade + scroll-view smart lock + bottom composer safe-area** |
 
 - **Hover**: Prompt suggestion chips, copy buttons, and citation pills highlight within `@media (hover: hover)` in `<= 120ms`.
 - **Active / Thinking State**: While reasoning runs, display calm single-line step progression or expandable thinking trace (`grid-template-rows`); auto-collapse gracefully as soon as final tokens stream unless user manually pinned it open.
@@ -91,31 +102,40 @@ All palette tokens, bubble surfaces, monochrome/syntax typography, and brand acc
 - **Error / Interrupted Stream**: Preserve streamed partial text in place, show a calm inline Retry control (`0ms` layout jump), and never shake the conversation thread.
 - **Break-UI Resilience**: Long citation titles, branch names, and code file paths in AI chips MUST pair `min-w-0` + `truncate`; streamed stage counts use `tabular-nums`.
 
-## 4. Signature Motion Primitives
+## 4. Full Component Motion Matrix
 
-### 4.1 Ink-Soft Stream + 36px Smart Scroll Lock (`ink-stream-36px-lock`)
+| Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
+|---|---|---|---|---|---|
+| AI | Token / Prose Stream | Chunk Arrival / Scroll Up | Append immutable inline spans (`220ms` ink fade); unlock above `36px` | `220ms` | NEVER rewrite parent innerHTML (breaks user text selection) |
+| AI | Thinking Accordion | Reasoning -> Answer Starts | Expandable `grid-template-rows`; gently auto-folds on first answer token | `260ms` `move` | Preserve manual pin state if user explicitly clicked to inspect reasoning |
+| AI | Compositor Voice Orb | Listening / Thinking / Speaking | Pure `transform: scale()` + `opacity` concentric pulse transitions | `240–340ms` | Zero CPU `blur-3xl` purple-blue glow blobs or layout repaints |
+| AI | Inline Code Diff & UI Emerge | ⌘Y/⌘N / Canvas Generate | `0ms` ghost completion; `260ms` semantic green/crimson line flash; `blur(6px)->0` | `0ms`–`280ms` | Zero line-number or indent shift when accepting diffs |
+
+## 5. Signature Motion Primitives
+
+### 5.1 Ink-Soft Stream + 36px Smart Scroll Lock (`ink-stream-36px-lock`)
 - Append each streamed chunk as an immutable inline node fading cleanly over `220ms` (`opacity: 0.25 -> 1`, optional `blur(2px -> 0)`). Check `scrollHeight - (scrollTop + clientHeight) <= 36`; if user scrolls up beyond `36px`, unlock immediately and render a quiet jump pill.
 
-### 4.2 3-State Compositor Voice Orb (`voice-orb-states`)
+### 5.2 3-State Compositor Voice Orb (`voice-orb-states`)
 - Morph smoothly across `Listening` (steady calm scale detent), `Thinking` (tight concentric orbital shift), and `Speaking` (audio-driven compositor scale pulse) while keeping surrounding chat controls rock steady.
 
-### 4.3 Auto-Collapsing Thinking Block (`thinking-auto-collapse`)
+### 5.3 Auto-Collapsing Thinking Block (`thinking-auto-collapse`)
 - Wrap extended reasoning notes in `grid-template-rows: 0fr -> 1fr` (`inert` when folded) and auto-collapse smoothly (`260ms`) once the answer stream starts unless explicitly pinned open by the user.
 
-### 4.4 Blur-to-Sharp Generative UI Emergence (`blur-to-sharp-emerge`)
+### 5.4 Blur-to-Sharp Generative UI Emergence (`blur-to-sharp-emerge`)
 - Materialize generated UI blocks softly (`blur(6px) -> 0` + `scale(0.97) -> 1` + `opacity` over `280ms`), keeping Preview/Code mode switches strictly `0ms`.
 
-### 4.5 Zero-Shift Inline Code Diff Flash (`inline-diff-flash`)
+### 5.5 Zero-Shift Inline Code Diff Flash (`inline-diff-flash`)
 - Show ghost code inline at `0ms` latency; on accept (`⌘Y`) or reject (`⌘N`), flash the changed code lines briefly (`260ms` semantic green/crimson wash fading cleanly) with zero font size or indent shift.
 
-## 5. Do NOT Animate
+## 6. Do NOT Animate
 
 - **Re-writing parent container HTML per streamed token** — breaks text selection and jitters reading flow.
 - **Auto-scrolling to bottom when the reader scrolled up (`> 36px` tolerance)** — always respect manual scroll control.
 - **Cliché purple-blue `blur-3xl` glow blobs or bouncing AI sparkle icons** cluttering chat canvases.
 - **Latency on IDE inline code completions or Stop Generating buttons** — keep controls `0ms` responsive.
 
-## 6. Reduced Motion & Platform Pitfalls
+## 7. Reduced Motion & Platform Pitfalls
 
 - **`prefers-reduced-motion: reduce`**:
   - `core`: Render incoming streamed chunks directly at `opacity: 1; filter: none`, replace pulsing voice orbs with static status rings/labels, and collapse thinking blocks crisply (`1ms`).
@@ -123,7 +143,7 @@ All palette tokens, bubble surfaces, monochrome/syntax typography, and brand acc
   - `material`: Freeze blurred glass citation popovers to opaque high-contrast panels.
 - **Selection Wipe Pitfall**: Never replace existing streamed paragraphs during live updates; append only new span fragments so users can highlight and copy earlier sentences mid-generation.
 
-## 7. Known Gaps & Verification Gate
+## 8. Known Gaps & Verification Gate
 
 ### Known Gaps
 - True microphone amplitude reactivity requires Web Audio `AnalyserNode` binding; showcase clean deterministic idle/thinking/speaking states when microphone permission is absent.
