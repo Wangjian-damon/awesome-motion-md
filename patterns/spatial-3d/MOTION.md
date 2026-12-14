@@ -101,9 +101,14 @@ All surface base tokens, brand accents, and typography come strictly from `./DES
 | Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
 |---|---|---|---|---|---|
 | Showcase 3D | Pointer 3D Tilt Card | Pointer Move / Leave | `perspective(900px) rotateX/Y` clamped strictly `[-10deg, +10deg]` | `70ms` track / `280ms` | Hero/promo ONLY; add preset buttons for touch; freezes flat in reduced motion |
+| Showcase 3D | Perspective Layered Hero Stack | Pointer Hover Inside Hero | 2–3 `translateZ` strata shifting `<=12px` within clamped `±8deg` card tilt | `90ms` track / `300ms` | Keep text layer crisp (no subpixel blur); flatten all strata under reduced motion |
 | Showcase 3D | Metallic Specular Sheen | Pointer Track Inside Hero | Warm titanium radial gradient tracking `--mx/--my` at `<=0.22` opacity | `200ms` fade | Guard inside `@media (hover: hover)`; zero purple-blue neon gradients |
 | Showcase 3D | Mechanical 3D Card Flip | Click Flip Button | `preserve-3d` + `backface-visibility: hidden` `rotateY(180deg)` flip | `380–420ms` | Toggle `inert` on hidden face; WebKit clip inside each face child |
 | Showcase 3D | Liquid Glass Refraction | Overlay on Rich Tiles | `backdrop-filter: blur(18px) saturate(190%)` + `1px` specular top border | `280ms` glide | Freeze glass overlays to crisp static layers under `prefers-reduced-motion` |
+| Showcase 3D | Bounded Magnetic Hero CTA | Pointer Near Hero Button | Pull button gently `<=6px` toward pointer inside `@media (hover: hover)`; snaps back cleanly | `90ms` / `240ms` | Strictly Hero CTA ONLY — never apply magnetic drift to forms, navs, or toolbars |
+| Showcase 3D | Scroll-Coupled 3D Product Stage | Hero Scroll Scrub | Passive `rotateY` scrub bounded `<= ±18deg` synced `1:1` to scroll progress | `0ms` scrubbed | Zero scroll hijacking; flattens to static angle in `prefers-reduced-motion` |
+| Showcase 3D | Interactive Glass Lens / Spotlight | Pointer Over Showcase Canvas | Translucent `backdrop-filter` spotlight highlighting surface detail with `>=4.5:1` contrast floor | `160ms` fade | Pause updates outside viewport; never attach blur layers inside `preserve-3d` |
+| Showcase 3D | Ambient Specular Border Trace | Hero / Featured Pricing Card | Restrained low-contrast perimeter highlight on single focal card; pauses when off-screen | `<=440ms` react | Strictly 1 focal card per page; freezes static under `prefers-reduced-motion` |
 
 ## 5. Signature Motion Primitives
 

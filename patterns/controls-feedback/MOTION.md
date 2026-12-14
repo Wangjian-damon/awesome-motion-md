@@ -107,10 +107,18 @@ All colors, shadows, fonts, and borders are inherited untouched from `./DESIGN.m
 | Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
 |---|---|---|---|---|---|
 | Controls | Primary / Secondary Button | Hover / `:active` | `flat-detent` (`0.985`), `3d-key-sink` (`3px`), or `squishy-spring` | `65–90ms` | Scope `:hover` in `@media (hover: hover)`; keep `>=44px` hit box on mobile |
+| Controls | Split Button & Dropdown Trigger | Main Click vs Caret Menu | Main action fires `75ms` detent independently; caret rotates `180deg` (`160ms`) and anchors menu | `75ms` / `160ms` | Separate keyboard focus targets with explicit `aria-label` on menu caret |
 | Controls | Zero-Jump State Button | Async `loading -> ok/err` | 4 slots stacked inside `grid-area: 1/1`; `>=400ms` anti-flash | `160ms` | Zero width bounce across states; focus stays anchored via `aria-disabled` |
-| Controls | Popover / Context Menu | Trigger / Dismiss | `transform-origin` locked to trigger corner (`scale 0.88–0.98 -> 1`) | `150–200ms` | Never use `scale(0)`; `Esc` restores exact trigger focus |
+| Controls | Copy-to-Clipboard Icon Morph | Click Copy -> Copied | Swap copy glyph to checkmark (`scale 0.86->1` + `opacity`, `160ms`), revert after `1600ms` | `160ms` `enter` | Announce `"Copied"` via `aria-live="polite"`; zero button width jump |
+| Controls | Destructive Confirm / Hold-to-Confirm | Click Delete / Press-and-Hold | Inline 2-step `"Delete -> Confirm?"` width-locked swap OR `scaleX` hold fill (`600ms` hold cancels cleanly on early release) | `160ms` swap | Mandatory keyboard confirm path alongside pointer press-and-hold |
+| Controls | Popover / Dropdown Menu | Trigger / Dismiss | `transform-origin` locked to trigger corner (`scale 0.88–0.98 -> 1`) | `150–200ms` | Never use `scale(0)`; `Esc` restores exact trigger focus |
+| Controls | Context Menu (Right-Click / Long-Press) | Pointer Coordinates Open | Flip `transform-origin` cleanly away from viewport edges (`scale 0.94 -> 1`) | `140ms` in / `100ms` out | Always compute edge flip before reveal; `Esc` closes cleanly |
 | Controls | Toolbar Tooltip Group | Cold -> Warm Sibling Hover | `400ms` initial hover delay -> **`0ms`** instant swap across `300ms` window | `400ms -> 0ms` | Clear timers on `pointerleave` and `blur` |
 | Controls | Stacked Toast (Sonner) | Push / Hover / Swipe | Cap `<=3` layers (`scale 1 / 0.95 / 0.90`); hover fans smoothly | `200–240ms` | Must include `aria-label` close trigger & swipe-velocity dismiss |
+| Controls | Inline Alert Banner | Mount / Dismiss | Expand/collapse cleanly via CSS `grid-template-rows: 0fr -> 1fr` + `opacity` | `180ms` `enter` | Set `inert` while collapsed; never abruptly teleport content underneath |
+| Controls | Notification Badge / Counter Dot | Unread Increment | Crisp `tabular-nums` increment pop (`scale 0.85 -> 1.08 -> 1`, `200ms`) — **zero idle pulse** | `200ms` `enter` | Never loop continuous pulse animations on resting nav badges |
+| Controls | Progress Bar (Determinate / Indeterminate) | Task Progress Update | Determinate drives `transform: scaleX(p)`; indeterminate glides bounded highlight via `translateX` | `200ms` `move` | Expose `role="progressbar"` + `aria-valuenow`; pause sweep in reduced motion |
+| Controls | Floating Action Button (FAB) Speed-Dial | Expand / Collapse Actions | Main FAB rotates `45deg` (`180ms`); child actions stagger `<=25ms` via `translateY(10px)->0` | `180–220ms` | Pad above `env(safe-area-inset-bottom)`; `inert` on collapsed action items |
 
 ## 5. Signature Motion Primitives
 

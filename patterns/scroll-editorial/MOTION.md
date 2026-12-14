@@ -104,6 +104,12 @@ All typographic hierarchy, column gutters, and brand colors come strictly from `
 | Scroll | Editorial Section Chapter | First Viewport Enter | `translateY(16px)->0` + `opacity` with **`once: true`** (`<=45ms` stagger) | `260–340ms` | Never re-hide chapters on scroll-up; immediate above-the-fold reveal |
 | Scroll | Sticky Header & Scroll Fade | Scroll > 8px / Overflow | `160ms` hairline border tint; dynamic CSS `mask-image` edge fade | `160ms` | Zero sticky header height jumps; collapses mask cleanly at scroll boundaries |
 | Scroll | Hero Headline Phrases | Initial First Paint | Stagger `<=3` phrase chunks (`<=45ms` step) settling `<=440ms` | `<=440ms` total | Under `prefers-reduced-motion: reduce`, render instantly at `opacity: 1` |
+| Scroll | Horizontal Snap Carousel / Strip | Swipe / Prev-Next Click | Native `scroll-snap-type: x mandatory` + dynamic edge fade mask + smooth button scroll | `0ms` swipe / `280ms` | Expose visible prev/next `<button>` controls for desktop keyboard users |
+| Scroll | TOC ScrollSpy Active Pill | Active Heading Changes | Active sidebar indicator glides via `translateY` (`180ms`) tracking current section | `180ms` `move` | IntersectionObserver driven; never trigger layout reflow on scroll |
+| Scroll | Back-to-Top Floating Button | Scroll Past `400px` | Enters calmly `scale(0.92)->1` + `opacity` (`180ms`); disappears smoothly near top | `180ms` `enter` | Pad above `env(safe-area-inset-bottom)`; explicit `aria-label` |
+| Scroll | Sticky Split-Panel Chapter Swap | Prose Passes Breakpoint | Pinned media panel crossfades (`240ms` `opacity`) without wheel hijacking or jitter | `240ms` `enter` | Keep natural native scrolling; reserve fixed panel height (`CLS = 0`) |
+| Scroll | Infinite Scroll / Load-More Sentinel | Near Bottom Viewport | Calm inline skeleton append (`<=180ms` fade-in) with zero scroll-position jump | `<=180ms` | Preserve anchor scroll offset when prepending; allow keyboard Load More fallback |
+| Scroll | Bounded Parallax Depth Layer | Editorial Hero Scroll | Subtle `<=12%` compositor `translate3d` offset driven passively on Hero artwork only | `0ms` scrubbed | **Strictly OFF** in `prefers-reduced-motion: reduce` & never on text blocks |
 
 ## 5. Signature Motion Primitives
 

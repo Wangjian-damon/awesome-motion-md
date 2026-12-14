@@ -4,8 +4,8 @@ kind: pattern
 id: forms-validation
 name: Forms & Validation
 name_zh: 表单与校验交互
-tagline: Zero-jump grid-template-rows inline errors, iOS damped passcode shakes, OTP entry rhythm, and scaleX strength meters.
-tagline_zh: 基于 grid-template-rows 的零跳变行内报错、iOS 阻尼验证码横抖、等宽密码强度条与零宽跳提交按钮。
+tagline: Complete 21-contract form standard — async validation, tag chips, date/cascader pickers, multi-file queues, conditional blocks, scroll-to-error, multi-step wizards, dirty bars & mobile keyboard avoidance.
+tagline_zh: 21 项全链路表单与校验标准 — 覆盖异步查重、Tag 芯片、日期/级联选择器、多文件队列、条件联动、错项自动定位、多步向导、脏数据保存条与移动端软键盘避让。
 tier: core
 tone: balanced
 platforms:
@@ -38,24 +38,27 @@ native_mapping:
   android: "Compose AnimatedVisibility(expandVertically 180ms) inline errors + OutlinedTextField ring"
   miniprogram: "WXSS grid-template-rows errors + >=16px input font + env(safe-area-inset-bottom) submit dock"
 budget:
-  max_specs: 5
+  max_specs: 6
   specs:
     - otp-entry-shake
     - inline-error-grid
-    - strength-meter-bar
+    - async-field-validation
+    - conditional-form-flow
+    - dirty-unsaved-bar
     - zero-jump-submit
-    - focus-ring-detent
 primitives_zh:
-  - "OTP 验证码与错码阻尼抖动（otp-entry-shake）：单格填入时微弹窗焦点框 120ms，输错触发经典 iOS 三段高频阻尼横抖（±9px→±6px→±3px，380ms）且保留输入聚焦可重试"
-  - "零跳变行内校验（inline-error-grid）：错误提示用 CSS grid-template-rows: 0fr→1fr（180ms）并同步切换 inert，绝不突兀顶跳下方按钮，禁止 animate height/margin"
-  - "合成层强度刻度条（strength-meter-bar）：密码强度条严格通过 transform: scaleX()（transform-origin: left）配合分段色阶平滑推进，零布局重排"
-  - "零宽跳防误触提交（zero-jump-submit）：四态（默认/提交中/已通过/重试）同叠于 grid-area: 1/1，提交锁用 aria-disabled+400ms 防闪烁，按钮宽度像素级锁定"
-  - "零延迟键盘聚焦环（focus-ring-detent）：Tab 切入输入框 0ms 亮起高对比焦点描边与标签高亮，不抢打字回显帧率"
+  - "异步查重与竞态中止（async-field-validation）：键入 0ms 直出，停顿 300ms 后在固定右侧图标槽展示校验中与 ✓/✗ 态变，重新输入瞬间取消在途状态绝不闪旧结果"
+  - "Tag 多选芯片与双步退格（tag-chip-input）：选中以 scale(0.92→1) 轻柔入位；空输入框首按 Backspace 先高亮末尾芯片防误删，再按一次移除"
+  - "零跳变行内错态与条件联动（inline-error-grid / conditional-form-flow）：报错与条件联动字段块统一经 grid-template-rows: 0fr→1fr（180–220ms）展开并切换 inert，绝不顶跳下方按钮"
+  - "长表单错项自动定位（scroll-to-first-error）：提交拦截时平滑滚至首个未通过字段并预留 scroll-margin-top 避开吸顶导航，到位后触发单次高对比聚焦脉冲"
+  - "脏数据悬浮保存条（dirty-unsaved-bar）：任意字段修改后从底部安全区弹性升起 Unsaved Changes 栏（放弃/保存），未保存切走时轻微提示，自动保存态零宽跳静默切换"
+  - "OTP 阻尼横抖与移动端键盘避让（otp-entry-shake / keyboard-dock）：验证码输错仅轻抖 OTP 行（±9px→±3px，380ms）；移动端与小程序贴合 visualViewport 避让虚拟键盘并守卫 env(safe-area-inset-bottom)"
 do_not_zh:
-  - "输入框按键回显与字符录入 — 必须 0ms 原生直出，绝不加字符逐字淡入或输入延迟"
-  - "提交失败时晃动整张表单卡片或页面 — 仅允许轻抖出错字段组或闪烁红框，防止眩晕与误触"
-  - "使用 display:none 突兀插入行内报错文本导致提交按钮瞬间下坠 — 必须用 grid-template-rows 或预留空间过渡"
-  - "禁用提交按钮时直接使用原生 disabled 属性 — 需改用 aria-disabled + aria-busy 防止键盘焦点丢失"
+  - "输入框按键回显、字符增删与自动撑高打字过程 — 必须 0ms 原生直出，绝不加输入延迟"
+  - "提交失败时晃动整张表单卡片或直接 display:none 硬插报错导致提交按钮瞬间下坠"
+  - "忽略异步校验竞态（用户继续打字后旧请求的错误态延迟回写覆盖新输入）"
+  - "条件联动字段块或动态增减行直接无过渡硬插 DOM，或收起后未挂 inert 导致键盘 Tab 误入隐藏输入框"
+  - "移动端输入框字号小于 16px 引发 iOS 自动缩放，或底部提交栏未避让软键盘与安全区遮挡报错文本"
 reduced_motion:
   core: reduce-to-fade
   decorative: off
@@ -107,13 +110,25 @@ All input tokens, label typography, and error colors remain strictly inherited f
 |---|---|---|---|---|---|
 | Forms | Text Input / Textarea | Keystroke / Focus | Keystroke echo **`0ms`**; subtle `border-color` & focus ring tint | `0ms` / `140ms` | Unique `id`+`name`; `>=16px` font on mobile to avoid iOS zoom |
 | Forms | Floating Label | Empty -> Focus/Value | `translate3d(0,-100%,0) scale(0.84)` (`transform-origin: left`) | `160ms` `ease-out` | Never animate `font-size` or `top` layout properties |
+| Forms | Async Field Validation | Debounce -> Check -> Result | Fixed trailing status slot (`spinner -> ✓/✗`); **abort stale check at `0ms`** on retype | `300ms` debounce / `160ms` swap | Reserve trailing icon width so input text never shifts horizontally |
 | Forms | Switch / Checkbox / Radio | Toggle Checked | Thumb `translateX` glide (`150ms`) + crisp check stroke reveal | `150ms` `enter` | Immediate state reflect for assistive tech; clear `:focus-visible` |
-| Forms | Select / Combobox / Datepicker | Open / Choose Option | Desktop: trigger-anchored menu; Mobile: safe-area Bottom Sheet | `180ms` / `280ms` | Support Arrow keys + `Enter` + `Esc` focus return |
-| Forms | Slider / Stepper | Thumb Scrub / +/- Tap | `1:1` continuous track drag (`0ms` lag) + `70ms` tap detent | `0ms` / `70ms` | Readouts locked with `tabular-nums` |
-| Forms | File Upload / Dropzone | Dragover / Progress | Border highlight + upload fill strictly via `transform: scaleX()` | `140ms–220ms` | Never transition CSS `width` for progress bars |
-| Forms | OTP / Passcode Row | Digit Entry / Wrong Code | Auto-advance `1ch` boxes; wrong code shakes row `±9px->±3px` | `120ms` / `380ms` | Shake ONLY the OTP container; keep fields immediately editable |
-| Forms | Inline Validation Error | Invalid -> Valid | Reveal smoothly via CSS `grid-template-rows: 0fr -> 1fr` | `180ms` `enter` | Toggle `inert` when hidden so focus never enters collapsed error actions |
-| Forms | Submit State Button | `idle -> loading -> done` | Grid overlay `grid-area: 1/1` (`>=400ms` anti-flash hold) | `160ms` fade | `0px` horizontal width shift; use `aria-disabled="true"` |
+| Forms | Indeterminate Checkbox (Tri-State) | Unchecked <-> Partial <-> All | Smooth `140ms` morph between horizontal dash (`-`) and checkmark (`✓`) | `140ms` `enter` | Expose `aria-checked="mixed"` cleanly for permission trees & batch tables |
+| Forms | Select & Searchable Combobox | Open / Filter / Choose | Desktop: trigger-anchored menu (`scale 0.94->1`, `0ms` filter); Mobile: safe-area Bottom Sheet | `180ms` / `280ms` | Full `↑↓` / `Enter` / `Esc` navigation; unconditional focus return |
+| Forms | Multi-Select & Tag Chips Input | Add Chip / `×` / Backspace | Chip enters `scale(0.92)->1` (`160ms`); empty-input `Backspace` arms last chip first before delete | `160ms` in / `120ms` out | Prevents accidental tag wipe; maintain `min-w-0` wrapping inside flex field |
+| Forms | Date / DateRange / Time Picker | Month Switch / Range Hover | Desktop: directional month slide (`±16px`, `180ms`) + range band highlight; Mobile: inertia Wheel / Calendar Sheet | `180ms` / `280ms` | Provide keyboard date entry fallback alongside visual calendar grid |
+| Forms | Cascader / Region Drill-Down | Parent -> Child Level | Desktop: adjacent column fade-slide (`160ms`); Mobile: breadcrumb tabs + horizontal level push (`240ms`) | `160ms` / `240ms` | Never clip deep breadcrumb labels; scroll active column into view cleanly |
+| Forms | Auto-Grow Textarea, Counter & Password Peek | Type / Near Limit / Eye Toggle | `0ms` line growth; `tabular-nums` counter tint near cap; clear `×` fade (`120ms`); eye icon swap | `0ms` type / `120ms` | Keep cursor visible above bottom bar; preserve `aria-pressed` on password toggle |
+| Forms | Slider, Dual Range & Rating Stars | Drag Thumb / Hover / Tap Star | `1:1` direct drag (`0ms` lag) + live floating readout; star tap pop `scale(0.88->1.12->1)` | `0ms` drag / `180ms` pop | Lock numeric tooltips in `tabular-nums`; expose keyboard arrows & `aria-valuenow` |
+| Forms | Multi-File Upload Queue & Thumbnails | Dragover / Queue / Retry / Done | Dropzone border highlight (`140ms`); per-file `scaleX` bar; queue rows enter/exit via `0fr->1fr`; thumbnail fade | `140ms–220ms` | Never transition CSS `width`; support inline per-file cancel & retry without resetting siblings |
+| Forms | OTP / Passcode Row | Digit Entry / Wrong Code | Auto-advance `1ch` boxes; wrong code shakes row `±9px->±6px->±3px` (`380ms`) | `120ms` / `380ms` | Shake ONLY the OTP container; support paste-all & immediate re-typing |
+| Form Flow | Inline Validation Error | Invalid -> Valid | Reveal smoothly via CSS `grid-template-rows: 0fr -> 1fr` + `opacity` | `180ms` `enter` | Toggle `inert` when hidden; announce via `aria-live="polite"` |
+| Form Flow | Scroll-to-First-Error & Error Summary | Submit Blocked on Long Form | Smooth scroll to first invalid field honoring `scroll-margin-top` + single focus pulse + top summary anchor | `260ms` scroll / `200ms` pulse | Never hide focused invalid field behind sticky navbars; move focus explicitly |
+| Form Flow | Conditional Fields Block | Toggle Dependent Section | Reveal/hide dependent field groups via `grid-template-rows: 0fr -> 1fr` (`220ms`) | `220ms` `enter` | Mandatory native `inert` while collapsed so hidden required inputs cannot trap Tab |
+| Form Flow | Dynamic Form Array (Add / Remove Row) | `+ Add Row` / Delete / Undo | New row expands `0fr -> 1fr` (`200ms`) and focuses first input; remove collapses smoothly + Undo toast | `200ms` / `160ms` | Avoid jarring neighbor teleport; preserve focus on next row or Add button after delete |
+| Form Flow | Multi-Step Form Wizard | Next / Back / Step Error | Directional horizontal enter (`±20px`, `240ms`), top `scaleX` progress bar, fluid step height; error blocks advance | `240ms` `move` | Synchronize container height via Grid tracks; respect reduced motion (`1ms` swap) |
+| Form Flow | Dirty State / Unsaved Changes Bar & Autosave | First Edit / Leave Guard / Save | Bottom floating bar slides up from safe-area (`translateY(100%)->0`, `240ms`); gentle nudge on blocked nav; quiet `Saving… -> Saved` | `240ms` / `160ms` | Pad with `env(safe-area-inset-bottom)`; never cover primary form errors |
+| Form Flow | Mobile Virtual Keyboard & Sticky Submit | Input Focus on Touch / MiniProgram | Track `visualViewport` / `keyboardHeight` to dock submit bar above virtual keyboard without flashing on blur | `200ms` `move` | Keep active input + its inline error scrolled cleanly above keyboard top edge |
+| Form Flow | Submit State Button & Form Skeleton | Edit Load / `idle -> loading -> ok` | Initial edit fetch renders CLS=0 skeleton (`<=200ms` settle); Submit stacks 4 slots in `grid-area: 1/1` (`>=400ms` hold) | `160ms`–`200ms` | `0px` horizontal width shift; use `aria-disabled="true"` + `aria-busy="true"` |
 
 ## 5. Signature Motion Primitives
 
@@ -150,7 +165,8 @@ All input tokens, label typography, and error colors remain strictly inherited f
   - `decorative`: Off completely.
   - `material`: Freeze any subtle frosted glass overlays inside auth cards to solid high-contrast surfaces.
 - **Mobile Autofill / Password Manager Warning**: Every form `<input>` and `<select>` MUST carry stable `id`, `name`, and accessible labels so browsers and password managers do not emit DOM warnings or misaligned autofill overlays.
-- **iOS Zoom-on-Focus Pitfall**: Ensure form `<input>` font size stays `>= 16px` on narrow mobile viewports so iOS Safari does not auto-zoom the viewport on focus.
+- **iOS Zoom-on-Focus & Virtual Keyboard Pitfall**: Ensure form `<input>` font size stays `>= 16px` on narrow mobile viewports so iOS Safari does not auto-zoom on focus, and declare `scroll-margin-top` on fields so scroll-to-first-error never hides inputs beneath sticky headers or virtual keyboards.
+- **Async Validation Race Pitfall**: Always tag async validation requests with an incrementing sequence token or `AbortController`; if the user types another character mid-flight, discard stale results immediately so a late `✗ taken` badge never overwrites valid input.
 
 ## 8. Known Gaps & Verification Gate
 

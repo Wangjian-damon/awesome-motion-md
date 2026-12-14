@@ -107,9 +107,15 @@ All surface colors, shadows, borders, and typography inherit directly from `./DE
 | Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
 |---|---|---|---|---|---|
 | Layout | Peek Modal / Dialog | Open / Dismiss | Overlay enters `scale(0.95)->1`; parent recedes to `scale(0.95)` | `240–320ms` | Set `inert` on scaled background; restore focus cleanly on `Esc` |
+| Layout | Stacked / Nested Dialogs | Child Modal Over Parent | Parent recedes `scale(0.96) translateY(-8px)` with dimmed scrim (`220ms`); snaps back on child close | `220ms` `move` | Apply `inert` to parent modal while child is open; cap stack depth `<=2` |
+| Layout | Slide-Over Inspector Drawer | Open / Close Side Panel | Desktop: slides from edge via `translateX(100%)->0` (`260ms`); Mobile: converts to Bottom Sheet | `260–300ms` | Trap focus & toggle `inert` on workspace canvas behind modal drawers |
+| Layout | Collapsible Sidebar & Split Resizer | Toggle Rail / Drag Divider | Rail collapse swaps icons cleanly (`200ms`, zero text reflow wrap); divider tracks pointer `1:1` (`0ms`) | `0ms` drag / `200ms` | Keep fixed label width or `white-space: nowrap` so labels never jitter mid-collapse |
 | Layout | Fluid-Height Step Tray | Step Height Change | CSS `grid-template-rows: 0fr -> 1fr` smoothly adapts tray height | `280–340ms` | Initial mount renders silently at natural height (never from `0px`) |
 | Layout | Segmented Tabs | Tab Selection | Active indicator pill glides via `translateX`; **body swaps `0ms`** | `180ms` / `0ms` | Proper `role="tablist"` + `aria-selected` keyboard navigation |
+| Layout | Breadcrumb / Sub-Route Drill-Down | Navigate Deeper / Back | Desktop productivity: **`0ms` instant swap**; Mobile / consumer stack: directional `translateX` push (`260ms`) | `0ms` / `260ms` | Never block click input during transition; keep breadcrumb overflow scrollable |
 | Layout | Command Palette (`⌘K`) | Open / Filter Query | Anchored top `min(16vh, 120px)`; arrow navigation **`0ms`** | `160ms` / `0ms` | Search input stays rock steady vertically when matches shrink to zero |
+| Layout | Filterable Grid / Masonry Reflow | Category Filter Toggle | Calm opacity settle (`180ms`) with capped `<=30ms` stagger (avoid chaotic 20-card FLIP collisions) | `180–220ms` | Keep grid column tracks stable (`CLS = 0`) and instant under reduced motion |
+| Layout | Shared Media Lightbox Zoom | Thumbnail -> Fullscreen | Origin-anchored scale expansion (`280ms`) + swipe-down / `Esc` shrink-back to thumbnail | `280ms` `move` | Return focus to exact clicked thumbnail button upon dismissal |
 | Canvas | Drag-and-Drop Reorder | Lift / Slot Drag / Drop | Elevated card shadow + crisp `0ms` `2px` drop-line slot marker | `0ms` / `220ms` | Keyboard Space + Arrow reorder alternative required |
 | Canvas | Marquee Box & Handles | Pointer Select / Row Focus | `0ms` canvas box selection; `150ms` stealth row handles on focus | `0ms–150ms` | Unfocused document/canvas rows remain completely quiet |
 

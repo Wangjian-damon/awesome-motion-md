@@ -107,9 +107,15 @@ All palette tokens, bubble surfaces, monochrome/syntax typography, and brand acc
 | Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
 |---|---|---|---|---|---|
 | AI | Token / Prose Stream | Chunk Arrival / Scroll Up | Append immutable inline spans (`220ms` ink fade); unlock above `36px` | `220ms` | NEVER rewrite parent innerHTML (breaks user text selection) |
+| AI | Multi-Modal Prompt Composer | Type / Attach / Stop Stream | `0ms` auto-grow typing; attachment chips enter `scale(0.92)->1`; **Stop button swaps at `0ms`** | `0ms` / `160ms` | Keep composer pinned cleanly above mobile virtual keyboard & safe-area |
 | AI | Thinking Accordion | Reasoning -> Answer Starts | Expandable `grid-template-rows`; gently auto-folds on first answer token | `260ms` `move` | Preserve manual pin state if user explicitly clicked to inspect reasoning |
+| AI | Tool-Call / Agent Execution Timeline | `pending -> running -> done/err` | Status glyph morphs cleanly (`160ms`); JSON arguments expand via `0fr -> 1fr` (`200ms`) | `160–200ms` | Use `tabular-nums` on elapsed latency; keep failed tool error visible without shake |
 | AI | Compositor Voice Orb | Listening / Thinking / Speaking | Pure `transform: scale()` + `opacity` concentric pulse transitions | `240–340ms` | Zero CPU `blur-3xl` purple-blue glow blobs or layout repaints |
+| AI | Streaming Artifact / Split Canvas | Open / Close Side Artifact | Workspace splits smoothly (`260ms` compositor slide/opacity) while keeping chat stream readable | `260ms` `move` | Instant `0ms` toggle between Preview / Code tabs inside artifact pane |
+| AI | Inline Citation Hover Preview | Hover / Focus Citation `[1]` | `240ms` warm-up popover (`scale 0.95->1`) anchored near badge showing source excerpt | `180ms` `enter` | Guard hover in `@media (hover: hover)`; accessible via keyboard focus / mobile tap sheet |
+| AI | Regenerate / Branch Version Switch | Click `< 2 / 3 >` | **`0ms` instant branch content swap** with `tabular-nums` counter — zero full-thread flash | `0ms` | Keep scroll position anchored to the user's prompt header |
 | AI | Inline Code Diff & UI Emerge | ⌘Y/⌘N / Canvas Generate | `0ms` ghost completion; `260ms` semantic green/crimson line flash; `blur(6px)->0` | `0ms`–`280ms` | Zero line-number or indent shift when accepting diffs |
+| AI | Progressive Image / Media Generation | Generating -> Settled | Aspect-locked placeholder (`CLS = 0`) clears softly via `blur(10px) -> 0` + `opacity` (`320ms`) | `320ms` `enter` | Flatten blur sweep instantly under `prefers-reduced-motion: reduce` |
 
 ## 5. Signature Motion Primitives
 

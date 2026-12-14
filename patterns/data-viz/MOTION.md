@@ -107,9 +107,16 @@ Always inherit colors, hairlines, dark/light polarity, and font scales from `./D
 | Data | Bar Chart (Vertical/Horizontal) | Mount / Dataset Switch | `transform: scaleY()` from bottom baseline (`<=35ms` stagger) | `320ms` `enter` | Never animate CSS `height`; preserve zero-value hairline |
 | Data | Sparkline / Area Trendline | Mount / Period Toggle | SVG `stroke-dashoffset` sweep along `pathLength` | `380ms–420ms` `enter` | Pad top/right `viewBox` by `>=6px` to prevent stroke clip |
 | Data | KPI Progress Ring / Gauge | Metric Update | Circular arc `stroke-dashoffset` + `tabular-nums` center readout | `360ms` `move` | Avoid continuous idle spinner loops on resting KPIs |
+| Data | Pie / Donut / Stacked Segment | Hover / Legend Isolate | Active slice lifts subtly (`scale 1.03`); non-hovered series dim to `opacity: 0.35` (`160ms`) | `160ms` `enter` | Mirror hover isolation cleanly on keyboard focus (`:focus-visible`) |
+| Data | Multi-Series Toggle & Axis Rescale | Legend Click / Range Switch | Morph remaining series smoothly (`260–320ms`) while grid axes fade-swap without full teardown | `280–320ms` | Never flash blank empty canvas between timeframe toggles |
+| Data | Scatter / Bubble Zoom & Pan | Drag Pan / Wheel Zoom / Reset | `0ms` direct `1:1` pan tracking; double-click/Reset button eases back in `240ms` | `0ms` pan / `240ms` | Keep axis labels locked at `tabular-nums`; expose keyboard zoom buttons |
 | Data | Live Ticker / Table Cell | Realtime Value Delta | Single-digit vertical roll + `320ms` green/crimson tint flash | `240ms–320ms` | Strict `font-variant-numeric: tabular-nums` so decimals stay locked |
-| Data | Dense Data Table Sort/Filter | Column Click / Search | **`0ms` instant row settle** (zero FLIP row shuffling) | `0ms` | Keeps comparison accuracy unbroken during rapid sorting |
-| Data | Crosshair & Tooltip | Pointer Move / Keyboard Focus | `0ms–40ms` instant snap along chart axes | `<=40ms` | Hover rules scoped inside `@media (hover: hover)`; accessible on focus |
+| Data | Dense Data Table Sort / Filter | Column Click / Search | **`0ms` instant row settle** (zero FLIP row shuffling) | `0ms` | Keeps comparison accuracy unbroken during rapid sorting |
+| Data | Expandable Table Detail Row | Row Caret Toggle | Caret rotates `90deg` (`140ms`); nested detail tray expands via `grid-template-rows: 0fr -> 1fr` | `200ms` `enter` | Toggle `inert` on collapsed sub-row; never animate table cell `height` |
+| Data | Table Column Resize & Sticky Shadow | Drag Divider / Horizontal Scroll | `0ms` `1px` vertical resize guide line; sticky column drop shadow fades in past `scrollLeft > 0` (`140ms`) | `0ms` / `140ms` | Avoid reflowing all rows per pixel when dragging wide datasets |
+| Data | Bulk Selection Floating Action Bar | `selectedCount >= 1` | Bottom safe-area action bar rises `translateY(16px)->0` (`200ms`) with `tabular-nums` count | `200ms` `enter` | Pad with `env(safe-area-inset-bottom)`; `Esc` clears selection cleanly |
+| Data | Crosshair & Chart Tooltip | Pointer Move / Keyboard Focus | `0ms–40ms` instant snap along chart axes | `<=40ms` | Hover rules scoped inside `@media (hover: hover)`; accessible on focus |
+| Data | Chart / Table Skeleton Settle | Async Fetch -> Loaded | Static/soft opacity skeleton (`CLS = 0`) crossfades into real data in `<=180ms` | `<=180ms` | Reserve exact chart height & table row cadence before fetch resolves |
 
 ## 5. Signature Motion Primitives
 

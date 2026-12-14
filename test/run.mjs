@@ -141,14 +141,16 @@ await test('validateMotionMd rejects mismatched folder id and missing required s
   assert.ok(result.errors.some((e) => /Do NOT Animate/i.test(e)));
 });
 
-await test('standard/MOTION.md passes strict v2.0 validation and enumerates 30+ components × 4 platforms', () => {
+await test('standard/MOTION.md passes strict v2.0 validation and enumerates 60+ components & flows × 4 platforms', () => {
   const std = loadStandard(ROOT);
   assert.ok(std, 'Missing standard/MOTION.md');
   assert.equal(std.validation.ok, true, `standard/MOTION.md failed validation: ${std.validation.errors.join('; ')}`);
   assert.equal(std.parsed.meta.version, SPEC_VERSION);
   assert.equal(std.parsed.meta.kind, 'standard');
   assert.equal(std.parsed.platformMatrix?.rows?.length, 4);
-  assert.ok((std.parsed.componentMatrix?.rows?.length || 0) >= 30, 'Expected >= 30 enumerated components in standard/MOTION.md');
+  const compRows = std.parsed.componentMatrix?.rows || [];
+  assert.ok(compRows.length >= 60, `Expected >= 60 enumerated components & flows in standard/MOTION.md, got ${compRows.length}`);
+  assert.ok(compRows.some((r) => r[0] === 'Form Flow'), 'standard/MOTION.md must include Form Flow orchestration contracts');
   const resDirect = validateStandardMd(std.parsed, { raw: std.raw });
   assert.equal(resDirect.ok, true);
   const en = buildInstantPrompt(std.parsed, { lang: 'en' });
@@ -184,6 +186,11 @@ await test(`all ${EXPECTED_PATTERNS.length} domain pattern MOTION.md files pass 
     const parsed = parseMotionMd(raw);
     const res = validatePatternMd(parsed, { expectedId: id, raw, knownBrandIds: brandSet });
     assert.equal(res.ok, true, `${id} pattern failed validation: ${res.errors.join('; ')}`);
+    const rowCount = (parsed.componentMatrix?.rows || []).length;
+    assert.ok(rowCount >= 8, `${id} pattern expected >= 8 enumerated rows, got ${rowCount}`);
+    if (id === 'forms-validation') {
+      assert.ok(rowCount >= 20, `forms-validation expected >= 20 enumerated controls & flows, got ${rowCount}`);
+    }
     const promptEn = buildPatternInstantPrompt(parsed, { lang: 'en' });
     const promptZh = buildPatternInstantPrompt(parsed, { lang: 'zh' });
     assert.doesNotMatch(promptEn, /\bnpx\b/);
@@ -355,7 +362,10 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.match(siteHtml, /id="stageLabTabs"/, 'site/index.html missing #stageLabTabs');
   assert.match(siteHtml, /id="stageViewportFrame"/, 'site/index.html missing #stageViewportFrame');
   assert.match(siteHtml, /id="stdActionSheet"/, 'site/index.html missing #stdActionSheet');
+  assert.match(siteHtml, /id="compMatrixSearch"/, 'site/index.html missing #compMatrixSearch');
   assert.match(siteHtml, /id="compMatrixTable"/, 'site/index.html missing #compMatrixTable');
+  assert.match(siteHtml, /id="stdDirtyBar"/, 'site/index.html missing #stdDirtyBar');
+  assert.match(siteHtml, /id="stdRatingGroup"/, 'site/index.html missing #stdRatingGroup');
   assert.match(siteHtml, /id="platMatrixTable"/, 'site/index.html missing #platMatrixTable');
   assert.match(siteHtml, /id="categoryStage"/, 'site/index.html missing #categoryStage');
   assert.match(siteHtml, /id="categoryStudioBody"/, 'site/index.html missing #categoryStudioBody');

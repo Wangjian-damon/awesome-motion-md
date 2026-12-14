@@ -832,8 +832,8 @@ export function validateStandardMd(parsed, { raw = '' } = {}) {
   if (!meta.name_zh || typeof meta.name_zh !== 'string') {
     errors.push('Missing required frontmatter string: name_zh');
   }
-  if ((parsed?.componentMatrix?.rows || []).length < 25) {
-    errors.push(`standard/MOTION.md Section 4 must enumerate at least 25 components, got ${(parsed?.componentMatrix?.rows || []).length}`);
+  if ((parsed?.componentMatrix?.rows || []).length < 60) {
+    errors.push(`standard/MOTION.md Section 4 must enumerate at least 60 components & flows, got ${(parsed?.componentMatrix?.rows || []).length}`);
   }
   if (!Array.isArray(meta.primitives_zh) || meta.primitives_zh.length < 3) {
     errors.push('standard/MOTION.md primitives_zh must contain at least 3 localized Chinese primitives');
@@ -882,7 +882,7 @@ export function validatePatternMd(parsed, { expectedId = null, raw = '', knownBr
   }
 
   if (verStr === '2.0') {
-    validateV2SurfaceContracts(meta, parsed, errors, { requireFormsCanvas: false, minComponentRows: 4 });
+    validateV2SurfaceContracts(meta, parsed, errors, { requireFormsCanvas: false, minComponentRows: 8 });
   }
 
   return { ok: errors.length === 0, errors };
@@ -991,6 +991,10 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
           `  · 小程序 (WXS / Skyline)：${nm.miniprogram}`,
         ]
       : [];
+    const matrixRows = Array.isArray(parsedOrBrand?.componentMatrix?.rows) ? parsedOrBrand.componentMatrix.rows : [];
+    const matrixSummaryLine = matrixRows.length
+      ? [`- 全组件与业务流覆盖（共 ${matrixRows.length} 项契约）：${matrixRows.slice(0, 12).map((r) => cleanMdInline(r[1])).join('、')}${matrixRows.length > 12 ? ` 等 ${matrixRows.length} 项（完整表格见对应 MOTION.md 第 4 节）` : ''}`]
+      : [];
     const intro = isStandard
       ? `请严格遵循《${meta.name_zh || name}（MOTION.md v2.0 开放标准）》来设计或升级当前全套交互动效（与 DESIGN.md 正交，绝不改动原有视觉色板与字体）：`
       : `请按「${name}」MOTION.md v2.0 物理动效标准升级当前界面（严格保留现有配色、字体与 DESIGN.md，绝不套用千篇一律的通用动画）：`;
@@ -1011,6 +1015,7 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
       ...formLines,
       ...canvasLines,
       ...platformLines,
+      ...matrixSummaryLine,
       ...(sigLines.length ? ['- 重点招牌原语：', ...sigLines] : []),
       ...(dontLines.length ? ['- 明确不要加动效（Do NOT Animate）：', ...dontLines] : []),
       '- 工程底线：仅动 transform / opacity / grid-template-rows / stroke-dashoffset（禁止 transition: all 与 width/height 过渡）；:hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；flex/grid 长文本加 min-w-0 + truncate；数字用 tabular-nums。',
@@ -1060,6 +1065,10 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
         `  * MiniProgram (WXS / Skyline): ${nm.miniprogram}`,
       ]
     : [];
+  const matrixRowsEn = Array.isArray(parsedOrBrand?.componentMatrix?.rows) ? parsedOrBrand.componentMatrix.rows : [];
+  const matrixSummaryEn = matrixRowsEn.length
+    ? [`- Enumerated component & flow coverage (${matrixRowsEn.length} contracts): ${matrixRowsEn.slice(0, 12).map((r) => cleanMdInline(r[1])).join(' · ')}${matrixRowsEn.length > 12 ? ` (+${matrixRowsEn.length - 12} more in Section 4 of MOTION.md)` : ''}`]
+    : [];
   const introEn = isStandard
     ? `Adopt the ${name} v2.0 specification to govern full-surface UI motion across Web, Mobile, and Native (preserve my existing colors, fonts, and DESIGN.md untouched):`
     : `Upgrade this UI's motion physics and full component contract to match ${name} (${meta.version === '2.0' ? 'SPEC v2.0' : 'SPEC v1.1'} — preserve my existing DESIGN.md colors and fonts):`;
@@ -1080,6 +1089,7 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
     ...formLines,
     ...canvasLines,
     ...platformLines,
+    ...matrixSummaryEn,
     ...(sigLines.length ? ['- Signature primitives:', ...sigLines] : []),
     ...(dontLines.length ? ['- Do NOT animate:', ...dontLines] : []),
     '- Engineering floor: compositor-only (transform / opacity / grid-template-rows / stroke-dashoffset; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; min-w-0 + truncate on flex/grid text; tabular-nums on numbers.',
@@ -1161,6 +1171,11 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
         ]
       : [];
 
+    const patRows = Array.isArray(parsedOrPattern?.componentMatrix?.rows) ? parsedOrPattern.componentMatrix.rows : [];
+    const patMatrixLine = patRows.length
+      ? [`- 本域覆盖全组件与交互流（共 ${patRows.length} 项）：${patRows.map((r) => cleanMdInline(r[1])).join(' · ')}`]
+      : [];
+
     return [
       `请按「${nameZh}（${nameEn}）」专业场景动效规范升级当前模块（严格保留原有 DESIGN.md 配色与字体，绝不套用无关控件的通用模板动画）：`,
       '',
@@ -1170,6 +1185,7 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
       `- 缓动曲线：入场 ${easing.enter} ｜ 形变位移 ${easing.move} ｜ 退场 ${easing.exit}`,
       ...(related.length ? [`- 代表参考产品：${related.join(', ')}`] : []),
       ...platLines,
+      ...patMatrixLine,
       ...(sigLines.length ? ['- 核心原语规范：', ...sigLines] : []),
       ...(dontLines.length ? ['- 明确不要加动效（Do NOT Animate）：', ...dontLines] : []),
       '- 工程底线：仅动合成层属性（transform / opacity / stroke-dashoffset / grid-template-rows；禁止 transition: all 与 width/height 过渡）；所有 :hover 包在 @media (hover: hover)；补齐 :focus-visible 与 prefers-reduced-motion: reduce 降级；数字用 tabular-nums；flex/grid 长文本加 min-w-0 + truncate。',
@@ -1193,6 +1209,11 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
       ]
     : [];
 
+  const patRowsEn = Array.isArray(parsedOrPattern?.componentMatrix?.rows) ? parsedOrPattern.componentMatrix.rows : [];
+  const patMatrixLineEn = patRowsEn.length
+    ? [`- Enumerated component & flow coverage (${patRowsEn.length} contracts): ${patRowsEn.map((r) => cleanMdInline(r[1])).join(' · ')}`]
+    : [];
+
   return [
     `Upgrade this component's motion architecture using the "${nameEn}" domain specification (preserve my existing DESIGN.md colors and typography — do NOT copy generic unrelated control defaults):`,
     '',
@@ -1202,6 +1223,7 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
     `- Curves: enter ${easing.enter} | move ${easing.move} | exit ${easing.exit}`,
     ...(related.length ? [`- Reference products: ${related.join(', ')}`] : []),
     ...platLines,
+    ...patMatrixLineEn,
     ...(sigLines.length ? ['- Domain primitives:', ...sigLines] : []),
     ...(dontLines.length ? ['- Do NOT animate:', ...dontLines] : []),
     '- Engineering floor: compositor-only (transform / opacity / stroke-dashoffset / grid-template-rows; NO transition: all, NO width/height transitions); wrap all :hover in @media (hover: hover); visible :focus-visible; honor prefers-reduced-motion: reduce; tabular-nums on numbers; min-w-0 + truncate on flex/grid text.',

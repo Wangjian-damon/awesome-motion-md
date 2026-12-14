@@ -12,8 +12,8 @@ Static `DESIGN.md` files solved *visual appearance* (palette, typography, radii,
 Without a unified, component-complete contract, AI agents produce fragmented guesswork: `transition: all`, sticky mobile `:hover`, desktop popups blocking thumbs on phones, `height`-animating inline errors, `setData` lag in Mini Program drag handlers, and unrestrained 3D spins inside dense tables.
 
 **Architecture of the v2.0 Standard:**
-- **1 Universal Base Standard (`standard/MOTION.md`)**: Brand-neutral open contract governing all ~32 UI components across 4 platform targets (`web`, `mobile`, `ios/android`, `miniprogram`).
-- **8 Domain Pattern Modules (`patterns/*/MOTION.md`)**: Deep dives into Charts/Data Viz, Forms/Validation, Controls, Layout, Scroll, Gestures/Mobile, AI Multimodal, and Showcase 3D/Glass.
+- **1 Universal Base Standard (`standard/MOTION.md`)**: Brand-neutral open contract governing **66 UI components & interaction flows** across 4 platform targets (`web`, `mobile`, `ios/android`, `miniprogram`).
+- **8 Domain Pattern Modules (`patterns/*/MOTION.md`)**: **98 deep domain contracts** across Forms & Validation (`21` controls & orchestration flows), Controls (`13`), Data Viz (`13`), Layout/Canvas (`12`), Scroll (`10`), Gestures/Mobile (`10`), AI Multimodal (`10`), and Showcase 3D/Glass (`9`).
 - **25 Iconic Reference Presets (`motion-md/*/MOTION.md`)**: Battle-tested calibration profiles (`Linear`, `Apple`, `Stripe`, `WeChat`, `Claude`, `Duolingo`, etc.) expressing different kinetic personalities on top of the exact same v2.0 contract.
 
 ---

@@ -107,9 +107,15 @@ All visual colors, radii, elevation shadows, and typography inherit directly fro
 | Domain | Component | Trigger / State | Motion Physics & Spec | Tempo / Easing | Guardrails & A11y |
 |---|---|---|---|---|---|
 | Gestures | Rubber-Band Overscroll | Drag Past Bounds | 1:1 inside bounds (`transition: none`); iOS `c=0.55` curve beyond edges | `0ms` drag / `340ms` | Mandatory `pointercancel` rollback alongside `pointerup` |
-| Gestures | Swipe-to-Reveal / Edge Back | Horizontal Drag | `touch-action: pan-y` locks vertical axis; commits `>28%` or flick | `0ms` drag / `260ms` | Automatically close previously opened sibling swipe row |
+| Gestures | Swipe-to-Reveal / Delete Row | Horizontal Drag | `touch-action: pan-y` locks vertical axis; commits `>28%` or flick | `0ms` drag / `260ms` | Automatically close previously opened sibling swipe row |
 | Gestures | Damped Pull-to-Refresh | Vertical Pull Past Top | Damped extension (`max ~76px`) locks at refresh detent `>=400ms` | `0ms` drag / `280ms` | Spinner remains visible long enough to eliminate async flash |
 | Gestures | Snap Bottom ActionSheet | Open / Drag / Flick | Velocity projection (`pos + v*140ms`) to peek/half/close detents | `280–360ms` | Always pad bottom footer with `env(safe-area-inset-bottom)` + `inert` scrim |
+| Gestures | Bottom Tab Bar Tap | Switch Main Mobile Tab | **Tab page body swaps `0ms`**; active icon plays subtle `scale(0.92->1.06->1)` detent (`140ms`) | `0ms` view / `140ms` | Enforce `>=44px` hit target + `env(safe-area-inset-bottom)`; zero `:hover` |
+| Gestures | Long-Press Preview & Context Menu | Hold `350ms` on Card | Target lifts gently (`scale 1.03`, `180ms`) + subtle blur backdrop + anchored action sheet | `350ms` hold / `200ms` | Cancel cleanly if pointer drifts `>8px`; provide tap `⋯` fallback button |
+| Gestures | Pinch-to-Zoom & Double-Tap Media | Two-Finger Pinch / Double Tap | Origin-locked compositor scale (`1x <-> 2.5x`) with rubber-band bounds & swipe-down dismiss | `0ms` pinch / `240ms` | Clamp zoom bounds; never hijack single-finger vertical page scroll when `1x` |
+| Gestures | Interactive Edge-Back Swipe | Left-Edge Horizontal Drag | `1:1` drag reveals dimmed previous screen with subtle parallax (`-24% -> 0%`); velocity commit | `0ms` drag / `280ms` | Coordinate with iOS Safari / Android predictive-back system gestures |
+| Gestures | Floating Draggable Bubble / PiP | Drag & Release Corner Snap | `1:1` direct pointer tracking; releases to nearest horizontal safe-area edge (`280ms`) | `0ms` drag / `280ms` | Respect top status bar & bottom safe area; bind `pointercancel` rollback |
+| Gestures | Mobile Virtual Keyboard & Bottom Dock | Input Focus / Keyboard Resize | Smoothly track `visualViewport` / MiniProgram `keyboardHeight` (`translateY`) so dock clears keyboard | `200ms` `move` | Zero bridge `setData` per frame; avoid flashing footer on blur |
 
 ## 5. Signature Motion Primitives
 
