@@ -10,6 +10,7 @@
   const I18N = {
     en: {
       nav_playground: 'Playground',
+      nav_before_after: 'Before / After',
       nav_addons: 'Add-ons (8)',
       nav_standard: 'Standard v2.0',
       nav_categories: 'Categories (8)',
@@ -164,6 +165,7 @@
     },
     zh: {
       nav_playground: '在线体验',
+      nav_before_after: '真实对比',
       nav_addons: '场景扩展 (8)',
       nav_standard: '通用标准 v2.0',
       nav_categories: '按动效分类 (8)',
