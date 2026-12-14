@@ -4,8 +4,8 @@ kind: pattern
 id: forms-validation
 name: Forms & Validation
 name_zh: 表单与校验交互
-tagline: Complete 21-contract form standard — async validation, tag chips, date/cascader pickers, multi-file queues, conditional blocks, scroll-to-error, multi-step wizards, dirty bars & mobile keyboard avoidance.
-tagline_zh: 21 项全链路表单与校验标准 — 覆盖异步查重、Tag 芯片、日期/级联选择器、多文件队列、条件联动、错项自动定位、多步向导、脏数据保存条与移动端软键盘避让。
+tagline: Complete 27-contract Web + Mobile form standard — async validation, tag chips, conditional flows, dirty bars, plus 6 mobile-native benchmarks (iOS stretch switch, keyboard dock, Stripe accordion, morphing stepper, 3-level cascader, Airbnb focus cards).
+tagline_zh: 27 项 Web + 移动端双轨全链路表单标准 — 覆盖 21 项通用表单与流转 + 6 大标杆移动端原生表单模式（iOS 拉长开关、键盘顶置栏、Stripe 折叠结账、美团展开步进、三级半屏联动、Airbnb 聚焦卡片）与必做/必砍取舍。
 tier: core
 tone: balanced
 platforms:
@@ -102,6 +102,9 @@ All input tokens, label typography, and error colors remain strictly inherited f
 - **Active / Focus (`:focus-visible`)**: High-contrast focus ring illuminates immediately (`0ms`). Multi-slot OTP inputs auto-advance focus without scroll jumping.
 - **Async Submit Loading**: Lock re-submission via `aria-disabled="true"` and `aria-busy="true"` (preserving keyboard focus) and hold a `>= 400ms` loading slot inside `grid-area: 1 / 1` so fast endpoints never flicker.
 - **Validation Error States**: Trigger an unmistakable error cue (instant semantic red border flash for dense SaaS forms, OR tight `380ms` horizontal damped shake `±9px -> ±6px -> ±3px` specifically for PIN/OTP rejection) paired with accessible `aria-live="polite"` error text.
+- **Mobile Form Trade-Offs (Must-Do vs. Must-Cut)**:
+  - **Must-Do on Mobile**: Keyboard choreography (`>=16px` font to prevent iOS zoom, keyboard-docked `Prev/Next/Done` or `#Tag` bar, top-docked error banner never hidden behind keyboard), `1:1` Bottom Sheet / 3-level region cascader with `env(safe-area-inset-bottom)`, above-finger slider/rating readouts, auto-submit on 6-digit OTP fill, and `pointercancel` rollback.
+  - **Must-Cut on Mobile**: Remove all `:hover` tooltips (use tap-to-open light sheet instead); avoid crowded floating labels inside dense `375px` multi-field forms (prefer static top labels); never open multi-column inline dropdowns (`>4` options belong in Bottom Sheets); zero 3D tilt, dynamic blur churn, or `touchmove` `setData` calls.
 - **Break-UI Resilience**: Labels, field descriptions, and inline validation copy inside flex/grid forms MUST use `min-w-0` + clean wrapping (`truncate` where appropriate), and every clickable pill/button maintains comfortable touch clearance (`>= 44px` on mobile).
 
 ## 4. Full Component Motion Matrix
@@ -129,6 +132,12 @@ All input tokens, label typography, and error colors remain strictly inherited f
 | Form Flow | Dirty State / Unsaved Changes Bar & Autosave | First Edit / Leave Guard / Save | Bottom floating bar slides up from safe-area (`translateY(100%)->0`, `240ms`); gentle nudge on blocked nav; quiet `Saving… -> Saved` | `240ms` / `160ms` | Pad with `env(safe-area-inset-bottom)`; never cover primary form errors |
 | Form Flow | Mobile Virtual Keyboard & Sticky Submit | Input Focus on Touch / MiniProgram | Track `visualViewport` / `keyboardHeight` to dock submit bar above virtual keyboard without flashing on blur | `200ms` `move` | Keep active input + its inline error scrolled cleanly above keyboard top edge |
 | Form Flow | Submit State Button & Form Skeleton | Edit Load / `idle -> loading -> ok` | Initial edit fetch renders CLS=0 skeleton (`<=200ms` settle); Submit stacks 4 slots in `grid-area: 1/1` (`>=400ms` hold) | `160ms`–`200ms` | `0px` horizontal width shift; use `aria-disabled="true"` + `aria-busy="true"` |
+| Mobile Form | iOS Stretch Switch & Grouped Row | Press-Hold / Release | Thumb elongates subtly horizontally on `:active` (`scaleX(1.18)`), then springs cleanly to target detent | `70ms` / `180ms` | Pair light haptic detent; keep full grouped row `>=48px` tappable |
+| Mobile Form | Keyboard-Docked Accessory & Top Error | Input Focus / Submit Error | Lift `Prev/Next/Done` or `#Tag` bar above `visualViewport`; show error banner at top so keyboard never hides it | `200ms` `move` | Never put critical error toast at bottom under soft keyboard; input font `>=16px` |
+| Mobile Form | Adaptive Payment / Method Accordion | Switch Payment / Billing | Active payment block expands `0fr -> 1fr` (`220ms`), siblings fold with `inert`; card brand icon pops `scale(0.88->1)` | `220ms` `enter` | Auto-advance expiry/CVC focus cleanly; zero vertical jump on sibling cards |
+| Mobile Form | Morphing Cart Stepper (`+ -> - 1 +`) | Tap `+` from `0 -> >=1` | Compact circular `+` reveals `- 1 +` pill smoothly via `transform`/`opacity` (`180ms`, `tabular-nums`); folds back at `0` | `180ms` `enter` | Never animate raw CSS `width` jitter; enforce `>=44px` mobile hit area |
+| Mobile Form | Half-Screen 3-Level Region Cascader | Province -> City -> District | Safe-area Bottom Sheet with top breadcrumb tabs sliding child levels horizontally (`translateX`, `220ms`); auto-commits leaf | `220ms` `move` | Clear `env(safe-area-inset-bottom)`; set `inert` on obscured page behind scrim |
+| Mobile Form | Collapsible Focus-Card Form (`Where/When/Who`) | Tap Section Summary Card | Expanded card unfolds via `0fr -> 1fr` (`240ms`) while sibling sections condense into 1-line summary pills (or 1-tap auto-advance) | `240ms` `move` | Focuses small mobile screen on 1 active input task; `inert` collapsed cards |
 
 ## 5. Signature Motion Primitives
 

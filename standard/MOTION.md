@@ -11,8 +11,8 @@ scenarios:
   - ecommerce
   - ai-product
   - landing-scroll
-tagline: Neutral full-surface motion baseline — 66 component & flow contracts across Forms & Form Flow, Controls, Overlays, Data, Canvas, Scroll, Gestures, AI, 3D, and Web/Mobile/Native parity.
-tagline_zh: 中立通用的全组件动效与交互标准 — 完整枚举 66 类组件与业务流转契约（含 21 项全链路表单与校验）及 Web / 移动端 / 小程序 / 原生跨端物理规范。
+tagline: Neutral full-surface motion baseline — 72 component & flow contracts across Forms, Form Flow, Mobile Forms, Controls, Overlays, Data, Canvas, Scroll, Gestures, AI, 3D, and 4-platform parity.
+tagline_zh: 中立通用的全组件动效与交互标准 — 完整枚举 72 项组件、流转与移动端原生表单契约（含 27 项 Web+移动全链路表单）及 Web / 移动端 / 小程序 / 原生跨端规范。
 primitives_zh:
   - "全组件零布局重排底线（zero-layout-thrash）：所有常规交互仅动 transform / opacity / grid-template-rows / stroke-dashoffset，按钮提交与表单校验 0px 跳变"
   - "双端自适应交互（web-mobile-parity）：桌面端严格以 @media (hover: hover) 配触发角锚定；移动端自动切换 >=44px 热区、env(safe-area-inset-bottom) 底部 ActionSheet 与 pointercancel 必回滚"
@@ -158,6 +158,12 @@ Everything else—keyboard typing, dense list navigation, table sorting, tab pan
 | Form Flow | Dirty State / Unsaved Changes Bar & Autosave | First Edit / Leave / Save | Floating bottom bar slides up from safe-area (`translateY(100%)->0`, `240ms`); gentle nudge on blocked nav | `240ms` / `160ms` | Pad with `env(safe-area-inset-bottom)`; quiet `Saving… -> Saved` autosave swap |
 | Form Flow | Mobile Virtual Keyboard & Sticky Submit | Input Focus on Touch / MiniProgram | Track `visualViewport` / `keyboardHeight` to dock submit bar above soft keyboard cleanly | `200ms` `move` | Keep active input + inline error above keyboard top edge without blur flicker |
 | Form Flow | Form Skeleton Load & Submit | Edit Fetch / Async Submit | Edit page loads with CLS=0 skeleton (`<=200ms` settle); submit uses zero-jump `grid-area: 1/1` | `160ms–200ms` | Reserve exact field heights on edit forms; `aria-disabled="true"` during submit |
+| Mobile Form | iOS Stretch Switch & Grouped Row | Press-Hold / Release | Thumb elongates subtly horizontally on `:active` (`scaleX(1.18)`), then springs cleanly to target detent | `70ms` / `180ms` | Pair light haptic detent; keep full grouped row `>=48px` tappable |
+| Mobile Form | Keyboard-Docked Accessory & Top Error | Input Focus / Submit Error | Lift `Prev/Next/Done` or `#Tag` bar above `visualViewport`; show error banner at top so soft keyboard never hides it | `200ms` `move` | Never put critical error toast at bottom under soft keyboard; input font `>=16px` |
+| Mobile Form | Adaptive Payment / Method Accordion | Switch Payment / Billing | Active payment block expands `0fr -> 1fr` (`220ms`), siblings fold with `inert`; card brand icon pops `scale(0.88->1)` | `220ms` `enter` | Auto-advance expiry/CVC focus cleanly; zero vertical jump on sibling cards |
+| Mobile Form | Morphing Cart Stepper (`+ -> - 1 +`) | Tap `+` from `0 -> >=1` | Compact circular `+` reveals `- 1 +` pill via compositor `transform`/`opacity` (`180ms`, `tabular-nums`); folds back at `0` | `180ms` `enter` | Never animate raw CSS `width` jitter; enforce `>=44px` mobile hit area |
+| Mobile Form | Half-Screen 3-Level Region Cascader | Province -> City -> District | Safe-area Bottom Sheet with top breadcrumb tabs pushing child levels horizontally (`translateX`, `220ms`); auto-commits leaf | `220ms` `move` | Clear `env(safe-area-inset-bottom)`; set `inert` on obscured background behind scrim |
+| Mobile Form | Collapsible Focus-Card Form (`Where/When/Who`) | Tap Section Summary Card | Expanded card unfolds via `0fr -> 1fr` (`240ms`) while sibling sections condense into 1-line summary pills | `240ms` `move` | Keeps small mobile viewport focused on 1 task at a time; `inert` collapsed cards |
 | Overlays | Popover / Dropdown Menu | Open / Item Click / Esc | Anchor `transform-origin` to trigger corner; `scale(0.94) -> 1` | `180ms` in / `130ms` out | **Never `scale(0)`**; unconditional trigger focus restoration on close |
 | Overlays | Context Menu (Right-Click / Long-Press) | Open at Pointer | Compute viewport edge flip before revealing (`scale 0.94->1`, `140ms`) | `140ms` in / `100ms` out | Never clip off viewport edges; `Esc` closes cleanly |
 | Overlays | Modal / Peek Dialog | Open / Dismiss | Scrim `opacity 0 -> 1` + card `scale(0.95) -> 1` (optional parent `scale(0.95)`) | `220ms` in / `160ms` out | Set `inert` on obscured background; trap & restore focus safely |

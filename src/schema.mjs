@@ -832,8 +832,8 @@ export function validateStandardMd(parsed, { raw = '' } = {}) {
   if (!meta.name_zh || typeof meta.name_zh !== 'string') {
     errors.push('Missing required frontmatter string: name_zh');
   }
-  if ((parsed?.componentMatrix?.rows || []).length < 60) {
-    errors.push(`standard/MOTION.md Section 4 must enumerate at least 60 components & flows, got ${(parsed?.componentMatrix?.rows || []).length}`);
+  if ((parsed?.componentMatrix?.rows || []).length < 70) {
+    errors.push(`standard/MOTION.md Section 4 must enumerate at least 70 components & flows, got ${(parsed?.componentMatrix?.rows || []).length}`);
   }
   if (!Array.isArray(meta.primitives_zh) || meta.primitives_zh.length < 3) {
     errors.push('standard/MOTION.md primitives_zh must contain at least 3 localized Chinese primitives');
@@ -985,7 +985,7 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
       ? [
           '- Web 桌面端、移动端与原生实现对照契约：',
           '  · Web 桌面端：所有 :hover 必须包在 @media (hover: hover)；下拉/Popovers 锚定触发角弹出；表格排序/过滤 0ms；支持清晰 :focus-visible 键盘焦点与热键',
-          '  · 移动端 Web / H5：零粘滞 hover；全部热区 >= 44×44px；下拉选择器自动转底部安全区 ActionSheet（env(safe-area-inset-bottom)）；必绑 pointercancel 回滚',
+          '  · 移动端 Web / H5：零粘滞 hover 与悬浮气泡；全部热区 >= 44×44px；>4 选项切底部安全区 ActionSheet / 三级半屏联动；键盘弹起配顶置快捷栏与顶部报错条（防被键盘遮挡）；必绑 pointercancel 回滚',
           `  · iOS (SwiftUI / UIKit)：${nm.ios}`,
           `  · Android (Jetpack Compose)：${nm.android}`,
           `  · 小程序 (WXS / Skyline)：${nm.miniprogram}`,
@@ -1059,7 +1059,7 @@ export function buildInstantPrompt(parsedOrBrand, { lang = 'en' } = {}) {
     ? [
         '- Web Desktop vs. Mobile & Native implementation contract:',
         '  * Web Desktop: scope :hover inside @media (hover: hover); corner-anchored popovers; 0ms table sorting; clear :focus-visible rings & keyboard navigation',
-        '  * Mobile Web / H5: zero sticky hover; >= 44x44px hit boxes; convert Select menus to safe-area Bottom ActionSheets; bind pointercancel alongside pointerup',
+        '  * Mobile Web / H5: zero sticky hover or hover tooltips; >= 44x44px hit boxes; >4-option selects & region cascaders use safe-area Bottom Sheets; dock keyboard accessory & top error bars above soft keyboards; bind pointercancel',
         `  * iOS (SwiftUI / UIKit): ${nm.ios}`,
         `  * Android (Jetpack Compose): ${nm.android}`,
         `  * MiniProgram (WXS / Skyline): ${nm.miniprogram}`,
@@ -1164,7 +1164,7 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
     const platLines = nm
       ? [
           '- 跨平台对照（Web / 移动端 / 原生）：',
-          '  · Web 与移动端差异：桌面端严格使用 @media (hover: hover) 与触发角锚定；移动端切换安全区 Bottom Sheet、>=44px 热区与 pointercancel 必回滚',
+          '  · Web 与移动端取舍：桌面端严格使用 @media (hover: hover) 与触发角锚定；移动端砍掉 hover 气泡与原地多级下拉，改用安全区 Bottom Sheet、键盘顶置快捷栏/顶部报错条、>=44px 热区与 pointercancel 必回滚',
           `  · iOS 原生实现：${nm.ios}`,
           `  · Android Compose：${nm.android}`,
           `  · 小程序 WXS / Skyline：${nm.miniprogram}`,
@@ -1202,7 +1202,7 @@ export function buildPatternInstantPrompt(parsedOrPattern, { lang = 'en' } = {})
   const platLines = nm
     ? [
         '- Web vs. Mobile & Native parity:',
-        '  * Web vs. Mobile: wrap :hover in @media (hover: hover); convert menus/selects to safe-area Bottom Sheets on mobile with >=44px hit targets & pointercancel safety',
+        '  * Web vs. Mobile trade-offs: scope :hover in @media (hover: hover) on desktop; cut hover tooltips & inline multi-level dropdowns on mobile in favor of safe-area Bottom Sheets, keyboard-docked accessory/top error bars, >=44px hit boxes & pointercancel rollback',
         `  * iOS: ${nm.ios}`,
         `  * Android: ${nm.android}`,
         `  * MiniProgram: ${nm.miniprogram}`,
