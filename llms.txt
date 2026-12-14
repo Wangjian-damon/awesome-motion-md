@@ -10,6 +10,8 @@
 ## Specification & Zero-Setup Tooling
 - Spec v2.0: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/SPEC.md
 - Universal Open Standard (`standard/MOTION.md`): https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/standard/MOTION.md
+- Install as Agent Skill (Claude Code / Cursor / Codex / Antigravity): `npx skills add Wangjian-damon/awesome-motion-md`
+- Live Before vs. After Proof: https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/
 - Print zero-setup instant AI prompt: `npx github:Wangjian-damon/awesome-motion-md prompt <standard|brand|category>`
 - Drop MOTION.md into repo root: `npx github:Wangjian-damon/awesome-motion-md add <standard|brand|category>`
 - Static Motion & UI Craft Auditor (MotionKit engine): `npx github:Wangjian-damon/motion-kit lint ./src`

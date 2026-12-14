@@ -271,6 +271,8 @@ const llmsLines = [
   '## Specification & Zero-Setup Tooling',
   `- Spec v${SPEC_VERSION}: https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/SPEC.md`,
   '- Universal Open Standard (`standard/MOTION.md`): https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/standard/MOTION.md',
+  '- Install as Agent Skill (Claude Code / Cursor / Codex / Antigravity): `npx skills add Wangjian-damon/awesome-motion-md`',
+  '- Live Before vs. After Proof: https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/',
   '- Print zero-setup instant AI prompt: `npx github:Wangjian-damon/awesome-motion-md prompt <standard|brand|category>`',
   '- Drop MOTION.md into repo root: `npx github:Wangjian-damon/awesome-motion-md add <standard|brand|category>`',
   '- Static Motion & UI Craft Auditor (MotionKit engine): `npx github:Wangjian-damon/motion-kit lint ./src`',
@@ -360,12 +362,80 @@ const promptsZh = brands
   )
   .join('\n\n');
 
+const patternPromptsEn = patterns
+  .map(
+    (p) =>
+      `<details>\n<summary><strong>${p.name}</strong> — ${p.tagline} (<code>${p.tier}</code> · <code>max ${p.tempo.max}</code>)</summary>\n\n\`\`\`text\n${p.instantPromptEn}\n\`\`\`\n</details>`,
+  )
+  .join('\n\n');
+
+const patternPromptsZh = patterns
+  .map(
+    (p) =>
+      `<details>\n<summary><strong>${p.name_zh} (${p.name})</strong> — ${p.tagline_zh}（<code>${p.tier}</code> · <code>上限 ${p.tempo.max}</code>）</summary>\n\n\`\`\`text\n${p.instantPromptZh}\n\`\`\`\n</details>`,
+  )
+  .join('\n\n');
+
+// Emit dedicated PROMPTS.md & PROMPTS.zh-CN.md so main READMEs stay crisp and fast-loading
+fs.writeFileSync(
+  path.join(ROOT, 'PROMPTS.md'),
+  [
+    '<p align="right"><strong>English</strong> · <a href="./PROMPTS.zh-CN.md">简体中文</a> · <a href="./README.md">← Back to README</a></p>',
+    '',
+    '# Zero-Setup Copy-Paste AI Prompts (MOTION.md v2.0)',
+    '',
+    '> Paste any prompt below directly into **Cursor, Claude, ChatGPT, v0, or Lovable**. Zero CLI or MCP required. Preserves your existing `DESIGN.md` untouched.',
+    '',
+    '## Universal Standard (Recommended Default)',
+    '',
+    '```text',
+    standard.instantPromptEn,
+    '```',
+    '',
+    `## 25 Iconic Brand Feels`,
+    '',
+    promptsEn,
+    '',
+    `## 8 Optional Domain Add-Ons`,
+    '',
+    patternPromptsEn,
+    '',
+  ].join('\n'),
+  'utf8',
+);
+
+fs.writeFileSync(
+  path.join(ROOT, 'PROMPTS.zh-CN.md'),
+  [
+    '<p align="right"><a href="./PROMPTS.md">English</a> · <strong>简体中文</strong> · <a href="./README.zh-CN.md">← 返回主文档</a></p>',
+    '',
+    '# 零安装一键复制 AI 动效指令大全（MOTION.md v2.0）',
+    '',
+    '> 直接复制下方任意指令，粘贴给 **Cursor、Claude、ChatGPT、v0 或 Lovable** 即可生效，无需安装任何 CLI 或 MCP，严格保留你原有的 `DESIGN.md` 视觉风格。',
+    '',
+    '## 通用基准标准（默认推荐）',
+    '',
+    '```text',
+    standard.instantPromptZh,
+    '```',
+    '',
+    `## 25 套标杆品牌动效气质`,
+    '',
+    promptsZh,
+    '',
+    `## 8 套可选场景扩展包`,
+    '',
+    patternPromptsZh,
+    '',
+  ].join('\n'),
+  'utf8',
+);
+
 const readmeEnPath = path.join(ROOT, 'README.md');
 if (fs.existsSync(readmeEnPath)) {
   let md = fs.readFileSync(readmeEnPath, 'utf8');
   md = replaceMarkerBlock(md, 'PATTERNS_EN', patternsTableEn);
   md = replaceMarkerBlock(md, 'COLLECTION_EN', tableEn);
-  md = replaceMarkerBlock(md, 'PROMPTS_EN', promptsEn);
   fs.writeFileSync(readmeEnPath, md, 'utf8');
 }
 
@@ -374,8 +444,7 @@ if (fs.existsSync(readmeZhPath)) {
   let md = fs.readFileSync(readmeZhPath, 'utf8');
   md = replaceMarkerBlock(md, 'PATTERNS_ZH', patternsTableZh);
   md = replaceMarkerBlock(md, 'COLLECTION_ZH', tableZh);
-  md = replaceMarkerBlock(md, 'PROMPTS_ZH', promptsZh);
   fs.writeFileSync(readmeZhPath, md, 'utf8');
 }
 
-console.log(`✓ Built awesome-motion-md catalog (1 standard + ${brands.length} brands + ${patterns.length} pattern categories) -> dist/catalog.json, site/catalog.data.js, llms.txt, READMEs`);
+console.log(`✓ Built awesome-motion-md catalog (1 standard + ${brands.length} brands + ${patterns.length} pattern categories) -> dist/catalog.json, site/catalog.data.js, llms.txt, READMEs, PROMPTS`);

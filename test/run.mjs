@@ -342,13 +342,22 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.match(readmeEn, /\?view=category&cat=data-viz&lang=en/, 'README.md missing data-viz category link');
   assert.match(readmeZh, /\?view=category&cat=data-viz&lang=zh/, 'README.zh-CN.md missing data-viz category link');
 
+  assert.match(readmeEn, /\.\/assets\/before-after-real\.gif/, 'README.md must embed ./assets/before-after-real.gif');
+  assert.match(readmeZh, /\.\/assets\/before-after-real\.gif/, 'README.zh-CN.md must embed ./assets/before-after-real.gif');
   assert.match(readmeEn, /\.\/assets\/compare-demo\.gif/, 'README.md must embed ./assets/compare-demo.gif');
   assert.match(readmeZh, /\.\/assets\/compare-demo\.gif/, 'README.zh-CN.md must embed ./assets/compare-demo.gif');
 
   const ogStat = fs.statSync(path.join(ROOT, 'assets/og-cover.png'));
   const gifStat = fs.statSync(path.join(ROOT, 'assets/compare-demo.gif'));
+  const baGifStat = fs.statSync(path.join(ROOT, 'assets/before-after-real.gif'));
   assert.ok(ogStat.size > 10_000, 'assets/og-cover.png looks empty');
   assert.ok(gifStat.size > 20_000 && gifStat.size < 3_000_000, `assets/compare-demo.gif size unexpected: ${gifStat.size}`);
+  assert.ok(baGifStat.size > 20_000 && baGifStat.size < 3_000_000, `assets/before-after-real.gif size unexpected: ${baGifStat.size}`);
+  assert.ok(fs.existsSync(path.join(ROOT, 'examples/before-after/index.html')), 'examples/before-after/index.html missing');
+  assert.ok(fs.existsSync(path.join(ROOT, 'skills/motion-md/SKILL.md')), 'skills/motion-md/SKILL.md missing');
+  assert.ok(fs.existsSync(path.join(ROOT, 'PROMPTS.md')), 'PROMPTS.md missing');
+  assert.ok(fs.existsSync(path.join(ROOT, 'PROMPTS.zh-CN.md')), 'PROMPTS.zh-CN.md missing');
+  assert.ok(fs.existsSync(path.join(ROOT, '.github/workflows/ci.yml')), '.github/workflows/ci.yml missing');
 
   const llms = fs.readFileSync(llmsPath, 'utf8');
   assert.ok(llms.includes('standard/MOTION.md'), 'llms.txt missing standard/MOTION.md');
