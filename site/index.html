@@ -133,9 +133,6 @@
               <div class="stage-toggles" role="group" aria-label="Preview controls">
                 <button id="slowMoBtn" class="toggle-chip" type="button" aria-pressed="false" data-i18n="toggle_slowmo">0.25×</button>
                 <button id="rawModeBtn" class="toggle-chip" type="button" aria-pressed="false" data-i18n="toggle_raw">No Motion</button>
-                <button id="platformToggleBtn" class="toggle-chip" type="button" aria-pressed="false">
-                  <span id="platformToggleLabel" data-i18n="toggle_mobile">Mobile</span>
-                </button>
                 <button id="surfaceModeBtn" class="toggle-chip" type="button" aria-pressed="false">
                   <span id="surfaceModeLabel" data-i18n="toggle_dark">Dark</span>
                 </button>
@@ -147,6 +144,10 @@
               <div class="stage-top-row">
                 <div class="stage-heading min-w-0">
                   <div class="stage-label-row">
+                    <div id="stagePlatformSeg" class="stage-platform-seg" role="group" aria-label="Target platform">
+                      <button type="button" class="platform-seg-btn is-active" data-platform-set="web" aria-pressed="true" data-i18n="seg_web">Web</button>
+                      <button type="button" class="platform-seg-btn" data-platform-set="mobile" aria-pressed="false" data-i18n="seg_mobile">Mobile</button>
+                    </div>
                     <span id="stageStatusLabel" class="stage-status" data-i18n="stage_active">Live feel preview</span>
                     <span id="stagePlatformHint" class="stage-hint-inline" data-i18n="hint_web">Web Desktop · @media (hover: hover) · corner menus</span>
                   </div>
@@ -238,6 +239,12 @@
                       <button id="stdFormErrBtn" type="button" class="stage-btn std-btn-xs" data-i18n="std_toggle_err">Validate</button>
                     </div>
                   </div>
+                </div>
+
+                <!-- Mobile-only Quick Links to Deep Mobile Studios (zero homepage clutter) -->
+                <div class="mobile-quick-links">
+                  <button type="button" class="mob-quick-link" data-mob-open="forms-mobile" data-i18n="mob_quick_forms">6 Mobile Forms ↗</button>
+                  <button type="button" class="mob-quick-link" data-mob-open="gestures" data-i18n="mob_quick_gestures">Gestures &amp; Sheet ↗</button>
                 </div>
 
                 <!-- Brand Signature or 5 Universal Laws Strip -->

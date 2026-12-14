@@ -332,7 +332,8 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.match(siteHtml, /twitter:card" content="summary_large_image"/, 'site/index.html missing twitter:card');
   assert.match(siteHtml, /id="compareGrid"/, 'site/index.html missing #compareGrid');
   assert.match(siteHtml, /id="cmpAutoBtn"/, 'site/index.html missing #cmpAutoBtn');
-  assert.match(siteHtml, /id="platformToggleBtn"/, 'site/index.html missing #platformToggleBtn');
+  assert.match(siteHtml, /id="stagePlatformSeg"/, 'site/index.html missing #stagePlatformSeg');
+  assert.match(siteHtml, /data-mob-open="forms-mobile"/, 'site/index.html missing mobile quick link');
   assert.match(siteHtml, /id="stageViewportFrame"/, 'site/index.html missing #stageViewportFrame');
   assert.match(siteHtml, /id="stdActionSheet"/, 'site/index.html missing #stdActionSheet');
   assert.match(siteHtml, /id="addonsGrid"/, 'site/index.html missing #addonsGrid');

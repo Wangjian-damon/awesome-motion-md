@@ -26,6 +26,10 @@
       rail_brands_group: '25 Brand Feels',
       toggle_mobile: 'Mobile',
       toggle_web: 'Desktop',
+      seg_web: 'Web',
+      seg_mobile: 'Mobile',
+      mob_quick_forms: '6 Mobile Forms ↗',
+      mob_quick_gestures: 'Gestures & Sheet ↗',
       hint_web: 'Web Desktop · @media (hover: hover) · corner menus',
       hint_mobile: 'Mobile Touch · 44px+ hit · auto Bottom Sheet',
       btn_copy_cli: 'Copy CLI',
@@ -176,6 +180,10 @@
       rail_brands_group: '25 套标杆品牌气质',
       toggle_mobile: '切移动端',
       toggle_web: '切桌面端',
+      seg_web: 'Web 桌面',
+      seg_mobile: '移动端',
+      mob_quick_forms: '移动端 6 大表单 ↗',
+      mob_quick_gestures: '手势与半屏抽屉 ↗',
       hint_web: 'Web 桌面端 · @media (hover: hover) · 触发角弹层',
       hint_mobile: '移动端触控 · >=44px 热区 · 下拉自动切底部 Sheet',
       btn_copy_cli: '复制 CLI',
@@ -1301,10 +1309,11 @@
     const frame = $('#stageViewportFrame');
     if (stage) stage.setAttribute('data-platform', state.platform);
     if (frame) frame.setAttribute('data-platform', state.platform);
-    const platBtn = $('#platformToggleBtn');
-    const platLbl = $('#platformToggleLabel');
-    if (platBtn) platBtn.setAttribute('aria-pressed', isMob ? 'true' : 'false');
-    if (platLbl) platLbl.textContent = isMob ? t('toggle_web') : t('toggle_mobile');
+    for (const btn of $$('#stagePlatformSeg [data-platform-set]')) {
+      const on = btn.getAttribute('data-platform-set') === state.platform;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
     const hintEl = $('#stagePlatformHint');
     if (hintEl) hintEl.textContent = isMob ? t('hint_mobile') : t('hint_web');
     closeStdSelectMenu();
@@ -1424,7 +1433,7 @@
     renderCategoryStudio(p);
   }
 
-  function openAddonModal(catId, triggerEl = null) {
+  function openAddonModal(catId, triggerEl = null, { fvTrack = null } = {}) {
     const p = getPattern(catId);
     if (!p) return;
     const scrim = $('#addonModalScrim');
@@ -1436,6 +1445,7 @@
     if (!state.modalCatId) {
       state.modalTriggerEl = triggerEl || document.activeElement;
     }
+    if (fvTrack) state.fvStudioTrack = fvTrack;
     state.modalCatId = p.id;
     state.activeCategoryId = p.id;
     state.modalTab = 'demo';
@@ -4977,9 +4987,19 @@
       if (selBtn) selectBrand(selBtn.getAttribute('data-select-brand'));
     });
 
-    $('#platformToggleBtn')?.addEventListener('click', () => {
-      state.platform = state.platform === 'mobile' ? 'web' : 'mobile';
+    $('#stagePlatformSeg')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-platform-set]');
+      if (!btn) return;
+      state.platform = btn.getAttribute('data-platform-set') || 'web';
       syncPlatformUi();
+    });
+
+    $('#stageViewportFrame')?.addEventListener('click', (e) => {
+      const linkBtn = e.target.closest('[data-mob-open]');
+      if (!linkBtn) return;
+      const target = linkBtn.getAttribute('data-mob-open');
+      if (target === 'forms-mobile') openAddonModal('forms-validation', linkBtn, { fvTrack: 'mobile' });
+      else if (target === 'gestures') openAddonModal('gestures-mobile', linkBtn);
     });
 
     $('#addonsGrid')?.addEventListener('click', (e) => {
