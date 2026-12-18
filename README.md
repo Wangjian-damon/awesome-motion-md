@@ -14,7 +14,7 @@
 >
 > One concise **~130-line** universal motion contract built on **5 Physics Laws** — drop [`standard/MOTION.md`](./standard/MOTION.md) (or switch among **25 iconic brand feels** like `Linear`, `Apple`, `Stripe`, `Duolingo`, `Claude`, `WeChat`) into **any** UI so Cursor, Claude, ChatGPT, v0, and Lovable stop shipping cheap AI animations while leaving your `DESIGN.md` untouched.
 
-**[Live Universal Sandbox](https://wangjian-damon.github.io/awesome-motion-md/)** · **[Interactive Before / After](https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/)** · **[4× Feel Arena](https://wangjian-damon.github.io/awesome-motion-md/#compare)** · **[Copy Prompts (`PROMPTS.md`)](./PROMPTS.md)** · **[`SPEC.md`](./SPEC.md)**
+**[Live Universal Sandbox](https://wangjian-damon.github.io/awesome-motion-md/)** · **[Extract from Any Site](https://wangjian-damon.github.io/awesome-motion-md/?extract=1)** · **[Interactive Before / After](https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/)** · **[4× Feel Arena](https://wangjian-damon.github.io/awesome-motion-md/#compare)** · **[Copy Prompts (`PROMPTS.md`)](./PROMPTS.md)**
 
 <p align="center">
   <a href="https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/">
@@ -51,6 +51,23 @@ npx awesome-motion-md add standard
 # Or switch to any brand feel (linear | apple | stripe | duolingo | claude | wechat ...)
 npx awesome-motion-md add apple
 ```
+
+### Option 4 · Extract `MOTION.md` From Any Website or Your Own Codebase (NEW in v0.2)
+
+Just like `DESIGN.md` extractors pull static tokens, you can extract real measured motion physics (CSS durations, `cubic-bezier` curves, `@keyframes`, Framer Motion / GSAP springs, live Web Animations & guardrail audit) into a strictly validated SPEC v2.0 `MOTION.md`:
+
+```bash
+# Track A · Extract from any live website URL (HTML + linked stylesheets, zero deps)
+npx awesome-motion-md extract https://stripe.com --out MOTION.md
+
+# Track B · Extract from your existing codebase (CSS / Tailwind / Framer Motion / GSAP springs)
+npx awesome-motion-md extract ./src --out MOTION.md
+
+# Track C · Live Browser Probe for logged-in / CSS-in-JS / interactive apps (Web Animations API)
+npx awesome-motion-md probe | pbcopy   # or use the online Extract modal: ?extract=1
+```
+
+> **Honest scope note**: Static URL extraction captures stylesheet timings, curves, keyframes, and library fingerprints (~60–70%). For click-triggered overlays and JS-computed springs on live sites, use the **[Live Browser Probe](https://wangjian-damon.github.io/awesome-motion-md/?extract=1)** — paste the captured telemetry JSON into the site to compile `MOTION.md` and **preview that site's real physics live in the sandbox**.
 
 ---
 

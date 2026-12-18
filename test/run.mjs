@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -358,6 +359,10 @@ await test('compiled artifacts exist, contain all 25 brands, and parse with zero
   assert.ok(fs.existsSync(path.join(ROOT, 'PROMPTS.md')), 'PROMPTS.md missing');
   assert.ok(fs.existsSync(path.join(ROOT, 'PROMPTS.zh-CN.md')), 'PROMPTS.zh-CN.md missing');
   assert.ok(fs.existsSync(path.join(ROOT, '.github/workflows/ci.yml')), '.github/workflows/ci.yml missing');
+  assert.ok(fs.existsSync(path.join(ROOT, 'site/extractor.browser.js')), 'site/extractor.browser.js missing');
+  assert.match(siteHtml, /id="extractModalScrim"/, 'site/index.html missing #extractModalScrim');
+  assert.match(siteHtml, /id="openExtractBtn"/, 'site/index.html missing #openExtractBtn');
+  execFileSync(process.execPath, ['--check', path.join(ROOT, 'site/extractor.browser.js')], { stdio: 'pipe' });
 
   const llms = fs.readFileSync(llmsPath, 'utf8');
   assert.ok(llms.includes('standard/MOTION.md'), 'llms.txt missing standard/MOTION.md');
@@ -438,6 +443,127 @@ await test('CLI list, show, prompt (instant & setup), validate, and add work end
     execFileSync(process.execPath, [cli, 'add', 'linear', '--force'], { cwd: tmpDir, encoding: 'utf8' });
     const overwritten = fs.readFileSync(path.join(tmpDir, 'MOTION.md'), 'utf8');
     assert.match(overwritten, /# Linear — MOTION\.md/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+const {
+  extractFromDirectory,
+  extractFromUrl,
+  compileMotionFromProbe,
+  getBrowserProbeScript,
+} = await import('../src/extractor.mjs');
+
+await test('Track B (extractFromDirectory) extracts springs, curves, sanitizes guardrails & passes SPEC v2.0', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'amm-ext-dir-'));
+  try {
+    fs.writeFileSync(
+      path.join(tmpDir, 'styles.css'),
+      `
+      .card { transition: transform 180ms cubic-bezier(0.34, 1.24, 0.64, 1), opacity 140ms ease-out; backdrop-filter: blur(16px); }
+      .bad { transition: all 800ms ease; transform: scale(0); }
+      @keyframes menuPop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+      `,
+      'utf8',
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, 'App.tsx'),
+      `
+      import { motion } from 'framer-motion';
+      const spring = { type: 'spring', stiffness: 420, damping: 28, mass: 1 };
+      export const Box = () => <motion.div transition={{ ...spring, ease: [0.22, 1, 0.36, 1], duration: 0.22 }} />;
+      `,
+      'utf8',
+    );
+    const { analysis, markdown, parsed, validation } = extractFromDirectory(tmpDir, { name: 'Acme Studio', id: 'acme-studio' });
+    assert.equal(validation.ok, true, `Extracted MOTION.md failed SPEC v2.0: ${validation.errors.join('; ')}`);
+    assert.ok(parsed.lineCount <= 165, `Expected <=165 lines, got ${parsed.lineCount}`);
+    assert.ok(analysis.tempo_ms.max <= 450, `Expected max <=450ms, got ${analysis.tempo_ms.max}`);
+    assert.equal(analysis.spring?.stiffness, 420);
+    assert.equal(analysis.spring?.damping, 28);
+    assert.ok(analysis.evidence.libraries.includes('Framer Motion / Motion'));
+    assert.ok(analysis.evidence.libraries.includes('Backdrop Blur / Glass'));
+    assert.equal(analysis.evidence.guardrails.transitionAllCount, 1);
+    assert.equal(analysis.evidence.guardrails.scaleZeroCount, 1);
+    assert.equal(analysis.evidence.guardrails.exceededCeiling, true);
+    assert.match(markdown, /Sanitized 1 observed `transition: all`/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+await test('Track A (extractFromUrl) fetches live HTML + linked CSS and outputs valid SPEC v2.0 MOTION.md', async () => {
+  const server = http.createServer((req, res) => {
+    if (req.url === '/app.css') {
+      res.writeHead(200, { 'content-type': 'text/css' });
+      res.end(`
+        .btn { transition: transform 75ms cubic-bezier(0.2, 0, 0, 1), opacity 150ms cubic-bezier(0.22, 1, 0.36, 1); }
+        .pop { transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+        @media (hover: hover) { .btn:hover { opacity: 0.9; } }
+        @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms; } }
+      `);
+      return;
+    }
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end('<!doctype html><html><head><title>Kite Cloud | Workspace</title><link rel="stylesheet" href="/app.css"></head><body><button class="btn">Save</button></body></html>');
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  try {
+    const { analysis, validation, parsed } = await extractFromUrl(`http://127.0.0.1:${port}/`);
+    assert.equal(validation.ok, true, `URL extracted MOTION.md failed SPEC v2.0: ${validation.errors.join('; ')}`);
+    assert.equal(analysis.name, 'Kite Cloud');
+    assert.equal(analysis.evidence.stylesheetsFetched, 1);
+    assert.equal(analysis.evidence.guardrails.hasReducedMotion, true);
+    assert.equal(analysis.evidence.guardrails.hasHoverMediaGuard, true);
+    assert.ok(parsed.lineCount <= 165);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+await test('Track C (Browser Probe) & CLI extract/probe commands work end-to-end', () => {
+  const probeScript = getBrowserProbeScript();
+  assert.match(probeScript, /awesome-motion-probe@1/);
+  assert.match(probeScript, /getAnimations/);
+
+  const probePayload = {
+    format: 'awesome-motion-probe@1',
+    url: 'https://demo.example.com',
+    host: 'demo.example.com',
+    title: 'Demo App',
+    meta: { surfacePolarity: 'dark', accentHint: '#5e6ad2' },
+    cssRules: ['.menu { transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }'],
+    animations: [
+      { name: 'slideIn', duration: 190, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', properties: ['transform', 'opacity'], hasScaleZero: false },
+      { name: 'press', duration: 75, easing: 'cubic-bezier(0.2, 0, 0, 1)', properties: ['transform'], hasScaleZero: false },
+    ],
+  };
+  const { analysis, markdown } = compileMotionFromProbe(probePayload);
+  const parsed = parseMotionMd(markdown);
+  const v = validateMotionMd(parsed, { expectedId: analysis.id, raw: markdown });
+  assert.equal(v.ok, true, `Probe compiled MOTION.md failed SPEC v2.0: ${v.errors.join('; ')}`);
+  assert.equal(analysis.surface_polarity, 'dark');
+  assert.equal(analysis.evidence.liveAnimationsCaptured, 2);
+
+  const cli = path.join(ROOT, 'bin/cli.mjs');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'amm-cli-ext-'));
+  try {
+    const probeFile = path.join(tmpDir, 'probe.json');
+    const outFile = path.join(tmpDir, 'OUT_MOTION.md');
+    fs.writeFileSync(probeFile, JSON.stringify(probePayload), 'utf8');
+
+    const cliProbe = execFileSync(process.execPath, [cli, 'probe'], { encoding: 'utf8' });
+    assert.match(cliProbe, /awesome-motion-probe@1/);
+
+    const cliOut = execFileSync(process.execPath, [cli, 'extract', probeFile, '--out', outFile, '--force'], { encoding: 'utf8' });
+    assert.match(cliOut, /SPEC v2:\s+PASS/);
+    assert.ok(fs.existsSync(outFile));
+
+    const jsonOut = JSON.parse(execFileSync(process.execPath, [cli, 'extract', probeFile, '--json'], { encoding: 'utf8' }));
+    assert.equal(jsonOut.validation.ok, true);
+    assert.equal(jsonOut.analysis.evidence.liveAnimationsCaptured, 2);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

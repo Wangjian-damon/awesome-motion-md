@@ -14,7 +14,7 @@
 >
 > 一份约 **130 行、仅 5 条通用物理法则**的开放动效协议。放进任意项目——或一键切换 **25 套知名产品手感**（`Linear`、`Apple`、`Stripe`、`Duolingo`、`Claude`、`微信` 等）——严格保留你原有的 `DESIGN.md` 视觉，让 Cursor、Claude、ChatGPT、v0、Lovable 生成的界面告别廉价动效与布局乱跳。
 
-**[在线体验工作台](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[真实页面 Before / After 对比](https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/)** · **[4 格同屏对比](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare)** · **[一键复制指令大全 (`PROMPTS.zh-CN.md`)](./PROMPTS.zh-CN.md)** · **[`SPEC.md`](./SPEC.md)**
+**[在线体验工作台](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[抽取任意网站动效](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh&extract=1)** · **[真实页面 Before / After 对比](https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/)** · **[4 格同屏对比](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare)** · **[指令大全 (`PROMPTS.zh-CN.md`)](./PROMPTS.zh-CN.md)**
 
 <p align="center">
   <a href="https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/">
@@ -49,6 +49,23 @@ npx awesome-motion-md add standard
 # 或直接选用知名品牌手感（linear | apple | stripe | duolingo | claude | wechat ...）
 npx awesome-motion-md add apple
 ```
+
+### 方式四 · 从任意网站或已有项目一键抽取 `MOTION.md`（v0.2 新增）
+
+像抽取 `DESIGN.md` 一样，真实采集 CSS 时长分布、`cubic-bezier` 曲线、`@keyframes`、Framer Motion / GSAP 弹簧参数、浏览器实况 Web Animations 与红线体检，自动编译为严格通过 `SPEC v2.0` 校验的 `MOTION.md`：
+
+```bash
+# 轨道 A · 抽取任意线上网站（零浏览器依赖，2 秒抓 HTML + 样式表）
+npx awesome-motion-md extract https://stripe.com --out MOTION.md
+
+# 轨道 B · 抽取你自己的老项目代码库（扫描 CSS / Tailwind / Framer Motion / GSAP 弹簧参数）
+npx awesome-motion-md extract ./src --out MOTION.md
+
+# 轨道 C · 零安装浏览器实时探针（支持登录态页面、CSS-in-JS 与真实点击交互动画）
+npx awesome-motion-md probe | pbcopy   # 或直接在官网打开「抽取动效」弹窗
+```
+
+> **如实说明边界**：静态抓取 URL 约覆盖 60–70% 真实信号（样式表时长、曲线、keyframes 与库指纹）；遇到登录态页面或点击弹窗才触发的 JS 动画时，直接用官网 **[浏览器实时探针](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh&extract=1)** 捕获 JSON，粘回官网即可**一键编译 `MOTION.md` 并直接灌入首页沙盒实时试玩手感**。
 
 ---
 

@@ -41,10 +41,16 @@ Use this skill whenever building or polishing interactive UI so generated interf
   - Android: Jetpack Compose `tween(200ms, FastOutSlowInEasing)` / `spring(dampingRatio = 0.85)` + `windowInsetsPadding(WindowInsets.ime)`.
   - WeChat MiniProgram: WXSS `transform`/`opacity` + WXS / Skyline Worklet (never call `setData` inside `touchmove`).
 
-### 4. Signature Feel (Brand Presets & Optional Add-Ons)
-- If the user requests a specific product's feel (e.g., `Linear` restrained 0ms tool speed, `Apple` Liquid Glass & `c = 0.55` rubber band, `Stripe` 3D fold & calm precision, `Duolingo` 3D key sink & elastic streak, `WeChat` restrained mobile sheets), apply its exact tempo, easing, and mechanics — or install it directly into the repo:
+### 4. Signature Feel & Live Extraction (Any Website or Codebase)
+- If the user requests a specific product's feel (`Linear`, `Apple`, `Stripe`, `Duolingo`, `Claude`, `WeChat`, etc.), install or load its preset:
   ```bash
   npx awesome-motion-md add standard   # or: linear | apple | stripe | duolingo | claude | wechat
+  ```
+- **Extract a real `MOTION.md` from any website or existing repository** (never guess durations or easing curves from memory when real CSS/code can be measured!):
+  ```bash
+  npx awesome-motion-md extract https://stripe.com --out MOTION.md   # Track A: live URL HTML + CSS
+  npx awesome-motion-md extract ./src --out MOTION.md                # Track B: local codebase (CSS / Tailwind / Framer Motion / GSAP springs)
+  npx awesome-motion-md probe                                        # Track C: live browser WAAPI probe for JS/logged-in apps
   ```
 - For specialized high-complexity surfaces, optionally load a deep domain add-on (`forms-validation`, `data-viz`, `controls-feedback`, `layout-transitions`, `scroll-editorial`, `gestures-mobile`, `ai-multimodal`, `spatial-3d`).
 

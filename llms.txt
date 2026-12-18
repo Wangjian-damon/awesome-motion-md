@@ -12,6 +12,8 @@
 - Universal Open Standard (`standard/MOTION.md`): https://raw.githubusercontent.com/Wangjian-damon/awesome-motion-md/main/standard/MOTION.md
 - Install as Agent Skill (Claude Code / Cursor / Codex / Antigravity): `npx skills add Wangjian-damon/awesome-motion-md`
 - Live Before vs. After Proof: https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/
+- Extract MOTION.md from any URL, local codebase, or browser probe: `npx awesome-motion-md extract <https://site | ./src | probe.json> --out MOTION.md`
+- Print live browser Web Animations probe: `npx awesome-motion-md probe`
 - Print zero-setup instant AI prompt: `npx awesome-motion-md prompt <standard|brand|category>`
 - Drop MOTION.md into repo root: `npx awesome-motion-md add <standard|brand|category>`
 - Static Motion & UI Craft Auditor (MotionKit engine): `npx github:Wangjian-damon/motion-kit lint ./src`
