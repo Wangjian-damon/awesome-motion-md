@@ -1,0 +1,26 @@
+name: Weekly Health & Drift Audit
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run full build, SPEC v2.0 validation & test suite
+        run: npm run check
+
+      - name: Verify zero artifact drift
+        run: |
+          git diff --exit-code dist/catalog.json site/catalog.data.js site/extractor.browser.js llms.txt README.md README.zh-CN.md PROMPTS.md PROMPTS.zh-CN.md
+
+      - name: Verify npm package dry-run hygiene
+        run: npm pack --dry-run

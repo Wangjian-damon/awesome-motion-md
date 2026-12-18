@@ -17,6 +17,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   SPEC_VERSION,
+  parseMotionMd,
+  validateMotionMd,
   loadStandard,
   loadAllBrands,
   loadAllPatterns,
@@ -60,7 +62,7 @@ Usage:
   npx awesome-motion-md extract <url|dir|probe.json> [--out MOTION.md] [--name "..."] [--json] [--force]
   npx awesome-motion-md probe
   npx awesome-motion-md show <standard|brand|category>
-  npx awesome-motion-md validate
+  npx awesome-motion-md validate [path/to/MOTION.md]
 
 Examples:
   npx awesome-motion-md extract https://stripe.com --out MOTION.md   # Extract from any live site
@@ -202,43 +204,62 @@ if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
   console.log('  3. Audit your code before shipping:');
   console.log('     npx github:Wangjian-damon/motion-kit lint ./src');
 } else if (cmd === 'validate') {
-  let stdOk = 0;
-  let brandOk = 0;
-  let patOk = 0;
-  let failCount = 0;
-  if (!standard) {
-    failCount++;
-    console.error('  ✗ standard/MOTION.md missing');
-  } else if (standard.validation.ok) {
-    stdOk = 1;
-    console.log(`  ✓ ${standard.relPath} (${standard.parsed.lineCount} lines, max ${standard.parsed.meta.tempo.max}, ${standard.parsed.meta.budget.specs.length} specs)`);
+  if (positional[1]) {
+    const filePath = path.resolve(process.cwd(), positional[1]);
+    if (!fs.existsSync(filePath)) {
+      console.error(`Error: File not found: ${filePath}`);
+      process.exit(1);
+    }
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const parsed = parseMotionMd(raw);
+    const res = validateMotionMd(parsed, { raw });
+    if (res.ok) {
+      const m = parsed.meta;
+      console.log(`✓ ${positional[1]} is valid SPEC.md v${m.version || SPEC_VERSION} (${parsed.lineCount} lines, max ${m.tempo?.max || '?'}, tone ${m.tone || '?'})`);
+    } else {
+      console.error(`✗ ${positional[1]} failed SPEC.md v${SPEC_VERSION} validation (${res.errors.length} issue(s)):`);
+      for (const e of res.errors) console.error(`  - ${e}`);
+      process.exit(1);
+    }
   } else {
-    failCount++;
-    console.error(`  ✗ ${standard.relPath}`);
-    for (const e of standard.validation.errors) console.error(`      - ${e}`);
-  }
-  for (const b of brands) {
-    if (b.validation.ok) {
-      brandOk++;
-      console.log(`  ✓ ${b.relPath} (${b.parsed.lineCount} lines, max ${b.parsed.meta.tempo.max}, ${b.parsed.meta.budget.specs.length} specs)`);
+    let stdOk = 0;
+    let brandOk = 0;
+    let patOk = 0;
+    let failCount = 0;
+    if (!standard) {
+      failCount++;
+      console.error('  ✗ standard/MOTION.md missing');
+    } else if (standard.validation.ok) {
+      stdOk = 1;
+      console.log(`  ✓ ${standard.relPath} (${standard.parsed.lineCount} lines, max ${standard.parsed.meta.tempo.max}, ${standard.parsed.meta.budget.specs.length} specs)`);
     } else {
       failCount++;
-      console.error(`  ✗ ${b.relPath}`);
-      for (const e of b.validation.errors) console.error(`      - ${e}`);
+      console.error(`  ✗ ${standard.relPath}`);
+      for (const e of standard.validation.errors) console.error(`      - ${e}`);
     }
-  }
-  for (const p of patterns) {
-    if (p.validation.ok) {
-      patOk++;
-      console.log(`  ✓ ${p.relPath} (${p.parsed.lineCount} lines, tier ${p.parsed.meta.tier}, max ${p.parsed.meta.tempo.max}, ${p.parsed.meta.budget.specs.length} specs)`);
-    } else {
-      failCount++;
-      console.error(`  ✗ ${p.relPath}`);
-      for (const e of p.validation.errors) console.error(`      - ${e}`);
+    for (const b of brands) {
+      if (b.validation.ok) {
+        brandOk++;
+        console.log(`  ✓ ${b.relPath} (${b.parsed.lineCount} lines, max ${b.parsed.meta.tempo.max}, ${b.parsed.meta.budget.specs.length} specs)`);
+      } else {
+        failCount++;
+        console.error(`  ✗ ${b.relPath}`);
+        for (const e of b.validation.errors) console.error(`      - ${e}`);
+      }
     }
+    for (const p of patterns) {
+      if (p.validation.ok) {
+        patOk++;
+        console.log(`  ✓ ${p.relPath} (${p.parsed.lineCount} lines, tier ${p.parsed.meta.tier}, max ${p.parsed.meta.tempo.max}, ${p.parsed.meta.budget.specs.length} specs)`);
+      } else {
+        failCount++;
+        console.error(`  ✗ ${p.relPath}`);
+        for (const e of p.validation.errors) console.error(`      - ${e}`);
+      }
+    }
+    console.log(`\nValidated ${stdOk}/1 standard, ${brandOk}/${brands.length} brands, and ${patOk}/${patterns.length} pattern categories against SPEC.md v${SPEC_VERSION}.`);
+    if (failCount > 0) process.exit(1);
   }
-  console.log(`\nValidated ${stdOk}/1 standard, ${brandOk}/${brands.length} brands, and ${patOk}/${patterns.length} pattern categories against SPEC.md v${SPEC_VERSION}.`);
-  if (failCount > 0) process.exit(1);
 } else {
   console.error(`Unknown command: ${cmd}`);
   printHelp();

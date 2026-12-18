@@ -171,9 +171,15 @@ function analyzeMotionSignals({
       }
     }
 
-    // 2. cubic-bezier(...) occurrences
+    // 2. cubic-bezier(...) & modern CSS linear(...) spring occurrences
     for (const m of text.matchAll(/cubic-bezier\([^)]+\)/gi)) {
       recordCurve(m[0]);
+    }
+    if (/linear\(\s*0\s*,[^)]{12,}\)/i.test(text)) {
+      libraries.add('CSS linear() Springs');
+    }
+    if (/@theme\s*\{[\s\S]{0,1200}--(?:ease|animate|duration)-/i.test(text)) {
+      libraries.add('Tailwind v4 @theme Motion Tokens');
     }
 
     // 3. @keyframes blocks & properties

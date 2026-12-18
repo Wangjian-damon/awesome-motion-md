@@ -561,6 +561,21 @@ await test('Track C (Browser Probe) & CLI extract/probe commands work end-to-end
     assert.match(cliOut, /SPEC v2:\s+PASS/);
     assert.ok(fs.existsSync(outFile));
 
+    // Self-verifying loop: validate an external extracted MOTION.md file via CLI
+    const valFileOut = execFileSync(process.execPath, [cli, 'validate', outFile], { encoding: 'utf8' });
+    assert.match(valFileOut, /is valid SPEC\.md v2\.0/);
+
+    // Invalid file must fail with non-zero exit code
+    const badFile = path.join(tmpDir, 'BAD_MOTION.md');
+    fs.writeFileSync(badFile, '# Not a valid MOTION.md\n', 'utf8');
+    let failedBad = false;
+    try {
+      execFileSync(process.execPath, [cli, 'validate', badFile], { stdio: 'pipe' });
+    } catch {
+      failedBad = true;
+    }
+    assert.equal(failedBad, true, 'validate <bad-file> must exit non-zero');
+
     const jsonOut = JSON.parse(execFileSync(process.execPath, [cli, 'extract', probeFile, '--json'], { encoding: 'utf8' }));
     assert.equal(jsonOut.validation.ok, true);
     assert.equal(jsonOut.analysis.evidence.liveAnimationsCaptured, 2);
