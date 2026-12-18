@@ -6,6 +6,8 @@
  *   awesome-motion-md list
  *   awesome-motion-md prompt <brand> [--mode instant|setup] [--lang en|zh]
  *   awesome-motion-md add <brand> [--out MOTION.md] [--force]
+ *   awesome-motion-md extract <url|dir|probe.json> [--out MOTION.md] [--name "..."] [--json] [--force]
+ *   awesome-motion-md probe
  *   awesome-motion-md show <brand>
  *   awesome-motion-md validate
  */
@@ -23,6 +25,7 @@ import {
   buildPatternInstantPrompt,
   buildPatternRepoSetupPrompt,
 } from '../src/schema.mjs';
+import { extractTarget, getBrowserProbeScript } from '../src/extractor.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -34,7 +37,7 @@ const flagValues = {};
 
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
-  if (a === '--out' || a === '--lang' || a === '--mode') {
+  if (a === '--out' || a === '--lang' || a === '--mode' || a === '--name' || a === '--id') {
     flagValues[a] = args[i + 1] || '';
     i++;
   } else if (a.startsWith('--') || a === '-h') {
@@ -54,14 +57,18 @@ Usage:
   npx awesome-motion-md list
   npx awesome-motion-md prompt <standard|brand|category> [--mode instant|setup] [--lang en|zh]
   npx awesome-motion-md add <standard|brand|category> [--out MOTION.md] [--force]
+  npx awesome-motion-md extract <url|dir|probe.json> [--out MOTION.md] [--name "..."] [--json] [--force]
+  npx awesome-motion-md probe
   npx awesome-motion-md show <standard|brand|category>
   npx awesome-motion-md validate
 
 Examples:
-  npx awesome-motion-md prompt standard --lang zh   # Universal Open Standard prompt
-  npx awesome-motion-md add standard               # Write neutral standard ./MOTION.md
-  npx awesome-motion-md prompt data-viz --lang zh  # Category AI prompt (Data Viz & Charts)
-  npx awesome-motion-md prompt linear             # Brand AI prompt
+  npx awesome-motion-md extract https://stripe.com --out MOTION.md   # Extract from any live site
+  npx awesome-motion-md extract ./src --out MOTION.md                # Extract from local codebase
+  npx awesome-motion-md probe | pbcopy                               # Copy live browser WAAPI probe
+  npx awesome-motion-md prompt standard --lang zh                    # Universal Open Standard prompt
+  npx awesome-motion-md add standard                                 # Write neutral standard ./MOTION.md
+  npx awesome-motion-md prompt linear                                # Brand AI prompt
 
 Verify compliance in any repo with MotionKit's zero-dep static auditor:
   npx github:Wangjian-damon/motion-kit lint ./src
@@ -82,6 +89,45 @@ const patterns = loadAllPatterns(ROOT, { knownBrandIds: new Set(brands.map((b) =
 
 if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
   printHelp();
+} else if (cmd === 'probe') {
+  process.stdout.write(getBrowserProbeScript() + '\n');
+} else if (cmd === 'extract') {
+  const target = positional[1];
+  if (!target) {
+    console.error('Error: Missing target. Pass a URL (https://...), local directory (./src), or probe.json file.');
+    console.error('Example: npx awesome-motion-md extract ./src --out MOTION.md');
+    process.exit(1);
+  }
+  try {
+    const result = await extractTarget(target, {
+      name: flagValues['--name'] || '',
+      id: flagValues['--id'] || '',
+    });
+    const { analysis, markdown, parsed, validation } = result;
+    if (flags.has('--json')) {
+      process.stdout.write(JSON.stringify({ analysis, validation, markdown }, null, 2) + '\n');
+    } else if (flagValues['--out']) {
+      const outPath = path.resolve(process.cwd(), flagValues['--out']);
+      if (fs.existsSync(outPath) && !flags.has('--force')) {
+        console.error(`Error: ${flagValues['--out']} already exists. Pass --force to overwrite.`);
+        process.exit(1);
+      }
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, markdown, 'utf8');
+      const ev = analysis.evidence;
+      console.log(`✓ Extracted ${analysis.name} MOTION.md -> ${outPath}`);
+      console.log(`  Source:   ${analysis.sourceKind} (${analysis.sourceLabel}) · confidence: ${ev.confidence}`);
+      console.log(`  Physics:  press ${analysis.tempo.press} · enter ${analysis.tempo.enter} · max ${analysis.tempo.max} · ${analysis.easing.enter}`);
+      console.log(`  Signals:  ${ev.durationsSampled} durations, ${ev.uniqueCurves.length} curves, ${ev.keyframesCount} keyframes${ev.liveAnimationsCaptured ? `, ${ev.liveAnimationsCaptured} live WAAPI` : ''}`);
+      console.log(`  SPEC v2:  ${validation.ok ? `PASS (${parsed.lineCount} lines)` : `WARNINGS: ${validation.errors.join('; ')}`}`);
+    } else {
+      process.stdout.write(markdown);
+      console.error(`\n# Extracted ${analysis.name} (${analysis.sourceKind}) · max ${analysis.tempo.max} · ${analysis.easing.enter} · SPEC v2.0 ${validation.ok ? 'PASS' : 'WARN'} (${parsed.lineCount} lines)`);
+    }
+  } catch (err) {
+    console.error(`Extract failed: ${err?.message || err}`);
+    process.exit(1);
+  }
 } else if (cmd === 'list') {
   console.log(`\nawesome-motion-md · Open Standard v${SPEC_VERSION} + ${patterns.length} motion categories × ${brands.length} iconic brand specs\n`);
   if (standard) {

@@ -1,7 +1,7 @@
 {
   "name": "awesome-motion-md",
-  "version": "0.1.0",
-  "description": "Curated MOTION.md specifications reverse-engineered from iconic products — the missing dynamic half of DESIGN.md for AI coding agents.",
+  "version": "0.2.0",
+  "description": "Open MOTION.md v2.0 standard, live motion extractor (URL / codebase / browser probe), and 25 iconic brand feels — the missing dynamic half of DESIGN.md for AI coding agents.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -9,7 +9,8 @@
     "getmotion": "bin/cli.mjs"
   },
   "exports": {
-    ".": "./src/schema.mjs"
+    ".": "./src/schema.mjs",
+    "./extractor": "./src/extractor.mjs"
   },
   "files": [
     "bin/",
