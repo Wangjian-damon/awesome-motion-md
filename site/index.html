@@ -33,6 +33,7 @@
 
       <nav class="topnav" aria-label="Primary navigation">
         <a href="#workbench" data-i18n="nav_playground">Playground</a>
+        <button id="openExtractBtn" class="text-btn nav-extract-btn" type="button" data-i18n="nav_extract">Extract</button>
         <a href="../examples/before-after/" data-i18n="nav_before_after">Before / After</a>
         <a href="#compare" data-i18n="nav_compare">4× Compare</a>
         <a href="#addons" data-i18n="nav_addons">Add-ons (8)</a>
@@ -418,7 +419,79 @@
     </div>
   </div>
 
+  <!-- On-Demand Tri-Track MOTION.md Extractor Modal -->
+  <div id="extractModalScrim" class="addon-modal-scrim" hidden inert>
+    <div id="extractModal" class="addon-modal extract-modal" role="dialog" aria-modal="true" aria-labelledby="extractModalTitle">
+      <div class="addon-modal-head">
+        <div class="addon-modal-title-group min-w-0">
+          <div class="addon-modal-title-row">
+            <span class="brand-swatch" style="background:#0a0a0a" aria-hidden="true"></span>
+            <h3 id="extractModalTitle" class="truncate" data-i18n="ext_title">Extract MOTION.md from Any Site or Codebase</h3>
+          </div>
+          <p class="addon-modal-desc" data-i18n="ext_sub">Pull real CSS durations, cubic-bezier curves, keyframes, springs &amp; live Web Animations into a validated ~130-line SPEC v2.0 MOTION.md.</p>
+        </div>
+        <div class="addon-modal-actions">
+          <button id="extractModalCloseBtn" type="button" class="addon-modal-close" aria-label="Close extractor">×</button>
+        </div>
+      </div>
+
+      <div class="addon-modal-body extract-modal-body">
+        <!-- Track A & B: 1-Command CLI -->
+        <section class="ext-block">
+          <div class="ext-block-head">
+            <span class="ext-step-badge">Track A / B</span>
+            <strong data-i18n="ext_cli_title">CLI — Extract Any URL or Local Codebase (Zero Deps)</strong>
+          </div>
+          <div class="ext-url-row">
+            <input id="extractUrlInput" type="url" class="ext-input" value="https://stripe.com" placeholder="https://example.com" aria-label="Target website URL" />
+            <button id="extractCopyUrlCliBtn" type="button" class="btn-primary std-btn-xs" data-i18n="ext_copy_cmd">Copy Command</button>
+          </div>
+          <div class="ext-cmd-row">
+            <code id="extractUrlCliCode" class="ext-cmd-code">npx awesome-motion-md extract https://stripe.com --out MOTION.md</code>
+          </div>
+          <div class="ext-cmd-row ext-cmd-row-alt">
+            <code class="ext-cmd-code">npx awesome-motion-md extract ./src --out MOTION.md</code>
+            <button id="extractCopySrcCliBtn" type="button" class="btn-subtle std-btn-xs" data-i18n="ext_copy_src">Copy Local Scan</button>
+          </div>
+        </section>
+
+        <!-- Track C: Zero-Install Browser Probe (Live Web Animations API) -->
+        <section class="ext-block">
+          <div class="ext-block-head">
+            <span class="ext-step-badge">Track C</span>
+            <strong data-i18n="ext_probe_title">Live Browser Probe — Capture Real Clicks, Menus &amp; CSS-in-JS</strong>
+          </div>
+          <p class="ext-hint" data-i18n="ext_probe_hint">Works on any logged-in app or JS-animated site (bypasses static CORS limits). Run in target site's DevTools Console, interact with buttons/menus, click "Copy Telemetry JSON", then paste below:</p>
+          <div class="ext-probe-actions">
+            <button id="extractCopyProbeBtn" type="button" class="btn-primary std-btn-xs" data-i18n="ext_copy_probe">Copy Browser Probe</button>
+            <a id="extractBookmarkletLink" class="btn-subtle std-btn-xs ext-bookmarklet" href="#" title="Drag to bookmarks bar" data-i18n="ext_bookmarklet">★ Drag Bookmarklet</a>
+            <button id="extractSampleBtn" type="button" class="btn-subtle std-btn-xs" data-i18n="ext_load_sample">Try Sample Telemetry</button>
+          </div>
+
+          <textarea id="extractJsonInput" class="ext-textarea" rows="5" placeholder='Paste Motion Probe JSON here (format: "awesome-motion-probe@1")…'></textarea>
+          <div class="ext-compile-row">
+            <button id="extractCompileBtn" type="button" class="btn-primary" data-i18n="ext_compile_btn">Compile MOTION.md &amp; Preview Feel</button>
+            <span id="extractErrorMsg" class="ext-err" role="alert" hidden></span>
+          </div>
+
+          <!-- Compiled Output + Live Sandbox Injection -->
+          <div id="extractResultBox" class="ext-result" hidden>
+            <div id="extractTelemetryStrip" class="ext-telemetry-strip"></div>
+            <div class="ext-result-actions">
+              <button id="extractApplySandboxBtn" type="button" class="btn-primary std-btn-xs" data-i18n="ext_apply_sandbox">Feel in Live Sandbox ↗</button>
+              <button id="extractCopyAiBtn" type="button" class="btn-subtle std-btn-xs" data-i18n="addon_copy_ai">Copy AI</button>
+              <button id="extractCopyMdBtn" type="button" class="btn-subtle std-btn-xs" data-i18n="addon_copy_md">Copy .md</button>
+              <button id="extractDownloadBtn" type="button" class="btn-subtle std-btn-xs" data-i18n="btn_download">Download .md</button>
+            </div>
+            <pre id="extractMdOutput" class="code-view code-view-tall"></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <script src="./catalog.data.js"></script>
+  <script src="./extractor.browser.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

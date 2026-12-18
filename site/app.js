@@ -10,8 +10,21 @@
   const I18N = {
     en: {
       nav_playground: 'Playground',
+      nav_extract: 'Extract',
       nav_before_after: 'Before / After',
       nav_addons: 'Add-ons (8)',
+      ext_title: 'Extract MOTION.md from Any Site or Codebase',
+      ext_sub: 'Pull real CSS durations, cubic-bezier curves, keyframes, springs & live Web Animations into a validated ~130-line SPEC v2.0 MOTION.md.',
+      ext_cli_title: 'CLI — Extract Any URL or Local Codebase (Zero Deps)',
+      ext_copy_cmd: 'Copy Command',
+      ext_copy_src: 'Copy Local Scan',
+      ext_probe_title: 'Live Browser Probe — Capture Real Clicks, Menus & CSS-in-JS',
+      ext_probe_hint: 'Works on any logged-in app or JS-animated site (bypasses static CORS limits). Run in target site\'s DevTools Console, interact with buttons/menus, click "Copy Telemetry JSON", then paste below:',
+      ext_copy_probe: 'Copy Browser Probe',
+      ext_bookmarklet: '★ Drag Bookmarklet',
+      ext_load_sample: 'Try Sample Telemetry',
+      ext_compile_btn: 'Compile MOTION.md & Preview Feel',
+      ext_apply_sandbox: 'Feel in Live Sandbox ↗',
       nav_standard: 'Standard v2.0',
       nav_categories: 'Categories (8)',
       nav_brands: 'Brands (25)',
@@ -165,8 +178,21 @@
     },
     zh: {
       nav_playground: '在线体验',
+      nav_extract: '抽取动效',
       nav_before_after: '真实对比',
       nav_addons: '场景扩展 (8)',
+      ext_title: '从任意网站或本地代码库抽取 MOTION.md',
+      ext_sub: '真实采集 CSS 时长分布、cubic-bezier 曲线、@keyframes、弹簧参数与浏览器实时 Web Animations，自动编译为通过 SPEC v2.0 校验的 ~130 行 MOTION.md。',
+      ext_cli_title: 'CLI 命令行 — 抽取线上网址或本地 ./src 代码库（零依赖）',
+      ext_copy_cmd: '复制命令',
+      ext_copy_src: '复制本地扫描命令',
+      ext_probe_title: '零安装浏览器探针 — 捕获真实点击、弹层与 CSS-in-JS 动画',
+      ext_probe_hint: '突破静态站 CORS 限制，支持登录态后台与 JS 弹簧动画：复制探针脚本（或拖到书签栏）在目标网站控制台运行，正常点几个按钮和菜单后点「Copy Telemetry JSON」，粘到下方即可编译并试玩：',
+      ext_copy_probe: '复制浏览器探针脚本',
+      ext_bookmarklet: '★ 拖至书签栏',
+      ext_load_sample: '填入示例遥测数据',
+      ext_compile_btn: '编译 MOTION.md 并生成预览',
+      ext_apply_sandbox: '灌入首页沙盒实时试玩 ↗',
       nav_standard: '通用标准 v2.0',
       nav_categories: '按动效分类 (8)',
       nav_brands: '按品牌风格 (25)',
@@ -510,6 +536,10 @@
     compareSlowMo: false,
     comparePopOpen: false,
     compareTimers: [],
+    extractModalOpen: false,
+    extractCloseTimer: null,
+    extractTriggerEl: null,
+    extractedItem: null,
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -533,6 +563,7 @@
   }
 
   function getActiveItem() {
+    if (state.viewMode === 'extracted' && state.extractedItem) return state.extractedItem;
     if (state.viewMode === 'standard' && standardSpec) return standardSpec;
     if (state.viewMode === 'category' && patterns.length) return getPattern();
     return getBrand();
@@ -852,7 +883,11 @@
 
   function syncUrl() {
     const url = new URL(location.href);
-    if (state.viewMode === 'standard' && standardSpec) {
+    if (state.viewMode === 'extracted') {
+      url.searchParams.delete('view');
+      url.searchParams.delete('cat');
+      url.searchParams.delete('brand');
+    } else if (state.viewMode === 'standard' && standardSpec) {
       url.searchParams.set('view', 'standard');
       url.searchParams.delete('cat');
       url.searchParams.delete('brand');
@@ -1185,9 +1220,10 @@
     const mult = state.slowMo ? 4 : 1;
     const isPattern = item.kind === 'pattern';
     const isStandard = item.kind === 'standard';
+    const isExtracted = item.kind === 'extracted';
     const isZh = state.lang === 'zh';
     $('#specDot').style.background = item.accent_hint || '#0a0a0a';
-    $('#specName').textContent = (isPattern || isStandard) && isZh ? (item.name_zh || item.name) : item.name;
+    $('#specName').textContent = (isPattern || isStandard || isExtracted) && isZh ? (item.name_zh || item.name) : item.name;
     $('#specCategory').textContent = isStandard
       ? (isZh ? '5 条通用法则 · 约 100 行 · 适用任意 UI' : '5 Universal Laws · ~100 Lines · Any UI')
       : item.category;
@@ -1522,26 +1558,48 @@
     const box = $('#brandSignatureBox');
     const isZh = state.lang === 'zh';
 
-    if (brand.id === 'standard') {
-      const laws = isZh
-        ? [
-            { title: '1. 节奏阶梯', desc: '键入、排序、切 Tab 0ms；按压 75ms，退场快于入场。' },
-            { title: '2. 合成层物理', desc: '仅动 transform、opacity 与 Grid，弹层禁 scale(0)。' },
-            { title: '3. 零跳变连续', desc: '报错/折叠用 0fr → 1fr 与 inert，按钮与数字锁宽。' },
-            { title: '4. Web / 移动', desc: '桌面锁 hover；移动 >=44px、自动底栏 Sheet 与避键盘。' },
-            { title: '5. 克制红线', desc: '禁 transition: all 与表单 3D；完整支持减弱动效。' },
-          ]
-        : [
-            { title: '1. Tempo', desc: '0ms typing/sorting/tabs; 75ms press; exit faster than enter.' },
-            { title: '2. Physics', desc: 'Compositor-only; origin-anchored overlays (no scale(0)).' },
-            { title: '3. Zero-Shift', desc: '0fr → 1fr + inert disclosures; width-locked controls.' },
-            { title: '4. Web & Mobile', desc: 'Scoped desktop hover; >=44px touch, auto Bottom Sheets.' },
-            { title: '5. Restraint', desc: 'No transition: all or form 3D; full reduced-motion fallback.' },
-          ];
+    if (brand.id === 'standard' || brand.kind === 'extracted') {
+      const isExt = brand.kind === 'extracted';
+      const ev = brand.evidence || {};
+      const laws = isExt
+        ? (isZh
+            ? [
+                { title: '实测置信度', desc: `${ev.confidence || 'high'} · 采集 ${ev.durationsSampled || 0} 个时长与 ${ev.liveAnimationsCaptured || 0} 条实况动画。` },
+                { title: '主入场曲线', desc: `${brand.easing.enter}（按压 ${brand.tempo.press} / 上限 ${brand.tempo.max}）。` },
+                { title: '技术栈指纹', desc: `${(ev.libraries || []).join('、') || '标准 CSS 过渡'}。` },
+                { title: '护栏自动净化', desc: '已自动收敛超长时长、禁 transition: all 与 scale(0) 弹层。' },
+                { title: '可直接复用', desc: '上方点「一键复制 AI 指令」或「下载 .md」即可放进你的项目。' },
+              ]
+            : [
+                { title: 'Confidence', desc: `${ev.confidence || 'high'} · ${ev.durationsSampled || 0} durations & ${ev.liveAnimationsCaptured || 0} live WAAPI captures.` },
+                { title: 'Primary Curve', desc: `${brand.easing.enter} (press ${brand.tempo.press} / ceiling ${brand.tempo.max}).` },
+                { title: 'Stack Signals', desc: `${(ev.libraries || []).join(', ') || 'Standard CSS transitions'}.` },
+                { title: 'Auto-Sanitized', desc: 'Clamped ceiling <=450ms, stripped transition: all & zero-scale pops.' },
+                { title: 'Ready to Copy', desc: 'Use Copy for AI or Download .md above to drop into any project.' },
+              ])
+        : (isZh
+            ? [
+                { title: '1. 节奏阶梯', desc: '键入、排序、切 Tab 0ms；按压 75ms，退场快于入场。' },
+                { title: '2. 合成层物理', desc: '仅动 transform、opacity 与 Grid，弹层禁 scale(0)。' },
+                { title: '3. 零跳变连续', desc: '报错/折叠用 0fr → 1fr 与 inert，按钮与数字锁宽。' },
+                { title: '4. Web / 移动', desc: '桌面锁 hover；移动 >=44px、自动底栏 Sheet 与避键盘。' },
+                { title: '5. 克制红线', desc: '禁 transition: all 与表单 3D；完整支持减弱动效。' },
+              ]
+            : [
+                { title: '1. Tempo', desc: '0ms typing/sorting/tabs; 75ms press; exit faster than enter.' },
+                { title: '2. Physics', desc: 'Compositor-only; origin-anchored overlays (no scale(0)).' },
+                { title: '3. Zero-Shift', desc: '0fr → 1fr + inert disclosures; width-locked controls.' },
+                { title: '4. Web & Mobile', desc: 'Scoped desktop hover; >=44px touch, auto Bottom Sheets.' },
+                { title: '5. Restraint', desc: 'No transition: all or form 3D; full reduced-motion fallback.' },
+              ]);
       box.innerHTML = `
         <div class="sig-head">
-          <span class="sig-title">${isZh ? '5 条通用法则 · 放进任意项目自动生效' : '5 Universal Laws · Applies to Any UI'}</span>
-          <span class="sig-hint">${isZh ? '点击左侧任意品牌气质，看同一套界面瞬间换魂' : 'Pick any brand feel on the left to re-skin this exact UI'}</span>
+          <span class="sig-title">${isExt
+            ? (isZh ? `已抽取并加载「${brand.name_zh || brand.name}」实测动效曲线 · 可直接体验上方控件` : `Extracted "${brand.name}" Live Physics Active — Test Any Control Above`)
+            : (isZh ? '5 条通用法则 · 放进任意项目自动生效' : '5 Universal Laws · Applies to Any UI')}</span>
+          <span class="sig-hint">${isExt
+            ? (isZh ? '点左侧任意预设可切回标准或 25 套品牌' : 'Click any preset on the left to switch back anytime')
+            : (isZh ? '点击左侧任意品牌气质，看同一套界面瞬间换魂' : 'Pick any brand feel on the left to re-skin this exact UI')}</span>
         </div>
         <div class="laws-grid">
           ${laws.map((l) => `<div class="law-card"><strong>${escHtml(l.title)}</strong><span>${escHtml(l.desc)}</span></div>`).join('')}
@@ -5175,6 +5233,221 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
+
+    /* --- Tri-Track Extract Modal & Live Sandbox Injector --- */
+    const EXT = window.AWESOME_MOTION_EXTRACTOR;
+    const syncExtractCli = () => {
+      const inp = $('#extractUrlInput');
+      const code = $('#extractUrlCliCode');
+      if (!inp || !code) return;
+      const raw = inp.value.trim() || 'https://stripe.com';
+      const safe = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+      code.textContent = `npx awesome-motion-md extract ${safe} --out MOTION.md`;
+    };
+    const openExtractModal = (triggerEl = null) => {
+      const scrim = $('#extractModalScrim');
+      if (!scrim) return;
+      if (state.extractCloseTimer) {
+        clearTimeout(state.extractCloseTimer);
+        state.extractCloseTimer = null;
+      }
+      state.extractTriggerEl = triggerEl || document.activeElement;
+      state.extractModalOpen = true;
+      syncExtractCli();
+      if (EXT) {
+        const bm = $('#extractBookmarkletLink');
+        if (bm) bm.href = `javascript:${encodeURIComponent(EXT.getBrowserProbeScript().replace(/\s+/g, ' '))}`;
+      }
+      scrim.hidden = false;
+      scrim.removeAttribute('inert');
+      document.body.classList.add('modal-open');
+      requestAnimationFrame(() => {
+        scrim.classList.add('is-open');
+        $('#extractUrlInput')?.focus();
+      });
+    };
+    const closeExtractModal = () => {
+      if (!state.extractModalOpen) return;
+      const scrim = $('#extractModalScrim');
+      state.extractModalOpen = false;
+      if (scrim) {
+        scrim.classList.remove('is-open');
+        scrim.setAttribute('inert', '');
+        state.extractCloseTimer = setTimeout(() => {
+          scrim.hidden = true;
+          document.body.classList.remove('modal-open');
+          if (state.extractTriggerEl && state.extractTriggerEl.isConnected) {
+            state.extractTriggerEl.focus();
+          }
+          state.extractTriggerEl = null;
+          state.extractCloseTimer = null;
+        }, 170);
+      } else {
+        document.body.classList.remove('modal-open');
+      }
+    };
+    const buildExtractedCatalogItem = (analysis, markdown) => {
+      const ev = analysis.evidence;
+      const promptEn = [
+        `Apply the extracted ${analysis.name} MOTION.md contract across this UI (preserve existing DESIGN.md colors, fonts, and layout untouched):`,
+        '',
+        `- Source: ${analysis.sourceLabel} (${analysis.sourceKind} · confidence ${ev.confidence})`,
+        `- Tempo & curves: press ${analysis.tempo.press} | micro ${analysis.tempo.micro} | enter ${analysis.tempo.enter} | max ${analysis.tempo.max} | enter ${analysis.easing.enter} | exit ${analysis.easing.exit}`,
+        `- Universal rules: 0ms typing/sorting/tabs; compositor-only (transform/opacity/grid-template-rows 0fr->1fr + inert); width-locked state buttons; origin-anchored overlays (scale(${analysis.scale.popover_enter})); scoped @media (hover: hover); >=44px mobile hit + safe-area Bottom Sheets; no transition: all; full prefers-reduced-motion: reduce.`,
+      ].join('\n');
+      const promptZh = [
+        `请按抽取自「${analysis.name}」的 MOTION.md v2.0 实测动效协议升级当前界面（严格保留原有 DESIGN.md 配色、字体与布局）：`,
+        '',
+        `- 实测来源：${analysis.sourceLabel}（${analysis.sourceKind} · 置信度 ${ev.confidence}）`,
+        `- 时长与曲线：按压 ${analysis.tempo.press} ｜ 微交互 ${analysis.tempo.micro} ｜ 入场 ${analysis.tempo.enter} ｜ 上限 ${analysis.tempo.max} ｜ 入场 ${analysis.easing.enter} ｜ 退场 ${analysis.easing.exit}`,
+        `- 通用红线：键入/排序/切 Tab 0ms；仅合成层属性（transform/opacity/0fr→1fr + inert）；按钮锁宽零跳变；弹层从触发角 scale(${analysis.scale.popover_enter}) 展开；桌面 :hover 锁 @media (hover: hover)；移动端 >=44px 热区 + 底部安全区 Sheet；禁 transition: all；完整支持 prefers-reduced-motion。`,
+      ].join('\n');
+      return {
+        id: analysis.id,
+        kind: 'extracted',
+        name: `${analysis.name} (Extracted)`,
+        name_zh: `${analysis.name}（实时抽取）`,
+        category: `Extracted · ${ev.confidence}`,
+        tone: analysis.tone,
+        tagline: `Extracted from ${analysis.sourceLabel} — ${analysis.tempo.enter} enter / ${analysis.tempo.max} max · ${analysis.easing.enter}`,
+        tagline_zh: `实时抽取自 ${analysis.sourceLabel} — 入场 ${analysis.tempo.enter} / 上限 ${analysis.tempo.max} · ${analysis.easing.enter}`,
+        surface_polarity: analysis.surface_polarity,
+        accent_hint: analysis.accent_hint,
+        tempo: analysis.tempo,
+        tempo_ms: analysis.tempo_ms,
+        easing: analysis.easing,
+        scale: analysis.scale,
+        mechanics: analysis.mechanics,
+        macro: analysis.macro,
+        evidence: ev,
+        relPath: 'MOTION.md (extracted)',
+        lineCount: markdown.split('\n').length,
+        instantPromptEn: promptEn,
+        instantPromptZh: promptZh,
+        raw: markdown,
+      };
+    };
+
+    $('#openExtractBtn')?.addEventListener('click', (e) => openExtractModal(e.currentTarget));
+    $('#extractModalCloseBtn')?.addEventListener('click', closeExtractModal);
+    $('#extractModalScrim')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeExtractModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.extractModalOpen) closeExtractModal();
+    });
+    $('#extractUrlInput')?.addEventListener('input', syncExtractCli);
+    $('#extractCopyUrlCliBtn')?.addEventListener('click', (e) => {
+      syncExtractCli();
+      copyWithFeedback($('#extractUrlCliCode')?.textContent || '', e.currentTarget);
+    });
+    $('#extractCopySrcCliBtn')?.addEventListener('click', (e) => {
+      copyWithFeedback('npx awesome-motion-md extract ./src --out MOTION.md', e.currentTarget);
+    });
+    $('#extractCopyProbeBtn')?.addEventListener('click', (e) => {
+      if (!EXT) return;
+      copyWithFeedback(EXT.getBrowserProbeScript(), e.currentTarget);
+    });
+    $('#extractBookmarkletLink')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!EXT) return;
+      copyWithFeedback(EXT.getBrowserProbeScript(), e.currentTarget);
+    });
+    $('#extractSampleBtn')?.addEventListener('click', () => {
+      const sample = {
+        format: 'awesome-motion-probe@1',
+        url: 'https://linear.app/features',
+        host: 'linear.app',
+        title: 'Linear App',
+        capturedAt: new Date().toISOString(),
+        meta: { surfacePolarity: 'dark', accentHint: '#5e6ad2' },
+        cssRules: [
+          '.btn { transition: transform 75ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms cubic-bezier(0.22, 1, 0.36, 1); }',
+          '.popover { transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms cubic-bezier(0.22, 1, 0.36, 1); }',
+          '.glass { backdrop-filter: blur(14px); }',
+          '@media (hover: hover) { .btn:hover { opacity: 0.92; } }',
+          '@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms; } }',
+        ],
+        animations: [
+          { name: 'menu-pop', duration: 165, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', properties: ['transform', 'opacity'], hasScaleZero: false },
+          { name: 'dialog-enter', duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', properties: ['transform', 'opacity'], hasScaleZero: false },
+          { name: 'press-detent', duration: 75, easing: 'cubic-bezier(0.2, 0, 0, 1)', properties: ['transform'], hasScaleZero: false },
+        ],
+      };
+      const ta = $('#extractJsonInput');
+      if (ta) ta.value = JSON.stringify(sample, null, 2);
+      $('#extractCompileBtn')?.click();
+    });
+
+    $('#extractCompileBtn')?.addEventListener('click', () => {
+      const errEl = $('#extractErrorMsg');
+      const resBox = $('#extractResultBox');
+      if (!EXT) return;
+      const rawText = ($('#extractJsonInput')?.value || '').trim();
+      if (!rawText) {
+        if (errEl) {
+          errEl.textContent = state.lang === 'zh' ? '请先粘贴浏览器探针 JSON（或点「填入示例遥测数据」立即体验）。' : 'Paste Motion Probe JSON first (or click "Try Sample Telemetry").';
+          errEl.hidden = false;
+        }
+        return;
+      }
+      try {
+        const { analysis, markdown } = EXT.compileMotionFromProbe(rawText);
+        if (errEl) errEl.hidden = true;
+        state.extractedItem = buildExtractedCatalogItem(analysis, markdown);
+        const ev = analysis.evidence;
+        const chips = [
+          `SPEC v2.0 PASS · ${state.extractedItem.lineCount} lines`,
+          `press ${analysis.tempo.press} / enter ${analysis.tempo.enter} / max ${analysis.tempo.max}`,
+          analysis.easing.enter,
+          `${ev.durationsSampled} durations · ${ev.liveAnimationsCaptured} live WAAPI`,
+          `tone: ${analysis.tone}`,
+        ];
+        const strip = $('#extractTelemetryStrip');
+        if (strip) strip.innerHTML = chips.map((c) => `<span class="ext-tel-chip">${escHtml(c)}</span>`).join('');
+        const out = $('#extractMdOutput');
+        if (out) out.textContent = markdown;
+        if (resBox) resBox.hidden = false;
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = state.lang === 'zh' ? `JSON 解析失败：${err.message}` : `Invalid Probe JSON: ${err.message}`;
+          errEl.hidden = false;
+        }
+        if (resBox) resBox.hidden = true;
+      }
+    });
+
+    $('#extractApplySandboxBtn')?.addEventListener('click', () => {
+      if (!state.extractedItem) return;
+      state.viewMode = 'extracted';
+      state.surface = state.extractedItem.surface_polarity || 'light';
+      resetPreviewStageControls(state.extractedItem);
+      closeExtractModal();
+      $('#workbench')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('#extractCopyAiBtn')?.addEventListener('click', (e) => {
+      if (!state.extractedItem) return;
+      copyWithFeedback(state.lang === 'zh' ? state.extractedItem.instantPromptZh : state.extractedItem.instantPromptEn, e.currentTarget);
+    });
+    $('#extractCopyMdBtn')?.addEventListener('click', (e) => {
+      if (!state.extractedItem) return;
+      copyWithFeedback(state.extractedItem.raw, e.currentTarget);
+    });
+    $('#extractDownloadBtn')?.addEventListener('click', () => {
+      if (!state.extractedItem) return;
+      const blob = new Blob([state.extractedItem.raw], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'MOTION.md';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    if (params.get('extract') === '1') {
+      setTimeout(() => openExtractModal(), 80);
+    }
   }
 
   applyI18n();
