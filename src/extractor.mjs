@@ -115,31 +115,44 @@ export function extractFromDirectory(targetPath, { name = '', id = '', maxFiles 
   return { analysis, markdown, parsed, validation };
 }
 
-async function fetchWithTimeout(url, timeoutMs = 10_000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      redirect: 'follow',
-      signal: controller.signal,
-      headers: {
-        'user-agent': 'awesome-motion-md/0.2 (+https://github.com/Wangjian-damon/awesome-motion-md)',
-        accept: 'text/html,text/css,*/*;q=0.8',
-      },
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} ${res.statusText}`);
+async function fetchWithTimeout(url, timeoutMs = 10_000, retries = 1) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        redirect: 'follow',
+        signal: controller.signal,
+        headers: {
+          'user-agent': 'awesome-motion-md/0.2 (+https://github.com/Wangjian-damon/awesome-motion-md)',
+          accept: 'text/html,text/css,*/*;q=0.8',
+        },
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} ${res.statusText}`);
+      }
+      return await res.text();
+    } catch (err) {
+      const code = err?.cause?.code || err?.code || '';
+      const isTransientSocket = /ECONNRESET|ETIMEDOUT|EPIPE|UND_ERR_SOCKET/i.test(String(code));
+      if (attempt < retries && isTransientSocket) {
+        await new Promise((r) => setTimeout(r, 250));
+        continue;
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
     }
-    return await res.text();
-  } finally {
-    clearTimeout(timer);
   }
 }
 
 /**
  * Track A: Fetch a live website URL (HTML + linked stylesheets) and extract a SPEC v2.0 MOTION.md.
  */
-export async function extractFromUrl(rawUrl, { name = '', id = '', timeoutMs = 10_000, maxStylesheets = 12 } = {}) {
+export async function extractFromUrl(
+  rawUrl,
+  { name = '', id = '', timeoutMs = 10_000, maxStylesheets = 60, maxTotalCssBytes = 3_500_000, concurrency = 8 } = {},
+) {
   let targetUrl;
   try {
     targetUrl = new URL(rawUrl);
@@ -168,12 +181,14 @@ export async function extractFromUrl(rawUrl, { name = '', id = '', timeoutMs = 1
   }
   codeChunks.push(html.slice(0, 250_000));
 
-  // Collect <link rel="stylesheet" href="..."> URLs
+  // Collect <link rel="stylesheet"> & <link rel="preload" as="style"> URLs (handles Next.js multi-chunk CSS)
   const sheetUrls = [];
   const seenUrls = new Set();
   for (const m of html.matchAll(/<link\b[^>]*>/gi)) {
     const tag = m[0];
-    if (!/rel\s*=\s*["'][^"']*stylesheet/i.test(tag)) continue;
+    const isSheet = /rel\s*=\s*["'][^"']*stylesheet/i.test(tag);
+    const isPreloadCss = /rel\s*=\s*["'][^"']*preload/i.test(tag) && /as\s*=\s*["']style["']/i.test(tag);
+    if (!isSheet && !isPreloadCss) continue;
     const hrefMatch = tag.match(/href\s*=\s*["']([^"']+)["']/i);
     if (!hrefMatch) continue;
     try {
@@ -188,24 +203,40 @@ export async function extractFromUrl(rawUrl, { name = '', id = '', timeoutMs = 1
   }
 
   let stylesheetsFetched = 0;
-  await Promise.all(
-    sheetUrls.map(async (u) => {
+  let totalCssBytes = 0;
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < sheetUrls.length && totalCssBytes < maxTotalCssBytes) {
+      const u = sheetUrls[cursor++];
       try {
         const css = await fetchWithTimeout(u, Math.min(timeoutMs, 7000));
-        if (css && css.length <= 1_500_000) {
+        if (css && css.length <= 1_500_000 && totalCssBytes + css.length <= maxTotalCssBytes) {
           cssChunks.push(css);
+          totalCssBytes += css.length;
           stylesheetsFetched += 1;
         }
       } catch {
         /* non-fatal: continue with remaining stylesheets */
       }
-    }),
-  );
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(concurrency, Math.max(1, sheetUrls.length)) }, worker));
 
-  const titleMatch = html.match(/<title\b[^>]*>([^<]+)<\/title>/i);
-  const rawTitle = titleMatch ? titleMatch[1].split(/[|—–-]/)[0].trim().slice(0, 42) : '';
   const resolvedId = slugifyId(id || targetUrl.hostname, 'extracted-site');
-  const resolvedName = name || (rawTitle && rawTitle.length >= 2 ? rawTitle : humanizeName(resolvedId, targetUrl.hostname));
+  const titleMatch = html.match(/<title\b[^>]*>([^<]+)<\/title>/i);
+  let pickedTitle = '';
+  if (titleMatch) {
+    const parts = titleMatch[1]
+      .split(/[|—–\-:]/)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 2 && s.length <= 42);
+    const hostMatch = parts.find((p) => {
+      const ps = slugifyId(p, '');
+      return ps && (ps === resolvedId || ps.includes(resolvedId) || resolvedId.includes(ps));
+    });
+    pickedTitle = hostMatch || parts[0] || '';
+  }
+  const resolvedName = name || (pickedTitle ? pickedTitle : humanizeName(resolvedId, targetUrl.hostname));
 
   const analysis = analyzeMotionSignals({
     sourceLabel: targetUrl.hostname + (targetUrl.pathname !== '/' ? targetUrl.pathname : ''),

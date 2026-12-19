@@ -65,11 +65,41 @@ function humanizeName(input, fallback = 'Extracted Site') {
 }
 
 function parseTimeTokenToMs(valStr) {
-  const m = String(valStr || '').trim().match(/^(\d+(?:\.\d+)?)(ms|s)$/i);
+  const m = String(valStr || '').trim().match(/^(\d*\.\d+|\d+)(ms|s)$/i);
   if (!m) return null;
   const num = Number(m[1]);
   if (!Number.isFinite(num) || num <= 0) return null;
   return m[2].toLowerCase() === 's' ? Math.round(num * 1000) : Math.round(num);
+}
+
+function extractFirstDurationPerClause(declVal) {
+  const results = [];
+  // Split comma-separated transition/animation layers without splitting inside cubic-bezier(...)
+  const clauses = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < declVal.length; i++) {
+    const ch = declVal[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      clauses.push(declVal.slice(start, i));
+      start = i + 1;
+    }
+  }
+  clauses.push(declVal.slice(start));
+
+  const timeRe = /(?:^|[^\d.])(\d*\.\d+|\d+)(ms|s)(?![a-zA-Z0-9_-])/gi;
+  for (const clause of clauses) {
+    const cleaned = clause.replace(/\([^)]*\)/g, ' ');
+    timeRe.lastIndex = 0;
+    const m = timeRe.exec(cleaned);
+    if (m) {
+      const ms = parseTimeTokenToMs(`${m[1]}${m[2]}`);
+      if (ms !== null) results.push(ms);
+    }
+  }
+  return results;
 }
 
 function normalizeBezier(str) {
@@ -82,7 +112,7 @@ function normalizeBezier(str) {
     css: `cubic-bezier(${nums.join(', ')})`,
     pts: nums,
     overshoot: nums[1] > 1.02 || nums[3] > 1.02 || nums[1] < -0.02 || nums[3] < -0.02,
-    isEaseOut: nums[2] <= 0.55 && nums[3] >= 0.85,
+    isEaseOut: nums[2] <= 0.55 && nums[3] >= 0.85 && (nums[0] <= 0.35 || nums[1] >= 0.35),
     isEaseIn: nums[0] >= 0.35 && nums[1] <= 0.15 && nums[2] >= 0.8,
   };
 }
@@ -150,17 +180,15 @@ function analyzeMotionSignals({
     const text = String(css || '');
     if (!text) return;
 
-    // 1. Durations in transition / animation declarations
+    // 1. Durations in transition / animation declarations (supports minified .15s & multi-layer clauses)
     const durDeclRe = /\b(?:transition|animation)(?:-duration)?\s*:\s*([^;{}]+)/gi;
     for (const m of text.matchAll(durDeclRe)) {
       const val = m[1];
       if (/\ball\b/i.test(val) && /transition\s*:/i.test(m[0])) {
         transitionAllCount += 1;
       }
-      const timeTokens = val.match(/\b\d+(?:\.\d+)?(?:ms|s)\b/gi) || [];
-      for (const tok of timeTokens) {
-        const ms = parseTimeTokenToMs(tok);
-        if (ms !== null) recordDuration(ms);
+      for (const ms of extractFirstDurationPerClause(val)) {
+        recordDuration(ms);
       }
       const lower = val.toLowerCase();
       for (const prop of COMPOSITOR_PROPS) {
@@ -168,6 +196,18 @@ function analyzeMotionSignals({
       }
       for (const prop of LAYOUT_PROPS) {
         if (new RegExp(`\\b${prop}\\b`).test(lower)) animatedLayoutProps.add(prop);
+      }
+    }
+
+    // 1b. Motion duration CSS custom properties (--speed-quickTransition: .1s, --duration-fast: 140ms)
+    const varDurRe = /(--[a-zA-Z0-9-]*(?:speed|duration|transition|timing)[a-zA-Z0-9-]*)\s*:\s*([^;{}]+)/gi;
+    for (const m of text.matchAll(varDurRe)) {
+      const varName = m[1];
+      const varVal = m[2];
+      if (/marquee|blink|pulse|spin|shimmer|orbit|float|ticker/i.test(varName)) continue;
+      for (const tm of varVal.matchAll(/(?:^|[^\d.])(\d*\.\d+|\d+)(ms|s)(?![a-zA-Z0-9_-])/gi)) {
+        const ms = parseTimeTokenToMs(`${tm[1]}${tm[2]}`);
+        if (ms !== null && ms <= 800) recordDuration(ms);
       }
     }
 
@@ -314,14 +354,14 @@ function analyzeMotionSignals({
   // Compute Tempo Ladder (strictly non-decreasing, <= 450ms routine ceiling)
   const sortedDurs = [...durations].sort((a, b) => a - b);
   const rawMaxObserved = sortedDurs.length ? sortedDurs[sortedDurs.length - 1] : null;
-  const uiDurs = sortedDurs.filter((d) => d <= 650);
+  const uiDurs = sortedDurs.filter((d) => d >= 40 && d <= 550);
   const pool = uiDurs.length >= 3 ? uiDurs : sortedDurs;
 
-  let pressMs = pool.length ? roundMs(clamp(quantile(pool, 0.15), 55, 110)) : 75;
-  let microMs = pool.length ? roundMs(clamp(quantile(pool, 0.35), pressMs + 25, 180)) : 140;
-  let enterMs = pool.length ? roundMs(clamp(quantile(pool, 0.6), microMs + 20, 280)) : 200;
-  let panelMs = pool.length ? roundMs(clamp(quantile(pool, 0.82), enterMs + 30, 380)) : 280;
-  let maxMs = pool.length ? roundMs(clamp(quantile(pool, 0.95), panelMs + 20, 440)) : 380;
+  let pressMs = pool.length ? roundMs(clamp(quantile(pool, 0.12), 55, 100)) : 75;
+  let microMs = pool.length ? roundMs(clamp(quantile(pool, 0.32), pressMs + 20, 170)) : 140;
+  let enterMs = pool.length ? roundMs(clamp(quantile(pool, 0.58), microMs + 15, 280)) : 200;
+  let panelMs = pool.length ? roundMs(clamp(quantile(pool, 0.8), enterMs + 25, 360)) : 280;
+  let maxMs = pool.length ? roundMs(clamp(quantile(pool, 0.9), panelMs + 20, 440)) : 380;
 
   // Enforce strict monotonic non-decreasing ladder <= 450ms
   microMs = Math.max(pressMs, microMs);
@@ -345,10 +385,17 @@ function analyzeMotionSignals({
     press: 'cubic-bezier(0.2, 0, 0, 1)',
   };
 
-  // Classify tone, scale, mechanics, macro strictly from measured evidence
+  // Classify tone strictly from kinetic cadence (not hijacked by a single navbar blur or footer scroll rule)
   let tone = 'balanced';
-  if (!hasOvershoot && maxMs <= 280 && !hasScrollTimeline) tone = 'restrained';
-  else if (hasOvershoot || hasScrollTimeline || (hasBackdropBlur && maxMs >= 360)) tone = 'showcase';
+  if (!hasOvershoot && enterMs <= 185 && maxMs <= 310) {
+    tone = 'restrained';
+  } else if (
+    hasOvershoot ||
+    (hasScrollTimeline && enterMs >= 210) ||
+    (hasBackdropBlur && enterMs >= 220 && maxMs >= 350)
+  ) {
+    tone = 'showcase';
+  }
 
   const scale = {
     press: tone === 'restrained' ? 0.985 : (hasOvershoot ? 0.96 : 0.975),
