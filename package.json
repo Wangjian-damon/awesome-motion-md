@@ -10,7 +10,8 @@
   },
   "exports": {
     ".": "./src/schema.mjs",
-    "./extractor": "./src/extractor.mjs"
+    "./extractor": "./src/extractor.mjs",
+    "./auditor": "./src/auditor.mjs"
   },
   "files": [
     "bin/",
@@ -30,7 +31,8 @@
     "build": "node scripts/build.mjs",
     "validate": "node bin/cli.mjs validate",
     "test": "node test/run.mjs",
-    "check": "npm run build && npm run validate && npm test"
+    "eval": "node scripts/eval.mjs",
+    "check": "npm run build && npm run validate && npm test && npm run eval"
   },
   "keywords": [
     "motion-md",

@@ -7,9 +7,10 @@
  *   awesome-motion-md prompt <brand> [--mode instant|setup] [--lang en|zh]
  *   awesome-motion-md add <brand> [--out MOTION.md] [--force]
  *   awesome-motion-md extract <url|dir|probe.json> [--out MOTION.md] [--name "..."] [--json] [--force]
+ *   awesome-motion-md audit <dir|file> [--motion ./MOTION.md] [--json] [--strict]
  *   awesome-motion-md probe
  *   awesome-motion-md show <brand>
- *   awesome-motion-md validate
+ *   awesome-motion-md validate [path/to/MOTION.md]
  */
 
 import fs from 'node:fs';
@@ -28,6 +29,7 @@ import {
   buildPatternRepoSetupPrompt,
 } from '../src/schema.mjs';
 import { extractTarget, getBrowserProbeScript } from '../src/extractor.mjs';
+import { auditPath, formatAuditReport } from '../src/auditor.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -39,7 +41,7 @@ const flagValues = {};
 
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
-  if (a === '--out' || a === '--lang' || a === '--mode' || a === '--name' || a === '--id') {
+  if (a === '--out' || a === '--lang' || a === '--mode' || a === '--name' || a === '--id' || a === '--motion') {
     flagValues[a] = args[i + 1] || '';
     i++;
   } else if (a.startsWith('--') || a === '-h') {
@@ -60,6 +62,7 @@ Usage:
   npx awesome-motion-md prompt <standard|brand|category> [--mode instant|setup] [--lang en|zh]
   npx awesome-motion-md add <standard|brand|category> [--out MOTION.md] [--force]
   npx awesome-motion-md extract <url|dir|probe.json> [--out MOTION.md] [--name "..."] [--json] [--force]
+  npx awesome-motion-md audit <dir|file> [--motion ./MOTION.md] [--json] [--strict]
   npx awesome-motion-md probe
   npx awesome-motion-md show <standard|brand|category>
   npx awesome-motion-md validate [path/to/MOTION.md]
@@ -91,6 +94,22 @@ const patterns = loadAllPatterns(ROOT, { knownBrandIds: new Set(brands.map((b) =
 
 if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
   printHelp();
+} else if (cmd === 'audit') {
+  const target = positional[1] || '.';
+  try {
+    const result = auditPath(target, { motionPath: flagValues['--motion'] || null });
+    if (flags.has('--json')) {
+      process.stdout.write(JSON.stringify(result, null, 2) + '\n');
+    } else {
+      console.log(formatAuditReport(result));
+    }
+    if (flags.has('--strict') && !result.ok) {
+      process.exit(1);
+    }
+  } catch (err) {
+    console.error(`Audit failed: ${err?.message || err}`);
+    process.exit(1);
+  }
 } else if (cmd === 'probe') {
   process.stdout.write(getBrowserProbeScript() + '\n');
 } else if (cmd === 'extract') {

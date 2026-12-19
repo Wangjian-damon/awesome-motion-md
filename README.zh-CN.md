@@ -158,13 +158,14 @@ npx awesome-motion-md probe | pbcopy   # 或直接在官网打开「抽取动效
 
 ---
 
-## 静态漂移体检与共建
+## 契约体检、量化评测与共建
 
-- **防止代码日后漂移回 `transition: all` 或重排动画**：配合底层引擎 **[MotionKit](https://github.com/Wangjian-damon/motion-kit)**（73 张跨平台原子物理规格 + 18 条零依赖静态规则）一键体检：
+- **一键审计你的页面是否真正遵守当前 `./MOTION.md` 契约**（自动识别 `scale(0)`、缺失 `prefers-reduced-motion`、`transition: all`、重排属性过渡、裸 `:hover` 以及超出当前品牌 `tempo.max` 上限的超时过渡）：
   ```bash
-  npx github:Wangjian-damon/motion-kit lint ./src
+  npx awesome-motion-md audit ./src --strict
   ```
-- **贡献新品牌手感**：查看 [`SPEC.md`](./SPEC.md) 与 [`CONTRIBUTING.md`](./CONTRIBUTING.md)，或直接提一个 [品牌收录申请 Issue](https://github.com/Wangjian-damon/awesome-motion-md/issues/new?template=add-brand.yml)。所有 PR 由 GitHub Actions CI 自动执行 `npm run check` 校验。
+- **需要更深的 18 条静态工艺规则与 73 张原子物理卡？**可配合底层引擎 **[MotionKit](https://github.com/Wangjian-damon/motion-kit)**：`npx github:Wangjian-damon/motion-kit lint ./src`。
+- **贡献新品牌手感**：查看 [`SPEC.md`](./SPEC.md) 与 [`CONTRIBUTING.md`](./CONTRIBUTING.md)，或直接提一个 [品牌收录申请 Issue](https://github.com/Wangjian-damon/awesome-motion-md/issues/new?template=add-brand.yml)。所有 PR 由 GitHub Actions CI 自动执行 `npm run check`（包含构建、全量校验、单测与量化质量评测 `npm run eval`）。
 
 ## 开源协议与免责声明
 

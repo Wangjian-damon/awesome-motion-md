@@ -160,13 +160,14 @@ One universal `MOTION.md` covers 95% of UI. Need deep checklists for specialized
 
 ---
 
-## Static Drift Check & Contributing
+## Contract Audit, Quality Benchmark & Contributing
 
-- **Verify your app never drifts back into `transition: all` or layout animations** using the companion zero-dep auditor from **[MotionKit](https://github.com/Wangjian-damon/motion-kit)** (73 atomic specs + 18 static craft rules):
+- **Verify your UI obeys your active `./MOTION.md` contract** (catches `scale(0)`, missing `prefers-reduced-motion`, `transition: all`, layout transitions, bare mobile `:hover`, and brand `tempo.max` breaches):
   ```bash
-  npx github:Wangjian-damon/motion-kit lint ./src
+  npx awesome-motion-md audit ./src --strict
   ```
-- **Add a Brand Feel**: Read [`SPEC.md`](./SPEC.md) and [`CONTRIBUTING.md`](./CONTRIBUTING.md), or open a [Brand Request Issue](https://github.com/Wangjian-damon/awesome-motion-md/issues/new?template=add-brand.yml). Every PR is validated automatically by CI (`npm run check`).
+- **Need deeper 18-rule static craft checks & 73 atomic physics cards?** Pair with **[MotionKit](https://github.com/Wangjian-damon/motion-kit)**: `npx github:Wangjian-damon/motion-kit lint ./src`.
+- **Add a Brand Feel**: Read [`SPEC.md`](./SPEC.md) and [`CONTRIBUTING.md`](./CONTRIBUTING.md), or open a [Brand Request Issue](https://github.com/Wangjian-damon/awesome-motion-md/issues/new?template=add-brand.yml). Every PR runs `npm run check` (`build` + `validate` + `test` + quantitative `npm run eval` benchmark) in CI.
 
 ## License & Disclaimer
 

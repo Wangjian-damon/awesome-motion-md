@@ -584,5 +584,50 @@ await test('Track C (Browser Probe) & CLI extract/probe commands work end-to-end
   }
 });
 
+await test('CLI audit verifies MOTION.md compliance with contract tempo.max, --json, and --strict gates', () => {
+  const cli = path.join(ROOT, 'bin/cli.mjs');
+  const siteJson = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [cli, 'audit', path.join(ROOT, 'site'), '--motion', path.join(ROOT, 'standard/MOTION.md'), '--json', '--strict'],
+      { encoding: 'utf8' },
+    ),
+  );
+  assert.equal(siteJson.ok, true);
+  assert.equal(siteJson.score, 100);
+  assert.equal(siteJson.counts.total, 0);
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'amm-audit-'));
+  try {
+    const badCss = path.join(tmpDir, 'bad.css');
+    fs.writeFileSync(badCss, '.pop { transform: scale(0); transition: all 380ms ease-in; }\n', 'utf8');
+    let failedStrict = false;
+    try {
+      execFileSync(
+        process.execPath,
+        [cli, 'audit', badCss, '--motion', path.join(ROOT, 'motion-md/linear/MOTION.md'), '--strict'],
+        { stdio: 'pipe' },
+      );
+    } catch {
+      failedStrict = true;
+    }
+    assert.equal(failedStrict, true, 'audit --strict must exit non-zero on contract violations');
+
+    const badJson = JSON.parse(
+      execFileSync(
+        process.execPath,
+        [cli, 'audit', badCss, '--motion', path.join(ROOT, 'motion-md/linear/MOTION.md'), '--json'],
+        { encoding: 'utf8' },
+      ),
+    );
+    assert.equal(badJson.ok, false);
+    assert.ok(badJson.issues.some((i) => i.ruleId === 'no-scale-zero'));
+    assert.ok(badJson.issues.some((i) => i.ruleId === 'tempo-ceiling-exceeded'));
+    assert.ok(badJson.issues.some((i) => i.ruleId === 'require-reduced-motion'));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 console.log(`\nResult: ${passed} passed, ${failed} failed\n`);
 if (failed > 0) process.exit(1);

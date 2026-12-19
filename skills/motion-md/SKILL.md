@@ -62,6 +62,7 @@ Use this skill whenever building or polishing interactive UI so generated interf
 - **ALWAYS** honor `@media (prefers-reduced-motion: reduce)`: collapse spatial transforms to instant (`<= 1ms` or `0.01ms`) opacity/state swaps while keeping focus rings, loading clarity, and error visibility intact.
 - **Self-Verification Gate** (run after creating/updating `MOTION.md` or shipping UI changes):
   ```bash
-  npx awesome-motion-md validate ./MOTION.md     # Verify SPEC v2.0 compliance (<=165 lines, <=450ms, zero scale(0))
-  npx github:Wangjian-damon/motion-kit lint ./src # Verify zero transition: all or layout-thrash drift in UI code
+  npx awesome-motion-md validate ./MOTION.md          # Verify SPEC v2.0 compliance (<=165 lines, <=450ms, zero scale(0))
+  npx awesome-motion-md audit ./src --strict          # Score UI code (0–100) against active ./MOTION.md tempo.max & 5 Laws
+  npx github:Wangjian-damon/motion-kit lint ./src     # Optional extended 18-rule UI craft audit
   ```
