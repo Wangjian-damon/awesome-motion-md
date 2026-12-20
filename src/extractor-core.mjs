@@ -86,7 +86,7 @@ function extractFirstDurationPerClause(declVal) {
   }
   clauses.push(declVal.slice(start));
 
-  const timeRe = /(?:^|[^\d.])(\d*\.\d+|\d+)(ms|s)(?![a-zA-Z0-9_-])/gi;
+  const timeRe = /(?:^|[\s,:(\/+*])(\d*\.\d+|\d+)(ms|s)(?![a-zA-Z0-9_-])/gi;
   for (const clause of clauses) {
     const cleaned = clause.replace(/\([^)]*\)/g, ' ');
     timeRe.lastIndex = 0;
@@ -174,14 +174,14 @@ export function analyzeMotionSignals({
   };
 
   const scanCss = (css) => {
-    const text = String(css || '');
+    const text = String(css || '').replace(/\/\*[\s\S]*?\*\//g, ' ');
     if (!text) return;
 
-    // 1. Durations in transition / animation declarations (supports minified .15s & multi-layer clauses)
-    const durDeclRe = /\b(?:transition|animation)(?:-duration)?\s*:\s*([^;{}]+)/gi;
+    // 1. Durations in transition / animation declarations (supports minified .15s & multi-layer clauses; excludes --custom-vars)
+    const durDeclRe = /(?<![a-zA-Z0-9_-])(?:transition|animation)(?:-duration)?\s*:\s*([^;{}]+)/gi;
     for (const m of text.matchAll(durDeclRe)) {
       const val = m[1];
-      if (/\ball\b/i.test(val) && /transition\s*:/i.test(m[0])) {
+      if (/(?<![a-zA-Z0-9-])all(?![a-zA-Z0-9-])/i.test(val.replace(/\([^)]*\)/g, ' ')) && /transition(?:-property)?\s*:/i.test(m[0])) {
         transitionAllCount += 1;
       }
       for (const ms of extractFirstDurationPerClause(val)) {
@@ -192,7 +192,7 @@ export function analyzeMotionSignals({
         if (lower.includes(prop)) animatedCompositorProps.add(prop);
       }
       for (const prop of LAYOUT_PROPS) {
-        if (new RegExp(`\\b${prop}\\b`).test(lower)) animatedLayoutProps.add(prop);
+        if (new RegExp(`(?<![a-zA-Z0-9-])${prop}(?![a-zA-Z0-9-])`).test(lower)) animatedLayoutProps.add(prop);
       }
     }
 
@@ -202,7 +202,7 @@ export function analyzeMotionSignals({
       const varName = m[1];
       const varVal = m[2];
       if (/marquee|blink|pulse|spin|shimmer|orbit|float|ticker/i.test(varName)) continue;
-      for (const tm of varVal.matchAll(/(?:^|[^\d.])(\d*\.\d+|\d+)(ms|s)(?![a-zA-Z0-9_-])/gi)) {
+      for (const tm of varVal.matchAll(/(?:^|[\s,:(\/+*])(\d*\.\d+|\d+)(ms|s)(?![a-zA-Z0-9_-])/gi)) {
         const ms = parseTimeTokenToMs(`${tm[1]}${tm[2]}`);
         if (ms !== null && ms <= 800) recordDuration(ms);
       }
@@ -225,8 +225,8 @@ export function analyzeMotionSignals({
       keyframeNames.add(m[1]);
     }
 
-    // 4. Scale(0) pop detection
-    const s0 = text.match(/scale(?:3d|X|Y)?\(\s*0(?:\.0+)?\s*(?:[,)])/gi);
+    // 4. Uniform scale(0) pop detection (allows 1-axis scaleX(0)/scaleY(0) progress bars & charts)
+    const s0 = text.match(/(?<![a-zA-Z0-9_-])scale(?:3d)?\(\s*0(?:\.0+)?\s*(?:\)|,\s*0(?:\.0+)?\s*(?:[,)]))/gi);
     if (s0) scaleZeroCount += s0.length;
 
     // 5. Craft signals & modern CSS APIs
@@ -281,8 +281,8 @@ export function analyzeMotionSignals({
       const n = TAILWIND_DURATIONS[Number(m[1])];
       if (n) recordDuration(n);
     }
-    for (const m of text.matchAll(/\bduration-\[(\d+(?:\.\d+)?(?:ms|s))\]/gi)) {
-      const ms = parseTimeTokenToMs(m[1]);
+    for (const m of text.matchAll(/\bduration-\[(\d*\.\d+|\d+)(ms|s)\]/gi)) {
+      const ms = parseTimeTokenToMs(`${m[1]}${m[2]}`);
       if (ms !== null) recordDuration(ms);
     }
     for (const m of text.matchAll(/\bease-\[(cubic-bezier\([^\]\)]+\))\]/gi)) {
@@ -295,8 +295,8 @@ export function analyzeMotionSignals({
       recordCurve(`cubic-bezier(${m[1]}, ${m[2]}, ${m[3]}, ${m[4]})`);
     }
 
-    // JS duration: 0.22 (seconds) or duration: 220 (ms)
-    for (const m of text.matchAll(/\bduration\s*:\s*(\d+(?:\.\d+)?)\b/g)) {
+    // JS duration: 0.22 / .22 (seconds) or duration: 220 (ms)
+    for (const m of text.matchAll(/\bduration\s*:\s*(\d*\.\d+|\d+)(?![a-zA-Z0-9_])/g)) {
       const n = Number(m[1]);
       if (n > 0 && n <= 2.5) recordDuration(Math.round(n * 1000));
       else if (n >= 30 && n <= 2500) recordDuration(Math.round(n));

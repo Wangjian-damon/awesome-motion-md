@@ -192,7 +192,10 @@ export async function extractFromUrl(
     const hrefMatch = tag.match(/href\s*=\s*["']([^"']+)["']/i);
     if (!hrefMatch) continue;
     try {
-      const abs = new URL(hrefMatch[1], targetUrl).toString();
+      const decodedHref = hrefMatch[1].replace(/&amp;/gi, '&').trim();
+      const parsedHref = new URL(decodedHref, targetUrl);
+      if (parsedHref.protocol !== 'http:' && parsedHref.protocol !== 'https:') continue;
+      const abs = parsedHref.toString();
       if (!seenUrls.has(abs) && sheetUrls.length < maxStylesheets) {
         seenUrls.add(abs);
         sheetUrls.push(abs);
@@ -230,11 +233,18 @@ export async function extractFromUrl(
       .split(/[|—–\-:]/)
       .map((s) => s.trim())
       .filter((s) => s.length >= 2 && s.length <= 42);
-    const hostMatch = parts.find((p) => {
-      const ps = slugifyId(p, '');
-      return ps && (ps === resolvedId || ps.includes(resolvedId) || resolvedId.includes(ps));
+    const idFlat = resolvedId.replace(/-/g, '');
+    const exactMatch = parts.find((p) => {
+      const psFlat = slugifyId(p, '').replace(/-/g, '');
+      return psFlat && psFlat === idFlat;
     });
-    pickedTitle = hostMatch || parts[0] || '';
+    const partialMatch =
+      exactMatch ||
+      parts.find((p) => {
+        const psFlat = slugifyId(p, '').replace(/-/g, '');
+        return psFlat.length >= 3 && idFlat.length >= 3 && (psFlat.includes(idFlat) || idFlat.includes(psFlat));
+      });
+    pickedTitle = partialMatch || parts[0] || '';
   }
   const resolvedName = name || (pickedTitle ? pickedTitle : humanizeName(resolvedId, targetUrl.hostname));
 

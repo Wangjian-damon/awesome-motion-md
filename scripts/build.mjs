@@ -297,6 +297,7 @@ const llmsLines = [
   '- Print live browser Web Animations probe: `npx awesome-motion-md probe`',
   '- Print zero-setup instant AI prompt: `npx awesome-motion-md prompt <standard|brand|category>`',
   '- Drop MOTION.md into repo root: `npx awesome-motion-md add <standard|brand|category>`',
+  '- Audit UI code against active ./MOTION.md contract (0–100 score + tempo.max gate): `npx awesome-motion-md audit ./src --strict`',
   '- Static Motion & UI Craft Auditor (MotionKit engine): `npx github:Wangjian-damon/motion-kit lint ./src`',
   '- MotionKit MCP & 73 Atomic Physics Specs: https://github.com/Wangjian-damon/motion-kit',
   '',

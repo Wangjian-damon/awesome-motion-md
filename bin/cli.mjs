@@ -42,7 +42,12 @@ const flagValues = {};
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === '--out' || a === '--lang' || a === '--mode' || a === '--name' || a === '--id' || a === '--motion') {
-    flagValues[a] = args[i + 1] || '';
+    const next = args[i + 1];
+    if (!next || next.startsWith('-')) {
+      console.error(`Error: Missing value for flag ${a}.`);
+      process.exit(1);
+    }
+    flagValues[a] = next;
     i++;
   } else if (a.startsWith('--') || a === '-h') {
     flags.add(a);
@@ -70,12 +75,14 @@ Usage:
 Examples:
   npx awesome-motion-md extract https://stripe.com --out MOTION.md   # Extract from any live site
   npx awesome-motion-md extract ./src --out MOTION.md                # Extract from local codebase
+  npx awesome-motion-md audit ./src --strict                         # Score UI against active ./MOTION.md
   npx awesome-motion-md probe | pbcopy                               # Copy live browser WAAPI probe
   npx awesome-motion-md prompt standard --lang zh                    # Universal Open Standard prompt
   npx awesome-motion-md add standard                                 # Write neutral standard ./MOTION.md
   npx awesome-motion-md prompt linear                                # Brand AI prompt
 
-Verify compliance in any repo with MotionKit's zero-dep static auditor:
+Verify compliance in any repo (built-in contract audit or extended 18-rule MotionKit lint):
+  npx awesome-motion-md audit ./src --strict
   npx github:Wangjian-damon/motion-kit lint ./src
 `.trim());
 }
@@ -220,8 +227,9 @@ if (flags.has('-h') || flags.has('--help') || cmd === 'help') {
   if (m.pairs_with_design_md) {
     console.log(`  2. Pair with matching DESIGN.md: ${m.pairs_with_design_md}`);
   }
-  console.log('  3. Audit your code before shipping:');
-  console.log('     npx github:Wangjian-damon/motion-kit lint ./src');
+  console.log('  3. Audit your code against this MOTION.md contract before shipping:');
+  console.log('     npx awesome-motion-md audit ./src --strict');
+  console.log('     # Optional deeper 18-rule craft check: npx github:Wangjian-damon/motion-kit lint ./src');
 } else if (cmd === 'validate') {
   if (positional[1]) {
     const filePath = path.resolve(process.cwd(), positional[1]);

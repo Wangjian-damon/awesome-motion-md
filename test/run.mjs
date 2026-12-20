@@ -624,8 +624,138 @@ await test('CLI audit verifies MOTION.md compliance with contract tempo.max, --j
     assert.ok(badJson.issues.some((i) => i.ruleId === 'no-scale-zero'));
     assert.ok(badJson.issues.some((i) => i.ruleId === 'tempo-ceiling-exceeded'));
     assert.ok(badJson.issues.some((i) => i.ruleId === 'require-reduced-motion'));
+
+    // Explicit nonexistent --motion file must fail hard (no silent fallback)
+    let failedMissingContract = false;
+    try {
+      execFileSync(process.execPath, [cli, 'audit', badCss, '--motion', path.join(tmpDir, 'nope.md'), '--strict'], { stdio: 'pipe' });
+    } catch {
+      failedMissingContract = true;
+    }
+    assert.equal(failedMissingContract, true, 'explicit nonexistent --motion file must exit non-zero');
+
+    // Missing flag value (--motion --strict) must fail hard (never swallow --strict)
+    let failedMalformedFlag = false;
+    try {
+      execFileSync(process.execPath, [cli, 'audit', badCss, '--motion', '--strict'], { stdio: 'pipe' });
+    } catch {
+      failedMalformedFlag = true;
+    }
+    assert.equal(failedMalformedFlag, true, 'flag without value (--motion --strict) must exit non-zero');
+
+    // Multi-file project with global prefers-reduced-motion in globals.css passes 100/100
+    const multiGood = path.join(tmpDir, 'multi-good');
+    fs.mkdirSync(multiGood, { recursive: true });
+    fs.writeFileSync(path.join(multiGood, 'globals.css'), '@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }\n', 'utf8');
+    fs.writeFileSync(path.join(multiGood, 'Button.module.css'), '.btn { transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), border-bottom-color 140ms var(--all-ease); }\n', 'utf8');
+    fs.writeFileSync(path.join(multiGood, 'Card.tsx'), '// Replaced transition-all and scale-0\nexport const Card = () => <div className="transition-transform duration-150" />;\n', 'utf8');
+    const multiGoodJson = JSON.parse(
+      execFileSync(process.execPath, [cli, 'audit', multiGood, '--motion', path.join(ROOT, 'standard/MOTION.md'), '--json', '--strict'], { encoding: 'utf8' }),
+    );
+    assert.equal(multiGoodJson.ok, true, `Clean multi-file repo should pass: ${JSON.stringify(multiGoodJson.issues)}`);
+    assert.equal(multiGoodJson.score, 100);
+    assert.equal(multiGoodJson.filesScanned, 3);
+
+    // Multi-file project with ZERO reduced-motion anywhere still fails P0
+    const multiBad = path.join(tmpDir, 'multi-bad');
+    fs.mkdirSync(multiBad, { recursive: true });
+    fs.writeFileSync(path.join(multiBad, 'a.css'), '.a { transition: opacity 150ms ease-out; }\n', 'utf8');
+    fs.writeFileSync(path.join(multiBad, 'b.tsx'), 'export const B = () => <div className="transition-opacity duration-150" />;\n', 'utf8');
+    const multiBadJson = JSON.parse(execFileSync(process.execPath, [cli, 'audit', multiBad, '--json'], { encoding: 'utf8' }));
+    assert.equal(multiBadJson.ok, false);
+    assert.ok(multiBadJson.issues.some((i) => i.ruleId === 'require-reduced-motion'));
+
+    // Empty dir returns cleanly
+    const emptyDir = path.join(tmpDir, 'empty');
+    fs.mkdirSync(emptyDir, { recursive: true });
+    const emptyJson = JSON.parse(execFileSync(process.execPath, [cli, 'audit', emptyDir, '--json'], { encoding: 'utf8' }));
+    assert.equal(emptyJson.ok, true);
+    assert.equal(emptyJson.filesScanned, 0);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+const { auditSource } = await import('../src/auditor.mjs');
+const { analyzeMotionSignals } = await import('../src/extractor-core.mjs');
+
+await test('auditor CSS/JSX edge cases: vars, delays, scaleX(0), minified & multi-line @media, transition-property: all', () => {
+  const std = { maxTempoMs: 380, name: 'Standard' };
+
+  // Zero false positives on valid CSS patterns
+  const cleanEdgeCss = `
+    :root { --transition-duration: 600ms; --card-transition: all 500ms ease-in; --bottom-sheet-ease: cubic-bezier(0.22, 1, 0.36, 1); --all-ease: ease-out; }
+    .progress { transform: scaleX(0); transition: transform 160ms var(--bottom-sheet-ease); }
+    .bar { transform: scaleY(0); transition: border-bottom-color 150ms var(--all-ease); }
+    .tooltip { transition: opacity 150ms ease-out 400ms; }
+    .a { color: red; } @media (hover: hover) {
+      .good:hover { color: blue; }
+    }
+    @media (pointer: fine) and
+      (hover: hover) {
+      .also-good:hover { opacity: 0.9; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms; } }
+  `;
+  const cleanRes = auditSource(cleanEdgeCss, 'edge.css', std);
+  assert.equal(cleanRes.score, 100, `Unexpected false positives: ${JSON.stringify(cleanRes.issues)}`);
+
+  // True positives caught accurately
+  const badMinified = `.bad:hover{color:red}@media(hover:hover){.good:hover{color:blue}}.p{transition-property:all}.s{transform:scale(0,0)}@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms}}`;
+  const badMinRes = auditSource(badMinified, 'min.css', std);
+  assert.ok(badMinRes.issues.some((i) => i.ruleId === 'scoped-hover-guard'), 'must catch bare :hover before @media(hover:hover) on same line');
+  assert.ok(badMinRes.issues.some((i) => i.ruleId === 'no-transition-all'), 'must catch transition-property: all');
+  assert.ok(badMinRes.issues.some((i) => i.ruleId === 'no-scale-zero'), 'must catch scale(0, 0)');
+  assert.equal(badMinRes.issues.filter((i) => i.ruleId === 'scoped-hover-guard').length, 1);
+
+  // Tailwind arbitrary duration-[600ms] caught, comments ignored
+  const tsxRes = auditSource(
+    `// scale-0 transition-all duration-700\nexport const X = () => <div className="transition-transform duration-[600ms] motion-reduce:transition-none" />;`,
+    'X.tsx',
+    std,
+  );
+  assert.equal(tsxRes.issues.length, 1);
+  assert.equal(tsxRes.issues[0].ruleId, 'tempo-ceiling-exceeded');
+});
+
+await test('extractor edge cases: identifier durations (fade2s), CSS comments, --marquee vars, preload links & title matching', async () => {
+  // 1. Comments, identifier collisions (fade2s), and --marquee-animation-duration
+  const a1 = analyzeMotionSignals({
+    sourceLabel: 'edge.css',
+    cssChunks: [
+      `/* transition: all 900ms; transform: scale(0); */`,
+      `:root { --marquee-animation-duration: 1.5s; --speed-fast: .14s; }`,
+      `.el { animation: fade2s .16s ease-out; transform: scaleX(0); }`,
+    ],
+  });
+  assert.equal(a1.evidence.guardrails.transitionAllCount, 0, 'CSS comments must not trigger transitionAllCount');
+  assert.equal(a1.evidence.guardrails.scaleZeroCount, 0, 'CSS comments and scaleX(0) must not trigger scaleZeroCount');
+  assert.equal(a1.evidence.durationsSampled, 2, `Expected exactly 2 durations (.14s and .16s), got ${a1.evidence.durationsSampled}`);
+  assert.equal(a1.evidence.rawMaxObservedMs, 160, `fade2s / --marquee-animation-duration leaked into max: ${a1.evidence.rawMaxObservedMs}`);
+
+  // 2. <link rel="preload" as="style"> with &amp; + hostname-aware title matching (short token & hyphenated)
+  const server = http.createServer((req, res) => {
+    if (req.url?.startsWith('/chunk.css')) {
+      res.writeHead(200, { 'content-type': 'text/css' });
+      res.end('.x { transition: transform .15s cubic-bezier(.32,.72,0,1), opacity .12s ease-out; }');
+      return;
+    }
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end(
+      '<!doctype html><html><head><title>Go: Fast Learning | Duolingo</title>' +
+        '<link rel="preload" as="style" href="/chunk.css?v=1&amp;x=2"></head><body></body></html>',
+    );
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  try {
+    const res = await extractFromUrl(`http://127.0.0.1:${port}/`, { id: 'duolingo' });
+    assert.equal(res.validation.ok, true);
+    assert.equal(res.analysis.name, 'Duolingo', `Short token "Go" should not hijack title, got "${res.analysis.name}"`);
+    assert.equal(res.analysis.evidence.stylesheetsFetched, 1, 'preload as=style with &amp; should fetch cleanly');
+    assert.equal(res.analysis.easing.enter, 'cubic-bezier(0.32, 0.72, 0, 1)');
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
   }
 });
 

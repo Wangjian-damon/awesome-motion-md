@@ -1,6 +1,6 @@
 {
   "name": "awesome-motion-md",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Open MOTION.md v2.0 standard, live motion extractor (URL / codebase / browser probe), and 25 iconic brand feels — the missing dynamic half of DESIGN.md for AI coding agents.",
   "type": "module",
   "license": "MIT",
