@@ -1,0 +1,70 @@
+name: 'MOTION.md Contract Audit'
+description: 'Zero-dependency MOTION.md motion physics & a11y compliance gate (0-100 score + brand tempo.max enforcement + PR comment).'
+author: 'awesome-motion-md'
+branding:
+  icon: 'activity'
+  color: 'orange'
+
+inputs:
+  path:
+    description: 'File or directory to audit (e.g. ./src, ./app, ./site)'
+    required: false
+    default: './src'
+  motion:
+    description: 'Optional path to MOTION.md contract file (defaults to ./MOTION.md if present, else universal SPEC v2.0 defaults)'
+    required: false
+    default: ''
+  strict:
+    description: 'Fail the workflow if P0 issues > 0 or score < min-score'
+    required: false
+    default: 'true'
+  min-score:
+    description: 'Minimum passing score (0-100) when strict is true'
+    required: false
+    default: '85'
+  comment-pr:
+    description: 'Post or update an idempotent audit summary comment on pull requests (requires pull-requests: write)'
+    required: false
+    default: 'true'
+  token:
+    description: 'GitHub token used to post PR comments (defaults to github.token)'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  score:
+    description: 'Numeric MOTION.md audit score (0-100)'
+    value: ${{ steps.audit.outputs.score }}
+  grade:
+    description: 'Letter grade (A+, A, B, C, D, F)'
+    value: ${{ steps.audit.outputs.grade }}
+  ok:
+    description: 'Whether the audit passed (true or false)'
+    value: ${{ steps.audit.outputs.ok }}
+  p0:
+    description: 'Count of P0 critical motion/a11y violations'
+    value: ${{ steps.audit.outputs.p0 }}
+  p1:
+    description: 'Count of P1 craft/tempo violations'
+    value: ${{ steps.audit.outputs.p1 }}
+  total-issues:
+    description: 'Total violation count across scanned files'
+    value: ${{ steps.audit.outputs.total-issues }}
+  files-scanned:
+    description: 'Number of CSS/HTML/JSX/TSX/Vue/Svelte files scanned'
+    value: ${{ steps.audit.outputs.files-scanned }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run MOTION.md Contract Audit
+      id: audit
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_MOTION: ${{ inputs.motion }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+        INPUT_COMMENT_PR: ${{ inputs.comment-pr }}
+        INPUT_TOKEN: ${{ inputs.token }}
+      run: node "${{ github.action_path }}/scripts/github-action.mjs"

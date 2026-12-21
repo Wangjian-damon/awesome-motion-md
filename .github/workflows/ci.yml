@@ -24,4 +24,13 @@ jobs:
 
       - name: Verify compiled artifacts are up to date
         run: |
-          git diff --exit-code dist/catalog.json site/catalog.data.js site/extractor.browser.js llms.txt README.md README.zh-CN.md PROMPTS.md PROMPTS.zh-CN.md
+          git diff --exit-code dist/catalog.json site/catalog.data.js site/extractor.browser.js extension/extractor.browser.js llms.txt README.md README.zh-CN.md PROMPTS.md PROMPTS.zh-CN.md
+
+      - name: Dogfood MOTION.md GitHub Action on ./site
+        uses: ./
+        with:
+          path: ./site
+          motion: ./standard/MOTION.md
+          strict: 'true'
+          min-score: '98'
+          comment-pr: 'false'
