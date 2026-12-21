@@ -1,6 +1,6 @@
 {
   "name": "awesome-motion-md",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Open MOTION.md v2.0 standard, live motion extractor (URL / codebase / browser probe), and 25 iconic brand feels — the missing dynamic half of DESIGN.md for AI coding agents.",
   "type": "module",
   "license": "MIT",
@@ -32,6 +32,7 @@
     "validate": "node bin/cli.mjs validate",
     "test": "node test/run.mjs",
     "eval": "node scripts/eval.mjs",
+    "benchmark": "node scripts/benchmark-ai.mjs",
     "check": "npm run build && npm run validate && npm test && npm run eval"
   },
   "keywords": [

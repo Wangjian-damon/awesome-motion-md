@@ -14,7 +14,7 @@
 >
 > 一份约 **130 行、仅 5 条通用物理法则**的开放动效协议。放进任意项目——或一键切换 **25 套知名产品手感**（`Linear`、`Apple`、`Stripe`、`Duolingo`、`Claude`、`微信` 等）——严格保留你原有的 `DESIGN.md` 视觉，让 Cursor、Claude、ChatGPT、v0、Lovable 生成的界面告别廉价动效与布局乱跳。
 
-**[在线体验工作台](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[抽取任意网站动效](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh&extract=1)** · **[真实页面 Before / After 对比](https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/)** · **[4 格同屏对比](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh#compare)** · **[指令大全 (`PROMPTS.zh-CN.md`)](./PROMPTS.zh-CN.md)**
+**[在线体验工作台](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh)** · **[抽取任意网站动效](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh&extract=1)** · **[Chrome 扩展](./extension/)** · **[Before / After 对比](https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/)** · **[量化评测 (`BENCHMARK.md`)](./BENCHMARK.md)** · **[指令大全](./PROMPTS.zh-CN.md)**
 
 <p align="center">
   <a href="https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/">
@@ -50,7 +50,7 @@ npx awesome-motion-md add standard
 npx awesome-motion-md add apple
 ```
 
-### 方式四 · 从任意网站或已有项目一键抽取 `MOTION.md`（v0.2 新增）
+### 方式四 · 从任意网站、代码库或 Chrome 标签页一键抽取 `MOTION.md`（v0.3）
 
 像抽取 `DESIGN.md` 一样，真实采集 CSS 时长分布、`cubic-bezier` 曲线、`@keyframes`、Framer Motion / GSAP 弹簧参数、浏览器实况 Web Animations 与红线体检，自动编译为严格通过 `SPEC v2.0` 校验的 `MOTION.md`：
 
@@ -61,11 +61,11 @@ npx awesome-motion-md extract https://stripe.com --out MOTION.md
 # 轨道 B · 抽取你自己的老项目代码库（扫描 CSS / Tailwind / Framer Motion / GSAP 弹簧参数）
 npx awesome-motion-md extract ./src --out MOTION.md
 
-# 轨道 C · 零安装浏览器实时探针（支持登录态页面、CSS-in-JS 与真实点击交互动画）
-npx awesome-motion-md probe | pbcopy   # 或直接在官网打开「抽取动效」弹窗
+# 轨道 C · 零安装浏览器探针，或一键加载 MV3 Chrome 扩展（./extension/）
+npx awesome-motion-md probe | pbcopy   # 或在 chrome://extensions 加载 ./extension
 ```
 
-> **如实说明边界**：静态抓取 URL 约覆盖 60–70% 真实信号（样式表时长、曲线、keyframes 与库指纹）；遇到登录态页面或点击弹窗才触发的 JS 动画时，直接用官网 **[浏览器实时探针](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh&extract=1)** 捕获 JSON，粘回官网即可**一键编译 `MOTION.md` 并直接灌入首页沙盒实时试玩手感**。
+> **如实说明边界**：静态抓取 URL 约覆盖 60–70% 真实信号（在 `stripe.com`、`linear.app`、`vercel.com`、`apple.com`、`tailwindcss.com` 5 大生产站点实测 5/5 `high` 置信度，详见 **[`BENCHMARK.md`](./BENCHMARK.md)**）；遇到登录态页面或点击弹窗才触发的 JS 动画时，直接用 **[MV3 Chrome 扩展](./extension/)** 或官网 **[浏览器实时探针](https://wangjian-damon.github.io/awesome-motion-md/?lang=zh&extract=1)** 一键捕获并灌入首页沙盒试玩。
 
 ---
 
@@ -158,12 +158,21 @@ npx awesome-motion-md probe | pbcopy   # 或直接在官网打开「抽取动效
 
 ---
 
-## 契约体检、量化评测与共建
+## 契约体检、GitHub Action、量化评测与共建
 
-- **一键审计你的页面是否真正遵守当前 `./MOTION.md` 契约**（自动识别 `scale(0)`、缺失 `prefers-reduced-motion`、`transition: all`、重排属性过渡、裸 `:hover` 以及超出当前品牌 `tempo.max` 上限的超时过渡）：
+- **本地一键审计你的页面是否遵守当前 `./MOTION.md` 契约**（自动识别 `scale(0)`、缺失 `prefers-reduced-motion`、`transition: all`、重排属性过渡、裸 `:hover` 与超出当前品牌 `tempo.max` 上限的过渡）：
   ```bash
   npx awesome-motion-md audit ./src --strict
   ```
+- **在任意仓库 PR 自动运行体检并评论打分**：直接使用内置零依赖 **GitHub Action**（[`action.yml`](./action.yml)；如需 PR 自动评论请附 `permissions: { pull-requests: write }`）：
+  ```yaml
+  - uses: Wangjian-damon/awesome-motion-md@v0.3.0
+    with:
+      path: ./src
+      motion: ./MOTION.md
+      strict: 'true'
+  ```
+- **查看可复现的 Before / After 量化评测报告**：见 **[`BENCHMARK.md`](./BENCHMARK.md)**（6 组对照场景 + 5 大生产站点实测，随时可运行 `npm run benchmark` 本地重算）。
 - **需要更深的 18 条静态工艺规则与 73 张原子物理卡？**可配合底层引擎 **[MotionKit](https://github.com/Wangjian-damon/motion-kit)**：`npx github:Wangjian-damon/motion-kit lint ./src`。
 - **贡献新品牌手感**：查看 [`SPEC.md`](./SPEC.md) 与 [`CONTRIBUTING.md`](./CONTRIBUTING.md)，或直接提一个 [品牌收录申请 Issue](https://github.com/Wangjian-damon/awesome-motion-md/issues/new?template=add-brand.yml)。所有 PR 由 GitHub Actions CI 自动执行 `npm run check`（包含构建、全量校验、单测与量化质量评测 `npm run eval`）。
 

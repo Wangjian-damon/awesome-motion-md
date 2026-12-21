@@ -14,7 +14,7 @@
 >
 > One concise **~130-line** universal motion contract built on **5 Physics Laws** — drop [`standard/MOTION.md`](./standard/MOTION.md) (or switch among **25 iconic brand feels** like `Linear`, `Apple`, `Stripe`, `Duolingo`, `Claude`, `WeChat`) into **any** UI so Cursor, Claude, ChatGPT, v0, and Lovable stop shipping cheap AI animations while leaving your `DESIGN.md` untouched.
 
-**[Live Universal Sandbox](https://wangjian-damon.github.io/awesome-motion-md/)** · **[Extract from Any Site](https://wangjian-damon.github.io/awesome-motion-md/?extract=1)** · **[Interactive Before / After](https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/)** · **[4× Feel Arena](https://wangjian-damon.github.io/awesome-motion-md/#compare)** · **[Copy Prompts (`PROMPTS.md`)](./PROMPTS.md)**
+**[Live Universal Sandbox](https://wangjian-damon.github.io/awesome-motion-md/)** · **[Extract from Any Site](https://wangjian-damon.github.io/awesome-motion-md/?extract=1)** · **[Chrome Extension](./extension/)** · **[Before / After Proof](https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/)** · **[Benchmark (`BENCHMARK.md`)](./BENCHMARK.md)** · **[Copy Prompts](./PROMPTS.md)**
 
 <p align="center">
   <a href="https://wangjian-damon.github.io/awesome-motion-md/examples/before-after/">
@@ -52,7 +52,7 @@ npx awesome-motion-md add standard
 npx awesome-motion-md add apple
 ```
 
-### Option 4 · Extract `MOTION.md` From Any Website or Your Own Codebase (NEW in v0.2)
+### Option 4 · Extract `MOTION.md` From Any Website, Codebase, or Chrome Tab (v0.3)
 
 Just like `DESIGN.md` extractors pull static tokens, you can extract real measured motion physics (CSS durations, `cubic-bezier` curves, `@keyframes`, Framer Motion / GSAP springs, live Web Animations & guardrail audit) into a strictly validated SPEC v2.0 `MOTION.md`:
 
@@ -63,11 +63,11 @@ npx awesome-motion-md extract https://stripe.com --out MOTION.md
 # Track B · Extract from your existing codebase (CSS / Tailwind / Framer Motion / GSAP springs)
 npx awesome-motion-md extract ./src --out MOTION.md
 
-# Track C · Live Browser Probe for logged-in / CSS-in-JS / interactive apps (Web Animations API)
-npx awesome-motion-md probe | pbcopy   # or use the online Extract modal: ?extract=1
+# Track C · Live Browser Probe or 1-Click MV3 Chrome Extension (./extension/)
+npx awesome-motion-md probe | pbcopy   # or load ./extension in chrome://extensions
 ```
 
-> **Honest scope note**: Static URL extraction captures stylesheet timings, curves, keyframes, and library fingerprints (~60–70%). For click-triggered overlays and JS-computed springs on live sites, use the **[Live Browser Probe](https://wangjian-damon.github.io/awesome-motion-md/?extract=1)** — paste the captured telemetry JSON into the site to compile `MOTION.md` and **preview that site's real physics live in the sandbox**.
+> **Honest scope note**: Static URL extraction captures stylesheet timings, curves, keyframes, and library fingerprints (~60–70%; 5/5 `high` confidence across `stripe.com`, `linear.app`, `vercel.com`, `apple.com`, `tailwindcss.com` — see **[`BENCHMARK.md`](./BENCHMARK.md)**). For click-triggered overlays and JS-computed springs on logged-in sites, use the **[MV3 Chrome Extension](./extension/)** or **[Live Browser Probe](https://wangjian-damon.github.io/awesome-motion-md/?extract=1)** to compile `MOTION.md` and **preview that site's real physics live in the sandbox**.
 
 ---
 
@@ -160,12 +160,21 @@ One universal `MOTION.md` covers 95% of UI. Need deep checklists for specialized
 
 ---
 
-## Contract Audit, Quality Benchmark & Contributing
+## Contract Audit, GitHub Action, Benchmark & Contributing
 
-- **Verify your UI obeys your active `./MOTION.md` contract** (catches `scale(0)`, missing `prefers-reduced-motion`, `transition: all`, layout transitions, bare mobile `:hover`, and brand `tempo.max` breaches):
+- **Verify locally that your UI obeys your active `./MOTION.md` contract** (catches `scale(0)`, missing `prefers-reduced-motion`, `transition: all`, layout transitions, bare mobile `:hover`, and brand `tempo.max` breaches):
   ```bash
   npx awesome-motion-md audit ./src --strict
   ```
+- **Enforce automatically on every Pull Request** with the built-in zero-dep **GitHub Action** ([`action.yml`](./action.yml) — posts an idempotent 0–100 audit summary comment & fails on P0 / score drop; add `permissions: { pull-requests: write }` for PR comments):
+  ```yaml
+  - uses: Wangjian-damon/awesome-motion-md@v0.3.0
+    with:
+      path: ./src
+      motion: ./MOTION.md
+      strict: 'true'
+  ```
+- **Inspect reproducible quality proof**: See **[`BENCHMARK.md`](./BENCHMARK.md)** (6 paired UI scenarios + live 5-website extraction accuracy; re-run anytime via `npm run benchmark`).
 - **Need deeper 18-rule static craft checks & 73 atomic physics cards?** Pair with **[MotionKit](https://github.com/Wangjian-damon/motion-kit)**: `npx github:Wangjian-damon/motion-kit lint ./src`.
 - **Add a Brand Feel**: Read [`SPEC.md`](./SPEC.md) and [`CONTRIBUTING.md`](./CONTRIBUTING.md), or open a [Brand Request Issue](https://github.com/Wangjian-damon/awesome-motion-md/issues/new?template=add-brand.yml). Every PR runs `npm run check` (`build` + `validate` + `test` + quantitative `npm run eval` benchmark) in CI.
 

@@ -759,5 +759,154 @@ await test('extractor edge cases: identifier durations (fade2s), CSS comments, -
   }
 });
 
+const { runGithubAction, PR_COMMENT_MARKER, escapeAnnotationProperty } = await import('../scripts/github-action.mjs');
+const { runBenchmark } = await import('../scripts/benchmark-ai.mjs');
+const { auditPath } = await import('../src/auditor.mjs');
+
+await test('GitHub Action runner (action.yml + scripts/github-action.mjs) writes outputs, step summary & idempotent PR comments', async () => {
+  const actionYml = fs.readFileSync(path.join(ROOT, 'action.yml'), 'utf8');
+  assert.match(actionYml, /using:\s*'composite'/);
+  assert.match(actionYml, /INPUT_PATH:\s*\$\{\{\s*inputs\.path\s*\}\}/, 'action.yml must pass inputs via env to avoid shell injection');
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'amm-gha-'));
+  const requests = [];
+  let mode = 'create';
+  const apiServer = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => (body += c));
+    req.on('end', () => {
+      requests.push({ method: req.method, url: req.url, body });
+      if (mode === 'forbidden') {
+        res.writeHead(403, { 'content-type': 'application/json' });
+        res.end(JSON.stringify({ message: 'Resource not accessible by integration' }));
+        return;
+      }
+      if (req.method === 'GET') {
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(JSON.stringify(mode === 'update' ? [{ id: 777, body: `${PR_COMMENT_MARKER}\nold` }] : []));
+        return;
+      }
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ id: 888 }));
+    });
+  });
+
+  await new Promise((resolve) => apiServer.listen(0, '127.0.0.1', resolve));
+  const { port } = apiServer.address();
+  try {
+    const outFile = path.join(tmpDir, 'github_output.txt');
+    const sumFile = path.join(tmpDir, 'step_summary.md');
+    const evtFile = path.join(tmpDir, 'event.json');
+    fs.writeFileSync(outFile, '', 'utf8');
+    fs.writeFileSync(sumFile, '', 'utf8');
+    fs.writeFileSync(evtFile, JSON.stringify({ pull_request: { number: 42 } }), 'utf8');
+
+    const baseEnv = {
+      INPUT_PATH: path.join(ROOT, 'site'),
+      INPUT_MOTION: path.join(ROOT, 'standard/MOTION.md'),
+      INPUT_STRICT: 'true',
+      INPUT_MIN_SCORE: '95',
+      INPUT_COMMENT_PR: 'true',
+      INPUT_TOKEN: 'test-token',
+      GITHUB_OUTPUT: outFile,
+      GITHUB_STEP_SUMMARY: sumFile,
+      GITHUB_EVENT_NAME: 'pull_request',
+      GITHUB_EVENT_PATH: evtFile,
+      GITHUB_REPOSITORY: 'Wangjian-damon/awesome-motion-md',
+      GITHUB_API_URL: `http://127.0.0.1:${port}`,
+    };
+
+    // 1. Create new PR comment
+    const r1 = await runGithubAction(baseEnv);
+    assert.equal(r1.passed, true);
+    assert.equal(r1.result.score, 100);
+    assert.equal(r1.prCommentStatus, 'created');
+    assert.match(fs.readFileSync(outFile, 'utf8'), /score=100\ngrade=A\+\nok=true/);
+    assert.match(fs.readFileSync(sumFile, 'utf8'), /MOTION\.md Contract Audit/);
+    assert.ok(requests.some((r) => r.method === 'POST' && r.url === '/repos/Wangjian-damon/awesome-motion-md/issues/42/comments'));
+
+    // 2. Update existing idempotent PR comment
+    mode = 'update';
+    const r2 = await runGithubAction(baseEnv);
+    assert.equal(r2.prCommentStatus, 'updated');
+    assert.ok(requests.some((r) => r.method === 'PATCH' && r.url === '/repos/Wangjian-damon/awesome-motion-md/issues/comments/777'));
+
+    // 3. Fork PR 403 must degrade gracefully without throwing
+    mode = 'forbidden';
+    const r3 = await runGithubAction(baseEnv);
+    assert.equal(r3.passed, true);
+    assert.equal(r3.prCommentStatus, 'failed');
+
+    // 4. Empty INPUT_MIN_SCORE must default to 85 (not 0), and property escaping handles : and ,
+    const rEmptyMin = await runGithubAction({ ...baseEnv, INPUT_MIN_SCORE: '   ', INPUT_COMMENT_PR: 'false' });
+    assert.equal(rEmptyMin.minScore, 85);
+    assert.equal(escapeAnnotationProperty('src/a:b,c\nd%e'), 'src/a%3Ab%2Cc%0Ad%25e');
+
+    // 5. CLI subprocess exit codes: strict=true fails (exit 1), strict=false passes (exit 0)
+    const badCss = path.join(tmpDir, 'bad.css');
+    fs.writeFileSync(badCss, '.pop { transform: scale(0); transition: all 500ms ease; }\n', 'utf8');
+    const ghaScript = path.join(ROOT, 'scripts/github-action.mjs');
+    let strictFailed = false;
+    try {
+      execFileSync(process.execPath, [ghaScript], {
+        env: { ...process.env, INPUT_PATH: badCss, INPUT_STRICT: 'true', INPUT_COMMENT_PR: 'false' },
+        stdio: 'pipe',
+      });
+    } catch {
+      strictFailed = true;
+    }
+    assert.equal(strictFailed, true, 'github-action.mjs with strict=true must exit non-zero on failing audit');
+
+    execFileSync(process.execPath, [ghaScript], {
+      env: { ...process.env, INPUT_PATH: badCss, INPUT_STRICT: 'false', INPUT_COMMENT_PR: 'false' },
+      stdio: 'pipe',
+    });
+  } finally {
+    await new Promise((resolve) => apiServer.close(resolve));
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+await test('Reproducible 6-scenario benchmark produces strong separation and matches BENCHMARK.md', async () => {
+  const { summary, scenarios, markdown } = await runBenchmark({ live: false, writeFiles: false });
+  assert.equal(scenarios.length, 6);
+  assert.equal(summary.withMotionMeanScore, 100);
+  assert.equal(summary.withMotionPassCount, 6);
+  assert.equal(summary.baselinePassCount, 0);
+  assert.ok(summary.meanScoreDelta >= 40, `Expected benchmark delta >= +40, got +${summary.meanScoreDelta}`);
+  const checkedInMd = fs.readFileSync(path.join(ROOT, 'BENCHMARK.md'), 'utf8');
+  assert.equal(checkedInMd, markdown, 'BENCHMARK.md is out of sync with scripts/benchmark-ai.mjs');
+  assert.ok(fs.existsSync(path.join(ROOT, 'benchmarks/results.json')), 'benchmarks/results.json missing');
+});
+
+await test('MV3 Chrome Extension (extension/) has valid manifest, byte-synced extractor, crisp icons, and 100/100 audit score', () => {
+  const extDir = path.join(ROOT, 'extension');
+  const manifest = JSON.parse(fs.readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.manifest_version, 3);
+  assert.equal(manifest.action?.default_popup, 'popup.html');
+  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting', 'clipboardWrite']);
+
+  for (const iconSize of ['16', '48', '128']) {
+    const iconFile = path.join(extDir, manifest.icons[iconSize]);
+    assert.ok(fs.existsSync(iconFile), `Missing extension icon ${iconFile}`);
+    const header = fs.readFileSync(iconFile).subarray(0, 8);
+    assert.deepEqual([...header], [137, 80, 78, 71, 13, 10, 26, 10], `${iconFile} is not a valid PNG`);
+  }
+
+  // Exact byte parity between site/extractor.browser.js and extension/extractor.browser.js
+  const siteBundle = fs.readFileSync(path.join(ROOT, 'site/extractor.browser.js'), 'utf8');
+  const extBundle = fs.readFileSync(path.join(extDir, 'extractor.browser.js'), 'utf8');
+  assert.equal(extBundle, siteBundle, 'extension/extractor.browser.js drifted from site/extractor.browser.js');
+
+  // Syntax check all JS files
+  for (const js of ['extractor.browser.js', 'popup.js', 'live-recorder.js']) {
+    execFileSync(process.execPath, ['--check', path.join(extDir, js)], { stdio: 'pipe' });
+  }
+
+  // Self-audit extension UI against standard/MOTION.md
+  const extAudit = auditPath(extDir, { motionPath: path.join(ROOT, 'standard/MOTION.md') });
+  assert.equal(extAudit.score, 100, `extension/ UI failed self-audit: ${JSON.stringify(extAudit.issues)}`);
+});
+
 console.log(`\nResult: ${passed} passed, ${failed} failed\n`);
 if (failed > 0) process.exit(1);
