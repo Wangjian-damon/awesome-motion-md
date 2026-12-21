@@ -1,0 +1,17 @@
+/* Scenario 06: AI Streaming & Thinking Block — Typical unguided LLM output vs Claude (max 360ms) */
+.thinking-drawer {
+  height: 0;
+  overflow: hidden;
+  transition: height 350ms ease-in;
+}
+.thinking-drawer.open {
+  height: 220px;
+}
+.citation-popover {
+  transform-origin: bottom left;
+  transform: scale(0.95);
+  transition: transform 200ms ease-out, opacity 200ms ease-out;
+}
+.prompt-textarea:focus-visible {
+  outline: 2px solid #0a0a0a;
+}

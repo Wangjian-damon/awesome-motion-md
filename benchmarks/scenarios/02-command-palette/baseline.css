@@ -1,0 +1,19 @@
+/* Scenario 02: Cmd+K Command Palette — Typical unguided LLM output vs Linear (max 260ms) */
+.cmdk-dialog {
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 320ms ease-out, opacity 320ms ease-out;
+}
+.cmdk-dialog[data-open='true'] {
+  transform: scale(1);
+  opacity: 1;
+}
+.cmdk-row {
+  transition: background-color 280ms ease;
+}
+.cmdk-row:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.cmdk-input {
+  outline: none;
+}

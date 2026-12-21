@@ -1,0 +1,36 @@
+/* Scenario 03: Async Checkout Form — With motion-md/stripe/MOTION.md (max 360ms) */
+.checkout-section {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+.checkout-section[data-expanded='true'] {
+  grid-template-rows: 1fr;
+}
+.checkout-total {
+  font-variant-numeric: tabular-nums;
+}
+.checkout-summary-btn {
+  display: inline-grid;
+  transition:
+    transform 80ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 150ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+.checkout-summary-btn:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) {
+  .checkout-summary-btn:hover {
+    opacity: 0.92;
+  }
+}
+.checkout-field:focus-visible {
+  outline: 2px solid #635bff;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .checkout-section,
+  .checkout-summary-btn {
+    transition-duration: 0.01ms !important;
+  }
+}

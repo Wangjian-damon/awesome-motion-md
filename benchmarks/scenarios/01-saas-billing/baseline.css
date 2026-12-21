@@ -1,0 +1,18 @@
+/* Scenario 01: SaaS Billing Settings — Typical unguided LLM output (DESIGN.md only) */
+.billing-menu {
+  transform-origin: center center;
+  transform: scale(0);
+  opacity: 0;
+  transition: all 300ms ease;
+}
+.billing-menu.is-open {
+  transform: scale(1);
+  opacity: 1;
+}
+.billing-input:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 2px;
+}
+.billing-save:hover {
+  background-color: #27272a;
+}

@@ -1,0 +1,14 @@
+/* Scenario 04: Mobile Filter ActionSheet — Typical unguided LLM output vs Apple (max 420ms) */
+.mobile-sheet {
+  bottom: -100%;
+  transition: bottom 380ms ease-out;
+}
+.mobile-sheet.open {
+  bottom: 0;
+}
+.mobile-filter-chip {
+  transition: background-color 180ms ease;
+}
+.mobile-filter-chip:hover {
+  background-color: #f4f4f5;
+}

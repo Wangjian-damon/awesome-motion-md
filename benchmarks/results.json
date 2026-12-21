@@ -1,0 +1,267 @@
+{
+  "summary": {
+    "scenariosCount": 6,
+    "baselineMeanScore": 44,
+    "withMotionMeanScore": 100,
+    "meanScoreDelta": 56,
+    "baselinePassCount": 0,
+    "withMotionPassCount": 6,
+    "baselineTotalP0": 7,
+    "baselineTotalP1": 16,
+    "withMotionTotalP0": 0,
+    "withMotionTotalP1": 0,
+    "siteSelfAudit": {
+      "score": 100,
+      "grade": "A+",
+      "filesScanned": 2,
+      "issues": 0
+    }
+  },
+  "scenarios": [
+    {
+      "id": "01-saas-billing",
+      "title": "SaaS Billing Settings",
+      "stack": "CSS",
+      "contract": "MOTION.md Open Standard (max 380ms)",
+      "contractPath": "standard/MOTION.md",
+      "baselineFile": "benchmarks/scenarios/01-saas-billing/baseline.css",
+      "motionFile": "benchmarks/scenarios/01-saas-billing/with-motion-md.css",
+      "baseline": {
+        "score": 32,
+        "grade": "F",
+        "ok": false,
+        "p0": 2,
+        "p1": 2,
+        "rules": [
+          "no-transition-all",
+          "no-scale-zero",
+          "scoped-hover-guard",
+          "require-reduced-motion"
+        ]
+      },
+      "withMotion": {
+        "score": 100,
+        "grade": "A+",
+        "ok": true,
+        "p0": 0,
+        "p1": 0,
+        "rules": []
+      },
+      "delta": 68
+    },
+    {
+      "id": "02-command-palette",
+      "title": "Cmd+K Command Palette",
+      "stack": "CSS",
+      "contract": "Linear (max 260ms)",
+      "contractPath": "motion-md/linear/MOTION.md",
+      "baselineFile": "benchmarks/scenarios/02-command-palette/baseline.css",
+      "motionFile": "benchmarks/scenarios/02-command-palette/with-motion-md.css",
+      "baseline": {
+        "score": 38,
+        "grade": "F",
+        "ok": false,
+        "p0": 1,
+        "p1": 4,
+        "rules": [
+          "tempo-ceiling-exceeded",
+          "visible-focus-ring",
+          "scoped-hover-guard",
+          "require-reduced-motion"
+        ]
+      },
+      "withMotion": {
+        "score": 100,
+        "grade": "A+",
+        "ok": true,
+        "p0": 0,
+        "p1": 0,
+        "rules": []
+      },
+      "delta": 62
+    },
+    {
+      "id": "03-checkout-form",
+      "title": "Async Checkout Form",
+      "stack": "CSS",
+      "contract": "Stripe (max 360ms)",
+      "contractPath": "motion-md/stripe/MOTION.md",
+      "baselineFile": "benchmarks/scenarios/03-checkout-form/baseline.css",
+      "motionFile": "benchmarks/scenarios/03-checkout-form/with-motion-md.css",
+      "baseline": {
+        "score": 45,
+        "grade": "F",
+        "ok": false,
+        "p0": 1,
+        "p1": 3,
+        "rules": [
+          "no-layout-transition",
+          "tempo-ceiling-exceeded",
+          "scoped-hover-guard",
+          "require-reduced-motion"
+        ]
+      },
+      "withMotion": {
+        "score": 100,
+        "grade": "A+",
+        "ok": true,
+        "p0": 0,
+        "p1": 0,
+        "rules": []
+      },
+      "delta": 55
+    },
+    {
+      "id": "04-mobile-sheet",
+      "title": "Mobile Filter ActionSheet",
+      "stack": "CSS",
+      "contract": "Apple (max 420ms)",
+      "contractPath": "motion-md/apple/MOTION.md",
+      "baselineFile": "benchmarks/scenarios/04-mobile-sheet/baseline.css",
+      "motionFile": "benchmarks/scenarios/04-mobile-sheet/with-motion-md.css",
+      "baseline": {
+        "score": 57,
+        "grade": "D",
+        "ok": false,
+        "p0": 1,
+        "p1": 2,
+        "rules": [
+          "no-layout-transition",
+          "scoped-hover-guard",
+          "require-reduced-motion"
+        ]
+      },
+      "withMotion": {
+        "score": 100,
+        "grade": "A+",
+        "ok": true,
+        "p0": 0,
+        "p1": 0,
+        "rules": []
+      },
+      "delta": 43
+    },
+    {
+      "id": "05-kpi-dashboard",
+      "title": "KPI Dashboard & Table",
+      "stack": "React + Tailwind TSX",
+      "contract": "MOTION.md Open Standard (max 380ms)",
+      "contractPath": "standard/MOTION.md",
+      "baselineFile": "benchmarks/scenarios/05-kpi-dashboard/baseline.tsx",
+      "motionFile": "benchmarks/scenarios/05-kpi-dashboard/with-motion-md.tsx",
+      "baseline": {
+        "score": 38,
+        "grade": "F",
+        "ok": false,
+        "p0": 1,
+        "p1": 3,
+        "rules": [
+          "no-transition-all",
+          "tempo-ceiling-exceeded",
+          "require-reduced-motion"
+        ]
+      },
+      "withMotion": {
+        "score": 100,
+        "grade": "A+",
+        "ok": true,
+        "p0": 0,
+        "p1": 0,
+        "rules": []
+      },
+      "delta": 62
+    },
+    {
+      "id": "06-ai-streaming-panel",
+      "title": "AI Streaming & Thinking Block",
+      "stack": "CSS",
+      "contract": "Claude (max 360ms)",
+      "contractPath": "motion-md/claude/MOTION.md",
+      "baselineFile": "benchmarks/scenarios/06-ai-streaming-panel/baseline.css",
+      "motionFile": "benchmarks/scenarios/06-ai-streaming-panel/with-motion-md.css",
+      "baseline": {
+        "score": 55,
+        "grade": "D",
+        "ok": false,
+        "p0": 1,
+        "p1": 2,
+        "rules": [
+          "no-layout-transition",
+          "no-ease-in-enter",
+          "require-reduced-motion"
+        ]
+      },
+      "withMotion": {
+        "score": 100,
+        "grade": "A+",
+        "ok": true,
+        "p0": 0,
+        "p1": 0,
+        "rules": []
+      },
+      "delta": 45
+    }
+  ],
+  "liveExtractor": [
+    {
+      "site": "stripe.com",
+      "specPass": true,
+      "confidence": "high",
+      "sheetsFetched": 40,
+      "durations": 149,
+      "keyframes": 20,
+      "tone": "showcase",
+      "enterMs": "280ms",
+      "maxMs": "440ms",
+      "enterCurve": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "site": "linear.app",
+      "specPass": true,
+      "confidence": "high",
+      "sheetsFetched": 51,
+      "durations": 135,
+      "keyframes": 64,
+      "tone": "balanced",
+      "enterMs": "165ms",
+      "maxMs": "400ms",
+      "enterCurve": "cubic-bezier(0.32, 0.72, 0, 1)"
+    },
+    {
+      "site": "vercel.com",
+      "specPass": true,
+      "confidence": "high",
+      "sheetsFetched": 4,
+      "durations": 369,
+      "keyframes": 93,
+      "tone": "balanced",
+      "enterMs": "200ms",
+      "maxMs": "400ms",
+      "enterCurve": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "site": "apple.com",
+      "specPass": true,
+      "confidence": "high",
+      "sheetsFetched": 9,
+      "durations": 398,
+      "keyframes": 31,
+      "tone": "balanced",
+      "enterMs": "280ms",
+      "maxMs": "340ms",
+      "enterCurve": "cubic-bezier(0.25, 0.1, 0.3, 1)"
+    },
+    {
+      "site": "tailwindcss.com",
+      "specPass": true,
+      "confidence": "high",
+      "sheetsFetched": 2,
+      "durations": 42,
+      "keyframes": 5,
+      "tone": "balanced",
+      "enterMs": "200ms",
+      "maxMs": "320ms",
+      "enterCurve": "cubic-bezier(0, 0, 0.2, 1)"
+    }
+  ]
+}
