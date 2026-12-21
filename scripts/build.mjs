@@ -276,6 +276,8 @@ const extractorBrowserJs = [
   '',
 ].join('\n');
 fs.writeFileSync(path.join(ROOT, 'site', 'extractor.browser.js'), extractorBrowserJs, 'utf8');
+fs.mkdirSync(path.join(ROOT, 'extension'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'extension', 'extractor.browser.js'), extractorBrowserJs, 'utf8');
 
 // 3. Write llms.txt
 const llmsLines = [
@@ -298,6 +300,9 @@ const llmsLines = [
   '- Print zero-setup instant AI prompt: `npx awesome-motion-md prompt <standard|brand|category>`',
   '- Drop MOTION.md into repo root: `npx awesome-motion-md add <standard|brand|category>`',
   '- Audit UI code against active ./MOTION.md contract (0–100 score + tempo.max gate): `npx awesome-motion-md audit ./src --strict`',
+  '- Reusable GitHub Action (`action.yml`): `uses: Wangjian-damon/awesome-motion-md@v0.3.0` (0–100 PR audit comment & strict CI gate)',
+  '- Chrome Extension (MV3 offline extractor & live click recorder): `extension/`',
+  '- Reproducible Before/After Benchmark (`BENCHMARK.md`): `npm run benchmark`',
   '- Static Motion & UI Craft Auditor (MotionKit engine): `npx github:Wangjian-damon/motion-kit lint ./src`',
   '- MotionKit MCP & 73 Atomic Physics Specs: https://github.com/Wangjian-damon/motion-kit',
   '',

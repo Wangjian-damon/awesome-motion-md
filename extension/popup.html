@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOTION.md Extractor</title>
+  <link rel="stylesheet" href="./popup.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="head">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none">
+            <path d="M3 16C7.5 16 8.5 4 17 4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="title">MOTION.md Extractor</h1>
+          <p class="subtitle">Local offline SPEC v2.0 compiler · zero tracking</p>
+        </div>
+      </div>
+      <span class="ver-pill">v0.3</span>
+    </header>
+
+    <section class="actions-primary" aria-label="Capture controls">
+      <button id="captureBtn" type="button" class="btn btn-primary slot-btn" data-state="idle">
+        <span class="slot is-visible" data-slot="idle">Capture Active Tab</span>
+        <span class="slot" data-slot="busy" aria-hidden="true">Scanning CSS &amp; WAAPI…</span>
+        <span class="slot" data-slot="done" aria-hidden="true">Captured · Re-scan</span>
+      </button>
+      <button id="recorderBtn" type="button" class="btn btn-secondary" title="Inject floating HUD bar to record click-triggered popovers &amp; modals">
+        Live Click Recorder
+      </button>
+    </section>
+
+    <p id="statusMsg" class="status-msg" role="status" aria-live="polite">
+      Click <strong>Capture Active Tab</strong> to extract measured timings, curves, and guardrails from the current site.
+    </p>
+
+    <section id="resultSection" class="result-wrap" hidden>
+      <div class="meta-row">
+        <strong id="siteName" class="site-name">—</strong>
+        <div class="badges">
+          <span id="toneBadge" class="badge">—</span>
+          <span id="confBadge" class="badge badge-muted">—</span>
+        </div>
+      </div>
+
+      <div class="tempo-grid" aria-label="Measured tempo ladder">
+        <div class="tempo-cell"><span>Press</span><strong id="tPress">—</strong></div>
+        <div class="tempo-cell"><span>Micro</span><strong id="tMicro">—</strong></div>
+        <div class="tempo-cell"><span>Enter</span><strong id="tEnter">—</strong></div>
+        <div class="tempo-cell"><span>Panel</span><strong id="tPanel">—</strong></div>
+        <div class="tempo-cell"><span>Max</span><strong id="tMax">—</strong></div>
+      </div>
+
+      <div class="curve-card">
+        <div class="curve-row">
+          <span class="curve-label">Enter Curve</span>
+          <code id="enterCurve" class="curve-val">—</code>
+        </div>
+        <div class="curve-row">
+          <span class="curve-label">Signals</span>
+          <span id="signalsSummary" class="signals-val">—</span>
+        </div>
+      </div>
+
+      <div class="actions-export">
+        <button id="copyMdBtn" type="button" class="btn btn-primary slot-btn" data-state="idle">
+          <span class="slot is-visible" data-slot="idle">Copy MOTION.md</span>
+          <span class="slot" data-slot="copied" aria-hidden="true">Copied!</span>
+        </button>
+        <button id="downloadMdBtn" type="button" class="btn btn-secondary">Download .md</button>
+        <button id="copyProbeBtn" type="button" class="btn btn-secondary slot-btn" data-state="idle">
+          <span class="slot is-visible" data-slot="idle">Copy Probe</span>
+          <span class="slot" data-slot="copied" aria-hidden="true">Copied!</span>
+        </button>
+      </div>
+
+      <div class="disclosure">
+        <button id="togglePreviewBtn" type="button" class="disclosure-btn" aria-expanded="false" aria-controls="previewPanel">
+          <span>Preview generated MOTION.md</span>
+          <span id="previewChev" class="chev" aria-hidden="true">⌄</span>
+        </button>
+        <div id="previewPanel" class="disclosure-grid" inert>
+          <div class="disclosure-inner">
+            <pre id="mdPreview" class="md-preview"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <a id="sandboxLink" href="https://wangjian-damon.github.io/awesome-motion-md/?extract=1" target="_blank" rel="noopener noreferrer">
+        Open Live Sandbox →
+      </a>
+      <a href="https://github.com/Wangjian-damon/awesome-motion-md" target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+    </footer>
+  </main>
+
+  <script src="./extractor.browser.js"></script>
+  <script src="./popup.js"></script>
+</body>
+</html>

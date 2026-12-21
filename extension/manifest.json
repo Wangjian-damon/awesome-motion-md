@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "MOTION.md Extractor — Capture Motion Physics",
+  "short_name": "MOTION.md",
+  "version": "0.3.0",
+  "description": "1-click extract real CSS curves, durations, keyframes & live Web Animations from any website into a SPEC v2.0 MOTION.md contract.",
+  "permissions": ["activeTab", "scripting", "clipboardWrite"],
+  "action": {
+    "default_title": "Extract MOTION.md from this page",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
